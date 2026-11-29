@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Intune SR 2611：Windows 更新の「メンテナンスウィンドウ」制御が本格展開――共有端末・業務時間外の再起動制御をクラウド完結で実現 | ITニュース</title>
+<style>
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header h1 { font-size: 20px; margin: 0; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 900px; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 15px; line-height: 1.85; }
+  .body p { margin: 0 0 10px; }
+  .body h3.sec { font-size: 16.5px; color: #17375e; background: #eef4fa; border-left: 5px solid #2f6fb2; border-radius: 0 6px 6px 0; padding: 6px 12px; margin: 24px 0 12px; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: transparent; border-left-color: #d99a16; color: #7a5410; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 13.5px; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 12px 0 8px; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind official">公式発表</span>Microsoft Intune SR 2611：Windows 更新の「メンテナンスウィンドウ」制御が本格展開――共有端末・業務時間外の再起動制御をクラウド完結で実現</h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年11月23日（月）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Intune</span> <span class="tag">#Windows 11</span> <span class="tag">#更新管理（WSUS / Autopatch / MCC / DO）</span> <span class="tag">#Defender</span></dd>
+    </dl>
+    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+<p>Microsoft Intune の2026年11月サービスリリース（SR 2611）において、クラウド管理下の Windows 11 端末に対して OS 更新・ドライバ更新の適用時間帯を厳密に制御する「Maintenance Windows（メンテナンスウィンドウ）」が導入され、11月23日以降に Redmondmag などの専門メディアや技術コミュニティで実務導入のポイントが解説された。</p>
+<h3 class="sec">技術詳細・変更点（対象範囲と期限）</h3>
+<p>1. Maintenance Windows の仕組みと対象</p>
+<p class="li">・対象ワークロード: 品質更新プログラム、機能更新プログラム、ドライバ・ファームウェア更新、Microsoft Defender 更新。</p>
+<p class="li">・従来は「アクティブ時間」や更新リングの期限設定で再起動タイミングを誘導していたが、チェックイン直後にダウンロードやインストールが走って負荷や再起動を招く課題があった。Maintenance Windows では、更新アクションの開始自体を管理者が指定した時間帯（例: 深夜や週末）に限定できる。</p>
+<p class="li">・設定箇所: Intune 管理センターの「Devices &gt; Manage devices &gt; Maintenance windows &gt; Create profile」（ワークロード種別で Updates を選択）。既存の更新リング（Update Rings）や Windows Autopatch と競合せずに協調動作する。</p>
+<p class="li">・前提要件: Windows 11 バージョン 24H2 以降、かつ 2026年2月以降のセキュリティ更新プログラムが適用済みであること。</p>
+<p>2. 同時展開の注目機能（SR 2611）</p>
+<p class="li">・Edge for Business ダウンロード制御: Intune アプリ保護ポリシーにより、業務用プロファイルでダウンロードしたファイルをローカルディスクではなく OneDrive for Business へ直接保存させる制御が可能になった。</p>
+<p class="li">・Remote Help 診断共有: Intune Suite 利用環境において、ユーザーの同意を前提に Windows のデバイス診断情報をセッション中に共有できる機能が追加された。</p>
+<div class="impact">
+<h3 class="sec">実務への影響と確認ポイント</h3>
+<p>【Microsoft 365 / Intune を運用する現場では】</p>
+<p class="li">・キオスク端末、店舗・工場の共有 PC、常時稼働が求められる業務端末など「昼間の更新開始・再起動を絶対に避けたい」端末群への適用効果が高い。</p>
+<p class="li">・<span class="mitate">見立て</span>既存の Windows Autopatch や更新リングから即時全社展開するのではなく、まずは「24H2 以降かつ 2026年2月以降の累積更新適用済み」の前提を満たすパイロットグループで、メンテナンスウィンドウ時間内に更新が完了するか（電源オフ端末の取りこぼしが起きないか）を検証したい。</p>
+<p class="li">・Edge for Business の OneDrive 直接保存は、BYOD や非管理 PC からのローカル情報持ち出し防止策として有効であり、既存の DLP／アプリ保護ポリシーとの整合を確認する価値がある。</p>
+</div></div>
+    <div class="figures"><svg xmlns="http://www.w3.org/2026/svg" viewBox="0 0 760 250" role="img" aria-label="Intune Maintenance Windows による更新制御の仕組み" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="760" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">Intune SR 2611：Maintenance Windows と既存ポリシーの役割分担</text>
+  <rect x="24" y="52" width="216" height="124" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.2" />
+  <text x="38" y="76" font-size="12.5" font-weight="bold" fill="#17375e">1. 更新リング / Autopatch</text>
+  <text x="38" y="100" font-size="11.5" fill="#1e293b">・どの更新を適用するか</text>
+  <text x="38" y="120" font-size="11.5" fill="#1e293b">・猶予日数や期限の定義</text>
+  <text x="38" y="140" font-size="11.5" fill="#1e293b">（コンプライアンス基準）</text>
+  <line x1="248" y1="114" x2="282" y2="114" stroke="#17375e" stroke-width="2.5" />
+  <polygon points="282,107 294,114 282,121" fill="#17375e" />
+  <rect x="300" y="52" width="224" height="124" rx="8" fill="#eefaf3" stroke="#1e6b45" stroke-width="1.5" />
+  <text x="314" y="76" font-size="12.5" font-weight="bold" fill="#14532d">2. Maintenance Windows</text>
+  <text x="314" y="100" font-size="11.5" fill="#1e293b">・いつ実行を許可するか</text>
+  <text x="314" y="120" font-size="11.5" fill="#1e293b">・DL / 適用 / 再起動を</text>
+  <text x="314" y="140" font-size="11.5" fill="#1e293b">  指定時間帯に厳密限定</text>
+  <line x1="532" y1="114" x2="566" y2="114" stroke="#17375e" stroke-width="2.5" />
+  <polygon points="566,107 578,114 566,121" fill="#17375e" />
+  <rect x="584" y="52" width="152" height="124" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1.2" />
+  <text x="598" y="76" font-size="12.5" font-weight="bold" fill="#17375e">対象端末</text>
+  <text x="598" y="100" font-size="11.5" fill="#1e293b">・共有 / 店舗PC</text>
+  <text x="598" y="120" font-size="11.5" fill="#1e293b">・キオスク端末</text>
+  <text x="598" y="140" font-size="11.5" fill="#1e293b">・無人稼働端末</text>
+  <rect x="24" y="192" width="712" height="42" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1" />
+  <text x="40" y="218" font-size="11.5" font-weight="bold" fill="#7f1d1d" textLength="676" lengthAdjust="spacingAndGlyphs">前提要件：Windows 11 24H2 以降 ＋ 2026年2月以降のセキュリティ更新適用済み端末のみ対象</text>
+</svg></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new" target="_blank" rel="noopener">Microsoft Learn — What&#x27;s new in Microsoft Intune (2611)</a></li><li><a href="https://redmondmag.com/articles/2026/11/23/microsoft-intune-adds-maintenance-window-controls-for-windows-11.aspx" target="_blank" rel="noopener">Redmondmag — Microsoft Intune Adds Maintenance Window Controls for Windows 11</a></li></ul></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-11-23", "subcategory": "entra", "related": ["defender", "m365-other"]}, {"date": "2026-11-23", "subcategory": "intune", "related": ["windows11", "wsus", "defender"]}, {"date": "2026-11-23", "subcategory": "gemini", "related": ["google-other", "workspace", "antigravity"]}, {"date": "2026-11-24", "subcategory": "windows11", "related": ["windows", "entra", "defender"]}, {"date": "2026-11-25", "subcategory": "sharepoint", "related": ["teams", "m365-copilot"]}, {"date": "2026-11-25", "subcategory": "powerbi", "related": ["powerapps", "sharepoint", "power-other"]}, {"date": "2026-11-26", "subcategory": "ai-other", "related": ["claude-code", "codex", "ai-industry"]}, {"date": "2026-11-29", "subcategory": "powerautomate", "related": ["powerapps", "powerbi", "copilot-studio", "power-other"]}, {"date": "2026-11-29", "subcategory": "m365-other", "related": ["teams", "sharepoint", "m365-copilot", "windows"]}, {"date": "2026-11-29", "subcategory": "gemini-enterprise", "related": ["workspace", "antigravity", "gemini", "m365-other"]}, {"date": "2026-11-29", "subcategory": "chatgpt-enterprise", "related": ["chatgpt", "codex"]}, {"date": "2026-11-29", "subcategory": "mac", "related": ["apple-other"]}, {"date": "2026-11-29", "subcategory": "ai-industry", "related": ["m365-copilot", "gemini-enterprise", "chatgpt-enterprise"]}, {"date": "2026-11-29", "subcategory": "claude", "related": ["claude-code", "ai-other"]}];
+const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド"};
+const GROUPS = [
+  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
+  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
+  ["バズ・トレンド", ["buzz"]]
+];
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory, ...(a.related || [])].filter(Boolean);
+const c = {}, nt = new Set();
+SLIM.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + SLIM.length + '</span>' + (SLIM.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+GROUPS.forEach(([g, tags]) => {
+  const present = tags.filter(tg => c[tg]);
+  if (!present.length) return;
+  h += "<h2>" + g + "</h2><ul>";
+  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+  h += "</ul>";
+});
+const nav = document.getElementById("nav");
+nav.innerHTML = h;
+nav.querySelectorAll("button").forEach(b => b.onclick = () => { location.href = b.dataset.tag ? "index.html?tag=" + encodeURIComponent(b.dataset.tag) : "index.html"; });
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+</body>
+</html>
