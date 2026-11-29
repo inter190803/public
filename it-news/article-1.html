@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Automate デザイナー内 Copilot が11月30日で廃止――Power Platform 管理エクスポート終了と Power BI Copilot 再編への移行整理<span class="newbadge">NEW</span> | ITニュース</title>
+<style>
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header h1 { font-size: 20px; margin: 0; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 900px; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  .body { font-size: 15px; line-height: 1.9; white-space: pre-wrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 20px; font-size: 13px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind official">公式発表</span>Power Automate デザイナー内 Copilot が11月30日で廃止――Power Platform 管理エクスポート終了と Power BI Copilot 再編への移行整理<span class="newbadge">NEW</span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年11月29日（日）</dd>
+      <dt>カテゴリ</dt><dd>#Power Automate #Power Apps #Power BI #Copilot Studio #Power Platform その他</dd>
+    </dl>
+    <div class="body">■ 概要・何が起きたか
+Microsoft Learn の Power Platform 重要変更（非推奨・廃止）ドキュメントおよび Power BI 2026年11月機能サマリーにより、Power Platform 全体の組み込み AI 作成機能と管理機能の大きな整理が確定している。直近の節目となる2026年11月30日（明日）をもって、Power Automate デザイナー内の Copilot 関連機能が廃止される。
+
+■ 技術詳細・変更点（対象範囲と期限）
+1. Power Automate（2026年11月30日廃止）
+・クラウドフローおよびエージェントフローのデザイナー内 Copilot ペインが廃止され、デザイナー上のチャットによるフロー作成・編集・式生成・エラー調査ができなくなる。
+・自然言語からクラウドフローを生成する「Describe it to design it」も同日で終了する。
+・モデル駆動型アプリでも、AI によるアプリ説明生成やレコード単位の共同編集表示が11月30日で終了する。
+・影響を受けない範囲: 既存のクラウドフロー／エージェントフロー（Copilot で作成したものを含む）は削除・停止されず、従来通り稼働する。ビジュアルデザイナー、テンプレート、式エディタ（fx）、フローチェッカー、実行履歴も引き続き利用できる。
+・公式の代替手段: 自然言語でフロー作成を継続したい場合は、承認済みコーディング支援ツール（GitHub Copilot CLI や Claude Code など）内の Power Automate プラグイン、または Microsoft Copilot Studio 連携の利用が案内されている。
+
+2. Power Platform 管理センター（2026年12月1日に向けて終了）
+・従来の棚卸しデータエクスポート（Data Export プレビュー）機能が非推奨となり終了する。管理者は Power Platform Inventory API への移行が求められる。
+
+3. Power BI Copilot 再編（2026年11月更新・2027年1月廃止予定）
+・Web / Teams / モバイルのスタンドアロン版 Power BI Copilot を段階的に終了し、2027年1月に完全廃止する方針が示された。
+・機能は対象レポート内への統合体験、Microsoft 365 Copilot Chat、および Fabric IQ へ集約される。あわせてセマンティックモデルから対話的にアプリを作成できる「Power BI Desktop for Apps（プレビュー）」も発表された。
+
+■ 自分の環境への絡み
+【顧客環境（Microsoft 365 / Power Platform）】
+・明日（11月30日）から Power Automate のデザイナー内 Copilot が使えなくなるため、月次処理や定型自動化フローの改修時に「デザイナー内チャットで式（fx）を組む」手順を前提にしているメンバーがいれば、事前に周知しておくと混乱を防げる（既存フローの停止リスクはなし）。
+・【見立て】今後は「M365 Copilot Chat / ChatGPT Enterprise で式やロジックを設計 → ビジュアルデザイナーの fx へ貼り付け」または「Copilot Studio / 外部コーディング支援の Power Automate プラグイン」へ運用を切り替えるのが現実的。
+・Power Platform の環境棚卸しを管理センターの旧エクスポート機能で行っている場合、12月1日以降に取得できなくなるため、Power Platform Inventory API（Graph / PowerShell 自動化と親和性が高い）への移行要否を確認推奨。
+・Power BI のスタンドアロン Copilot を利用・検証している場合は、2027年1月の廃止を見据えてレポート内統合体験および M365 Copilot Chat 側での挙動を年内に確認しておきたい。</div>
+    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-label="Power Automate Copilot 11月30日廃止と代替ルート・Power BI再編の全体像" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="760" height="330" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="24" y="34" font-size="16" font-weight="bold" fill="#17375e">Power Platform AI作成・管理機能の移行マップ（2026年11月30日〜2027年1月）</text>
+
+  <!-- Left: Retiring -->
+  <rect x="24" y="54" width="310" height="190" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5"/>
+  <rect x="24" y="54" width="310" height="32" rx="8" fill="#c0392b"/>
+  <text x="40" y="75" font-size="13" font-weight="bold" fill="#ffffff">廃止・終了（期限迫る）</text>
+
+  <text x="38" y="108" font-size="12" font-weight="bold" fill="#7f1d1d">■ 2026年11月30日（明日）廃止</text>
+  <text x="46" y="128" font-size="11.5" fill="#1e293b">・クラウド／エージェントフローのデザイナー内 Copilot</text>
+  <text x="46" y="146" font-size="11.5" fill="#1e293b">・「Describe it to design it」（自然言語フロー生成）</text>
+  <text x="46" y="164" font-size="11.5" fill="#1e293b">・モデル駆動型アプリのAI説明生成・共同編集表示</text>
+
+  <text x="38" y="192" font-size="12" font-weight="bold" fill="#7f1d1d">■ 2026年12月1日〜2027年1月</text>
+  <text x="46" y="212" font-size="11.5" fill="#1e293b">・管理センターの旧棚卸しエクスポート終了（12/1）</text>
+  <text x="46" y="230" font-size="11.5" fill="#1e293b">・Power BI スタンドアロン Copilot 廃止（2027/01）</text>
+
+  <!-- Arrow -->
+  <line x1="344" y1="149" x2="396" y2="149" stroke="#17375e" stroke-width="3"/>
+  <polygon points="396,141 412,149 396,157" fill="#17375e"/>
+
+  <!-- Right: Alternatives & Unaffected -->
+  <rect x="422" y="54" width="314" height="190" rx="8" fill="#eefaf3" stroke="#1e6b45" stroke-width="1.5"/>
+  <rect x="422" y="54" width="314" height="32" rx="8" fill="#1e6b45"/>
+  <text x="438" y="75" font-size="13" font-weight="bold" fill="#ffffff">移行先・代替ルート（継続運用）</text>
+
+  <text x="436" y="108" font-size="12" font-weight="bold" fill="#14532d">■ フロー作成・式補助の代替</text>
+  <text x="444" y="128" font-size="11.5" fill="#1e293b">・手動ビジュアルデザイナー ＋ 式エディタ（fx）</text>
+  <text x="444" y="146" font-size="11.5" fill="#1e293b">・GitHub Copilot CLI / Claude Code の PA プラグイン</text>
+  <text x="444" y="164" font-size="11.5" fill="#1e293b">・Microsoft Copilot Studio 連携</text>
+
+  <text x="436" y="192" font-size="12" font-weight="bold" fill="#14532d">■ 管理・Power BI の統合先</text>
+  <text x="444" y="212" font-size="11.5" fill="#1e293b">・Power Platform Inventory API へ移行</text>
+  <text x="444" y="230" font-size="11.5" fill="#1e293b">・レポート内統合 / M365 Copilot Chat / Fabric IQ</text>
+
+  <!-- Bottom Notice -->
+  <rect x="24" y="260" width="712" height="52" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1"/>
+  <text x="40" y="282" font-size="12" font-weight="bold" fill="#17375e">影響なし（重要）: 既存のクラウドフロー／エージェントフローは削除・停止されず、そのまま稼働継続</text>
+  <text x="40" y="300" font-size="11.5" fill="#334155">Copilot で作成した既存フローも通常通り動作。新規作成・保守の手段だけ11月30日以降に切替が必要。</text>
+</svg></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://learn.microsoft.com/en-us/power-platform/admin/important-changes-coming" target="_blank" rel="noopener">Microsoft Learn — Important changes (deprecations) coming in Power Platform</a></li><li><a href="https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/Power-BI-November-2026-Feature-Summary/ba-p/5414287" target="_blank" rel="noopener">Microsoft Fabric / Power BI Blog — Power BI November 2026 Feature Summary</a></li></ul></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-11-29", "subcategory": "powerautomate", "related": ["powerapps", "powerbi", "copilot-studio", "power-other"]}, {"date": "2026-11-29", "subcategory": "m365-other", "related": ["teams", "sharepoint", "m365-copilot", "windows"]}, {"date": "2026-11-29", "subcategory": "gemini-enterprise", "related": ["workspace", "antigravity", "gemini", "m365-other"]}, {"date": "2026-11-29", "subcategory": "chatgpt-enterprise", "related": ["chatgpt", "codex"]}, {"date": "2026-11-29", "subcategory": "mac", "related": ["apple-other"]}, {"date": "2026-11-29", "subcategory": "ai-industry", "related": ["m365-copilot", "gemini-enterprise", "chatgpt-enterprise"]}, {"date": "2026-11-29", "subcategory": "claude", "related": ["claude-code", "ai-other"]}];
+const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド"};
+const GROUPS = [
+  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
+  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
+  ["バズ・トレンド", ["buzz"]]
+];
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory, ...(a.related || [])].filter(Boolean);
+const c = {}, nt = new Set();
+SLIM.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + SLIM.length + '</span>' + (SLIM.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+GROUPS.forEach(([g, tags]) => {
+  const present = tags.filter(tg => c[tg]);
+  if (!present.length) return;
+  h += "<h2>" + g + "</h2><ul>";
+  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+  h += "</ul>";
+});
+const nav = document.getElementById("nav");
+nav.innerHTML = h;
+nav.querySelectorAll("button").forEach(b => b.onclick = () => { location.href = b.dataset.tag ? "index.html?tag=" + encodeURIComponent(b.dataset.tag) : "index.html"; });
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+</body>
+</html>
