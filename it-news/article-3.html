@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Workspace ＆ Gemini Enterprise の11月末大型展開――M365 データストア GA・公式 MCP サーバー GA・Google Chat 表形式対応<span class="newbadge">NEW</span> | ITニュース</title>
+<style>
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header h1 { font-size: 20px; margin: 0; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 900px; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  .body { font-size: 15px; line-height: 1.9; white-space: pre-wrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 20px; font-size: 13px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind official">公式発表</span>Google Workspace ＆ Gemini Enterprise の11月末大型展開――M365 データストア GA・公式 MCP サーバー GA・Google Chat 表形式対応<span class="newbadge">NEW</span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年11月29日（日）</dd>
+      <dt>カテゴリ</dt><dd>#Gemini Enterprise #Google Workspace #Antigravity #Gemini #Microsoft 365 その他</dd>
+    </dl>
+    <div class="body">■ 概要・何が起きたか
+Google Cloud（Gemini Enterprise リリースノート）および Google Workspace Updates 公式ブログで、11月下旬にエンタープライズ向け AI エージェント連携の中核となる3つの重要アップデートが一般提供（GA）された。週末（11月28〜29日）時点での新規緊急ドロップはないものの、12月1日以降のモデル管理・運用設計に直結する大型展開となっている。
+
+■ 技術詳細・変更点
+1. Gemini Enterprise：Microsoft 365 データストア ＆ サードパーティ接続の GA
+・Gemini Enterprise から単一の Microsoft 365 データストアへネイティブ接続する機能が一般提供（GA）となった。これにより、Gemini Enterprise 側の検索やエージェント処理で M365 データを横断活用できる。
+・あわせて Jira、GitHub、Zendesk、Asana、HubSpot など数十のサードパーティデータコネクタも GA となった。
+
+2. Google Workspace 公式 MCP サーバー ＆ Workspace CLI の GA
+・オープン標準の Model Context Protocol（MCP）に基づく Google ホスト型の公式 Workspace MCP サーバーおよび公式 Workspace CLI が GA となった。
+・Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks へ事前構築済みツールで安全に接続できるほか、標準化された利用枠（Standard / Scaled）と管理者向けガバナンスポリシーが導入された。従来の独自カスタムスクリプトから標準 MCP / CLI への移行を促す位置づけとなっている。
+
+3. Google Chat：アプリ／AI エージェントからの「表・見出し」送信対応
+・Google Chat API 経由でアプリや AI エージェントが送信するメッセージにおいて、標準 Markdown 構文による表（テーブル）および3段階の見出し（# / ## / ###）がサポートされた。
+・Web 版ではメッセージ内に横スクロール可能な表として直接表示され、Android / iOS では「表を表示」ボタンから全画面表示できる（インライン表示も順次展開）。なお、一般ユーザーが通常の入力欄から手動で表を作成することはできず、アプリ／エージェント出力専用機能である。
+
+■ 自分の環境への絡み
+※顧客環境と自社環境は厳格に分離して整理する。
+
+【顧客環境（Microsoft 365 ＋ Gemini Enterprise）】
+・Gemini Enterprise の「Microsoft 365 データストア GA」は、顧客環境で M365 と Gemini Enterprise を併用している構成に直結する大きなトピック。実際に接続を検討する場合は、Entra ID 側の権限スコープ、SharePoint / Exchange の機密ラベル・DLP 境界、および Gemini Enterprise 側の監査ログ取得範囲を事前に精査する必要がある。
+・【見立て】12月1日前後の Gemini 4 系モデル（Hydrogen / Neon / Carbon）のアクセス制御・課金見直しとあわせ、管理コンソール上の有効モデルとデータストア権限を棚卸ししておく価値が高い。
+
+【自社環境（Google Workspace ＋ 部長アクションOS / Antigravity）】
+・公式 Workspace MCP サーバー ＆ CLI の GA により、自社 Google Workspace 上で進めている自動化や「部長アクションOS」構想において、独自の GAS / API ラッパーを最小限にしつつ標準プロトコル経由で安全にデータ連携できる選択肢が広がった。
+・Google Chat の表・見出し対応は、GAS やエージェントから日次タスク・月次締切（第2営業日勤怠締め、月末8営業日前請求承認など）を一覧表で通知する用途にそのまま使えるため、視認性向上の即戦力になる。</div>
+    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-label="Gemini EnterpriseとGoogle Workspaceの11月末アップデート環境分離マップ" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="760" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="24" y="34" font-size="16" font-weight="bold" fill="#17375e">Google Workspace / Gemini Enterprise 11月末展開（環境分離ビュー）</text>
+
+  <!-- Left: Customer Env -->
+  <rect x="24" y="54" width="344" height="234" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5"/>
+  <rect x="24" y="54" width="344" height="32" rx="8" fill="#17375e"/>
+  <text x="40" y="75" font-size="13" font-weight="bold" fill="#ffffff">【顧客環境】Gemini Enterprise × M365</text>
+
+  <rect x="40" y="100" width="312" height="74" rx="6" fill="#ffffff" stroke="#b9c8dc"/>
+  <text x="52" y="120" font-size="12" font-weight="bold" fill="#17375e">Microsoft 365 データストア GA</text>
+  <text x="52" y="139" font-size="11" fill="#334155">・Gemini Enterprise から単一の M365 データストアへ</text>
+  <text x="52" y="156" font-size="11" fill="#334155">  ネイティブ接続し、横断検索・エージェント実行が可能</text>
+
+  <rect x="40" y="186" width="312" height="86" rx="6" fill="#ffffff" stroke="#b9c8dc"/>
+  <text x="52" y="206" font-size="12" font-weight="bold" fill="#17375e">サードパーティ連携拡張 ＆ 権限境界</text>
+  <text x="52" y="225" font-size="11" fill="#334155">・Jira / GitHub / Zendesk 等多数のコネクタ GA</text>
+  <text x="52" y="242" font-size="11" fill="#334155">・確認点: M365 側のアクセス権・DLP 境界と</text>
+  <text x="52" y="259" font-size="11" fill="#334155">  Gemini Enterprise 側の監査ログ設計を事前分離</text>
+
+  <!-- Boundary Line -->
+  <line x1="380" y1="60" x2="380" y2="288" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="352" y="156" width="56" height="24" rx="12" fill="#475569"/>
+  <text x="380" y="172" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">非混在</text>
+
+  <!-- Right: Own Company Env -->
+  <rect x="392" y="54" width="344" height="234" rx="8" fill="#eefaf3" stroke="#1e6b45" stroke-width="1.5"/>
+  <rect x="392" y="54" width="344" height="32" rx="8" fill="#1e6b45"/>
+  <text x="408" y="75" font-size="13" font-weight="bold" fill="#ffffff">【自社環境】Google Workspace 運用</text>
+
+  <rect x="408" y="100" width="312" height="74" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="420" y="120" font-size="12" font-weight="bold" fill="#14532d">Workspace MCP サーバー ＆ CLI GA</text>
+  <text x="420" y="139" font-size="11" fill="#334155">・Gmail / Drive / Docs / Sheets / Chat 等を標準接続</text>
+  <text x="420" y="156" font-size="11" fill="#334155">・Standard / Scaled 利用枠と管理ポリシーを整備</text>
+
+  <rect x="408" y="186" width="312" height="86" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="420" y="206" font-size="12" font-weight="bold" fill="#14532d">Google Chat 表・見出し対応（API / AI）</text>
+  <text x="420" y="225" font-size="11" fill="#334155">・アプリ／エージェントから Markdown で表と見出し送信</text>
+  <text x="420" y="242" font-size="11" fill="#334155">・Web は直接表示、モバイルは「表を表示」ボタン</text>
+  <text x="420" y="259" font-size="11" fill="#334155">・部長アクションOS の日次通知・集計表出力に即活用可</text>
+</svg></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://cloud.google.com/gemini/enterprise/docs/release-notes" target="_blank" rel="noopener">Google Cloud — Gemini Enterprise Release Notes</a></li><li><a href="https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html" target="_blank" rel="noopener">Google Workspace Updates — Simplifying agent access: MCP servers, CLI, standardized usage tiers, and admin policies</a></li><li><a href="https://workspaceupdates.googleblog.com/2026/11/make-messages-in-google-chat-from-apps-and-agents-easier-to-read-with-tables-and-headings.html" target="_blank" rel="noopener">Google Workspace Updates — Make messages in Google Chat from apps and agents easier to read with tables and headings</a></li></ul></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-11-29", "subcategory": "powerautomate", "related": ["powerapps", "powerbi", "copilot-studio", "power-other"]}, {"date": "2026-11-29", "subcategory": "m365-other", "related": ["teams", "sharepoint", "m365-copilot", "windows"]}, {"date": "2026-11-29", "subcategory": "gemini-enterprise", "related": ["workspace", "antigravity", "gemini", "m365-other"]}, {"date": "2026-11-29", "subcategory": "chatgpt-enterprise", "related": ["chatgpt", "codex"]}, {"date": "2026-11-29", "subcategory": "mac", "related": ["apple-other"]}, {"date": "2026-11-29", "subcategory": "ai-industry", "related": ["m365-copilot", "gemini-enterprise", "chatgpt-enterprise"]}, {"date": "2026-11-29", "subcategory": "claude", "related": ["claude-code", "ai-other"]}];
+const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド"};
+const GROUPS = [
+  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
+  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
+  ["バズ・トレンド", ["buzz"]]
+];
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory, ...(a.related || [])].filter(Boolean);
+const c = {}, nt = new Set();
+SLIM.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + SLIM.length + '</span>' + (SLIM.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+GROUPS.forEach(([g, tags]) => {
+  const present = tags.filter(tg => c[tg]);
+  if (!present.length) return;
+  h += "<h2>" + g + "</h2><ul>";
+  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+  h += "</ul>";
+});
+const nav = document.getElementById("nav");
+nav.innerHTML = h;
+nav.querySelectorAll("button").forEach(b => b.onclick = () => { location.href = b.dataset.tag ? "index.html?tag=" + encodeURIComponent(b.dataset.tag) : "index.html"; });
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+</body>
+</html>
