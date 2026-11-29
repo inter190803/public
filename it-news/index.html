@@ -132,6 +132,9 @@ function renderList() {
 }
 document.getElementById("newOnly").onchange = renderList;
 document.getElementById("clearFilter").onclick = () => { selectedTag = null; renderList(); renderNav(); };
+const params = new URLSearchParams(location.search);
+if (params.get("tag")) selectedTag = params.get("tag");
+if (params.get("new") === "1") document.getElementById("newOnly").checked = true;
 renderNav(); renderList();
 </script>
 </body>
