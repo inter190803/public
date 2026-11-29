@@ -37,11 +37,24 @@
   dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
   dt { color: #17375e; font-weight: bold; display: inline; }
   dd { display: inline; margin: 0 14px 0 4px; }
-  .body { font-size: 15px; line-height: 1.9; white-space: pre-wrap; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 15px; line-height: 1.85; }
+  .body p { margin: 0 0 10px; }
+  .body h3.sec { font-size: 16.5px; color: #17375e; background: #eef4fa; border-left: 5px solid #2f6fb2; border-radius: 0 6px 6px 0; padding: 6px 12px; margin: 24px 0 12px; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: transparent; border-left-color: #d99a16; color: #7a5410; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 13.5px; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 12px 0 8px; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
-  .sources { margin-top: 20px; font-size: 13px; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
 </style>
 </head>
 <body>
@@ -59,31 +72,30 @@
     
     <dl>
       <dt>作成日</dt><dd>2026年11月29日（日）</dd>
-      <dt>カテゴリ</dt><dd>#Microsoft 365 その他 #Teams #SharePoint #Microsoft 365 Copilot #Windows</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Microsoft 365 その他</span> <span class="tag">#Teams</span> <span class="tag">#SharePoint</span> <span class="tag">#Microsoft 365 Copilot</span> <span class="tag">#Windows</span></dd>
     </dl>
-    <div class="body">■ 概要・何が起きたか
-2026年11月12〜13日にかけて日本・米国・欧州・豪州など世界規模で発生した Microsoft 365 の歴史的大規模障害（約24時間）に関し、11月下旬に Reuters や GIGAZINE などが社内メモおよび事後報告の詳細を報じた。M365 Core 責任者の Jason Henderson 氏は Exchange Online 史上最も顧客影響の大きいインシデントと位置づけ、Microsoft は社内最高警戒レベルとなる「Code Red」を発令した。
-
-■ 技術詳細・原因と Code Red の対策内容
-1. 根本原因（連鎖メカニズム）
-・2026年7月の定期更新以来、サーバーゲートウェイに未検出のまま潜んでいた「Windows スケーラビリティ欠陥（ソフトウェアバグ）」が起点となった。
-・11月12日に、①定期メンテナンスによるバックエンド容量の一時低下、②Teams トラフィックが共有ゲートウェイへ自動フェイルオーバーした負荷、③北米ピークトラフィック、の3条件が同時に重なり深刻なボトルネックが発生。
-・プロセス飽和が連鎖し、80%超のサーバーが応答不能となった結果、Exchange Online / Outlook を中心に、Microsoft Teams、SharePoint Online、OneDrive、さらにメール・予定表を参照する Microsoft 365 Copilot まで広範な連鎖停止に至った。
-・Microsoft はサイバー攻撃や AI エージェントによるものではないことを明確に確認している。
-
-2. 障害対応の課題と Code Red での構造改革
-・社内メモによれば、障害対応中は診断データが分散し、エンジニアが11の異なる Teams チャットで11,000件以上のやり取りを行う「戦場の霧（fog of war）」状態に陥ったという。
-・Code Red の下、Microsoft は通常のエンジニアリング業務より可用性改革を最優先とし、以下を推進している。
-  - 今後の大規模クラウド障害を「1時間以内」に緩和・復旧する新目標の設定。
-  - 負荷制限（Load Shedding）、地理的トラフィック分離（パーティショニング）、フェイルオーバー論理および復旧手順の刷新。
-  - 分散した診断ログやテレメトリを高速解析し、エンジニア間の状況認識を統一するための専用 AI エージェント投入計画。
-
-■ 実務への影響と確認ポイント
-【Microsoft 365 を業務基盤にする組織では】
-・Exchange Online 障害時に Teams・SharePoint・M365 Copilot まで同一ゲートウェイ経由で共倒れし得る事実が改めて露呈した。BCP（事業継続計画）において「メールが使えないときは Teams で連絡」という前提が崩れるケースを想定し、緊急連絡網や障害監視の独立経路を見直す材料になる。
-・【見立て】Power Automate や Graph API でメール送信・Teams 通知をトリガーにしている業務フローは、24時間規模の障害後にリトライ滞留や重複実行が起きやすい。重要フローのエラー通知先・冪等性（二重実行防止）を確認しておくと実務の耐障害性が上がる。
-【Google Workspace を併用している組織では】
-・Microsoft 365 が大規模停止しても、独立した Google Workspace 側は社内連絡や状況整理の退避先として機能する（組織間の情報管理境界の厳守が前提）。</div>
+    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+<p>2026年11月12〜13日にかけて日本・米国・欧州・豪州など世界規模で発生した Microsoft 365 の歴史的大規模障害（約24時間）に関し、11月下旬に Reuters や GIGAZINE などが社内メモおよび事後報告の詳細を報じた。M365 Core 責任者の Jason Henderson 氏は Exchange Online 史上最も顧客影響の大きいインシデントと位置づけ、Microsoft は社内最高警戒レベルとなる「Code Red」を発令した。</p>
+<h3 class="sec">技術詳細・原因と Code Red の対策内容</h3>
+<p>1. 根本原因（連鎖メカニズム）</p>
+<p class="li">・2026年7月の定期更新以来、サーバーゲートウェイに未検出のまま潜んでいた「Windows スケーラビリティ欠陥（ソフトウェアバグ）」が起点となった。</p>
+<p class="li">・11月12日に、①定期メンテナンスによるバックエンド容量の一時低下、②Teams トラフィックが共有ゲートウェイへ自動フェイルオーバーした負荷、③北米ピークトラフィック、の3条件が同時に重なり深刻なボトルネックが発生。</p>
+<p class="li">・プロセス飽和が連鎖し、80%超のサーバーが応答不能となった結果、Exchange Online / Outlook を中心に、Microsoft Teams、SharePoint Online、OneDrive、さらにメール・予定表を参照する Microsoft 365 Copilot まで広範な連鎖停止に至った。</p>
+<p class="li">・Microsoft はサイバー攻撃や AI エージェントによるものではないことを明確に確認している。</p>
+<p>2. 障害対応の課題と Code Red での構造改革</p>
+<p class="li">・社内メモによれば、障害対応中は診断データが分散し、エンジニアが11の異なる Teams チャットで11,000件以上のやり取りを行う「戦場の霧（fog of war）」状態に陥ったという。</p>
+<p class="li">・Code Red の下、Microsoft は通常のエンジニアリング業務より可用性改革を最優先とし、以下を推進している。</p>
+<p>- 今後の大規模クラウド障害を「1時間以内」に緩和・復旧する新目標の設定。</p>
+<p>- 負荷制限（Load Shedding）、地理的トラフィック分離（パーティショニング）、フェイルオーバー論理および復旧手順の刷新。</p>
+<p>- 分散した診断ログやテレメトリを高速解析し、エンジニア間の状況認識を統一するための専用 AI エージェント投入計画。</p>
+<div class="impact">
+<h3 class="sec">実務への影響と確認ポイント</h3>
+<h4 class="sub">【Microsoft 365 を業務基盤にする組織では】</h4>
+<p class="li">・Exchange Online 障害時に Teams・SharePoint・M365 Copilot まで同一ゲートウェイ経由で共倒れし得る事実が改めて露呈した。BCP（事業継続計画）において「メールが使えないときは Teams で連絡」という前提が崩れるケースを想定し、緊急連絡網や障害監視の独立経路を見直す材料になる。</p>
+<p class="li">・<span class="mitate">見立て</span>Power Automate や Graph API でメール送信・Teams 通知をトリガーにしている業務フローは、24時間規模の障害後にリトライ滞留や重複実行が起きやすい。重要フローのエラー通知先・冪等性（二重実行防止）を確認しておくと実務の耐障害性が上がる。</p>
+<h4 class="sub">【Google Workspace を併用している組織では】</h4>
+<p class="li">・Microsoft 365 が大規模停止しても、独立した Google Workspace 側は社内連絡や状況整理の退避先として機能する（組織間の情報管理境界の厳守が前提）。</p>
+</div></div>
     <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="Microsoft 365 11月大規模障害の連鎖メカニズムと社内Code Red対策" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="340" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="34" font-size="16" font-weight="bold" fill="#17375e">Microsoft 365 11月大規模障害の連鎖構造と「Code Red」対策</text>
