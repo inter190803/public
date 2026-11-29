@@ -49,14 +49,10 @@
 <header>
   <h1>ITニュース</h1>
   <p>作成日：2026年11月29日</p>
-  <p>収集時点から直近24時間の記事のみを対象としています（2026-11-29 16:53 再収集、最新カテゴリー分類）。本日の記事は8件です。</p>
-  <p>分類の要点: 仕事に直結 = Windows / Microsoft 365（Graph API の小分類あり）/ Power Platform / Apple / Gemini Enterprise / ChatGPT Enterprise。WSUS・Autopatch・MCC・Delivery Optimization は「更新管理」のセット。Google は AI・その他の側のグループ（Gemini / Antigravity / Workspace / Android）。Mistral の単独分類はなし（その他AI に入る）。</p>
-  <p>左のカテゴリーツリーは大分類・製品別・話題区分（新機能・不具合など）の各項目が個別に選択でき、選んだ項目の記事だけが表示されます。</p>
-  <p>index.html は常に最新版への別名です。本日はこの 2026-11-29 版と同一内容です（日付版ファイルはその日の内容で固定されます）。</p>
-  <p>月単位のアーカイブ閲覧と全期間検索は、元のスペース側にあります。このページはリポジトリ保存用のスナップショットです。</p>
 </header>
 <div class="layout">
 <nav>
+  <label style="display:block;padding:8px 0;font-size:14px;"><input type="checkbox" id="showZero"> 0件の項目も表示</label>
   <ul>
     <li><button data-filter="" class="active">すべて <span class="count">8</span></button></li>
   </ul>
@@ -234,6 +230,22 @@
     });
   });
   document.getElementById('clearfilter').addEventListener('click', function () { applyFilter('', ''); });
+</script>
+
+<script>
+(function(){
+  var box = document.getElementById('showZero');
+  function apply(){
+    var show = box.checked;
+    try{ localStorage.setItem('itnews-show-zero', show ? '1' : '0'); }catch(e){}
+    document.querySelectorAll('nav li').forEach(function(li){
+      if(li.querySelector('.zero')) li.style.display = show ? '' : 'none';
+    });
+  }
+  try{ box.checked = localStorage.getItem('itnews-show-zero') === '1'; }catch(e){}
+  box.addEventListener('change', apply);
+  apply();
+})();
 </script>
 </body>
 </html>
