@@ -102,6 +102,7 @@ function renderNav() {
 }
 function visible() {
   let v = ARTICLES.slice();
+  v.sort((x, y) => (y.date || '').localeCompare(x.date || '') || (y.id - x.id));
   if (document.getElementById("newOnly").checked) v = v.filter(isNew);
   if (selectedTag) v = v.filter(a => tagsOf(a).includes(selectedTag));
   return v;
