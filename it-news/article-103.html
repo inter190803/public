@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 11 11月更新後の NTLM 認証エラーを Microsoft が公式確認（KB5135557）――署名強化フェーズ1とプロキシ／SSO 環境の一時回避策 | ITニュース</title>
+<style>
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header h1 { font-size: 20px; margin: 0; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 900px; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 15px; line-height: 1.85; }
+  .body p { margin: 0 0 10px; }
+  .body h3.sec { font-size: 16.5px; color: #17375e; background: #eef4fa; border-left: 5px solid #2f6fb2; border-radius: 0 6px 6px 0; padding: 6px 12px; margin: 24px 0 12px; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: transparent; border-left-color: #d99a16; color: #7a5410; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 13.5px; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 12px 0 8px; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind official">公式発表</span>Windows 11 11月更新後の NTLM 認証エラーを Microsoft が公式確認（KB5135557）――署名強化フェーズ1とプロキシ／SSO 環境の一時回避策</h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年11月24日（火）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Windows 11</span> <span class="tag">#Windows</span> <span class="tag">#Entra</span> <span class="tag">#Defender</span></dd>
+    </dl>
+    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+<p>2026年11月10日の月例セキュリティ更新（Patch Tuesday）適用後、Windows クライアントから一部の認証プロキシサーバーやシングルサインオン（SSO）製品、アプリ配布ツール等への NTLM 認証が失敗する事象について、Microsoft が既知の互換性問題としてサポート記事 KB5135557 を公開し、11月下旬に BleepingComputer 等が詳細を報じた。</p>
+<h3 class="sec">技術詳細・変更点（原因と回避策）</h3>
+<p>1. 発生原因（NTLM 署名強化フェーズ1）</p>
+<p class="li">・11月の更新プログラムでは、CVE-2026-118737（NTLM メッセージ署名／RPC リモートコード実行関連）への対策として「NTLM 署名セキュリティ強化（Phase 1）」が有効化され、Windows クライアントがデフォルトで正規の NTLM メッセージ署名を要求するようになった。</p>
+<p class="li">・この結果、サードパーティ製品側が NTLM プロトコルを厳密に実装していない場合（例: チャレンジ応答で NTLMSSP_NEGOTIATE_TARGET_INFO フラグを立てながら TargetInfo フィールドを空または不完全なまま返す実装など）に、Windows 側が検証エラーとして認証を拒否する。</p>
+<p>2. 一時的な回避策（Microsoft 案内）</p>
+<p class="li">・ベンダー修正パッチの適用や Kerberos 認証への移行が即座にできない場合の一時措置として、対象端末で以下のレジストリ設定が案内されている。</p>
+<p>- パス: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0</p>
+<p>- 値（REG_DWORD）: ClientAllowUnsignedNtlm = 1</p>
+<p class="li">・Microsoft は、このレジストリキーはあくまで短期的な緩和策であり、将来の更新プログラムで削除される可能性があることを明記している。</p>
+<div class="impact">
+<h3 class="sec">実務への影響と確認ポイント</h3>
+<h4 class="sub">【Windows 11 / 認証基盤を運用する現場では】</h4>
+<p class="li">・11月パッチ展開後に「社内プロキシ認証が通らない」「レガシー業務アプリやパッケージ配布ツールの SSO が弾かれる」といった問い合わせが出た場合、まず KB5135557 の症状に該当しないか切り分ける。</p>
+<p class="li">・<span class="mitate">見立て</span>レジストリ回避策（ClientAllowUnsignedNtlm = 1）を全社へ一括適用するとリレー攻撃への耐性強化を無効化することになるため、影響を受けるシステム・端末グループに限定して暫定適用しつつ、並行してベンダー側へ「11月以降の Windows NTLM 署名強化への対応版」を確認・Kerberos 移行を計画するのが安全である。</p>
+</div></div>
+    <div class="figures"><svg xmlns="http://www.w3.org/2026/svg" viewBox="0 0 760 240" role="img" aria-label="KB5135557 NTLM 署名強化によるエラー発生と対処ルート" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="760" height="240" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">KB5135557：11月更新後の NTLM 認証失敗メカニズムと対処</text>
+  <rect x="24" y="52" width="224" height="110" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.2" />
+  <text x="38" y="76" font-size="12" font-weight="bold" fill="#17375e">Windows 11（11月更新）</text>
+  <text x="38" y="98" font-size="11.5" fill="#1e293b">・NTLM 署名検証を厳格化</text>
+  <text x="38" y="118" font-size="11.5" fill="#1e293b">・TargetInfo 等の不整合を</text>
+  <text x="38" y="138" font-size="11.5" fill="#1e293b">  リレー攻撃リスクとして拒否</text>
+  <line x1="254" y1="107" x2="288" y2="107" stroke="#c0392b" stroke-width="2.5" />
+  <polygon points="288,100 300,107 288,114" fill="#c0392b" />
+  <rect x="306" y="52" width="212" height="110" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5" />
+  <text x="320" y="76" font-size="12" font-weight="bold" fill="#7f1d1d">影響を受ける製品</text>
+  <text x="320" y="98" font-size="11.5" fill="#1e293b">・一部認証プロキシ</text>
+  <text x="320" y="118" font-size="11.5" fill="#1e293b">・サードパーティ SSO</text>
+  <text x="320" y="138" font-size="11.5" fill="#1e293b">・古い NTLM 実装ツール</text>
+  <line x1="524" y1="107" x2="558" y2="107" stroke="#1e6b45" stroke-width="2.5" />
+  <polygon points="558,100 570,107 558,114" fill="#1e6b45" />
+  <rect x="576" y="52" width="160" height="110" rx="8" fill="#eefaf3" stroke="#1e6b45" stroke-width="1.5" />
+  <text x="590" y="76" font-size="12" font-weight="bold" fill="#14532d">恒久対策</text>
+  <text x="590" y="98" font-size="11.5" fill="#1e293b">・Kerberos へ移行</text>
+  <text x="590" y="118" font-size="11.5" fill="#1e293b">・ベンダー修正適用</text>
+  <text x="590" y="138" font-size="11.5" fill="#1e293b">（推奨ルート）</text>
+  <rect x="24" y="178" width="712" height="44" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
+  <text x="40" y="205" font-size="11.5" fill="#1e293b" textLength="676" lengthAdjust="spacingAndGlyphs">暫定回避策（短期限定）：HKLM\...\MSV1_0 に REG_DWORD ClientAllowUnsignedNtlm = 1 を設定（将来廃止予定）</text>
+</svg></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://support.microsoft.com/help/5135557" target="_blank" rel="noopener">Microsoft Support — KB5135557: NTLM signing security improvements in Windows</a></li><li><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-authentication-issues-after-november-updates/" target="_blank" rel="noopener">BleepingComputer — Microsoft confirms authentication issues after November updates</a></li></ul></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-11-23", "subcategory": "entra", "related": ["defender", "m365-other"]}, {"date": "2026-11-23", "subcategory": "intune", "related": ["windows11", "wsus", "defender"]}, {"date": "2026-11-23", "subcategory": "gemini", "related": ["google-other", "workspace", "antigravity"]}, {"date": "2026-11-24", "subcategory": "windows11", "related": ["windows", "entra", "defender"]}, {"date": "2026-11-25", "subcategory": "sharepoint", "related": ["teams", "m365-copilot"]}, {"date": "2026-11-25", "subcategory": "powerbi", "related": ["powerapps", "sharepoint", "power-other"]}, {"date": "2026-11-26", "subcategory": "ai-other", "related": ["claude-code", "codex", "ai-industry"]}, {"date": "2026-11-29", "subcategory": "powerautomate", "related": ["powerapps", "powerbi", "copilot-studio", "power-other"]}, {"date": "2026-11-29", "subcategory": "m365-other", "related": ["teams", "sharepoint", "m365-copilot", "windows"]}, {"date": "2026-11-29", "subcategory": "gemini-enterprise", "related": ["workspace", "antigravity", "gemini", "m365-other"]}, {"date": "2026-11-29", "subcategory": "chatgpt-enterprise", "related": ["chatgpt", "codex"]}, {"date": "2026-11-29", "subcategory": "mac", "related": ["apple-other"]}, {"date": "2026-11-29", "subcategory": "ai-industry", "related": ["m365-copilot", "gemini-enterprise", "chatgpt-enterprise"]}, {"date": "2026-11-29", "subcategory": "claude", "related": ["claude-code", "ai-other"]}];
+const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド"};
+const GROUPS = [
+  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
+  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
+  ["バズ・トレンド", ["buzz"]]
+];
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory, ...(a.related || [])].filter(Boolean);
+const c = {}, nt = new Set();
+SLIM.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + SLIM.length + '</span>' + (SLIM.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+GROUPS.forEach(([g, tags]) => {
+  const present = tags.filter(tg => c[tg]);
+  if (!present.length) return;
+  h += "<h2>" + g + "</h2><ul>";
+  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+  h += "</ul>";
+});
+const nav = document.getElementById("nav");
+nav.innerHTML = h;
+nav.querySelectorAll("button").forEach(b => b.onclick = () => { location.href = b.dataset.tag ? "index.html?tag=" + encodeURIComponent(b.dataset.tag) : "index.html"; });
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+</body>
+</html>
