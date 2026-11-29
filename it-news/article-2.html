@@ -85,56 +85,56 @@
 【自社環境（Google Workspace）】
 ・顧客の M365 が大規模停止しても自社側 Google Workspace は独立しているため、社内連絡や状況整理の退避先として機能する（顧客データの持ち出し禁止など情報管理境界は厳守）。</div>
     <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="Microsoft 365 11月大規模障害の連鎖メカニズムと社内Code Red対策" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
-  <rect x="0" y="0" width="760" height="340" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="0" y="0" width="760" height="340" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="34" font-size="16" font-weight="bold" fill="#17375e">Microsoft 365 11月大規模障害の連鎖構造と「Code Red」対策</text>
 
-  <!-- Row 1: Triggers -->
-  <rect x="24" y="54" width="218" height="92" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+  
+  <rect x="24" y="54" width="218" height="92" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5" />
   <text x="36" y="76" font-size="12" font-weight="bold" fill="#9a3412">1. 複合トリガー（11/12）</text>
   <text x="36" y="96" font-size="11" fill="#1e293b">・7月更新に潜むWindows拡張性欠陥</text>
   <text x="36" y="113" font-size="11" fill="#1e293b">・定期メンテによる一時的な容量減</text>
-  <text x="36" y="130" font-size="11" fill="#1e293b">・Teams自動フェイルオーバー＋北米ピーク</text>
+  <text x="36" y="130" font-size="11" fill="#1e293b" textLength="200" lengthAdjust="spacingAndGlyphs">・Teams自動フェイルオーバー＋北米ピーク</text>
 
-  <line x1="242" y1="100" x2="270" y2="100" stroke="#c2410c" stroke-width="2.5"/>
-  <polygon points="270,94 282,100 270,106" fill="#c2410c"/>
+  <line x1="242" y1="100" x2="270" y2="100" stroke="#c2410c" stroke-width="2.5" />
+  <polygon points="270,94 282,100 270,106" fill="#c2410c" />
 
-  <!-- Row 1: Cascade -->
-  <rect x="284" y="54" width="212" height="92" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5"/>
+  
+  <rect x="284" y="54" width="212" height="92" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5" />
   <text x="296" y="76" font-size="12" font-weight="bold" fill="#7f1d1d">2. 共有ゲートウェイ飽和</text>
   <text x="296" y="96" font-size="11" fill="#1e293b">・処理ボトルネックが連鎖拡大</text>
   <text x="296" y="113" font-size="11" fill="#1e293b">・80%超のサーバーが無応答に</text>
   <text x="296" y="130" font-size="11" fill="#1e293b">※サイバー攻撃・AI要因は否定</text>
 
-  <line x1="496" y1="100" x2="524" y2="100" stroke="#c0392b" stroke-width="2.5"/>
-  <polygon points="524,94 536,100 524,106" fill="#c0392b"/>
+  <line x1="496" y1="100" x2="524" y2="100" stroke="#c0392b" stroke-width="2.5" />
+  <polygon points="524,94 536,100 524,106" fill="#c0392b" />
 
-  <!-- Row 1: Impact -->
-  <rect x="538" y="54" width="198" height="92" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5"/>
+  
+  <rect x="538" y="54" width="198" height="92" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5" />
   <text x="550" y="76" font-size="12" font-weight="bold" fill="#7f1d1d">3. 約24時間の連鎖停止</text>
   <text x="550" y="96" font-size="11" fill="#1e293b">・Exchange Online / Outlook</text>
-  <text x="550" y="113" font-size="11" fill="#1e293b">・Teams / SharePoint / OneDrive</text>
-  <text x="550" y="130" font-size="11" fill="#1e293b">・M365 Copilot（メール参照不可）</text>
+  <text x="550" y="113" font-size="11" fill="#1e293b" textLength="180" lengthAdjust="spacingAndGlyphs">・Teams / SharePoint / OneDrive</text>
+  <text x="550" y="130" font-size="11" fill="#1e293b" textLength="180" lengthAdjust="spacingAndGlyphs">・M365 Copilot（メール参照不可）</text>
 
-  <!-- Down Arrow -->
-  <line x1="380" y1="154" x2="380" y2="180" stroke="#17375e" stroke-width="2.5"/>
-  <polygon points="373,180 380,192 387,180" fill="#17375e"/>
+  
+  <line x1="380" y1="154" x2="380" y2="180" stroke="#17375e" stroke-width="2.5" />
+  <polygon points="373,180 380,192 387,180" fill="#17375e" />
 
-  <!-- Row 2: Code Red -->
-  <rect x="24" y="196" width="712" height="124" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5"/>
-  <rect x="24" y="196" width="712" height="30" rx="8" fill="#17375e"/>
+  
+  <rect x="24" y="196" width="712" height="124" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
+  <rect x="24" y="196" width="712" height="30" rx="8" fill="#17375e" />
   <text x="40" y="216" font-size="13" font-weight="bold" fill="#ffffff">Microsoft 社内「Code Red」発令による構造改革（11月下旬報道）</text>
 
-  <rect x="40" y="238" width="215" height="68" rx="6" fill="#ffffff" stroke="#b9c8dc"/>
+  <rect x="40" y="238" width="215" height="68" rx="6" fill="#ffffff" stroke="#b9c8dc" />
   <text x="52" y="258" font-size="12" font-weight="bold" fill="#17375e">復旧目標の抜本短縮</text>
   <text x="52" y="276" font-size="11" fill="#334155">今後の大規模クラウド障害を</text>
   <text x="52" y="293" font-size="11" font-weight="bold" fill="#c0392b">「1時間以内」に緩和・復旧目標</text>
 
-  <rect x="272" y="238" width="215" height="68" rx="6" fill="#ffffff" stroke="#b9c8dc"/>
+  <rect x="272" y="238" width="215" height="68" rx="6" fill="#ffffff" stroke="#b9c8dc" />
   <text x="284" y="258" font-size="12" font-weight="bold" fill="#17375e">アーキテクチャ分離強化</text>
   <text x="284" y="276" font-size="11" fill="#334155">負荷制限（Load Shedding）・</text>
   <text x="284" y="293" font-size="11" fill="#334155">地理的パーティション・復旧刷新</text>
 
-  <rect x="504" y="238" width="216" height="68" rx="6" fill="#ffffff" stroke="#b9c8dc"/>
+  <rect x="504" y="238" width="216" height="68" rx="6" fill="#ffffff" stroke="#b9c8dc" />
   <text x="516" y="258" font-size="12" font-weight="bold" fill="#17375e">AIエージェントで初動迅速化</text>
   <text x="516" y="276" font-size="11" fill="#334155">分散した診断ログをAIが解析し</text>
   <text x="516" y="293" font-size="11" fill="#334155">障害時の「霧」を解消する計画</text>
