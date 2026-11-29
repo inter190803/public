@@ -37,11 +37,24 @@
   dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
   dt { color: #17375e; font-weight: bold; display: inline; }
   dd { display: inline; margin: 0 14px 0 4px; }
-  .body { font-size: 15px; line-height: 1.9; white-space: pre-wrap; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 15px; line-height: 1.85; }
+  .body p { margin: 0 0 10px; }
+  .body h3.sec { font-size: 16.5px; color: #17375e; background: #eef4fa; border-left: 5px solid #2f6fb2; border-radius: 0 6px 6px 0; padding: 6px 12px; margin: 24px 0 12px; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: transparent; border-left-color: #d99a16; color: #7a5410; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 13.5px; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 12px 0 8px; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
-  .sources { margin-top: 20px; font-size: 13px; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
 </style>
 </head>
 <body>
@@ -59,32 +72,29 @@
     
     <dl>
       <dt>作成日</dt><dd>2026年11月29日（日）</dd>
-      <dt>カテゴリ</dt><dd>#Gemini Enterprise #Google Workspace #Antigravity #Gemini #Microsoft 365 その他</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Gemini Enterprise</span> <span class="tag">#Google Workspace</span> <span class="tag">#Antigravity</span> <span class="tag">#Gemini</span> <span class="tag">#Microsoft 365 その他</span></dd>
     </dl>
-    <div class="body">■ 概要・何が起きたか
-Google Cloud（Gemini Enterprise リリースノート）および Google Workspace Updates 公式ブログで、11月下旬にエンタープライズ向け AI エージェント連携の中核となる3つの重要アップデートが一般提供（GA）された。週末（11月28〜29日）時点での新規緊急ドロップはないものの、12月1日以降のモデル管理・運用設計に直結する大型展開となっている。
-
-■ 技術詳細・変更点
-1. Gemini Enterprise：Microsoft 365 データストア ＆ サードパーティ接続の GA
-・Gemini Enterprise から単一の Microsoft 365 データストアへネイティブ接続する機能が一般提供（GA）となった。これにより、Gemini Enterprise 側の検索やエージェント処理で M365 データを横断活用できる。
-・あわせて Jira、GitHub、Zendesk、Asana、HubSpot など数十のサードパーティデータコネクタも GA となった。
-
-2. Google Workspace 公式 MCP サーバー ＆ Workspace CLI の GA
-・オープン標準の Model Context Protocol（MCP）に基づく Google ホスト型の公式 Workspace MCP サーバーおよび公式 Workspace CLI が GA となった。
-・Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks へ事前構築済みツールで安全に接続できるほか、標準化された利用枠（Standard / Scaled）と管理者向けガバナンスポリシーが導入された。従来の独自カスタムスクリプトから標準 MCP / CLI への移行を促す位置づけとなっている。
-
-3. Google Chat：アプリ／AI エージェントからの「表・見出し」送信対応
-・Google Chat API 経由でアプリや AI エージェントが送信するメッセージにおいて、標準 Markdown 構文による表（テーブル）および3段階の見出し（# / ## / ###）がサポートされた。
-・Web 版ではメッセージ内に横スクロール可能な表として直接表示され、Android / iOS では「表を表示」ボタンから全画面表示できる（インライン表示も順次展開）。なお、一般ユーザーが通常の入力欄から手動で表を作成することはできず、アプリ／エージェント出力専用機能である。
-
-■ 実務への影響と確認ポイント
-【Microsoft 365 と Gemini Enterprise を併用する構成では】
-・Gemini Enterprise の「Microsoft 365 データストア GA」は、M365 と Gemini Enterprise を併用する構成に直結する大きなトピック。実際に接続を検討する場合は、Entra ID 側の権限スコープ、SharePoint / Exchange の機密ラベル・DLP 境界、および Gemini Enterprise 側の監査ログ取得範囲を事前に精査する必要がある。
-・【見立て】12月1日前後の Gemini 4 系モデル（Hydrogen / Neon / Carbon）のアクセス制御・課金見直しとあわせ、管理コンソール上の有効モデルとデータストア権限を棚卸ししておく価値が高い。
-
-【Google Workspace の自動化基盤では】
-・公式 Workspace MCP サーバー ＆ CLI の GA により、Google Workspace 上で自動化を進めている現場では、独自の GAS / API ラッパーを最小限にしつつ、標準プロトコル経由で安全にデータ連携できる選択肢が広がった。
-・Google Chat の表・見出し対応は、GAS やエージェントから日次タスクや月次締切を一覧表で通知する用途にそのまま使えるため、視認性向上の即戦力になる。</div>
+    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+<p>Google Cloud（Gemini Enterprise リリースノート）および Google Workspace Updates 公式ブログで、11月下旬にエンタープライズ向け AI エージェント連携の中核となる3つの重要アップデートが一般提供（GA）された。週末（11月28〜29日）時点での新規緊急ドロップはないものの、12月1日以降のモデル管理・運用設計に直結する大型展開となっている。</p>
+<h3 class="sec">技術詳細・変更点</h3>
+<p>1. Gemini Enterprise：Microsoft 365 データストア ＆ サードパーティ接続の GA</p>
+<p class="li">・Gemini Enterprise から単一の Microsoft 365 データストアへネイティブ接続する機能が一般提供（GA）となった。これにより、Gemini Enterprise 側の検索やエージェント処理で M365 データを横断活用できる。</p>
+<p class="li">・あわせて Jira、GitHub、Zendesk、Asana、HubSpot など数十のサードパーティデータコネクタも GA となった。</p>
+<p>2. Google Workspace 公式 MCP サーバー ＆ Workspace CLI の GA</p>
+<p class="li">・オープン標準の Model Context Protocol（MCP）に基づく Google ホスト型の公式 Workspace MCP サーバーおよび公式 Workspace CLI が GA となった。</p>
+<p class="li">・Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks へ事前構築済みツールで安全に接続できるほか、標準化された利用枠（Standard / Scaled）と管理者向けガバナンスポリシーが導入された。従来の独自カスタムスクリプトから標準 MCP / CLI への移行を促す位置づけとなっている。</p>
+<p>3. Google Chat：アプリ／AI エージェントからの「表・見出し」送信対応</p>
+<p class="li">・Google Chat API 経由でアプリや AI エージェントが送信するメッセージにおいて、標準 Markdown 構文による表（テーブル）および3段階の見出し（# / ## / ###）がサポートされた。</p>
+<p class="li">・Web 版ではメッセージ内に横スクロール可能な表として直接表示され、Android / iOS では「表を表示」ボタンから全画面表示できる（インライン表示も順次展開）。なお、一般ユーザーが通常の入力欄から手動で表を作成することはできず、アプリ／エージェント出力専用機能である。</p>
+<div class="impact">
+<h3 class="sec">実務への影響と確認ポイント</h3>
+<p>【Microsoft 365 と Gemini Enterprise を併用する構成では】</p>
+<p class="li">・Gemini Enterprise の「Microsoft 365 データストア GA」は、M365 と Gemini Enterprise を併用する構成に直結する大きなトピック。実際に接続を検討する場合は、Entra ID 側の権限スコープ、SharePoint / Exchange の機密ラベル・DLP 境界、および Gemini Enterprise 側の監査ログ取得範囲を事前に精査する必要がある。</p>
+<p class="li">・<span class="mitate">見立て</span>12月1日前後の Gemini 4 系モデル（Hydrogen / Neon / Carbon）のアクセス制御・課金見直しとあわせ、管理コンソール上の有効モデルとデータストア権限を棚卸ししておく価値が高い。</p>
+<h4 class="sub">【Google Workspace の自動化基盤では】</h4>
+<p class="li">・公式 Workspace MCP サーバー ＆ CLI の GA により、Google Workspace 上で自動化を進めている現場では、独自の GAS / API ラッパーを最小限にしつつ、標準プロトコル経由で安全にデータ連携できる選択肢が広がった。</p>
+<p class="li">・Google Chat の表・見出し対応は、GAS やエージェントから日次タスクや月次締切を一覧表で通知する用途にそのまま使えるため、視認性向上の即戦力になる。</p>
+</div></div>
     <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-label="Gemini EnterpriseとGoogle Workspaceの11月末アップデート環境分離マップ" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="34" font-size="16" font-weight="bold" fill="#17375e">Google Workspace / Gemini Enterprise 11月末展開（環境分離ビュー）</text>
