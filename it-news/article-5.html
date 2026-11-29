@@ -37,11 +37,24 @@
   dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
   dt { color: #17375e; font-weight: bold; display: inline; }
   dd { display: inline; margin: 0 14px 0 4px; }
-  .body { font-size: 15px; line-height: 1.9; white-space: pre-wrap; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 15px; line-height: 1.85; }
+  .body p { margin: 0 0 10px; }
+  .body h3.sec { font-size: 16.5px; color: #17375e; background: #eef4fa; border-left: 5px solid #2f6fb2; border-radius: 0 6px 6px 0; padding: 6px 12px; margin: 24px 0 12px; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: transparent; border-left-color: #d99a16; color: #7a5410; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 13.5px; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 12px 0 8px; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
-  .sources { margin-top: 20px; font-size: 13px; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
 </style>
 </head>
 <body>
@@ -59,20 +72,20 @@
     
     <dl>
       <dt>作成日</dt><dd>2026年11月29日（日）</dd>
-      <dt>カテゴリ</dt><dd>#Mac #Apple</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Mac</span> <span class="tag">#Apple</span></dd>
     </dl>
-    <div class="body">■ 概要・何が起きたか
-11月28日付の 9to5Mac（Apple @ Work）や SiliconReport の報道により、Apple が macOS 27.2 のエンタープライズ向けリリースノートに「Rosetta is no longer removed when upgrading to macOS 27（macOS 27 へのアップグレード時に Rosetta は削除されなくなった）」と追記・修正した件が企業 IT 管理者の間で広く取り上げられた。
-
-■ 技術詳細・変更点
-・発端となった不具合: macOS 27（Golden Gate）の初期版へアップグレードすると、既存環境にインストール済みの Rosetta 2 が自動削除される挙動があり、Intel バイナリに依存する企業向けツールやサイレントスクリプトが突然起動不能になる問題が発生していた。管理者は MDM（Jamf / Mosyle 等）でアップグレード後の自動再インストールスクリプトを組む必要に迫られていた。
-・macOS 27.2 での修正: アップグレード時に既存の Rosetta インストールが保持されるようになり、ヘルプデスク対応や移行障壁が大幅に軽減された。
-・今後の廃止スケジュール: Apple の公式方針として、汎用的な Rosetta 2 サポートは macOS 27 が最終世代であり、次期 macOS 28 で終了予定（メンテナンス終了済みの旧ゲームなど一部例外を除く）。さらに macOS 27.3 に向けた更新では、通常の Intel 専用アプリだけでなく、オーディオプラグイン（Audio Units）やプリンタドライバ・印刷ダイアログ拡張など、企業環境で残りやすい Intel 依存コンポーネントへの警告表示も拡大している。
-
-■ 実務への影響と確認ポイント
-【Mac を利用・管理する現場では】
-・手元の Mac を macOS 27 系へ上げる場合、27.2 以降を選べばアップグレード直後の Rosetta 消失トラブルを回避できる。
-・【見立て】macOS 28（来年）での汎用 Rosetta 終了は確定路線のため、見落としがちな「プリンタドライバ」「VPN / セキュリティエージェント」「古いユーティリティ」が Apple Silicon ネイティブ化されているか、今のうちに一度棚卸ししておくと来年の OS 更新で慌てずに済む。</div>
+    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+<p>11月28日付の 9to5Mac（Apple @ Work）や SiliconReport の報道により、Apple が macOS 27.2 のエンタープライズ向けリリースノートに「Rosetta is no longer removed when upgrading to macOS 27（macOS 27 へのアップグレード時に Rosetta は削除されなくなった）」と追記・修正した件が企業 IT 管理者の間で広く取り上げられた。</p>
+<h3 class="sec">技術詳細・変更点</h3>
+<p class="li">・発端となった不具合: macOS 27（Golden Gate）の初期版へアップグレードすると、既存環境にインストール済みの Rosetta 2 が自動削除される挙動があり、Intel バイナリに依存する企業向けツールやサイレントスクリプトが突然起動不能になる問題が発生していた。管理者は MDM（Jamf / Mosyle 等）でアップグレード後の自動再インストールスクリプトを組む必要に迫られていた。</p>
+<p class="li">・macOS 27.2 での修正: アップグレード時に既存の Rosetta インストールが保持されるようになり、ヘルプデスク対応や移行障壁が大幅に軽減された。</p>
+<p class="li">・今後の廃止スケジュール: Apple の公式方針として、汎用的な Rosetta 2 サポートは macOS 27 が最終世代であり、次期 macOS 28 で終了予定（メンテナンス終了済みの旧ゲームなど一部例外を除く）。さらに macOS 27.3 に向けた更新では、通常の Intel 専用アプリだけでなく、オーディオプラグイン（Audio Units）やプリンタドライバ・印刷ダイアログ拡張など、企業環境で残りやすい Intel 依存コンポーネントへの警告表示も拡大している。</p>
+<div class="impact">
+<h3 class="sec">実務への影響と確認ポイント</h3>
+<h4 class="sub">【Mac を利用・管理する現場では】</h4>
+<p class="li">・手元の Mac を macOS 27 系へ上げる場合、27.2 以降を選べばアップグレード直後の Rosetta 消失トラブルを回避できる。</p>
+<p class="li">・<span class="mitate">見立て</span>macOS 28（来年）での汎用 Rosetta 終了は確定路線のため、見落としがちな「プリンタドライバ」「VPN / セキュリティエージェント」「古いユーティリティ」が Apple Silicon ネイティブ化されているか、今のうちに一度棚卸ししておくと来年の OS 更新で慌てずに済む。</p>
+</div></div>
     <div class="figures"></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://support.apple.com/en-ng/128453" target="_blank" rel="noopener">Apple Support — Enterprise release notes for macOS 27.2 (HT128453)</a></li><li><a href="https://9to5mac.com/2026/11/28/apple-quietly-fixes-the-rosetta-problem-it-created-in-golden-gate/" target="_blank" rel="noopener">9to5Mac — Apple @ Work: Apple quietly fixes the Rosetta problem it created in Golden Gate</a></li><li><a href="https://www.macrumors.com/2026/10/26/macos-27-2-stops-removing-rosetta/" target="_blank" rel="noopener">MacRumors — macOS 27.2 Stops Upgrades From Removing Rosetta</a></li><li><a href="https://www.siliconreport.com/topic/apple" target="_blank" rel="noopener">SiliconReport — Apple News and Analysis</a></li></ul></div>
   </article>
