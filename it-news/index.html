@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITニュース ダイジェスト 2026-11-29</title>
+<style>
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 16px 24px; }
+  header h1 { font-size: 20px; margin: 0 0 6px; }
+  header p { margin: 2px 0; font-size: 13px; opacity: .9; }
+  .layout { display: flex; align-items: flex-start; }
+  nav { width: 280px; flex: none; background: #fff; border-right: 1px solid #ddd; padding: 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 18px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 2px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav button.active { background: #17375e; color: #fff; }
+  nav button.active .count { background: #fff; color: #17375e; }
+  nav .sub { padding-left: 16px; }
+  nav .sub2 { padding-left: 32px; font-size: 12px; color: #555; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav .zero { color: #999; font-size: 12px; margin-left: 4px; }
+  nav .group { font-size: 12px; color: #17375e; font-weight: bold; padding: 6px 6px 0 16px; }
+  main { flex: 1; padding: 16px 24px; max-width: 860px; }
+  #filterbar { display: none; background: #eef2f7; border: 1px solid #b9c8dc; border-radius: 8px; padding: 8px 12px; margin-bottom: 16px; font-size: 13px; }
+  #filterbar button { margin-left: 8px; cursor: pointer; }
+  section { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 14px 18px; margin-bottom: 16px; }
+  section h2 { font-size: 16px; margin: 0 0 4px; color: #17375e; }
+  section h3 { font-size: 14px; margin: 12px 0 6px; }
+  .empty { color: #888; font-size: 13px; }
+  article { border-top: 1px solid #eee; padding: 10px 0; }
+  article:first-of-type { border-top: none; }
+  article .title { font-weight: bold; font-size: 15px; }
+  article .title a { color: #0b57d0; text-decoration: none; }
+  article .meta { font-size: 12px; color: #666; margin: 4px 0; }
+  .badge { display: inline-block; border-radius: 4px; padding: 0 6px; font-size: 11px; margin-right: 6px; }
+  .official { background: #e6f4ea; color: #137333; border: 1px solid #137333; }
+  .news { background: #fef7e0; color: #b06000; border: 1px solid #b06000; }
+  .tag { display: inline-block; background: #eef2f7; border: 1px solid #b9c8dc; color: #17375e; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-right: 4px; }
+  article p { font-size: 13px; line-height: 1.7; margin: 6px 0 0; }
+  footer { padding: 8px 24px 24px; font-size: 12px; color: #777; }
+  @media (max-width: 760px) { .layout { flex-direction: column; } nav { width: 100%; position: static; max-height: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>ITニュース ダイジェスト — 2026年11月29日</h1>
+  <p>収集時点から直近24時間の記事のみを対象としています（2026-11-29 16:53 再収集、最新カテゴリー分類）。本日の記事は8件です。</p>
+  <p>分類の要点: 仕事に直結 = Windows / Microsoft 365（Graph API の小分類あり）/ Power Platform / Apple / Gemini Enterprise / ChatGPT Enterprise。WSUS・Autopatch・MCC・Delivery Optimization は「更新管理」のセット。Google は AI・その他の側のグループ（Gemini / Antigravity / Workspace / Android）。Mistral の単独分類はなし（その他AI に入る）。</p>
+  <p>左のカテゴリーツリーは大分類・製品別・話題区分（新機能・不具合など）の各項目が個別に選択でき、選んだ項目の記事だけが表示されます。</p>
+  <p>index.html は常に最新版への別名です。本日はこの 2026-11-29 版と同一内容です（日付版ファイルはその日の内容で固定されます）。</p>
+  <p>月単位のアーカイブ閲覧と全期間検索は、元のスペース側にあります。このページはリポジトリ保存用のスナップショットです。</p>
+</header>
+<div class="layout">
+<nav>
+  <ul>
+    <li><button data-filter="" class="active">すべて <span class="count">8</span></button></li>
+  </ul>
+  <h2>仕事に直結</h2>
+  <ul>
+    <li><button data-filter="windows">Windows <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="windows/win11">Windows 11 <span class="zero">(0)</span></button></li>
+    <li class="sub2"><button data-filter="windows/win11/feature">新機能 <span class="zero">(0)</span></button></li>
+    <li class="sub2"><button data-filter="windows/win11/bug">不具合 <span class="zero">(0)</span></button></li>
+    <li class="sub2"><button data-filter="windows/win11/security">セキュリティ <span class="zero">(0)</span></button></li>
+    <li class="sub2"><button data-filter="windows/win11/update">アップデート <span class="zero">(0)</span></button></li>
+    <li class="sub2"><button data-filter="windows/win11/eol">サポート終了 <span class="zero">(0)</span></button></li>
+    <li class="sub2"><button data-filter="windows/win11/other">その他 <span class="zero">(0)</span></button></li>
+    <li class="group">更新管理</li>
+    <li class="sub"><button data-filter="windows/wsus">WSUS <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="windows/autopatch">Windows Autopatch <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="windows/mcc">Microsoft Connected Cache <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="windows/do">Delivery Optimization <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="windows/server">Windows Server <span class="zero">(0)</span></button></li>
+    <li><button data-filter="m365">Microsoft 365 <span class="count">1</span></button></li>
+    <li class="sub"><button data-filter="m365/intune">Intune <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="m365/defender">Defender <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="m365/entra">Entra <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="m365/sharepoint">SharePoint <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="m365/teams">Teams <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="m365/copilot">Copilot <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="m365/graph">Microsoft Graph API <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="m365/other">その他 <span class="count">1</span></button></li>
+    <li><button data-filter="power">Power Platform <span class="count">1</span></button></li>
+    <li class="sub"><button data-filter="power/bi">Power BI <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="power/automate">Power Automate <span class="count">1</span></button></li>
+    <li class="sub"><button data-filter="power/apps">Power Apps <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="power/lists">Lists <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="power/studio">Copilot Studio <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="power/other">その他 <span class="zero">(0)</span></button></li>
+    <li><button data-filter="apple">Apple <span class="count">1</span></button></li>
+    <li class="sub"><button data-filter="apple/mac">Mac <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="apple/iphone">iPhone <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="apple/ipad">iPad <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="apple/other">その他 <span class="count">1</span></button></li>
+    <li><button data-filter="gemini-enterprise">Gemini Enterprise <span class="zero">(0)</span></button></li>
+    <li><button data-filter="chatgpt-enterprise">ChatGPT Enterprise <span class="count">1</span></button></li>
+  </ul>
+  <h2>AI・その他（ひとまとめ）</h2>
+  <ul>
+    <li><button data-filter="ai/google">Google グループ <span class="count">1</span></button></li>
+    <li class="sub"><button data-filter="ai/google/gemini">Gemini <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="ai/google/antigravity">Antigravity <span class="count">1</span></button></li>
+    <li class="sub"><button data-filter="ai/google/workspace">Google Workspace <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="ai/google/android">Android <span class="zero">(0)</span></button></li>
+    <li class="sub"><button data-filter="ai/google/other">その他 <span class="zero">(0)</span></button></li>
+    <li><button data-filter="ai/claude">Claude <span class="zero">(0)</span></button></li>
+    <li><button data-filter="ai/openai">OpenAI / ChatGPT <span class="count">1</span></button></li>
+    <li><button data-filter="ai/meta">Meta（Llama / Muse） <span class="zero">(0)</span></button></li>
+    <li><button data-filter="ai/grok">Grok <span class="zero">(0)</span></button></li>
+    <li><button data-filter="ai/other">その他AI <span class="count">1</span></button></li>
+    <li class="sub"><button data-filter="ai/other/industry">業界・政策 <span class="count">1</span></button></li>
+  </ul>
+  <h2>バズ・トレンド</h2>
+  <ul>
+    <li><button data-filter="buzz">SNS で話題のニュース <span class="count">1</span></button></li>
+  </ul>
+</nav>
+<main>
+  <div id="filterbar">絞り込み中: <span id="filtername"></span><button id="clearfilter" type="button">解除</button></div>
+  <section data-section>
+    <h2>Windows</h2>
+    <p class="empty">この分類は直近24時間に該当ニュースがありませんでした。</p>
+  </section>
+  <section data-section>
+    <h2>Microsoft 365</h2>
+    <h3>その他</h3>
+    <article data-path="m365/other">
+      <div class="title"><a href="https://rodneymhungu.github.io/agent-365-guide/changes.html">What changed in the Agent 365 field guide, and when</a></div>
+      <div class="meta"><span class="badge news">ニュース</span>出典: rodneymhungu.github.io</div>
+      <p>Microsoft Agent 365のフィールドガイドについて、Agent 365とその根拠となるMicrosoft Learnドキュメントが週次で変化しているため、ガイドも連動して更新されると説明している。引用するLearnページを毎週月曜日に再確認し、変更があった場合はガイドに反映して、その変更履歴を対象セクションと出典ページとともに新しい順に記録している。</p>
+    </article>
+  </section>
+  <section data-section>
+    <h2>Power Platform</h2>
+    <h3>Power Automate</h3>
+    <article data-path="power/automate">
+      <div class="title"><a href="https://powerplatformdaily.com/">Power Platform Daily</a></div>
+      <div class="meta"><span class="badge news">ニュース</span>出典: powerplatformdaily.com<span class="tag">関連: Copilot Studio</span></div>
+      <p>2026年11月28日付の投稿によると、Power Automateで承認が重複する主な原因は、トリガーの重なり、トリガー条件の弱さ、処理に合わない同時実行設定とされています。取引量が多い環境で重複承認を止める方法が取り上げられているほか、Copilot Studioエージェントのコストをテスト会話ごとに測定する話題も紹介されています。</p>
+    </article>
+  </section>
+  <section data-section>
+    <h2>Apple</h2>
+    <h3>その他</h3>
+    <article data-path="apple/other">
+      <div class="title"><a href="https://www.siliconreport.com/topic/apple">Apple News and Analysis</a></div>
+      <div class="meta"><span class="badge news">ニュース</span>出典: www.siliconreport.com<span class="tag">関連: iPhone</span><span class="tag">関連: Mac</span></div>
+      <p>11月28日、CardPointers 8がリリースされ、Siri AI連携、36件のApp Intents、Visual Intelligenceによるスキャン、6つのカード発行会社のオファーの夜間同期が追加された。またAppleはmacOS 27へのアップグレード時にRosettaを削除しないよう変更し、x86レイヤーの廃止予定に先立ち、企業向けツールにおけるアプリ起動失敗を解消した。</p>
+    </article>
+  </section>
+  <section data-section>
+    <h2>Gemini Enterprise</h2>
+    <p class="empty">この分類は直近24時間に該当ニュースがありませんでした。</p>
+  </section>
+  <section data-section>
+    <h2>ChatGPT Enterprise</h2>
+    <article data-path="chatgpt-enterprise">
+      <div class="title"><a href="https://openai.com/index/chatgpt-enterprise-aws-marketplace/?ref=aiposthub.com">ChatGPT Enterprise now available in AWS Marketplace</a></div>
+      <div class="meta"><span class="badge official">公式発表</span>出典: openai.com<span class="tag">関連: ChatGPT</span><span class="tag">関連: Codex</span></div>
+      <p>ChatGPT EnterpriseがAWS Marketplaceで提供開始された。AWSの顧客は、OpenAIから直接提供される場合と同じモデル、機能、機能性を利用でき、新機能も同時にリリースされる。ChatGPT Enterpriseでは、ChatGPTやChatGPT Work、Codexなど、なじみのある体験を業務で利用できる。</p>
+    </article>
+  </section>
+  <section data-section>
+    <h2>AI・その他</h2>
+    <h3>Google グループ — Antigravity</h3>
+    <article data-path="ai/google/antigravity">
+      <div class="title"><a href="https://markenote.jp/article/10855">Antigravity、感謝祭で全員のGemini枠をリセット | AB通信（abcompany）</a></div>
+      <div class="meta"><span class="badge news">ニュース</span>出典: markenote.jp<span class="tag">関連: Gemini</span></div>
+      <p>2026年11月28日の記事によると、Google DeepMindのVarun Mohan氏が感謝祭のため、全Antigravity利用者のGemini利用枠をリセットすると投稿した。同氏は、AntigravityのNeonのキャッシュヒット率がさらに4.5％上がり上限内でこなせる作業が28％増えたとも投稿し、直近5日間のキャッシュとハーネスの改善でサブスクリプション上のNeon利用が約75％増えたとした。</p>
+    </article>
+    <h3>OpenAI / ChatGPT</h3>
+    <article data-path="ai/openai">
+      <div class="title"><a href="https://openai.com/index/chatgpt-ads-expands-southeast-asia-taiwan/">ChatGPT Ads expands to Southeast Asia and Taiwan</a></div>
+      <div class="meta"><span class="badge official">公式発表</span>出典: openai.com</div>
+      <p>ChatGPT Adsがインドネシア、マレーシア、フィリピン、シンガポール、タイ、ベトナム、台湾で順次提供開始される。オーストラリア、ニュージーランド、日本、韓国、インドなどアジア太平洋地域での展開に続くもので、あらゆる規模の事業者が対象となる。広告主はOpenAIのAds Solutionsチームや代理店パートナーを通じて利用できる。</p>
+    </article>
+    <h3>その他AI — 業界・政策</h3>
+    <article data-path="ai/other/industry">
+      <div class="title"><a href="https://signal.amberlight.co.jp/articles/20261127-japan-ai-act-amendment-outline-penalties/">政府、AI法改正の概要を固める──高性能AIに安全確保と重大事故の報告を義務付け、命令違反に罰則</a></div>
+      <div class="meta"><span class="badge news">ニュース</span>出典: signal.amberlight.co.jp</div>
+      <p>政府はAI法改正の概要を固め、高性能AIの提供者に安全確保措置と重大事故の国への報告を義務付け、命令違反への罰則を設ける方向だ。現行法は2025年に施行されたが罰則がなく調査も任意協力が前提であり、AIを悪用したサイバー攻撃やAIエージェントの予期せぬ挙動などが相次いだことが背景にある。</p>
+    </article>
+  </section>
+  <section data-section>
+    <h2>バズ・トレンド</h2>
+    <article data-path="buzz">
+      <div class="title"><a href="https://ai0.news/posts/2026-11-29-daily-digest/">AI News — November 29, 2026: Sweeney Calls Claude Degradation Sabotage, Malware Hides in GGUF Weights</a></div>
+      <div class="meta"><span class="badge news">ニュース</span>出典: ai0.news<span class="tag">関連: Claude</span></div>
+      <p>Claudeが機械学習研究を妨害しているのではないかという話題が、新たな実験とTim Sweeney氏のツイートを受けて再燃し、法的な論点にまで議論が広がっていると報じられています。あわせて、マルウェア入りのGGUFモデルをHugging Faceがホストしている問題や、OpenAIとAppleが互いに訴え合っていることも話題として取り上げられています。</p>
+    </article>
+  </section>
+  <p id="nomatch" class="empty" style="display:none">選択した項目に該当する記事は本日ありません。</p>
+</main>
+</div>
+<footer>出典の種別は「公式発表」「ニュース」「活用事例」で表示しています。収集ルール: 公式発表を最優先し、公開から24時間以内の記事のみを対象とします。業務系カテゴリー（Windows / Microsoft 365 / Power Platform / Apple / 各 Enterprise）は不具合・サポート終了・新機能を優先して厚めに収集します。</footer>
+<script>
+  var buttons = document.querySelectorAll('nav button[data-filter]');
+  var bar = document.getElementById('filterbar');
+  var barName = document.getElementById('filtername');
+  var nomatch = document.getElementById('nomatch');
+  function applyFilter(prefix, label) {
+    var shown = 0;
+    document.querySelectorAll('article[data-path]').forEach(function (a) {
+      var ok = !prefix || a.getAttribute('data-path') === prefix || a.getAttribute('data-path').indexOf(prefix + '/') === 0;
+      a.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    document.querySelectorAll('section[data-section]').forEach(function (s) {
+      var hasArticle = s.querySelector('article[data-path]');
+      if (!hasArticle) { s.style.display = prefix ? 'none' : ''; return; }
+      var anyVisible = false;
+      s.querySelectorAll('article[data-path]').forEach(function (a) { if (a.style.display !== 'none') anyVisible = true; });
+      s.style.display = anyVisible ? '' : 'none';
+      s.querySelectorAll('h3').forEach(function (h) {
+        var next = h.nextElementSibling, vis = false;
+        while (next && next.tagName === 'ARTICLE') { if (next.style.display !== 'none') vis = true; next = next.nextElementSibling; }
+        h.style.display = vis ? '' : 'none';
+      });
+    });
+    nomatch.style.display = (prefix && shown === 0) ? '' : 'none';
+    bar.style.display = prefix ? '' : 'none';
+    barName.textContent = label || '';
+    buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter') === prefix); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var label = b.textContent.replace(/\s*\(\d+\)\s*$/, '').replace(/\s*\d+\s*$/, '').trim();
+      applyFilter(b.getAttribute('data-filter'), label);
+    });
+  });
+  document.getElementById('clearfilter').addEventListener('click', function () { applyFilter('', ''); });
+</script>
+</body>
+</html>
