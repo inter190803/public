@@ -64,7 +64,7 @@ const GROUPS = [
   ["バズ・トレンド", ["buzz"]]
 ];
 const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
-const tagsOf = a => [a.subcategory, ...(a.related || [])].filter(Boolean);
+const tagsOf = a => [a.subcategory].filter(Boolean);
 const isNew = a => a.date === todayJST;
 let selectedTag = null;
 
