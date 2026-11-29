@@ -77,16 +77,14 @@ Google Cloud（Gemini Enterprise リリースノート）および Google Worksp
 ・Google Chat API 経由でアプリや AI エージェントが送信するメッセージにおいて、標準 Markdown 構文による表（テーブル）および3段階の見出し（# / ## / ###）がサポートされた。
 ・Web 版ではメッセージ内に横スクロール可能な表として直接表示され、Android / iOS では「表を表示」ボタンから全画面表示できる（インライン表示も順次展開）。なお、一般ユーザーが通常の入力欄から手動で表を作成することはできず、アプリ／エージェント出力専用機能である。
 
-■ 自分の環境への絡み
-※顧客環境と自社環境は厳格に分離して整理する。
-
-【顧客環境（Microsoft 365 ＋ Gemini Enterprise）】
-・Gemini Enterprise の「Microsoft 365 データストア GA」は、顧客環境で M365 と Gemini Enterprise を併用している構成に直結する大きなトピック。実際に接続を検討する場合は、Entra ID 側の権限スコープ、SharePoint / Exchange の機密ラベル・DLP 境界、および Gemini Enterprise 側の監査ログ取得範囲を事前に精査する必要がある。
+■ 実務への影響と確認ポイント
+【Microsoft 365 と Gemini Enterprise を併用する構成では】
+・Gemini Enterprise の「Microsoft 365 データストア GA」は、M365 と Gemini Enterprise を併用する構成に直結する大きなトピック。実際に接続を検討する場合は、Entra ID 側の権限スコープ、SharePoint / Exchange の機密ラベル・DLP 境界、および Gemini Enterprise 側の監査ログ取得範囲を事前に精査する必要がある。
 ・【見立て】12月1日前後の Gemini 4 系モデル（Hydrogen / Neon / Carbon）のアクセス制御・課金見直しとあわせ、管理コンソール上の有効モデルとデータストア権限を棚卸ししておく価値が高い。
 
-【自社環境（Google Workspace ＋ 部長アクションOS / Antigravity）】
-・公式 Workspace MCP サーバー ＆ CLI の GA により、自社 Google Workspace 上で進めている自動化や「部長アクションOS」構想において、独自の GAS / API ラッパーを最小限にしつつ標準プロトコル経由で安全にデータ連携できる選択肢が広がった。
-・Google Chat の表・見出し対応は、GAS やエージェントから日次タスク・月次締切（第2営業日勤怠締め、月末8営業日前請求承認など）を一覧表で通知する用途にそのまま使えるため、視認性向上の即戦力になる。</div>
+【Google Workspace の自動化基盤では】
+・公式 Workspace MCP サーバー ＆ CLI の GA により、Google Workspace 上で自動化を進めている現場では、独自の GAS / API ラッパーを最小限にしつつ、標準プロトコル経由で安全にデータ連携できる選択肢が広がった。
+・Google Chat の表・見出し対応は、GAS やエージェントから日次タスクや月次締切を一覧表で通知する用途にそのまま使えるため、視認性向上の即戦力になる。</div>
     <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-label="Gemini EnterpriseとGoogle Workspaceの11月末アップデート環境分離マップ" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="34" font-size="16" font-weight="bold" fill="#17375e">Google Workspace / Gemini Enterprise 11月末展開（環境分離ビュー）</text>
