@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft 365 11月大規模障害の最終原因と社内「Code Red」――復旧目標1時間以内へ構造改革<span class="newbadge">NEW</span> | ITニュース</title>
+<style>
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header h1 { font-size: 20px; margin: 0; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 900px; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  .body { font-size: 15px; line-height: 1.9; white-space: pre-wrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 20px; font-size: 13px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind news">ニュース</span>Microsoft 365 11月大規模障害の最終原因と社内「Code Red」――復旧目標1時間以内へ構造改革<span class="newbadge">NEW</span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年11月29日（日）</dd>
+      <dt>カテゴリ</dt><dd>#Microsoft 365 その他 #Teams #SharePoint #Microsoft 365 Copilot #Windows</dd>
+    </dl>
+    <div class="body">■ 概要・何が起きたか
+2026年11月12〜13日にかけて日本・米国・欧州・豪州など世界規模で発生した Microsoft 365 の歴史的大規模障害（約24時間）に関し、11月下旬に Reuters や GIGAZINE などが社内メモおよび事後報告の詳細を報じた。M365 Core 責任者の Jason Henderson 氏は Exchange Online 史上最も顧客影響の大きいインシデントと位置づけ、Microsoft は社内最高警戒レベルとなる「Code Red」を発令した。
+
+■ 技術詳細・原因と Code Red の対策内容
+1. 根本原因（連鎖メカニズム）
+・2026年7月の定期更新以来、サーバーゲートウェイに未検出のまま潜んでいた「Windows スケーラビリティ欠陥（ソフトウェアバグ）」が起点となった。
+・11月12日に、①定期メンテナンスによるバックエンド容量の一時低下、②Teams トラフィックが共有ゲートウェイへ自動フェイルオーバーした負荷、③北米ピークトラフィック、の3条件が同時に重なり深刻なボトルネックが発生。
+・プロセス飽和が連鎖し、80%超のサーバーが応答不能となった結果、Exchange Online / Outlook を中心に、Microsoft Teams、SharePoint Online、OneDrive、さらにメール・予定表を参照する Microsoft 365 Copilot まで広範な連鎖停止に至った。
+・Microsoft はサイバー攻撃や AI エージェントによるものではないことを明確に確認している。
+
+2. 障害対応の課題と Code Red での構造改革
+・社内メモによれば、障害対応中は診断データが分散し、エンジニアが11の異なる Teams チャットで11,000件以上のやり取りを行う「戦場の霧（fog of war）」状態に陥ったという。
+・Code Red の下、Microsoft は通常のエンジニアリング業務より可用性改革を最優先とし、以下を推進している。
+  - 今後の大規模クラウド障害を「1時間以内」に緩和・復旧する新目標の設定。
+  - 負荷制限（Load Shedding）、地理的トラフィック分離（パーティショニング）、フェイルオーバー論理および復旧手順の刷新。
+  - 分散した診断ログやテレメトリを高速解析し、エンジニア間の状況認識を統一するための専用 AI エージェント投入計画。
+
+■ 自分の環境への絡み
+【顧客環境（Microsoft 365）】
+・Exchange Online 障害時に Teams・SharePoint・M365 Copilot まで同一ゲートウェイ経由で共倒れし得る事実が改めて露呈した。顧客環境の BCP（事業継続計画）において「メールが使えないときは Teams で連絡」という前提が崩れるケースを想定し、緊急連絡網や障害監視の独立経路を見直す材料になる。
+・【見立て】Power Automate や Graph API でメール送信・Teams 通知をトリガーにしている業務フローは、24時間規模の障害後にリトライ滞留や重複実行が起きやすい。重要フローのエラー通知先・冪等性（二重実行防止）を確認しておくと実務の耐障害性が上がる。
+【自社環境（Google Workspace）】
+・顧客の M365 が大規模停止しても自社側 Google Workspace は独立しているため、社内連絡や状況整理の退避先として機能する（顧客データの持ち出し禁止など情報管理境界は厳守）。</div>
+    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="Microsoft 365 11月大規模障害の連鎖メカニズムと社内Code Red対策" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="760" height="340" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="24" y="34" font-size="16" font-weight="bold" fill="#17375e">Microsoft 365 11月大規模障害の連鎖構造と「Code Red」対策</text>
+
+  <!-- Row 1: Triggers -->
+  <rect x="24" y="54" width="218" height="92" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="36" y="76" font-size="12" font-weight="bold" fill="#9a3412">1. 複合トリガー（11/12）</text>
+  <text x="36" y="96" font-size="11" fill="#1e293b">・7月更新に潜むWindows拡張性欠陥</text>
+  <text x="36" y="113" font-size="11" fill="#1e293b">・定期メンテによる一時的な容量減</text>
+  <text x="36" y="130" font-size="11" fill="#1e293b">・Teams自動フェイルオーバー＋北米ピーク</text>
+
+  <line x1="242" y1="100" x2="270" y2="100" stroke="#c2410c" stroke-width="2.5"/>
+  <polygon points="270,94 282,100 270,106" fill="#c2410c"/>
+
+  <!-- Row 1: Cascade -->
+  <rect x="284" y="54" width="212" height="92" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="296" y="76" font-size="12" font-weight="bold" fill="#7f1d1d">2. 共有ゲートウェイ飽和</text>
+  <text x="296" y="96" font-size="11" fill="#1e293b">・処理ボトルネックが連鎖拡大</text>
+  <text x="296" y="113" font-size="11" fill="#1e293b">・80%超のサーバーが無応答に</text>
+  <text x="296" y="130" font-size="11" fill="#1e293b">※サイバー攻撃・AI要因は否定</text>
+
+  <line x1="496" y1="100" x2="524" y2="100" stroke="#c0392b" stroke-width="2.5"/>
+  <polygon points="524,94 536,100 524,106" fill="#c0392b"/>
+
+  <!-- Row 1: Impact -->
+  <rect x="538" y="54" width="198" height="92" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="550" y="76" font-size="12" font-weight="bold" fill="#7f1d1d">3. 約24時間の連鎖停止</text>
+  <text x="550" y="96" font-size="11" fill="#1e293b">・Exchange Online / Outlook</text>
+  <text x="550" y="113" font-size="11" fill="#1e293b">・Teams / SharePoint / OneDrive</text>
+  <text x="550" y="130" font-size="11" fill="#1e293b">・M365 Copilot（メール参照不可）</text>
+
+  <!-- Down Arrow -->
+  <line x1="380" y1="154" x2="380" y2="180" stroke="#17375e" stroke-width="2.5"/>
+  <polygon points="373,180 380,192 387,180" fill="#17375e"/>
+
+  <!-- Row 2: Code Red -->
+  <rect x="24" y="196" width="712" height="124" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5"/>
+  <rect x="24" y="196" width="712" height="30" rx="8" fill="#17375e"/>
+  <text x="40" y="216" font-size="13" font-weight="bold" fill="#ffffff">Microsoft 社内「Code Red」発令による構造改革（11月下旬報道）</text>
+
+  <rect x="40" y="238" width="215" height="68" rx="6" fill="#ffffff" stroke="#b9c8dc"/>
+  <text x="52" y="258" font-size="12" font-weight="bold" fill="#17375e">復旧目標の抜本短縮</text>
+  <text x="52" y="276" font-size="11" fill="#334155">今後の大規模クラウド障害を</text>
+  <text x="52" y="293" font-size="11" font-weight="bold" fill="#c0392b">「1時間以内」に緩和・復旧目標</text>
+
+  <rect x="272" y="238" width="215" height="68" rx="6" fill="#ffffff" stroke="#b9c8dc"/>
+  <text x="284" y="258" font-size="12" font-weight="bold" fill="#17375e">アーキテクチャ分離強化</text>
+  <text x="284" y="276" font-size="11" fill="#334155">負荷制限（Load Shedding）・</text>
+  <text x="284" y="293" font-size="11" fill="#334155">地理的パーティション・復旧刷新</text>
+
+  <rect x="504" y="238" width="216" height="68" rx="6" fill="#ffffff" stroke="#b9c8dc"/>
+  <text x="516" y="258" font-size="12" font-weight="bold" fill="#17375e">AIエージェントで初動迅速化</text>
+  <text x="516" y="276" font-size="11" fill="#334155">分散した診断ログをAIが解析し</text>
+  <text x="516" y="293" font-size="11" fill="#334155">障害時の「霧」を解消する計画</text>
+</svg></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.reuters.com/business/microsoft-declares-code-red-after-historic-outage-internal-memos-show-2026-11-24/" target="_blank" rel="noopener">Reuters — Microsoft declares &#x27;code red&#x27; after historic outage, internal memos show</a></li><li><a href="https://gigazine.net/gsc_news/en/20261125-microsoft-code-red-outage/" target="_blank" rel="noopener">GIGAZINE — Microsoft Code Red outage report</a></li></ul></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-11-29", "subcategory": "powerautomate", "related": ["powerapps", "powerbi", "copilot-studio", "power-other"]}, {"date": "2026-11-29", "subcategory": "m365-other", "related": ["teams", "sharepoint", "m365-copilot", "windows"]}, {"date": "2026-11-29", "subcategory": "gemini-enterprise", "related": ["workspace", "antigravity", "gemini", "m365-other"]}, {"date": "2026-11-29", "subcategory": "chatgpt-enterprise", "related": ["chatgpt", "codex"]}, {"date": "2026-11-29", "subcategory": "mac", "related": ["apple-other"]}, {"date": "2026-11-29", "subcategory": "ai-industry", "related": ["m365-copilot", "gemini-enterprise", "chatgpt-enterprise"]}, {"date": "2026-11-29", "subcategory": "claude", "related": ["claude-code", "ai-other"]}];
+const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド"};
+const GROUPS = [
+  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
+  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
+  ["バズ・トレンド", ["buzz"]]
+];
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory, ...(a.related || [])].filter(Boolean);
+const c = {}, nt = new Set();
+SLIM.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + SLIM.length + '</span>' + (SLIM.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+GROUPS.forEach(([g, tags]) => {
+  const present = tags.filter(tg => c[tg]);
+  if (!present.length) return;
+  h += "<h2>" + g + "</h2><ul>";
+  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+  h += "</ul>";
+});
+const nav = document.getElementById("nav");
+nav.innerHTML = h;
+nav.querySelectorAll("button").forEach(b => b.onclick = () => { location.href = b.dataset.tag ? "index.html?tag=" + encodeURIComponent(b.dataset.tag) : "index.html"; });
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+</body>
+</html>
