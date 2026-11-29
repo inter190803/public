@@ -78,12 +78,12 @@
   - 負荷制限（Load Shedding）、地理的トラフィック分離（パーティショニング）、フェイルオーバー論理および復旧手順の刷新。
   - 分散した診断ログやテレメトリを高速解析し、エンジニア間の状況認識を統一するための専用 AI エージェント投入計画。
 
-■ 自分の環境への絡み
-【顧客環境（Microsoft 365）】
-・Exchange Online 障害時に Teams・SharePoint・M365 Copilot まで同一ゲートウェイ経由で共倒れし得る事実が改めて露呈した。顧客環境の BCP（事業継続計画）において「メールが使えないときは Teams で連絡」という前提が崩れるケースを想定し、緊急連絡網や障害監視の独立経路を見直す材料になる。
+■ 実務への影響と確認ポイント
+【Microsoft 365 を業務基盤にする組織では】
+・Exchange Online 障害時に Teams・SharePoint・M365 Copilot まで同一ゲートウェイ経由で共倒れし得る事実が改めて露呈した。BCP（事業継続計画）において「メールが使えないときは Teams で連絡」という前提が崩れるケースを想定し、緊急連絡網や障害監視の独立経路を見直す材料になる。
 ・【見立て】Power Automate や Graph API でメール送信・Teams 通知をトリガーにしている業務フローは、24時間規模の障害後にリトライ滞留や重複実行が起きやすい。重要フローのエラー通知先・冪等性（二重実行防止）を確認しておくと実務の耐障害性が上がる。
-【自社環境（Google Workspace）】
-・顧客の M365 が大規模停止しても自社側 Google Workspace は独立しているため、社内連絡や状況整理の退避先として機能する（顧客データの持ち出し禁止など情報管理境界は厳守）。</div>
+【Google Workspace を併用している組織では】
+・Microsoft 365 が大規模停止しても、独立した Google Workspace 側は社内連絡や状況整理の退避先として機能する（組織間の情報管理境界の厳守が前提）。</div>
     <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="Microsoft 365 11月大規模障害の連鎖メカニズムと社内Code Red対策" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="340" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="34" font-size="16" font-weight="bold" fill="#17375e">Microsoft 365 11月大規模障害の連鎖構造と「Code Red」対策</text>
