@@ -149,9 +149,13 @@ const GROUPS = [
 ];
 const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 const tagsOf = a => [a.subcategory].filter(Boolean);
+const params = new URLSearchParams(location.search);
+const newOnlyMode = params.get("new") === "1";
+const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
 const c = {}, nt = new Set();
-SLIM.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
-let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + SLIM.length + '</span>' + (SLIM.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
+SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
 GROUPS.forEach(([g, tags]) => {
   const present = tags.filter(tg => c[tg]);
   if (!present.length) return;
@@ -161,7 +165,8 @@ GROUPS.forEach(([g, tags]) => {
 });
 const nav = document.getElementById("nav");
 nav.innerHTML = h;
-nav.querySelectorAll("button").forEach(b => b.onclick = () => { location.href = b.dataset.tag ? "index.html?tag=" + encodeURIComponent(b.dataset.tag) : "index.html"; });
+nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
 </script>
