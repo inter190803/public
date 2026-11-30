@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lenovo、法人向け Windows 11 PC に ChatGPT をプリインストール開始――OpenAI が1席あたり100ドルの Business 向けクレジット付与<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,15 +91,17 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#ChatGPT Enterprise</span></dd>
+      <dt>読了目安</dt><dd>約2分（836文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>2026年11月28日（米国時間）付の Windows Latest の報道により、PC シェア世界最大手の Lenovo が一部新規出荷の Windows 11 法人向け Think PC 等で「ChatGPT デスクトップアプリ」をプリインストール出荷し始めたことが明らかになった。</p>
-<h3 class="sec">技術詳細・変更点</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点</h3>
 <p class="li">・プリインストール展開: 工場出荷時の Windows 11 イメージに ChatGPT アプリが事前搭載される。</p>
 <p class="li">・OpenAI の法人向けクレジット施策: OpenAI の公式サポート文書によれば、対象の Lenovo 製 Windows 11 PC から ChatGPT Business ワークスペースにサインインした組織に対し、対象シートあたり 100 ドルのプロモーションクレジットが付与される仕組みが用意されている。</p>
 <p class="li">・市場の反応: Windows 11 端末における Microsoft Copilot に続く新たな「OEM プリインストール型 AI アプリ（AI ブロートウェア）」の拡大事例として注目を集めている。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・法人 PC のキッティング（Windows Autopilot / マスターイメージ展開）で OEM プリインストールアプリをそのまま残している組織では、意図せず未承認の生成 AI アプリが業務端末に混入する（シャドー AI 化）可能性がある。</p>
 <p class="li">・<span class="mitate">見立て</span>ChatGPT Business / Enterprise を正式採用していない組織では、Intune のアプリ削除ポリシーや AppLocker / WDAC（Application Control for Business）でプリインストール版の起動・利用可否を制御対象に含めておきたい。逆に採用予定がある場合は、新規調達端末に付帯するクレジット条件を確認する価値がある。</p>
 <p class="note">※出典注記: 本件の詳細は現時点で単一報道（Windows Latest）に基づいています。対象機種や日本国内出荷モデルへの適用有無はメーカーおよび OpenAI の公式案内に留意してください。</p>
