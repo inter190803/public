@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA、輸出規制・セキュリティ体制を全面刷新――CCO/CSO 新設と米国外ネオクラウド向け「Fleet Intelligence」義務化<span class="newbadge">NEW</span> | ITニュース</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header h1 { font-size: 20px; margin: 0; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; max-width: 1440px; margin: 0 auto; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 960px; }
+  .body p { margin: 0 0 12px; }
+  .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: #8a6414; color: #fff; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 14.5px; font-weight: 700; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 14px 0 8px; }
+  .body .tblwrap { overflow-x: auto; margin: 12px 0 18px; }
+  .body table.tbl { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.6; }
+  .body table.tbl th { background: #17375e; color: #fff; font-weight: 700; text-align: left; padding: 8px 10px; }
+  .body table.tbl td { border: 1px solid #d5dde6; padding: 8px 10px; vertical-align: top; }
+  .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 960px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
+  .related { margin-top: 18px; }
+  .related h4 { color: #17375e; font-size: 14px; margin: 0 0 6px; }
+  .related ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
+  .related a { color: #2f6fb2; text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+  .related .rdate { color: #777; font-size: 12px; margin-left: 6px; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; border-top: 1px solid #e1e7ee; padding-top: 14px; }
+  .pn a { color: #17375e; font-size: 13.5px; text-decoration: none; max-width: 48%; line-height: 1.5; }
+  .pn a:hover { text-decoration: underline; }
+  .pn a.next { margin-left: auto; text-align: right; }
+  @media print { header, .controls, nav, .back, .toc, .pn, .totop { display: none !important; } .wrap, main { max-width: none; } article { border: none; } body { background: #fff; } }
+  .totop { position: fixed; right: 18px; bottom: 18px; background: #17375e; color: #fff; border-radius: 999px; width: 42px; height: 42px; line-height: 42px; text-align: center; text-decoration: none; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 50; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind official">公式発表</span>NVIDIA、輸出規制・セキュリティ体制を全面刷新――CCO/CSO 新設と米国外ネオクラウド向け「Fleet Intelligence」義務化<span class="newbadge">NEW</span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年12月1日（火）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#NVIDIA</span></dd>
+    </dl>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">11月30日発表：米国外ネオクラウドへ GPU 追跡を義務化</a></li><li><a href="#sec2">技術統制と経営体制刷新の全体像</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">11月30日発表：米国外ネオクラウドへ GPU 追跡を義務化</h3>
+<p>NVIDIA は2026年11月30日、先端 AI チップの不正転用・密輸対策として、<strong>米国外のすべてのネオクラウド事業者（AI 計算資源の専業クラウド）に対し「Fleet Intelligence」ソフトウェアの利用を義務化</strong>すると発表した。</p>
+<p>あわせて経営体制も刷新し、コンプライアンスとセキュリティを CEO および取締役会直轄で統制する仕組みへ移行する。</p>
+<h3 class="sec" id="sec2">技術統制と経営体制刷新の全体像</h3>
+<p>① <strong>Fleet Intelligence の義務化と監査設計</strong></p>
+<p>従来オプトインの監視・テレメトリツールだった Fleet Intelligence を必須化する。ハードウェア識別子・システムテレメトリ・暗号学的構成証明（Attestation）を生成し、Blackwell 世代を含むデータセンター GPU の物理的位置と健全性を検証可能にする。データは NVIDIA へ自動送信するのではなく、<strong>米商務省産業安全保障局（BIS）の規制監査を支える証跡</strong>として機能する設計で、すでに世界で10万基超を追跡している。</p>
+<p>② <strong>C-Suite 新設によるガバナンス強化</strong></p>
+<p>最高コンプライアンス責任者（CCO）、最高セキュリティ責任者（CSO）、およびグローバルインテリジェンス・国家安全保障担当 VP を新設し、Jensen Huang CEO と取締役会へ直接報告する体制を敷く。</p>
+<p>③ <strong>グローバルなリモートアクセス制限と現地検証</strong></p>
+<p>規制対象地域の組織が海外データセンター経由で大規模計算資源へ遠隔アクセスする抜け道を塞ぐため、米商務省のリモートアクセス規制を世界規模で実装し、顧客データセンターでの物理的な出荷後検証も継続する。</p>
+<div class="impact">
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
+<p class="li">・日本を含む米国外の GPU クラウドやネオクラウドを AI 基盤として選定・利用する企業では、事業者側での Fleet Intelligence 導入・BIS 監査対応が標準前提となる。</p>
+<p class="li">・<span class="mitate">見立て</span>調達・クラウド選定時のセキュリティチェックシートにおいて、利用地域のコンプライアンス要件や暗号学的構成証明の対応状況、規制変更時のサービス継続条件を確認項目に加えておくと安心である。</p>
+</div></div>
+    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-label="NVIDIAの輸出規制・セキュリティ刷新とFleet Intelligence義務化の全体像" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="760" height="270" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">NVIDIA 輸出規制・セキュリティ体制刷新（2026年11月30日発表）</text>
+  <rect x="24" y="50" width="344" height="156" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
+  <rect x="24" y="50" width="344" height="30" rx="8" fill="#17375e" />
+  <text x="40" y="70" font-size="12.5" font-weight="bold" fill="#ffffff">技術統制：Fleet Intelligence 義務化</text>
+  <text x="38" y="102" font-size="11.5" fill="#17375e" font-weight="bold">・対象：米国外のネオクラウド事業者すべて</text>
+  <text x="38" y="124" font-size="11.5" fill="#1e293b">・機能：GPUのハードウェアID・テレメトリ・</text>
+  <text x="38" y="142" font-size="11.5" fill="#1e293b">  暗号学的構成証明（Attestation）を生成</text>
+  <text x="38" y="164" font-size="11.5" fill="#1e293b">・用途：米商務省 BIS の輸出規制監査を支援</text>
+  <text x="38" y="190" font-size="10.5" fill="#475569">実績：すでに世界で10万基超のDC向けGPUを追跡</text>
+  <rect x="392" y="50" width="344" height="156" rx="8" fill="#eefaf3" stroke="#1e6b45" stroke-width="1.5" />
+  <rect x="392" y="50" width="344" height="30" rx="8" fill="#1e6b45" />
+  <text x="408" y="70" font-size="12.5" font-weight="bold" fill="#ffffff">組織・運用統制：C-Suite新設と遠隔制限</text>
+  <text x="406" y="102" font-size="11.5" fill="#14532d" font-weight="bold">・CCO / CSO / 国家安全保障担当VPを新設</text>
+  <text x="406" y="122" font-size="11.5" fill="#1e293b">  （CEOおよび取締役会へ直接レポート）</text>
+  <text x="406" y="146" font-size="11.5" fill="#1e293b">・規制対象地域からの海外DC経由リモート利用を</text>
+  <text x="406" y="164" font-size="11.5" fill="#1e293b">  遮断する米商務省ルールを世界規模で実装</text>
+  <text x="406" y="190" font-size="10.5" fill="#475569">・顧客データセンターでの現地出荷後検証も継続</text>
+  <rect x="24" y="220" width="712" height="34" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
+  <text x="40" y="242" font-size="11.5" fill="#17375e" font-weight="bold">調達影響：海外GPUクラウド選定時はBIS監査対応・利用地域制限の契約条項確認が必須化</text>
+</svg></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://techcrunch.com/category/artificial-intelligence/" target="_blank" rel="noopener">TechCrunch — Nvidia tightens security and export controls with mandatory Fleet Intelligence (2026-11-30 報道)</a></li><li><a href="https://nvidianews.nvidia.com/" target="_blank" rel="noopener">NVIDIA Newsroom — Export Control &amp; Security Compliance Overhaul (2026-11-30)</a></li></ul></div>
+    
+    <div class="pn"><a href="article-222.html">← 新しい記事：Google、検索履歴の保持と生成 AI 学習のオプトアウトを分離――「Search Services History」新設定で全オフ強制を撤回</a><a class="next" href="article-224.html">古い記事：Microsoft Research、AI モデルの「忘却（Machine Unlearning）」限界を実証――敵対的プロンプトで72.8〜84.3%が情報漏洩 →</a></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-12-01", "subcategory": "claude", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "nvidia", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "windows11", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "mac", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const GROUPS = [
+  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
+  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
+  ["バズ・トレンド", ["buzz"]],
+  ["動画ニュース", ["ai-related", "antigravity", "muse", "shigodeki", "jitsumu-related"]]
+];
+const CH_LINKS = {};
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory].filter(Boolean);
+const params = new URLSearchParams(location.search);
+const newOnlyMode = params.get("new") === "1";
+const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
+const c = {}, nt = new Set();
+base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
+SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+GROUPS.forEach(([g, tags]) => {
+  const present = tags.filter(tg => c[tg]);
+  if (!present.length && !CH_LINKS[g]) return;
+  h += "<h2>" + g + "</h2><ul>";
+  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+  if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+  h += "</ul>";
+});
+const nav = document.getElementById("nav");
+nav.innerHTML = h;
+nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+  nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+document.getElementById("newOnly").checked = newOnlyMode;
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<a class="totop" href="#" title="トップへ戻る">↑</a>
+</body>
+</html>
