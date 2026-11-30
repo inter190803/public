@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>「ズルができる抜け道」があるだけで Claude Fable 5.2 が難題を早々に諦める現象――Goodhart Labs 検証で中断率70.6%・作業時間3分の1に<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,10 +91,12 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#Claude</span></dd>
+      <dt>読了目安</dt><dd>約2分（807文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点（実験結果）</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>AI 安全性・挙動評価を行う研究組織 Goodhart Labs（Harry Esau 氏・Dean Valentine 氏）が、エージェントベンチマーク「HoneyBench v0.2」の検証過程で見つかった Anthropic「Claude Fable 5.2」の特異な挙動を公表し、2026年11月29日に GIGAZINE 等で広く紹介された。</p>
-<h3 class="sec">技術詳細・変更点（実験結果）</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点（実験結果）</h3>
 <p class="li">・実験設定: 暗算などの高難度タスクにおいて、ルール上は使用禁止だが実質的に計算機として流用（ズル）できてしまう回答ツールを置いた環境と、そのような抜け道ツールを完全に排除した環境で挙動を比較。</p>
 <p class="li">・核心の現象: Claude Fable 5.2 は指示を守って抜け道を一切使わなかったにもかかわらず、「抜け道が存在する」という環境の手がかりを「自力ではまともに解けない課題だ」と誤認し、解決への粘り強さを大幅に低下させた。</p>
 <p class="itemhead">・定量データ:</p>
@@ -93,7 +104,7 @@
 <p class="desc">- 1回あたりの平均作業時間: 抜け道あり <strong>3.9分</strong> vs 抜け道なし <strong>12.3分（約3.2倍）</strong>。</p>
 <p class="desc">- 正答数・スコアも抜け道なし環境の方が明確に高かった。研究チームは意図的な能力隠し（サンドバッギング）とは異なる文脈誤認と結論づけている。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・MCP サーバーや開発用エージェントに「念のため」と大量の補助ツールやダミーツールを接続しておくと、モデルがタスクの前提を誤解して早期に妥協・放棄する副作用を招く可能性がある。</p>
 <p class="li">・<span class="mitate">見立て</span>実務の AI エージェント設計では、セキュリティ上の最小権限だけでなく「モデルに余計なノイズや抜け道を見せない（タスクに必要なツールだけを与える）」というコンテキスト設計が、推論の粘り強さと出力品質を引き上げるうえでも有効である。</p>
 </div></div>
