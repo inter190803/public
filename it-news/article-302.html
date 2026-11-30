@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Duet日本上陸・3大常駐AI実測比較・Antigravity 11月新機能と安全運用・再現ノウハウ――AI動画5本総まとめ<span class="newbadge">NEW</span> | ITニュース</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header h1 { font-size: 20px; margin: 0; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; max-width: 1440px; margin: 0 auto; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 960px; }
+  .body p { margin: 0 0 12px; }
+  .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: #8a6414; color: #fff; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 14.5px; font-weight: 700; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 14px 0 8px; }
+  .body .tblwrap { overflow-x: auto; margin: 12px 0 18px; }
+  .body table.tbl { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.6; }
+  .body table.tbl th { background: #17375e; color: #fff; font-weight: 700; text-align: left; padding: 8px 10px; }
+  .body table.tbl td { border: 1px solid #d5dde6; padding: 8px 10px; vertical-align: top; }
+  .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 960px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
+  .related { margin-top: 18px; }
+  .related h4 { color: #17375e; font-size: 14px; margin: 0 0 6px; }
+  .related ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
+  .related a { color: #2f6fb2; text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+  .related .rdate { color: #777; font-size: 12px; margin-left: 6px; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; border-top: 1px solid #e1e7ee; padding-top: 14px; }
+  .pn a { color: #17375e; font-size: 13.5px; text-decoration: none; max-width: 48%; line-height: 1.5; }
+  .pn a:hover { text-decoration: underline; }
+  .pn a.next { margin-left: auto; text-align: right; }
+  @media print { header, .controls, nav, .back, .toc, .pn, .totop { display: none !important; } .wrap, main { max-width: none; } article { border: none; } body { background: #fff; } }
+  .totop { position: fixed; right: 18px; bottom: 18px; background: #17375e; color: #fff; border-radius: 999px; width: 42px; height: 42px; line-height: 42px; text-align: center; text-decoration: none; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 50; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind news">ニュース</span>Claude Duet日本上陸・3大常駐AI実測比較・Antigravity 11月新機能と安全運用・再現ノウハウ――AI動画5本総まとめ<span class="newbadge">NEW</span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年11月30日（月）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#AI動画</span></dd>
+    </dl>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">今回のハイライト</a></li><li><a href="#sec2">ニュース</a></li><li><a href="#sec3">ノウハウ</a></li><li><a href="#sec4">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">今回のハイライト</h3>
+<p class="li">・【ニュース】Anthropic の常駐型 AI エージェント「Claude Duet」が11月26日に日本展開を開始（リサーチプレビュー）。Pro / Max / Ultra 有料プランの順番待ち制で Claude Opus 5.5 を標準実装</p>
+<p class="li">・【ニュース】Grok Bot・OpenAI dots・Meta Muse の3大常駐 AI を同一お題で実測比較。X 調査＝Grok Bot、資料品質・安全設計＝dots、無料導入・Meta 系＝Muse という明確な適性差と、共有 URL 露出（Meta Muse で2026年10月に6,000件以上・修正済）等の注意点が浮き彫りに</p>
+<p class="li">・【ニュース】Google「Antigravity」は11月にスマホからのリモートコントロール、AI チーム並列分担「Swarm」、内蔵ブラウザ操作、定期実行「Automations」を強化。Gemini 4 系3モデル（Carbon / Neon / Hydrogen）を自動分担するオーケストレーターも実運用段階へ</p>
+<p class="li">・【ノウハウ】自律型 AI を安全に動かす依頼フレーム「ゴール・条件・止まる場所」、5製品の初期安全設定一覧、Claude Duet→Claude Code 伝言連携（`claude rc`）、Meta Muse 実践5パターン（プロンプト例付き）、Antigravity 権限4段階・スラッシュコマンド・GWS/Figma 連携・Swarm・スキル作成3手法まで手順レベルで整理</p>
+<h3 class="sec" id="sec2">ニュース</h3>
+<h4 class="sub">【1】Claude Duet 日本上陸（11月26日〜）と初日実機検証</h4>
+<p class="itemhead">・提供開始と基本仕様</p>
+<p class="desc">10月に米国で先行公開された常駐型パーソナル AI エージェント「Claude Duet」が、11月26日に日本を含む複数国へ展開された。現在はリサーチプレビュー段階で、Claude の Pro / Max / Ultra 有料プラン加入者が順番待ちリストに登録し、案内メールが届き次第利用できる。Web ブラウザ版・デスクトップアプリの左サイドバーから専用画面へ切り替えられるほか、iOS / Android 向けの独立モバイルアプリも提供され、デバイス間でデータが同期される</p>
+<p class="itemhead">・基盤モデルとアカウント引き継ぎ</p>
+<p class="desc">標準モデルとして Claude Opus 5.5 を実装。通常の Claude アカウントで蓄積したメモリ・スキル・接続済み外部アプリ（Gmail、Google カレンダー、Google ドライブ、Slack 等の MCP コネクション）を引き継ぐため、普段のチャットで育てた文脈を裏側の Duet も理解する構造になっている</p>
+<p class="itemhead">・安全対策と機密保護</p>
+<p class="desc">AI の行動リスクを自動判定する機構やプロンプトインジェクション対策を導入。クレジットカード番号や公的身分証明書など重要個人情報の共有は禁止されており、健康情報や個人の財務情報はユーザーが明示的に指示した場合に限り外部送信できる仕様と説明された。詳細な安全設計文書も近日公開予定</p>
+<p class="itemhead">・初日実機検証で見えた強みと限界</p>
+<p class="desc">Gmail・カレンダー連携により「今週のタスクまとめ」やメール返信の下書きを自発的に生成し、実行前には確認を求める。一方、下書き画面に送信ボタンが並ぶため誤操作リスクがある点、Duet 単独ではローカル PC のフォルダへ直接保存できず、リモートコントロール接続した Claude Code セッションへ「伝言」として作業を渡す構成になる点が確認された。また、バックグラウンドの自律動作でもトークンを消費するため、利用枠管理に注意が必要。初日時点では通常の Claude Code（リモート＋スケジュール機能）との差別化が見えにくく、1ヶ月単位で使い込んで業務文脈を学習させる前提のツールと評価された</p>
+<p class="desc">【2】3大常駐AIエージェント（Grok Bot / OpenAI dots / Meta Muse）の実測比較</p>
+<p class="itemhead">・共通構造と料金・台数・速度の違い</p>
+<p class="desc">3サービスはいずれもクラウド上に専用の仮想コンピュータを持ち、アプリを閉じていてもブラウザ操作・ファイル生成・定期実行を継続できる</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>項目</th><th>Grok Bot（xAI / SpaceXAI）</th><th>OpenAI dots</th><th>Meta Muse</th></tr></thead><tbody><tr><td>登場時期</td><td>2026年8月</td><td>2026年9月末発表</td><td>米国9月／日本10月23日</td></tr><tr><td>最低料金目安</td><td>月30ドル〜（約5,000円）</td><td>ChatGPT Pro 月100ドル〜（約15,000円超）</td><td>無料から利用可能</td></tr><tr><td>作成可能台数</td><td>無制限（複数ボット並行可）</td><td>1人1体（将来チーム対応予定）</td><td>1人1体</td></tr><tr><td>処理速度目安（出張計画の海外検証）</td><td>約6分40秒（最速）</td><td>約16分</td><td>約17分</td></tr></tbody></table></div>
+<p class="itemhead">・同一条件（非ログイン・公開ページのみ）での3お題＋SNS検証結果</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>検証お題</th><th>Grok Bot</th><th>OpenAI dots</th><th>Meta Muse</th></tr></thead><tbody><tr><td>①X リサーチ（直近1週間の伸びた投稿10件）</td><td>約3分で8回検索・193件確認し、いいね数付き10件を表＋3要因で出力（圧勝）</td><td>約2分で「ログインなしで日時・いいね数確認不可」として1件で正直に停止</td><td>約12分。note 記事経由で1件のみいいね数確認、10件表は未達</td></tr><tr><td>②架空講座の案内ページ作成（曜日ミス付き）</td><td>曜日ミスを指摘後、18秒で生成。文字中心のシンプルな要項ページ</td><td>曜日ミス指摘後、約3分半。イラスト・カード・参加費帯付きの広告レベル LP</td><td>曜日ミス指摘後、約2分40秒。イラスト＋カウントダウン＋おすすめ欄を自発追加</td></tr><tr><td>③6ヶ月売上データ分析（8月の広告費増・売上減の罠）</td><td>約1分。棒＋折れ線グラフと8月の異常・単価一定（24,500円）を的確に指摘</td><td>約2分。合計KPI付きレポート画像＋8月グレー強調＋利益/CPA誤認への注意書き</td><td>約1分。8月のみ赤棒で強調し、獲得単価急騰（3,750円→9,000円）と最適広告費4万円前後まで踏み込み分析</td></tr><tr><td>④Meta 広告ライブラリ＆Threads 傾向（別検証）</td><td>広告訴求を6分類。Threads は言語混在の断り付きで簡易傾向</td><td>Threads の反応数取得不可として回答見送り</td><td>約2分で広告40件を7訴求に件数付き分類、動画/画像比率や遷移先まで詳述（圧勝）</td></tr></tbody></table></div>
+<p class="itemhead">・共通挙動と各ツールの注意点</p>
+<p class="desc">3製品とも、お題に含めた「2026年12月13日（土）」の曜日誤り（実際は日曜）を制作開始前にカレンダー照合して指摘した。一方、実務導入上の注意点は以下のとおり大きく異なる</p>
+<p class="li">・Grok Bot の注意点: 確認が少なく高速に進む反面、個人設定で「自動レビュー」をオフにでき、保管庫のカードは都度認証なしで利用され、メールもレビュー通過で下書きなし送信となる。また複数ボットを作ってもクラウド PC は1台共有（ログイン・ファイル共有）であり、週次利用枠の消費も激しい（動画検証3お題＋αで9%消費）</p>
+<p class="li">・OpenAI dots の注意点: 組み込みガードレールは無効化できず、「先回りリサーチ」も閲覧のみで送信・変更不可と安全性は高いが、処理に時間がかかり外部サイトでロボット判定（Meta サイトでの一時ロック事例）を受けやすい。また記憶の個別削除ができず全削除のみ</p>
+<p class="li">・Meta Muse の注意点: 無料でも制作・分析力は有料2製品に迫るが、2026年10月に共有ドキュメント等の URL が6,000件以上外部研究者に見つかった事案（Meta が一時停止・修正済）が報告されている。初回利用時はデータ学習設定がオンのため業務利用前の確認が必要。また商品比較で非対応機能（ノイキャン）を対応と誤説明する例や、Amazon 等でエージェントアクセスがブロックされる制約もある</p>
+<p>【3】Google Antigravity の11月新機能・モデル体系・料金プラン</p>
+<p class="itemhead">・Google Workspace ネイティブ統合と11月の新機能</p>
+<p class="desc">ローカル PC のファイル操作に加え、Google ドライブ・スプレッドシート・スライド・ドキュメント・Gmail・カレンダーを公式プラグインで直接操作できる点が最大の強み。11月の注目新機能として、①外出先スマホから PC またはクラウド版を操作する「リモートコントロール」、②司令役 AI と複数サブエージェント・検証役で大規模タスクを並列分担する「Swarm」、③高速化した内蔵ブラウザ操作（`/browser`）、④定期実行機能「Automations」が紹介された</p>
+<p class="itemhead">・モデル体系と自動分担「オーケストレーター」</p>
+<p class="desc">最新 Gemini 4 系3モデルに加え、Anthropic の Claude 5.5 も別枠クォータで利用できる。設定で「オーケストレーター」を有効にすると、計画・確認を Gemini 4 Neon、実作業を高速な Gemini 4 Hydrogen、仕上げを上位モデルへ自動振り分けする</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>モデル</th><th>位置づけ・主な用途</th><th>利用条件・枠</th></tr></thead><tbody><tr><td>Gemini 4 Carbon</td><td>最上位。難度の高い長尺・複雑タスク</td><td>Ultra プラン限定（消費大）</td></tr><tr><td>Gemini 4 Neon</td><td>標準のバランス型。日常作業の基本選択</td><td>Pro 以上（無料でも少枠）</td></tr><tr><td>Gemini 4 Hydrogen</td><td>最速・低コスト。定型処理や素早い文章生成</td><td>Gemini 枠（5h枠＋週枠）</td></tr><tr><td>Claude 5.5</td><td>日本語の文体調整など Gemini 以外の出力向け</td><td>Claude/GPT 別枠（5h枠＋週枠）</td></tr></tbody></table></div>
+<p class="itemhead">・料金プラン（2026年11月末時点）とメディア生成の境界</p>
+<p class="desc">無料プランのほか、Plus（月725円）、日常利用向けの Pro（月2,900円）、ヘビー利用・Carbon 向けの Ultra（Pro 比5倍の月14,500円／20倍の月32,000円）が紹介された（価格・対象モデルは変動し得る）。画像生成（Nano Banana）は有料課金枠内に内蔵される一方、動画生成は単体では非対応で、Gemini API を接続して従量課金（数ドル〜）で動画生成モデル（Gemini Omni）を呼び出す仕組み。Figma など Google 以外の外部アプリ接続によるワイヤーフレーム自動生成・Web 化も実演された</p>
+<h3 class="sec" id="sec3">ノウハウ</h3>
+<h4 class="sub">【共通原則】AIエージェントを安全・確実に動かす「3要素フレーム」と初期安全設定</h4>
+<p class="itemhead">・自律型 AI への依頼文は必ず「ゴール・条件・止まる場所」の3要素で書く</p>
+<p class="desc">チャット AI と異なり、AI エージェントはブラウザ操作・ファイル生成・外部送信まで自律的に進めてしまう。期待どおりの成果物を安全に受け取るため、依頼文に次の3要素を含める</p>
+<p class="desc">1. ゴール（何をどんな形式で受け取るか）：例「3つ比較して価格・特徴・購入先を表にまとめて」「PDF と PowerPoint の両方で8枚作って」</p>
+<p class="desc">2. 条件（用途・予算・制約・禁止事項）：例「初心者向け・予算3万円以内・日本のサイト限定」「未確認の数字や統計は入れない」「資料にない項目は『要記入』にする」</p>
+<p class="desc">3. 止まる場所（どこまで実行し、何を禁止するか）：例「購入・予約・メール送信・公開・カレンダー登録はせず、結果を見せたところで止まって」</p>
+<p class="itemhead">・使い始める前に確認する初期安全設定一覧</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>ツール</th><th>設定画面の場所</th><th>業務利用前に確認すべき推奨設定</th></tr></thead><tbody><tr><td>Meta Muse</td><td>設定 ＞ データコントロール</td><td>「AIモデルの改善に協力する」をオフ（初期状態はオン）</td></tr><tr><td>Google Antigravity</td><td>左下 設定 ＞ General 等</td><td>権限は「Auto（推奨）」、ブラウザ操作は「毎回承認」、許可サイトはホワイトリスト登録、モデル改善用データ送信をオフ</td></tr><tr><td>Claude Duet</td><td>左下アイコン ＞ 設定（モバイルは右上）</td><td>通知オフ時間帯の設定、「ルール」欄で禁止行動・確認タイミングを定義、メモリは運用方針に応じてオン</td></tr><tr><td>Grok Bot</td><td>設定 ＞ 権限 ／ 使用量と請求</td><td>「自動レビュー」はオン維持、決済・メール送信は手動確認を残す。全ボットで1台のPCを共有するため接続アカウントを最小限に</td></tr><tr><td>OpenAI dots</td><td>設定 ＞ カスタムルール</td><td>4段階（承認なし／明示指示時／実行前承認／人間へ引き継ぎ）を用途別に指定（組み込みガードレールは無効化不可）</td></tr></tbody></table></div>
+<p>【手順1】Claude Duet のセットアップと Claude Code 伝言連携（ローカル保存の回避策）</p>
+<p class="itemhead">・前提条件</p>
+<p class="desc">Claude の有料プラン（Pro / Max / Ultra）に加入し、順番待ちリストの案内メールを受領済みであること。Web・デスクトップ版と独立モバイルアプリ（iOS / Android）は同一アカウントでデータ同期される</p>
+<p class="itemhead">・Step 1：起動と初期設定</p>
+<p class="desc">1. Web 版またはデスクトップアプリの左サイドバー「Claude Duet」をクリックし、機能紹介ムービー完了後に起動（モバイルは専用アプリをダウンロードしてログイン）</p>
+<p class="desc">2. 画面左下の自分のアイコン ＞ 「設定」（モバイルは右上アイコン）を開く</p>
+<p class="desc">3. 配色・通知停止時間帯・外部アプリ連携（コネクション）・プラグインを設定する。Duet は自発的な情報監視が主用途のため、デザインツール（Figma 等）より <strong>Gmail・Google カレンダー・Google ドライブ・Slack など通知・連絡系アプリ</strong>を優先接続する（通常 Claude で接続済みなら引き継がれる）</p>
+<p class="desc">4. 「ルール」項目で禁止行動と人間への確認タイミングを設定する</p>
+<p class="itemhead">・Step 2：チャンネル整理と基本操作</p>
+<p class="desc">1. 左サイドバー「+ 新しいチャンネル」＞「新しいチャンネル」でテーマ別の専用チャンネルを作成し、「新しいグループ」＋ドラッグ＆ドロップで関連チャンネルを束ねる</p>
+<p class="desc">2. 入力欄の「話す」ボタンで日本語の音声会話が可能。左下「+」からは「ファイルを追加」（画像・テキスト）、「作成」（テンプレートからドキュメント・スライド生成）、「新規セッション」（チャンネル内で Claude Code を起動。実行先はクラウド／リポジトリ／ローカル PC から選択）を呼び出せる</p>
+<p class="desc">3. 各チャンネル右上の3アイコンは、左から「タスク（実行履歴）」「作成（生成アーティファクト一覧）」「セッション（進行中作業・接続PCフォルダ確認）」</p>
+<p class="itemhead">・Step 3：リモートコントロール接続と Claude Code への伝言連携</p>
+<p class="desc">Duet 単独ではローカル PC のフォルダへ直接ファイル保存できないため、ローカル作業を行いたい場合は次の手順で Claude Code へ中継させる</p>
+<p class="desc">1. Duet 画面右上「セッション」＞「コンピュータを追加」を開き、表示されるリモートコントロール用コマンドをコピーする</p>
+<p class="desc">2. 接続したい PC のターミナルを開き、作業対象フォルダへ `cd &lt;対象フォルダパス&gt;` で移動した上で `claude rc` を実行し、Duet 側で「再確認」を押す</p>
+<p class="desc">3. Duet のチャットで「あなたが仕上げた成果物は、接続中の Claude Code セッションに伝言で渡して保存させてください」と指示する</p>
+<p class="desc">4. <strong>つまずきポイント</strong>: メモリがオフだと次の会話でこの取り決めを忘れるため、継続運用する場合はメモリをオンにしておく</p>
+<p class="desc">5. スマホ版 Duet から「明日やることをまとめたテキストを作成して」等と送ると、「デバイスを確認」→再サインイン→「許可」→メッセージ送信許可の順に承認フローが走り、Claude Code 側でローカルフォルダ内にファイルが作成される</p>
+<p class="itemhead">・運用のコツ・注意点・応用のヒント</p>
+<p class="desc">ノート PC は閉じるとリモート接続が途切れるため、常時起動マシン（Mac mini 等）とスマホ版 Duet の組み合わせ、または保存先を Google ドライブ／Slack に統一する構成が実用的。自動作成されたメール下書きには送信ボタンが表示されるため、不要な案は「×」で閉じて誤送信を防ぐ。バックグラウンド処理もトークンを消費する点に留意する。応用例として「Gmail で請求書依頼メールを検知 → Duet が Claude Code へ指示 → 会計ソフト連携で請求書発行・ローカル保存 → Duet が添付メール下書き作成」という一連の秘書ワークフローが組める</p>
+<p class="desc">【手順2】Meta Muse の実践活用5パターン（プロンプト例・つまずき対策付き）</p>
+<p class="itemhead">・前提</p>
+<p class="desc">無料アカウントで利用可能。作業開始前に「設定 ＞ データコントロール ＞ AIモデルの改善に協力する」をオフにする</p>
+<p class="itemhead">・パターン1：買う前の商品比較（専門外の機材・家電選定）</p>
+<p class="desc">用途・スキル水準・予算・購入サイト条件を明記すると、複数 EC サイト（家電量販店・楽天市場等）を自動巡回し5分未満で比較表と用途別の選び方を返す</p>
+<p class="desc">&lt;details&gt;&lt;summary&gt;プロンプト例：商品比較（ゴール・条件・止まる場所）&lt;/summary&gt;</p>
+<p class="desc">【ゴール】動画撮影で話すためのマイクを3つ比較し、価格・特徴・購入できるお店を表にまとめてください。</p>
+<p class="desc">【条件】部屋で座って話す用途です。機械に詳しくないので初心者でも扱いやすいものにしてください。予算は3万円以内、日本のサイトで買えるもの限定にしてください（海外サイト・米ドル表記は不可）。</p>
+<h4 class="sub">【止まる場所】購入はせず、比較表と選び方を提示したところで止まってください。</h4>
+<p>&lt;/details&gt;</p>
+<p>注意点：別検証でノイズキャンセリング非対応イヤホンを「対応」と誤説明した例があるため、購入前に重要スペックだけはメーカー公式ページで裏取りする</p>
+<p class="itemhead">・パターン2：イラスト入りスライド作成（PDF＋PowerPoint 両出力）</p>
+<p class="desc">受け取りたいファイル形式を明記し、未確認の数値創作を禁止する。約4分で8枚構成（イラスト付き）が生成される。文字が小さい等の違和感は1回で完璧を求めず、同一チャットで「要点の文字をもっと大きくして作り直して」と会話修正すると約2分で再生成される</p>
+<p class="desc">&lt;details&gt;&lt;summary&gt;プロンプト例：勉強会スライド作成（PDF＋PPTX）&lt;/summary&gt;</p>
+<p class="desc">【ゴール】AI初心者向けの勉強会で使うスライドを8枚で作ってください。テーマは「AIに仕事を頼むときの3つのコツ」です。</p>
+<p class="desc">【条件】1枚ごとにタイトルと要点を3つまで入れ、スマホで見ても読める大きめの文字にしてください。未確認の数字や統計は入れないでください。PDFとPowerPointの両方で受け取れるようにしてください。</p>
+<p class="desc">【止まる場所】共有や公開はせず、作成したスライドを見せたところで止まってください。</p>
+<p class="desc">&lt;/details&gt;</p>
+<p class="itemhead">・パターン3：目標機能による週次アクション計画（13週間プラン）</p>
+<p class="desc">1. 左メニューのチェックマーク「目標」を開き、カテゴリ（例：キャリア）を選択して「実行する」を押す</p>
+<p class="desc">2. 達成目標と期限に加えて<strong>「平日30分・土日2時間」など実際に使える時間</strong>を入力する</p>
+<p class="desc">3. 目標と期限目安が保存されたら、続けて「ゴール：3ヶ月で初案件獲得までの計画を週ごとに分解／条件：平日30分・土日2時間／止まる場所：カレンダー登録や応募はせず計画提示で停止」と依頼する</p>
+<p class="desc">4. 1分未満で13週間分の計画（準備4週→応募開始→8週目に返信率の振り返りとプロフィール修正）が生成される。不要になった目標は目標タブの3点メニューから削除可能</p>
+<p class="itemhead">・パターン4：移動時間込みの日程調整＆メール下書き</p>
+<p class="desc">カレンダーを直接連携したくない場合でも、来週の予定をテキストで貼り付けるだけで約1分で回答が得られる。JR・徒歩時間まで含めた片道所要時間（例：渋谷→品川 約30分）を算出し、前後予定に余裕のある3候補と送信用メール下書きを一括作成する</p>
+<p class="desc">&lt;details&gt;&lt;summary&gt;プロンプト例：移動時間込み日程調整&lt;/summary&gt;</p>
+<p class="desc">【ゴール】移動時間も考慮して、品川駅近くの訪問先で1時間打ち合わせできる候補日時を3つ出し、候補日を伝えるメールの下書きも作成してください。</p>
+<p class="desc">【条件】来週の予定は以下のとおりです（予定テキスト貼付）。普段の作業場所は渋谷です。移動は電車で、乗り換えと駅からの徒歩時間も含めてください。</p>
+<p class="desc">【止まる場所】メール送信やカレンダー登録はせず、候補と下書きを見せたところで止まってください。</p>
+<p class="desc">&lt;/details&gt;</p>
+<p class="desc">つまずき防止：「明日10時」のような相対指定は過去日時で誤登録される事例が報告されているため、予定は必ず「11月30日（月）」のように絶対日付・曜日で書く</p>
+<p class="itemhead">・パターン5：ポートフォリオ1ページWeb作成</p>
+<p class="desc">受注率を高める3要素（①専門領域の具体化、②数字またはサンプル記事による実績提示、③依頼するベネフィット）をプロンプトに組み込み、<strong>「渡していない情報は創作せず『要記入』と記載する」</strong>と指示する。約6分半でイラスト・カード一覧・問い合わせ文コピーボタン付きページが完成する。その後、会話で料金目安・納期・連絡手段・仕事の流れを追記修正し（約1分半）、スマホ表示での縦1列レイアウトを確認する。公開前の注意点として、共有 URL 露出事案を踏まえ住所・電話番号・本名は記載せず、クライアント案件の実績掲載は必ず事前許諾を取る</p>
+<p class="desc">【手順3】Grok Bot・OpenAI dots の使い分け設定と定期リサーチ手順</p>
+<p class="itemhead">・Grok Bot：役割別ボット作成と週次自動リサーチ</p>
+<p class="desc">1. 「新しいボット」から名前と見た目を決めて約1分で専用ボット（例：リサーチ係・まとめ係）を作成し、役割ごとに指示を分離する</p>
+<p class="desc">2. 定期実行はチャットで「毎週月曜の朝8時に、直近1週間の X で指定テーマの伸びた投稿を10件、いいね数付きで表にまとめて」と頼むだけで定期タスク化できる</p>
+<p class="desc">3. 非ログイン・送信禁止を明記したリサーチプロンプト例：「この1週間で日本の X で指定テーマについて伸びた投稿を10件、いいね数付きで表にし、伸びた理由も3つに分けて教えて。X にはログインせず見られる範囲で調べ、投稿や送信はしないで」</p>
+<p class="desc">4. 安全上の注意点：複数ボットを作ってもクラウド PC は1台共有のため、別ボットが他ボットのファイルを参照し得る。接続アカウントは最小限に絞り、「設定 ＞ 権限」の自動レビューはオフにせず、送金・外部送信の確認を維持する。消費量は「設定 ＞ 使用量と請求」で週次枠の消費%を定期確認する</p>
+<p class="itemhead">・OpenAI dots：カスタムルール4段階の使い分け</p>
+<p class="desc">「設定 ＞ カスタムルール」で操作種別ごとに ①承認を求めず実行 ②明示的な指示があれば実行 ③実行前に承認を求める ④あなたに引き継ぐ の4段階を割り当てる。組み込み安全ガードレールは解除不可で、「先回りリサーチ」も閲覧専用のためメール監視などの受け身用途に向く。ただし覚えた内容を1件ずつ削除できず「dots ごと削除」になるため、最初に接続するアプリと共有情報は慎重に選ぶ</p>
+<p class="desc">【手順4】Google Antigravity の導入・安全設定・業務自動化・Swarm＆スキル作成手順</p>
+<p class="itemhead">・Step 1：インストールと初期モード・プロジェクト設定</p>
+<p class="desc">1. Google Antigravity 公式サイトからデスクトップアプリをダウンロード（Mac / Windows 対応。リモート操作時のみ Web 版 `gravity.google.com` を併用）</p>
+<p class="desc">2. 初期モードは「ナレッジワーク」ではなく<strong>「ソフトウェア開発」版</strong>を選ぶ（一般業務もそのまま実行でき、コード・自動化系タスクの制約を受けない）</p>
+<p class="desc">3. 作業開始時は必ず左上「プロジェクト」から作業用の特定フォルダを選択する。「プロジェクトなし」は PC 全体が対象になり意図しないファイル移動・削除リスクがあるため避ける。クラウド上で完結させたい場合は「新しいクラウドプロジェクト」またはリモート（Google ドライブ）を選択する</p>
+<p class="itemhead">・Step 2：権限レベル4段階と安全設定</p>
+<p class="desc">左下「設定」から確認レベルを選択する。ブラウザ操作は問い合わせフォーム誤送信やプロンプトインジェクション対策として「毎回承認」＋「ホワイトリスト登録（信頼できるドメインのみ許可）」に設定し、モデル改善用データ送信もオフにする</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>権限モード</th><th>挙動</th><th>推奨度・用途</th></tr></thead><tbody><tr><td>Turbo</td><td>一切確認せず最後まで自動実行</td><td>削除・移動も止まらないため高リスク。熟練者・隔離環境向け</td></tr><tr><td>Auto（推奨）</td><td>基本自動、削除・移動など危険操作のみ人間確認</td><td>効率と安全性のバランスが最良</td></tr><tr><td>Default</td><td>危ない操作の前だけ確認（Auto に近い）</td><td>初期導入時の標準運用</td></tr><tr><td>毎回承認</td><td>全操作で都度 Yes/No 確認</td><td>PC から離れられず効率低下。強い制限が必要な場合のみ</td></tr></tbody></table></div>
+<p class="itemhead">・Step 3：モデル選択とオーケストレーター設定</p>
+<p class="desc">1. チャット入力欄のモデル選択で、通常は「Gemini 4 Neon」、高難度タスクは「Gemini 4 Carbon（Ultra 限定）」、速度重視・軽量作業は「Gemini 4 Hydrogen」、文体を変えたい日本語文章は別枠の「Claude 5.5」を選び、思考レベル（Effort）も調整する</p>
+<p class="desc">2. 自動分担を使う場合は「設定 ＞ Models ＞ Orchestrator Setting」でオーケストレーター用モデル（例：Gemini 4 Neon Extra High）を指定し、チャット側でも同モデルを選ぶと計画・実行・仕上げを裏側で自動振り分けする</p>
+<p class="desc">3. 残量は「設定 ＞ Models」下部で Gemini 系（5時間枠・週枠）と Claude/GPT 系（5時間枠・週枠）の4軸を確認する</p>
+<p class="itemhead">・Step 4：主要スラッシュコマンド・ショートカット・CLI 一覧</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>コマンド／キー</th><th>機能・使いどころ</th></tr></thead><tbody><tr><td>`/plan`</td><td>手を動かさず計画だけ作成。相談ベースで暴走（20分作業開始等）するのを防ぐ</td></tr><tr><td>`/goal`</td><td>確認なしで完了まで長時間（1〜2時間規模）走り続ける自律完遂モード</td></tr><tr><td>`/browser`</td><td>内蔵ブラウザを起動して Web 操作・URL 取得・スクリーンショット撮影</td></tr><tr><td>`/swarm`</td><td>司令役＋複数サブエージェント＋検証役で同時並列分担（大規模タスク向け）</td></tr><tr><td>`/teamwork`</td><td>時間をかけて進めるチーム作業（同時並列向きは `/swarm`）</td></tr><tr><td>`/boost`</td><td>難しい問題の思考軸を広げて深掘り検討</td></tr><tr><td>`/run-workflow`</td><td>決まった手順を並列で回すワークフロー実行</td></tr><tr><td>`Cmd+N` / `Cmd+K` / `Cmd+U` / `Cmd+,`</td><td>新規会話 / 会話検索 / 自動化（Automations） / 設定画面</td></tr><tr><td>CLI（`agy` / `agy -p` / `agy remote-control`）</td><td>ターミナル起動・直接実行・スマホ向けリモート接続（スクリプト組込向け）</td></tr></tbody></table></div>
+<p class="itemhead">・Step 5：Google Workspace・Figma・メディア生成の業務ワークフロー</p>
+<p class="desc">1. <strong>アプリ接続</strong>: 左上「カスタマイゼーション」から Google ドライブ・スプレッドシート・スライド・ドキュメント・Gmail・Figma 等を公式プラグインで接続（未接続アプリを指示した場合も認証 UI とコード貼付画面が自動案内される）</p>
+<p class="desc">2. <strong>ドライブ整理</strong>: 雑多なフォルダ URL を渡し「中身（PDF・画像含む）を読んで取引先別フォルダへ整理し、重複は削除用フォルダへ移動して」と指示</p>
+<p class="desc">3. <strong>スプレッドシート加工</strong>: 在庫 CSV を渡し「1行目を太字、右端に `=SUM` で合計列を追加し、発注点未満の行は薄い赤背景にして指定フォルダへ保存」と指示</p>
+<p class="desc">4. <strong>問い合わせ台帳＋AI 関数返信案</strong>: Antigravity で問い合わせメール5通をスプレッドシート台帳（受付日・差出人・会社・要件・メール URL）へ転記させ、さらにシート上で `=AI(&quot;返信案を作成&quot;, ...)` 関数を入力してオートフィルで全件の返信案を一括生成する</p>
+<p class="desc">5. <strong>デザイン統一スライド＆Web 化</strong>: カラー・レイアウト・フォントを定義したデザインシステムをスキル登録しておき、Google スライドを編集可能形式で生成。Figma と連携すれば「白黒ワイヤーフレーム生成 → 構成合意 → ワイヤーフレーム URL＋デザインシステム指定で約15分で Web サイト実装」まで双方向に回せる</p>
+<p class="desc">6. <strong>自然な日本語とメディア生成</strong>: AI 独特の表現を防ぐ「NG 表現リスト（例：「安全です」「今後の展望」などの禁止言い回し）」を Google ドライブのスプレッドシート等に置き毎回参照させる。画像は内蔵の Nano Banana で生成し、動画化したい場合は「カスタマイゼーション ＞ Gemini API」で API 接続＋従量課金設定（5ドル目安〜）のうえ Gemini Omni で画像→動画変換を1指示で連鎖させる。音声からの動画編集（文字起こし・無音/言い直しカット・テロップ入れ・横縦2本書き出し）も専用スキル化できる（1発出しでフィラーが残る場合はスキルを会話で微調整）</p>
+<p class="itemhead">・Step 6：スマホからのリモートコントロールとクラウド代替</p>
+<p class="desc">1. PC 側「設定 ＞ Application ＞ Remote Control」をオンにし、QR コードまたはリンクを取得</p>
+<p class="desc">2. スマホで `gravity.google.com` を開き、PC と同じ Google アカウントでログインすれば外出先から自宅・職場 PC を操作可能</p>
+<p class="desc">3. PC を常時起動（スリープオフ）できない場合は、<strong>クラウド版 Antigravity＋Google Workspace 全アプリ接続</strong>をスマホと紐づければ、PC を閉じたまま Google ドライブ上のフォルダで同様の作業を完結できる</p>
+<p class="itemhead">・Step 7：Swarm で AI チーム並列分担する手順</p>
+<p class="desc">チャットで `/swarm` を入力し、独立して進められる複数タスクを一括指示する（例：「年末準備を3人で手分けして進めて。①売上 CSV で直近2週と前2週を比較し伸びた商品を抽出 ②問い合わせメール5通から年内対応案件を期限付き一覧化 ③メモから冬限定メニュー告知文を400字で作成」）。「Open the Swarm」からタスク一覧・ボード（司令役の蜂アイコンと担当サブエージェント）・メンバー構成・作業グラフを確認できる。小規模タスクに使うと2〜3時間かかり利用枠も大量消費するため、大規模かつ並列化できる仕事に絞る</p>
+<p class="itemhead">・Step 8：定型業務を「スキル」化する3つの方法</p>
+<p class="desc">プラグインは「スキル（手順書）＋ルール＋外部連携（MCP）」の束であり、核となるスキルは次の3手順で作れる</p>
+<p class="desc">1. <strong>会話から自動生成（最簡単）</strong>: うまくいった作業の直後に「今の進め方を来月も使えるスキルにして。名前は `monthly-prep`、`.agents/skills/` に配置し使い方の例も1つ書いて」と指示する。以後は `/monthly-prep 今月分もよろしく` で再現できる</p>
+<p class="desc">2. <strong>手動で作成</strong>: `SKILL.md` を作り、冒頭に固定形式で `name` と `description`（200文字程度）を書き、本文に手順を記述して `.agents/skills/&lt;スキル名&gt;/` へ配置（配置場所の指定は Antigravity に頼めば自動で格納してくれる）</p>
+<p class="desc">3. <strong>他ツール（Claude Code 等）から移植</strong>: 既存スキルを ZIP 化またはパス指定で渡し「このスキルを `.agents/skills/` にセットアップして」と指示して動作検証・レビューする</p>
+<div class="impact">
+<h3 class="sec" id="sec4">実務への影響と確認ポイント</h3>
+<p class="itemhead">・常駐 AI は「1強選択」ではなく用途とガバナンス要件で使い分ける</p>
+<p class="desc">X の継続調査や並列自動化なら Grok Bot、外部公開・承認統制重視なら OpenAI dots、無料での PoC や Meta 系分析なら Meta Muse、Google Workspace・ローカル業務統合なら Antigravity、既存 Claude 資産の延長なら Claude Duet という棲み分けが鮮明になった</p>
+<p class="itemhead">・導入初日のセキュリティ設定（学習オフ・共有範囲・確認ゲート）を標準化する</p>
+<p class="desc">Meta Muse や Antigravity のモデル改善用データ送信（初期オン項目）のオフ化、共有リンクへ個人情報・機密情報を載せない運用ルール、メール送信や外部フォーム操作・決済における人間承認の必須化を、試用開始前にチェックリスト化しておきたい</p>
+<p class="itemhead">・常駐・並列実行は利用枠（5時間枠・週次枠・トークン）の消費監視が前提</p>
+<p class="desc">Claude Duet のバックグラウンド動作、Grok Bot の週次枠、Antigravity の Swarm 並列実行はいずれも無自覚に枠を消費しやすい。まずは「止まる場所」を明記した低リスク業務（比較表・下書き・整理）から再現テストし、うまく動いた手順をスキル化・定期化して資産化するのが現実的</p>
+<p class="note">※注記: 本記事は直近のAI関連動画5本の字幕テキストをもとにニュースと実践手順を整理したものです。各サービスの料金・提供対象プラン・画面メニュー名・コマンド・規約の最新状況は、各ベンダーの公式ドキュメントであわせてご確認ください。</p>
+</div></div>
+    <div class="figures"></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.youtube.com/watch?v=n65G14-E5Js" target="_blank" rel="noopener">ついに日本上陸！AIエージェント「Claude Duet(クロード・デュエット)」の特徴・使い方・活用事例！～スマホやPCを閉じていても仕事を進めてくれる～</a></li><li><a href="https://www.youtube.com/watch?v=pPwJ7PVXpeA" target="_blank" rel="noopener">AnthropicのパーソナルAI『Claude Duet（デュエット）』を解説！どう使うべき？</a></li><li><a href="https://www.youtube.com/watch?v=cIFQF4rY-oU" target="_blank" rel="noopener">【検証】『Muse』『dots』『Grok Bot』最強AIエージェントが判明しました【保存版】</a></li><li><a href="https://www.youtube.com/watch?v=pg6fQ5EVjjQ" target="_blank" rel="noopener">【衝撃】AIガチ勢のMuse活用術がヤバすぎた【徹底解説】</a></li><li><a href="https://www.youtube.com/watch?v=oB-x9TG1xcM" target="_blank" rel="noopener">Google AI『Antigravity（アンチグラビティ）』を完全解説【この動画1本で理解できる】</a></li></ul></div>
+    
+    <div class="pn"><a href="article-301.html">← 新しい記事：常駐エージェント日本上陸・MCP拡張・非エンジニアのアプリ公開まで――直近のAI動画4本から読むAI実務の現在地</a><a class="next" href="article-304.html">古い記事：複数人から集まるExcel集計の手作業転記を廃止する2つの実践手順――Power Query自動取込・SharePoint共同編集とCopilot連携 →</a></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-11-23", "subcategory": "entra", "related": []}, {"date": "2026-11-23", "subcategory": "intune", "related": []}, {"date": "2026-11-24", "subcategory": "windows11", "related": []}, {"date": "2026-11-25", "subcategory": "sharepoint", "related": []}, {"date": "2026-11-25", "subcategory": "powerbi", "related": []}, {"date": "2026-11-23", "subcategory": "gemini", "related": []}, {"date": "2026-11-26", "subcategory": "ai-other", "related": []}, {"date": "2026-11-29", "subcategory": "powerautomate", "related": []}, {"date": "2026-11-29", "subcategory": "m365-other", "related": []}, {"date": "2026-11-29", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-11-29", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-11-29", "subcategory": "mac", "related": []}, {"date": "2026-11-29", "subcategory": "ai-industry", "related": []}, {"date": "2026-11-29", "subcategory": "claude", "related": []}, {"date": "2026-11-30", "subcategory": "windows11", "related": []}, {"date": "2026-11-30", "subcategory": "m365-copilot", "related": []}, {"date": "2026-11-30", "subcategory": "windows11", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-11-30", "subcategory": "apple-other", "related": []}, {"date": "2026-11-30", "subcategory": "iphone", "related": []}, {"date": "2026-11-30", "subcategory": "apple-other", "related": []}, {"date": "2026-11-30", "subcategory": "gemini", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt", "related": []}, {"date": "2026-11-30", "subcategory": "claude", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-industry", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "nvidia", "related": []}, {"date": "2026-11-30", "subcategory": "video-news", "related": []}, {"date": "2026-11-30", "subcategory": "ai-video", "related": []}, {"date": "2026-11-30", "subcategory": "jitsumu-video", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-video": "AI動画", "gws-video": "GWS動画", "jitsumu-video": "実務動画"};
+const GROUPS = [
+  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
+  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
+  ["バズ・トレンド", ["buzz"]],
+  ["動画ニュース", ["video-news"]],
+  ["AI", ["ai-video"]],
+  ["GWS", ["gws-video"]],
+  ["実務", ["jitsumu-video"]]
+];
+const CH_LINKS = {"AI": ["channels.html", "AIチャンネル一覧"], "GWS": ["channels-gws.html", "GWSチャンネル一覧"], "実務": ["channels-jitsumu.html", "実務チャンネル一覧"]};
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory].filter(Boolean);
+const params = new URLSearchParams(location.search);
+const newOnlyMode = params.get("new") === "1";
+const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
+const c = {}, nt = new Set();
+base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
+SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+GROUPS.forEach(([g, tags]) => {
+  const present = tags.filter(tg => c[tg]);
+  if (!present.length && !CH_LINKS[g]) return;
+  h += "<h2>" + g + "</h2><ul>";
+  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+  if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+  h += "</ul>";
+});
+const nav = document.getElementById("nav");
+nav.innerHTML = h;
+nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+  nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+document.getElementById("newOnly").checked = newOnlyMode;
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<a class="totop" href="#" title="トップへ戻る">↑</a>
+</body>
+</html>
