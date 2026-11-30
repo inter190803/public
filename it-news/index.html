@@ -71,7 +71,7 @@ const GROUPS = [
   ["GWS関連", ["gws-related"]],
   ["実務関連", ["jitsumu-related"]]
 ];
-const CH_LINKS = {"動画ニュース": ["channels.html", "対象チャンネル一覧"]};
+const CH_LINKS = {};
 const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 const tagsOf = a => [a.subcategory].filter(Boolean);
 const isNew = a => a.date === todayJST;
