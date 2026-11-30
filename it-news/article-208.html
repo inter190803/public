@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google DeepMind、Gemini の性能飛躍と投入加速は「再帰的自己改善（RSI）」が原動力と説明――人間の監督維持を強調<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,15 +91,17 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#Gemini</span></dd>
+      <dt>読了目安</dt><dd>約2分（763文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>2026年11月29日、英 Financial Times が Google DeepMind の SVP 兼チーフである Koray Kavukcuoglu 氏のインタビューを報じ、MLQ.ai や Clash Report などが同日続報を伝えた。Gemini 4 世代を含む直近数か月の急速なモデル投入の背景に「再帰的自己改善（Recursive Self-Improvement: RSI）」があることを幹部が公に説明した点が注目を集めている。</p>
-<h3 class="sec">技術詳細・変更点</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点</h3>
 <p class="li">・RSI の役割: AI システム自身が次世代モデルのアーキテクチャ設計、学習パイプライン、テスト、改良サイクルを支援することで、開発サイクルの大幅短縮と能力の飛躍が実現しているという。</p>
 <p class="li">・安全管理と制御方針: Kavukcuoglu 氏は、モデル開発の加速と同時に「人間の監督（human oversight）」を厳格に維持し、高度なシステムが人間の制御から外れる事態を防ぐ体制を取っていると強調した。</p>
 <p class="li">・経営上の位置づけ: Alphabet にとってフロンティア AI の最前線を維持することは最優先事項（priority zero）であり、AGI（汎用人工知能）の達成を引き続き中核目標（north star）に掲げていると述べた。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・主要 AI ラボの開発サイクルが RSI によってさらに短くなることは、企業側にとって「半年〜1年単位のモデル刷新」から「数週間〜数か月単位の連続アップデート」への適応を迫られることを意味する。</p>
 <p class="li">・<span class="mitate">見立て</span>業務システムや AI ワークフローを特定の旧モデルバージョンにハードコードしていると、非推奨化や挙動変化への追従コストが跳ね上がる。モデル抽象化レイヤーや定期的な回帰テスト（プロンプト・出力品質の自動評価）を前提にした設計へ寄せておきたい。</p>
 </div></div>
