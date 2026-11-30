@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>バイブコーディング新興「Rocket」（旧 DhiWise）が12月31日でサービス終了――AI ビルドは12月5日停止、開発者はコード退避が急務<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,10 +91,12 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#AI業界・政策</span></dd>
+      <dt>読了目安</dt><dd>約2分（773文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点（閉鎖スケジュールと経緯）</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>2026年11月29日、TechCrunch および The Economic Times は、インド・スーラト拠点の AI バイブコーディング（自然言語アプリ生成）スタートアップ「Rocket」（旧称 DhiWise、Accel・Salesforce Ventures 等が出資）が2026年12月31日をもってサービスを恒久終了すると報じた。</p>
-<h3 class="sec">技術詳細・変更点（閉鎖スケジュールと経緯）</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点（閉鎖スケジュールと経緯）</h3>
 <p class="li">・閉鎖の経緯: 共同創業者兼 CEO の Vishal Virani 氏が9月下旬に深刻な健康上の緊急事態に見舞われたことを契機に予定していた資金調達ラウンドから投資家が撤退し、資金余命が数か月のみとなっていた（デューデリジェンス過程での財務報告上の懸念も報じられている）。</p>
 <p class="itemhead">・停止タイムライン:</p>
 <p class="desc">- 新規購入・サインアップ: 既に停止。</p>
@@ -93,7 +104,7 @@
 <p class="desc">- <strong>2026年12月31日</strong>: プラットフォームを完全停止。すべてのアカウント、プロジェクト、ホスティングサイト、データがアクセス不能となる。</p>
 <p class="li">・返金と退避: 12月5日以降にまたがるサブスクリプション期間については12月31日までに返金予定とされ、利用者には期限前のソースコード・データダウンロードが強く求められている。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・急成長する AI バイブコーディング／ノーコード開発市場では、有力 VC 出資のスタートアップであっても資金繰りや経営陣リスクで急停止する事業継続リスクが現実化している。</p>
 <p class="li">・<span class="mitate">見立て</span>業務アプリのプロトタイプや PoC で外部の AI 生成クラウドサービスを試用する場合でも、生成されたソースコードを常に標準 Git リポジトリへエクスポートできるか（ベンダーロックイン回避・撤退手順の確保）を導入チェック項目に入れておきたい。</p>
 </div></div>
