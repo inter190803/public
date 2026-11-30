@@ -91,7 +91,10 @@
 <p>Claude Duet は OpenAI Dots、Grok Bot、Meta Muse、法人向け Microsoft Autopilot と並ぶ「常駐AI」競争の一角。抜け漏れの少なさや送信前確認が強みとされる一方、期限催促のずれなどもあり、現状は「人による使い分けフェーズ」という評価</p>
 <h3 class="sec">MCPと連携標準の拡張</h3>
 <p class="li">・MCPの3拡張</p>
-<p>①Skills over MCP: 手順書（スキル）を MCP 経由で同時配布 ②タスク: 長時間処理を委譲 ③エリシテーション: ツール側から実行前に人間の確認を取る。Claude Code にも「Skills over MCP」対応が追加された</p>
+<p>①Skills over MCP: 手順書（スキル）を MCP 経由で同時配布</p>
+<p>②タスク: 長時間処理を委譲</p>
+<p>③エリシテーション: ツール側から実行前に人間の確認を取る。</p>
+<p>Claude Code にも「Skills over MCP」対応が追加された</p>
 <p class="li">・Google Workspace 公式MCPサーバーと「GWS CLI」が正式リリース</p>
 <p>あわせて規約変更の見通しが示された。2027年2月以降は公式 MCP / CLI 経由が必須化され、4月以降はプロジェクト単位の利用上限が導入される見込み。非公式ラッパーや独自スクリプトで連携している場合は、早めの棚卸しと移行計画が安全</p>
 <p class="li">・周辺のMCP対応</p>
@@ -117,7 +120,13 @@
 <p class="li">・NVIDIA ジェンスン・フアン氏の CEO 即時復帰（11月23日）</p>
 <p>NVIDIA がチップ販売だけでなく、ソフトウェア基盤・データセンター資金保証・ベンチャー投資・オープンウェイトモデル（Nemotron）までエコシステム全体を回す中核であることが背景。一方で復帰後は監査・取締役会直結ルートの強化により、以前ほど自由には動けない可能性も指摘された。あわせて米国の輸出規制強化と NVIDIA の東南アジア4カ国向け出荷停止要請も取り上げられた</p>
 <p class="li">・世界AIデカコーン30社（Menlo Ventures、評価額100億ドル超）</p>
-<p>①基盤モデル: OpenAI・Anthropic の2強＋xAI・DeepSeek・Moonshot AI・Thinking Machines・Cohere・Mistral AI ②実務・コーディング: Cursor・Cognition・Sierra・Lovable ③専門特化: ElevenLabs・Perplexity・Harvey・OpenEvidence ④フィジカル・防衛: Waymo・Shield AI・Helsing・Skild AI ⑤推論基盤: Baseten・Fireworks AI・fal・Modal ⑥計算インフラ: Crusoe・VAST Data・Fluidstack・Nscale ⑦学習データ: Scale AI・Mercor</p>
+<p>①基盤モデル: OpenAI・Anthropic の2強＋xAI・DeepSeek・Moonshot AI・Thinking Machines・Cohere・Mistral AI</p>
+<p>②実務・コーディング: Cursor・Cognition・Sierra・Lovable</p>
+<p>③専門特化: ElevenLabs・Perplexity・Harvey・OpenEvidence</p>
+<p>④フィジカル・防衛: Waymo・Shield AI・Helsing・Skild AI</p>
+<p>⑤推論基盤: Baseten・Fireworks AI・fal・Modal</p>
+<p>⑥計算インフラ: Crusoe・VAST Data・Fluidstack・Nscale</p>
+<p>⑦学習データ: Scale AI・Mercor</p>
 <p class="li">・買い物代行のシェア逆転</p>
 <p>不正対策プラットフォームの集計で、AIエージェント経由の購入割合が1位 Meta Muse（無料常駐で利用者の25%が買い物利用）、2位 Grok、3位 ChatGPT</p>
 <p class="li">・Microsoft の大規模障害とコードレッド宣言</p>
@@ -139,7 +148,10 @@
 <p class="li">・実演2: 毎朝の自動実行（約2分）</p>
 <p>PC を閉じていても毎朝9時に動くニュース収集パイプライン（EventBridge Scheduler → Lambda で各社 RSS 取得 → Amazon Bedrock 上の Claude で日本語要約 → Amazon SES でメール送信）。月額約1ドルの見込み</p>
 <p class="li">・公開時の4原則</p>
-<p>①アクセス制御（ログイン認証等の制限） ②公開データの確認（APIキーや個人情報の混入防止） ③AIの誤操作・誤削除に備えた定期バックアップ ④費用の日次監視・通知（異常課金の早期検知）</p>
+<p>①アクセス制御（ログイン認証等の制限）</p>
+<p>②公開データの確認（APIキーや個人情報の混入防止）</p>
+<p>③AIの誤操作・誤削除に備えた定期バックアップ</p>
+<p>④費用の日次監視・通知（異常課金の早期検知）</p>
 <div class="impact">
 <h3 class="sec">実務への影響と確認ポイント</h3>
 <p class="li">・Google Workspace 連携の公式ルート移行を計画する</p>
@@ -170,9 +182,13 @@ const GROUPS = [
 ];
 const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 const tagsOf = a => [a.subcategory].filter(Boolean);
+const params = new URLSearchParams(location.search);
+const newOnlyMode = params.get("new") === "1";
+const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
 const c = {}, nt = new Set();
-SLIM.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
-let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + SLIM.length + '</span>' + (SLIM.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
+SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
 GROUPS.forEach(([g, tags]) => {
   const present = tags.filter(tg => c[tg]);
   if (!present.length) return;
@@ -182,7 +198,8 @@ GROUPS.forEach(([g, tags]) => {
 });
 const nav = document.getElementById("nav");
 nav.innerHTML = h;
-nav.querySelectorAll("button").forEach(b => b.onclick = () => { location.href = b.dataset.tag ? "index.html?tag=" + encodeURIComponent(b.dataset.tag) : "index.html"; });
+nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
 </script>
