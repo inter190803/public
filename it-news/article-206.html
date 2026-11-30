@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>旧版 iOS（18.4〜18.7）狙いの Web 脆弱性攻撃「DarkSword」拡大――Binance・Telegram がアプリ内強制警告、OS 更新が必須<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,15 +91,17 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#iPhone</span></dd>
+      <dt>読了目安</dt><dd>約2分（881文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>2026年11月27〜29日にかけて、Telegram CEO の Pavel Durov 氏および Binance 共同創業者の Changpeng Zhao（CZ）氏が旧版 iOS を標的とした Web 脆弱性攻撃への強い警告を発し、Reuters（TradingView）、TokenPost、Cointribune が詳細を報じた。</p>
-<h3 class="sec">技術詳細・変更点</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点</h3>
 <p class="li">・攻撃メカニズム: WebKit / JavaScriptCore やカーネル脆弱性を連鎖させるエクスプロイトキット（DarkSword、Coruna 等）を悪用し、悪意あるウェブサイトを閲覧するだけ（ドライブバイ）でブラウザのサンドボックスを突破。端末内の写真・メモ・スクリーンショット等から暗号資産のシードフレーズ、秘密鍵、各種認証情報を窃取する。</p>
 <p class="li">・プラットフォーム側の強制警告: Binance 側は11月28日、iOS 18.4〜18.7 を利用するユーザーに対し、Binance エコシステム全体（Trust Wallet、CoinMarketCap、PancakeSwap、BNB Chain、Binance Wallet 等）で強制ポップアップ警告を表示する措置を発表。Telegram も11月27日よりアプリ内アラートを配信している。</p>
 <p class="li">・必須の緩和策: 個別アプリのアップデートでは防御できないため、OS レベルの修正適用が必須。最新機種は iOS 27.2.1 / 26.7.3 へ、iOS 18 系統にとどまる端末は iOS 18.7.12 へのアップデートが推奨されている。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・法人支給の iPhone や BYOD 端末を MDM（Intune 等）で管理している場合、OS コンプライアンスポリシーの最低バージョン要件を確認し、iOS 18.4〜18.7 のまま更新が止まっている端末がないか早急に棚卸ししたい。</p>
 <p class="li">・<span class="mitate">見立て</span>暗号資産アプリだけでなく、メモやスクリーンショットに業務アカウントの認証情報やリカバリコードを保存しているユーザーは同様に標的となり得るため、OS 更新の強制とあわせて機密メモ保存の禁止を再周知する好機である。</p>
 </div></div>
