@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -86,8 +90,8 @@
 <p class="li">・対象ワークロード: 品質更新プログラム、機能更新プログラム、ドライバ・ファームウェア更新、Microsoft Defender 更新。</p>
 <p class="li">・従来は「アクティブ時間」や更新リングの期限設定で再起動タイミングを誘導していたが、チェックイン直後にダウンロードやインストールが走って負荷や再起動を招く課題があった。Maintenance Windows では、更新アクションの開始自体を管理者が指定した時間帯（例: 深夜や週末）に限定できる。</p>
 <p class="li">・設定箇所: Intune 管理センターの「Devices &gt; Manage devices &gt; Maintenance windows &gt; Create profile」（ワークロード種別で Updates を選択）。既存の更新リング（Update Rings）や Windows Autopatch と競合せずに協調動作する。</p>
-<p class="li">・前提要件: Windows 11 バージョン 24H2 以降、かつ 2026年2月以降のセキュリティ更新プログラムが適用済みであること。</p>
-<p>2. 同時展開の注目機能（SR 2611）</p>
+<p class="itemhead">・前提要件: Windows 11 バージョン 24H2 以降、かつ 2026年2月以降のセキュリティ更新プログラムが適用済みであること。</p>
+<p class="desc">2. 同時展開の注目機能（SR 2611）</p>
 <p class="li">・Edge for Business ダウンロード制御: Intune アプリ保護ポリシーにより、業務用プロファイルでダウンロードしたファイルをローカルディスクではなく OneDrive for Business へ直接保存させる制御が可能になった。</p>
 <p class="li">・Remote Help 診断共有: Intune Suite 利用環境において、ユーザーの同意を前提に Windows のデバイス診断情報をセッション中に共有できる機能が追加された。</p>
 <div class="impact">
