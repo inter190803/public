@@ -151,9 +151,11 @@ GROUPS.forEach(([g, tags]) => {
   present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
   h += "</ul>";
 });
+  h += '<h2>AI</h2><ul><li><button data-ext="channels">AIチャンネル一覧</button></li></ul>';
 const nav = document.getElementById("nav");
 nav.innerHTML = h;
 nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+  nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = "channels.html"; });
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
