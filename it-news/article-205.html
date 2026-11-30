@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -84,8 +88,8 @@
 <h3 class="sec">技術詳細・変更点（経緯と影響範囲）</h3>
 <p>1. 発端とブラウザ各社の対応</p>
 <p class="li">・2026年10月、eMudhra の中間 CA 証明書に関連する暗号鍵（約18か月前に生成）の脆弱性が判明。eMudhra は対象証明書を失効し、ウェブサイト向け証明書事業からの撤退を決定した。</p>
-<p class="li">・Google、Microsoft、Apple などの主要プラットフォームが段階的な信頼剥奪を進め、Apple は先行して一部中間 CA をブロックしたうえで、11月30日に eMudhra G1 階層下の残存証明書を全面的に信頼対象外とする。</p>
-<p>2. 影響を受けるシステム</p>
+<p class="itemhead">・Google、Microsoft、Apple などの主要プラットフォームが段階的な信頼剥奪を進め、Apple は先行して一部中間 CA をブロックしたうえで、11月30日に eMudhra G1 階層下の残存証明書を全面的に信頼対象外とする。</p>
+<p class="desc">2. 影響を受けるシステム</p>
 <p class="li">・期限までに DigiCert や Let&#x27;s Encrypt など別認証局の証明書へ差し替えていないウェブサイトや業務ポータルでは、iOS / macOS 上の Safari・Mail 等からアクセスした際に証明書警告や接続不能エラーが発生する。</p>
 <p class="li">・特に認証ネットワーク InCommon Certificate Service 経由で影響を受ける米国大学（コーネル大学、スタンフォード大学等）は、ポータル障害の可能性について事前告知を行っている。</p>
 <div class="impact">
