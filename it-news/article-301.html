@@ -39,13 +39,18 @@
   dd { display: inline; margin: 0 14px 0 4px; }
   h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
   .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
-  .body { font-size: 15px; line-height: 1.85; }
-  .body p { margin: 0 0 10px; }
-  .body h3.sec { font-size: 16.5px; color: #17375e; background: #eef4fa; border-left: 5px solid #2f6fb2; border-radius: 0 6px 6px 0; padding: 6px 12px; margin: 24px 0 12px; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 780px; }
+  .body p { margin: 0 0 12px; }
+  .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
   .body h3.sec:first-child { margin-top: 2px; }
   .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
-  .body .impact h3.sec { background: transparent; border-left-color: #d99a16; color: #7a5410; margin-top: 10px; }
-  .body h4.sub { display: inline-block; font-size: 13.5px; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 12px 0 8px; }
+  .body .impact h3.sec { background: #8a6414; color: #fff; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 14.5px; font-weight: 700; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 14px 0 8px; }
+  .body .tblwrap { overflow-x: auto; margin: 12px 0 18px; }
+  .body table.tbl { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.6; }
+  .body table.tbl th { background: #17375e; color: #fff; font-weight: 700; text-align: left; padding: 8px 10px; }
+  .body table.tbl td { border: 1px solid #d5dde6; padding: 8px 10px; vertical-align: top; }
+  .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
   .body p.note { font-size: 12.5px; color: #666; }
@@ -101,7 +106,8 @@
 <p>Canva MCP の一般公開、Obsidian 公式コネクタの複数エージェント対応、並列エージェント管理「Orca」の「Orca Bots」、Cloudflare の AI 専用検索窓口「Search for Agents」などが紹介された</p>
 <h3 class="sec">新モデル・新ツール</h3>
 <p class="li">・Gemini 4 Neon（11月19日リリースとして紹介）</p>
-<p>上位モデルと高速モデルの中間に位置し、推論能力・高速処理・コスト効率を両立。100万トークンのコンテキスト、複数段階の思考レベル調整、Excel・PDF・グラフ・画像・音声・動画の横断理解に対応。Artificial Analysis 総合3位などの実績と、API料金（100万トークンあたり入力3ドル・出力15ドル）が紹介された</p>
+<p>上位モデルと高速モデルの中間に位置し、推論能力・高速処理・コスト効率を両立。複数段階の思考レベル調整が可能で、マルチモーダル理解にも対応する。主要スペックは次のとおり</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>コンテキスト</td><td>100万トークン</td></tr><tr><td>API料金</td><td>入力3ドル／出力15ドル（100万トークンあたり）</td></tr><tr><td>評価</td><td>Artificial Analysis 総合3位</td></tr><tr><td>対応入力</td><td>Excel・PDF・グラフ・画像・音声・動画</td></tr></tbody></table></div>
 <p class="li">・Gemini 4 Neon の実演10事例（要点）</p>
 <p>開発編: Three.js の3D電車運転シミュレーター、複雑な Web アプリ、デスクトップアプリや Chrome 拡張の自作、画像生成モデル自動連携の Web サイト生成</p>
 <p>実務編: ナレーション付きアニメーション動画生成、Google スライド／シートのプラグイン自動生成、ドキュメント連携のレポート作成、日本語ライティングの文体書き分け、図表や長時間動画のマルチモーダル分析</p>
@@ -120,13 +126,7 @@
 <p class="li">・NVIDIA ジェンスン・フアン氏の CEO 即時復帰（11月23日）</p>
 <p>NVIDIA がチップ販売だけでなく、ソフトウェア基盤・データセンター資金保証・ベンチャー投資・オープンウェイトモデル（Nemotron）までエコシステム全体を回す中核であることが背景。一方で復帰後は監査・取締役会直結ルートの強化により、以前ほど自由には動けない可能性も指摘された。あわせて米国の輸出規制強化と NVIDIA の東南アジア4カ国向け出荷停止要請も取り上げられた</p>
 <p class="li">・世界AIデカコーン30社（Menlo Ventures、評価額100億ドル超）</p>
-<p>①基盤モデル: OpenAI・Anthropic の2強＋xAI・DeepSeek・Moonshot AI・Thinking Machines・Cohere・Mistral AI</p>
-<p>②実務・コーディング: Cursor・Cognition・Sierra・Lovable</p>
-<p>③専門特化: ElevenLabs・Perplexity・Harvey・OpenEvidence</p>
-<p>④フィジカル・防衛: Waymo・Shield AI・Helsing・Skild AI</p>
-<p>⑤推論基盤: Baseten・Fireworks AI・fal・Modal</p>
-<p>⑥計算インフラ: Crusoe・VAST Data・Fluidstack・Nscale</p>
-<p>⑦学習データ: Scale AI・Mercor</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>階層</th><th>主な企業</th></tr></thead><tbody><tr><td>①基盤モデル</td><td>OpenAI・Anthropic の2強＋xAI・DeepSeek・Moonshot AI・Thinking Machines・Cohere・Mistral AI</td></tr><tr><td>②実務・コーディング</td><td>Cursor・Cognition・Sierra・Lovable</td></tr><tr><td>③専門特化</td><td>ElevenLabs・Perplexity・Harvey・OpenEvidence</td></tr><tr><td>④フィジカル・防衛</td><td>Waymo・Shield AI・Helsing・Skild AI</td></tr><tr><td>⑤推論基盤</td><td>Baseten・Fireworks AI・fal・Modal</td></tr><tr><td>⑥計算インフラ</td><td>Crusoe・VAST Data・Fluidstack・Nscale</td></tr><tr><td>⑦学習データ</td><td>Scale AI・Mercor</td></tr></tbody></table></div>
 <p class="li">・買い物代行のシェア逆転</p>
 <p>不正対策プラットフォームの集計で、AIエージェント経由の購入割合が1位 Meta Muse（無料常駐で利用者の25%が買い物利用）、2位 Grok、3位 ChatGPT</p>
 <p class="li">・Microsoft の大規模障害とコードレッド宣言</p>
