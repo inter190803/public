@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power BI 2026年11月機能更新 ＆ Power Platform の新機能――スタイルプリセット GA・SharePoint アプリ埋め込み・Dataverse.Unmask | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,10 +91,12 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月25日（水）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#Power BI</span></dd>
+      <dt>読了目安</dt><dd>約2分（1205文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点（注目ポイント）</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>Microsoft Fabric / Power BI ブログで「Power BI November 2026 Feature Summary」が公開され、レポート作成の標準化機能や SharePoint 連携が大きく強化された。あわせて Power Platform（Power Apps / Dataverse）の11月ウェーブでも開発者・管理者向けの新機能が順次利用可能になっている。</p>
-<h3 class="sec">技術詳細・変更点（注目ポイント）</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点（注目ポイント）</h3>
 <p>1. Power BI 11月更新の主要機能</p>
 <p class="li">・スタイルプリセット（GA）: カード・表・グラフなどの書式設定をプリセットとして保存・テーマ展開できるようになり、部門横断でレポートの見た目を統一しやすくなった。</p>
 <p class="li">・リストスライサー（GA）: 複数行選択や書式付きドロップダウン、「選択済み項目を先頭に表示」機能が一般提供。</p>
@@ -96,7 +107,7 @@
 <p class="li">・Dataverse.Unmask 関数（Power Fx）: 列レベルセキュリティでマスクされた機密データ（個人情報や口座番号等）を、キャンバスアプリ上のトグル操作などで権限保持者のみがオンデマンドで復号・表示できる関数（Dataverse.Unmask(Record, Column)）。「Read unmasked」権限を持つプロファイルでのみ動作し、セキュリティを迂回しない。</p>
 <p class="li">・モダン添付ファイル（プレビュー）: ドラッグ＆ドロップや検証に対応した柔軟なファイル添付コントロール。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p>【Microsoft 365 / Power Platform を運用する現場では】</p>
 <p class="li">・SharePoint ポータルを部門ダッシュボードの入り口にしている場合、ワークスペースアプリ単位での埋め込み対応により、利用者が Power BI 画面へ遷移せずナビゲーション付きで複数レポートを横断できるようになる。</p>
 <p class="li">・<span class="mitate">見立て</span>Power Apps で機密情報を含む業務アプリを作る際、従来は表示制御をアプリ側の条件分岐だけで組むと漏洩リスクが残ったが、Dataverse の列マスク＋Dataverse.Unmask の組み合わせにより「普段は伏せ、必要な確認時だけ権限者が見る」設計が標準化しやすくなる。</p>
