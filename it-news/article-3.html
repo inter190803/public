@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -84,11 +88,11 @@
 <h3 class="sec">技術詳細・変更点</h3>
 <p>1. Gemini Enterprise：Microsoft 365 データストア ＆ サードパーティ接続の GA</p>
 <p class="li">・Gemini Enterprise から単一の Microsoft 365 データストアへネイティブ接続する機能が一般提供（GA）となった。これにより、Gemini Enterprise 側の検索やエージェント処理で M365 データを横断活用できる。</p>
-<p class="li">・あわせて Jira、GitHub、Zendesk、Asana、HubSpot など数十のサードパーティデータコネクタも GA となった。</p>
-<p>2. Google Workspace 公式 MCP サーバー ＆ Workspace CLI の GA</p>
+<p class="itemhead">・あわせて Jira、GitHub、Zendesk、Asana、HubSpot など数十のサードパーティデータコネクタも GA となった。</p>
+<p class="desc">2. Google Workspace 公式 MCP サーバー ＆ Workspace CLI の GA</p>
 <p class="li">・オープン標準の Model Context Protocol（MCP）に基づく Google ホスト型の公式 Workspace MCP サーバーおよび公式 Workspace CLI が GA となった。</p>
-<p class="li">・Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks へ事前構築済みツールで安全に接続できるほか、標準化された利用枠（Standard / Scaled）と管理者向けガバナンスポリシーが導入された。従来の独自カスタムスクリプトから標準 MCP / CLI への移行を促す位置づけとなっている。</p>
-<p>3. Google Chat：アプリ／AI エージェントからの「表・見出し」送信対応</p>
+<p class="itemhead">・Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks へ事前構築済みツールで安全に接続できるほか、標準化された利用枠（Standard / Scaled）と管理者向けガバナンスポリシーが導入された。従来の独自カスタムスクリプトから標準 MCP / CLI への移行を促す位置づけとなっている。</p>
+<p class="desc">3. Google Chat：アプリ／AI エージェントからの「表・見出し」送信対応</p>
 <p class="li">・Google Chat API 経由でアプリや AI エージェントが送信するメッセージにおいて、標準 Markdown 構文による表（テーブル）および3段階の見出し（# / ## / ###）がサポートされた。</p>
 <p class="li">・Web 版ではメッセージ内に横スクロール可能な表として直接表示され、Android / iOS では「表を表示」ボタンから全画面表示できる（インライン表示も順次展開）。なお、一般ユーザーが通常の入力欄から手動で表を作成することはできず、アプリ／エージェント出力専用機能である。</p>
 <div class="impact">
