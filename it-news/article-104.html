@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SharePoint Admin Agent による過剰共有監査と Teams 会議 AI ポリシー分割（MC1532253）――PowerShell スクリプトの棚卸しが必要 | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,10 +91,12 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月25日（水）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#SharePoint</span></dd>
+      <dt>読了目安</dt><dd>約2分（1142文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点（対象範囲と期限）</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>Microsoft Ignite 2026 後の11月下旬にかけて、M365 ガバナンス領域の2つの重要な運用アップデートが具体化している。1つは SharePoint 管理センターに統合された「SharePoint Admin Agent」、もう1つは Microsoft Teams の会議 Copilot 制御を細分化するポリシー分割（メッセージセンター ID: MC1532253）である。</p>
-<h3 class="sec">技術詳細・変更点（対象範囲と期限）</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点（対象範囲と期限）</h3>
 <p>1. SharePoint Admin Agent（ガバナンス自動化）</p>
 <p class="li">・SharePoint 管理センターおよび Microsoft Copilot 上で動作する管理者向け AI アシスタント。</p>
 <p class="itemhead">・SharePoint Advanced Management（SAM）のレポートやライフサイクル分析データを横断し、「過剰共有（Oversharing）リスクのあるサイトはどれか」「バージョン履歴が急増しているサイトは」「所有者不在の非アクティブサイトは」といった自然言語の問いかけから優先順位付けと修復ガイドを提示する。</p>
@@ -95,7 +106,7 @@
 <p class="desc">- TranscriptionWithMeetingAI: 会議 AI 起動時に自動文字起こし（トランスクリプト）を開始するかどうかを個別に制御。</p>
 <p class="li">・この変更に伴い、PowerShell（New-CsTeamsMeetingPolicy / Set-CsTeamsMeetingPolicy）で会議ポリシーを自動プロビジョニングしている組織は、新パラメータへの追従が必要となる。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <h4 class="sub">【Microsoft 365 を運用する現場では】</h4>
 <p class="li">・Teams の会議ポリシーを PowerShell スクリプトや IaC で管理している場合、MC1532253 に合わせて旧パラメータ前提のコードがエラーや意図しない文字起こし設定にならないか事前確認が必須。</p>
 <p class="li">・<span class="mitate">見立て</span>「会議中に Copilot を使いたいが、録音・文字起こしデータ（トランスクリプト）の自動保存は部門ごとに制限したい」という現場の要望に対し、2分割後は柔軟なガバナンス設計が組みやすくなる。</p>
