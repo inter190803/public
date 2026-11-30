@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -86,11 +90,11 @@
 <p class="li">・2026年7月23日: サービス側のコード／設定変更に伴い、API 脆弱性が混入。</p>
 <p class="li">・2026年11月9日: Microsoft が脆弱性を検知。</p>
 <p class="li">・2026年11月19日: Microsoft がサーバー側で完全な修正プログラムを適用（完了）。</p>
-<p class="li">・2026年11月20日以降: 調査を完了し、影響を受けたテナントへ Azure Service Health で通知を送付。</p>
-<p>2. 露出した情報と、影響を受けなかった情報</p>
+<p class="itemhead">・2026年11月20日以降: 調査を完了し、影響を受けたテナントへ Azure Service Health で通知を送付。</p>
+<p class="desc">2. 露出した情報と、影響を受けなかった情報</p>
 <p class="li">・【露出した情報】管理者および技術連絡先のメールアドレス、テナント ID、表示名、初期ドメイン名、国コード・リージョン範囲、Entra ライセンス種別、ディレクトリ同期の有効/無効および最終同期時刻、Connect Health のオンボーディング状態、さらに2024年後半に廃止済みのレガシー証明書の情報。</p>
-<p class="li">・【露出しなかった情報】ユーザーのパスワードやパスワードハッシュ、認証トークン、有効な暗号鍵、オンプレミスサーバーのトポロジや Active Directory の詳細、Azure サブスクリプション情報。また、攻撃者によるテナント設定の不正変更も確認されていない。</p>
-<p>3. 組織側で必要な対応</p>
+<p class="itemhead">・【露出しなかった情報】ユーザーのパスワードやパスワードハッシュ、認証トークン、有効な暗号鍵、オンプレミスサーバーのトポロジや Active Directory の詳細、Azure サブスクリプション情報。また、攻撃者によるテナント設定の不正変更も確認されていない。</p>
+<p class="desc">3. 組織側で必要な対応</p>
 <p class="li">・クラウド API 側の不具合であるため、オンプレミス側の Connect Health エージェントの更新やパッチ適用は不要。</p>
 <div class="impact">
 <h3 class="sec">実務への影響と確認ポイント</h3>
