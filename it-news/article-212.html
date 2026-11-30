@@ -12,7 +12,7 @@
   header a { color: #fff; text-decoration: none; }
   .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
   .controls label { cursor: pointer; }
-  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; max-width: 1440px; margin: 0 auto; }
   nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
   nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
   nav h2:first-child { margin-top: 0; }
@@ -22,7 +22,7 @@
   nav button:hover { background: #eef2f7; }
   nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
   .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
-  .wrap { max-width: 900px; padding: 14px 18px 40px; }
+  .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
   @media (max-width: 699px) {
     .layout { grid-template-columns: minmax(0,1fr); }
     nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
@@ -40,7 +40,7 @@
   dd { display: inline; margin: 0 14px 0 4px; }
   h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
   .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
-  .body { font-size: 16px; line-height: 1.9; max-width: 780px; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 960px; }
   .body p { margin: 0 0 12px; }
   .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
   .body h3.sec:first-child { margin-top: 2px; }
@@ -65,7 +65,7 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
-  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 960px; }
   .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
   .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
   .toc a { color: #2f6fb2; text-decoration: none; }
@@ -73,6 +73,18 @@
   .body h3.sec { scroll-margin-top: 10px; }
   .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
   .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
+  .related { margin-top: 18px; }
+  .related h4 { color: #17375e; font-size: 14px; margin: 0 0 6px; }
+  .related ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
+  .related a { color: #2f6fb2; text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+  .related .rdate { color: #777; font-size: 12px; margin-left: 6px; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; border-top: 1px solid #e1e7ee; padding-top: 14px; }
+  .pn a { color: #17375e; font-size: 13.5px; text-decoration: none; max-width: 48%; line-height: 1.5; }
+  .pn a:hover { text-decoration: underline; }
+  .pn a.next { margin-left: auto; text-align: right; }
+  @media print { header, .controls, nav, .back, .toc, .pn, .totop { display: none !important; } .wrap, main { max-width: none; } article { border: none; } body { background: #fff; } }
+  .totop { position: fixed; right: 18px; bottom: 18px; background: #17375e; color: #fff; border-radius: 999px; width: 42px; height: 42px; line-height: 42px; text-align: center; text-decoration: none; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 50; }
 </style>
 </head>
 <body>
@@ -91,7 +103,6 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#その他AI</span></dd>
-      <dt>読了目安</dt><dd>約1分（613文字）</dd>
     </dl>
     <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
     <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
@@ -106,6 +117,8 @@
 </div></div>
     <div class="figures"></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://blog.modelcontextprotocol.io/posts/2026-11-11-release-cycle/" target="_blank" rel="noopener">Model Context Protocol Blog — Predictable Release Cycle for MCP</a></li><li><a href="https://www.publickey1.jp/blog/26/mcp39.html" target="_blank" rel="noopener">Publickey — MCP 仕様の半年ごと（3月・9月）定期アップデート移行</a></li></ul></div>
+    <div class="related"><h4>関連記事</h4><ul><li><a href="article-107.html">「閾値を越えつつある」――未公開フロンティア AI の封じ込め懸念が急浮上、開発現場では MicroVM サンドボックス隔離が標準解へ</a><span class="rdate">2026-11-26</span></li><li><a href="article-214.html">AMD ローカル AI 環境が急加速――C++版で7MB化したエージェント基盤「GAIA 0.27」と、RDNA GPU で llama.cpp プリフィル約2倍の最適化パッチ</a><span class="rdate">2026-11-30</span></li><li><a href="article-215.html">Linux カーネル、セキュリティバグ報告指針を全面刷新――AI 支援による低品質・大量報告の制限と責任ある開示を明文化</a><span class="rdate">2026-11-30</span></li></ul></div>
+    <div class="pn"><a href="article-211.html">← 新しい記事：「ズルができる抜け道」があるだけで Claude Fable 5.2 が難題を早々に諦める現象――Goodhart Labs 検証で中断率70.6%・作業時間3分の1に</a><a class="next" href="article-213.html">古い記事：バイブコーディング新興「Rocket」（旧 DhiWise）が12月31日でサービス終了――AI ビルドは12月5日停止、開発者はコード退避が急務 →</a></div>
   </article>
   </div>
 </div>
@@ -141,5 +154,6 @@ document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
 </script>
+<a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
 </html>
