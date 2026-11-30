@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -84,8 +88,8 @@
 <h3 class="sec">技術詳細・変更点</h3>
 <p>1. 遅延・フリーズの根本原因</p>
 <p class="li">・従来のエクスプローラーでは、ウィンドウ描画やクリック応答を担うメインの UI スレッド上で、OneDrive ファイルの同期・可用性チェックなどのネットワーク処理やディスクチェックが同期的に実行されていた。</p>
-<p class="li">・UI スレッドは同時に1つの主要処理しか進められないため、クラウド応答待ちが発生するとフォルダ移動や右クリックメニュー表示が止まり、「Loading, loading, loading...」状態やレイアウト崩れを引き起こしていた。</p>
-<p>2. 構造整理（Hygiene Sweep）と改善効果</p>
+<p class="itemhead">・UI スレッドは同時に1つの主要処理しか進められないため、クラウド応答待ちが発生するとフォルダ移動や右クリックメニュー表示が止まり、「Loading, loading, loading...」状態やレイアウト崩れを引き起こしていた。</p>
+<p class="desc">2. 構造整理（Hygiene Sweep）と改善効果</p>
 <p class="li">・Microsoft はネットワーク通信やディスク検査をメイン UI スレッドから独立したバックグラウンドスレッドへ移設する構造整理を実施。</p>
 <p class="li">・これによりエクスプローラーのハング・遅延を引き起こすトリガーの約80%が解消され、フォルダ展開や起動が大幅に高速化したと説明している。あわせて 8GB RAM 環境でも File Explorer・スタート・タスクマネージャー・設定アプリの起動が約20%高速化したとされる。</p>
 <div class="impact">
