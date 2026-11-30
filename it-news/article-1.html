@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -87,10 +91,10 @@
 <p class="li">・自然言語からクラウドフローを生成する「Describe it to design it」も同日で終了する。</p>
 <p class="li">・モデル駆動型アプリでも、AI によるアプリ説明生成やレコード単位の共同編集表示が11月30日で終了する。</p>
 <p class="li">・影響を受けない範囲: 既存のクラウドフロー／エージェントフロー（Copilot で作成したものを含む）は削除・停止されず、従来通り稼働する。ビジュアルデザイナー、テンプレート、式エディタ（fx）、フローチェッカー、実行履歴も引き続き利用できる。</p>
-<p class="li">・公式の代替手段: 自然言語でフロー作成を継続したい場合は、承認済みコーディング支援ツール（GitHub Copilot CLI や Claude Code など）内の Power Automate プラグイン、または Microsoft Copilot Studio 連携の利用が案内されている。</p>
-<p>2. Power Platform 管理センター（2026年12月1日に向けて終了）</p>
-<p class="li">・従来の棚卸しデータエクスポート（Data Export プレビュー）機能が非推奨となり終了する。管理者は Power Platform Inventory API への移行が求められる。</p>
-<p>3. Power BI Copilot 再編（2026年11月更新・2027年1月廃止予定）</p>
+<p class="itemhead">・公式の代替手段: 自然言語でフロー作成を継続したい場合は、承認済みコーディング支援ツール（GitHub Copilot CLI や Claude Code など）内の Power Automate プラグイン、または Microsoft Copilot Studio 連携の利用が案内されている。</p>
+<p class="desc">2. Power Platform 管理センター（2026年12月1日に向けて終了）</p>
+<p class="itemhead">・従来の棚卸しデータエクスポート（Data Export プレビュー）機能が非推奨となり終了する。管理者は Power Platform Inventory API への移行が求められる。</p>
+<p class="desc">3. Power BI Copilot 再編（2026年11月更新・2027年1月廃止予定）</p>
 <p class="li">・Web / Teams / モバイルのスタンドアロン版 Power BI Copilot を段階的に終了し、2027年1月に完全廃止する方針が示された。</p>
 <p class="li">・機能は対象レポート内への統合体験、Microsoft 365 Copilot Chat、および Fabric IQ へ集約される。あわせてセマンティックモデルから対話的にアプリを作成できる「Power BI Desktop for Apps（プレビュー）」も発表された。</p>
 <div class="impact">
