@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -86,13 +90,13 @@
 <p class="li">・2026年7月の定期更新以来、サーバーゲートウェイに未検出のまま潜んでいた「Windows スケーラビリティ欠陥（ソフトウェアバグ）」が起点となった。</p>
 <p class="li">・11月12日に、①定期メンテナンスによるバックエンド容量の一時低下、②Teams トラフィックが共有ゲートウェイへ自動フェイルオーバーした負荷、③北米ピークトラフィック、の3条件が同時に重なり深刻なボトルネックが発生。</p>
 <p class="li">・プロセス飽和が連鎖し、80%超のサーバーが応答不能となった結果、Exchange Online / Outlook を中心に、Microsoft Teams、SharePoint Online、OneDrive、さらにメール・予定表を参照する Microsoft 365 Copilot まで広範な連鎖停止に至った。</p>
-<p class="li">・Microsoft はサイバー攻撃や AI エージェントによるものではないことを明確に確認している。</p>
-<p>2. 障害対応の課題と Code Red での構造改革</p>
+<p class="itemhead">・Microsoft はサイバー攻撃や AI エージェントによるものではないことを明確に確認している。</p>
+<p class="desc">2. 障害対応の課題と Code Red での構造改革</p>
 <p class="li">・社内メモによれば、障害対応中は診断データが分散し、エンジニアが11の異なる Teams チャットで11,000件以上のやり取りを行う「戦場の霧（fog of war）」状態に陥ったという。</p>
-<p class="li">・Code Red の下、Microsoft は通常のエンジニアリング業務より可用性改革を最優先とし、以下を推進している。</p>
-<p>- 今後の大規模クラウド障害を「1時間以内」に緩和・復旧する新目標の設定。</p>
-<p>- 負荷制限（Load Shedding）、地理的トラフィック分離（パーティショニング）、フェイルオーバー論理および復旧手順の刷新。</p>
-<p>- 分散した診断ログやテレメトリを高速解析し、エンジニア間の状況認識を統一するための専用 AI エージェント投入計画。</p>
+<p class="itemhead">・Code Red の下、Microsoft は通常のエンジニアリング業務より可用性改革を最優先とし、以下を推進している。</p>
+<p class="desc">- 今後の大規模クラウド障害を「1時間以内」に緩和・復旧する新目標の設定。</p>
+<p class="desc">- 負荷制限（Load Shedding）、地理的トラフィック分離（パーティショニング）、フェイルオーバー論理および復旧手順の刷新。</p>
+<p class="desc">- 分散した診断ログやテレメトリを高速解析し、エンジニア間の状況認識を統一するための専用 AI エージェント投入計画。</p>
 <div class="impact">
 <h3 class="sec">実務への影響と確認ポイント</h3>
 <h4 class="sub">【Microsoft 365 を業務基盤にする組織では】</h4>
