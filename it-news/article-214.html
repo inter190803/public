@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AMD ローカル AI 環境が急加速――C++版で7MB化したエージェント基盤「GAIA 0.27」と、RDNA GPU で llama.cpp プリフィル約2倍の最適化パッチ<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,10 +91,12 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#その他AI</span></dd>
+      <dt>読了目安</dt><dd>約2分（992文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>2026年11月29日、ローカル／エッジ環境での AMD 向け AI 実行エコシステムで2つの注目リリースが相次いで報じられた。1つは AMD 公式のオープンソースエージェント基盤「GAIA 0.27」（Phoronix 報道）、もう1つは RDNA GPU 向け `llama.cpp` 最適化パッチ集「llama-cpp-rdna-boosts」（GIGAZINE 報道）である。</p>
-<h3 class="sec">技術詳細・変更点</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点</h3>
 <p>1. AMD「GAIA 0.27.0」（公式 OSS エージェント基盤）</p>
 <p class="li">・従来の Python 版（約412MB）に代わる軽量 C++ ネイティブ版 `gaiacpp`（ベータ）を新設し、バイナリ約7MB・メモリ消費数MB・即時起動を実現。</p>
 <p class="itemhead">・16GB RAM 端末向けに軽量モデル（Qwen 3.5 等）をデフォルト化したほか、暗号化資格情報ボルト、ブラウザサイドカー、オフィス文書・スライド・ログトリアージ向けスキルを追加した。</p>
@@ -93,7 +104,7 @@
 <p class="li">・開発者 stew675 氏が公開した RDNA アーキテクチャ（ROCm / HIP）向けのパッチ群（約19本）。RDNA 3（RX 7900系）、RDNA 3.5（Strix Point / Strix Halo APU）、RDNA 4（RX 9060 / 9070系）を公式対象とする。</p>
 <p class="li">・BF16 KV キャッシュのネイティブ処理、WMMA 活用の Flash-Attention 最適化、MoE・k-quant 経路改善、数 GiB 単位の VRAM 節約を実装。コミュニティ検証（Radeon AI PRO R9700 等）ではプリフィル速度が約700 t/s から約1,300 t/s へ約2倍に向上したと報告されている。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・機密データをクラウドへ出せない業務や検証環境でローカル LLM・エージェントを動かす際、従来は NVIDIA CUDA 一強だったが、16GB RAM の一般的な AMD APU ノート PC や Radeon GPU ワークステーションでも実用的な応答速度と軽量デプロイが視野に入りつつある。</p>
 <p class="li">・<span class="mitate">見立て</span>`llama-cpp-rdna-boosts` のようなコミュニティパッチは検証環境向きだが、AMD 公式の GAIA 0.27（暗号化資格情報ボルト・ログトリアージ機能付き）は、ローカル自動化やオフライン検証の選択肢として追跡する価値が高い。</p>
 </div></div>
