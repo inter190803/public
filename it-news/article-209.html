@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenAI の最新モデル（GPT-6.2 Astra / Sol）に「推論トークン減少・コスト制御モード」疑惑――外部計測で思考不足による品質低下を指摘<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,15 +91,17 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#ChatGPT</span></dd>
+      <dt>読了目安</dt><dd>約1分（748文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>2026年11月29日前後に AI コーディングエージェント対戦評価基盤「Bottomless」（Agent Duel 等）の運営者 micjm 氏が分析記事「OpenAI may be in cost control mode」を公開し、11月30日早朝に GIGAZINE が日本語で報じたことで、開発者コミュニティを中心に大きな議論となっている。</p>
-<h3 class="sec">技術詳細・変更点</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点</h3>
 <p class="li">・外部計測の所見: micjm 氏が OpenAI の最新モデル（GPT-6.2 Astra および Sol）のタスク実行ログを計測した結果、従来の世代や競合他社モデルと比較して、タスクあたりの出力トークン数および内部推論（思考）トークン数が顕著に減少していた。</p>
 <p class="li">・品質への影響: 推論プロセスが短くなった結果、複雑なコーディング課題などで十分に検証しきれない「思考不足（Underthinking）」状態に陥り、実測品質の低下につながっていると指摘している。</p>
 <p class="li">・議論の背景: 筆者はこの傾向から、OpenAI が純粋な最高性能の追求よりも推論インフラの運用コスト抑制を優先する「コストコントロール・モード」へ移行しつつある可能性を論じている（※なお、本件は外部開発者による計測・分析であり、OpenAI からの公式発表・承認ではない）。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・クラウド型 LLM は同一モデル名や後継リリースであっても、ベンダー側の推論トークン配分や最適化調整によって応答の深さ・出力長が変化することがある。</p>
 <p class="li">・<span class="mitate">見立て</span>重要な設計レビューや複雑なコード生成を単一ベンダー・単一モデルに依存せず、推論努力量（reasoning effort 等のパラメータ）を明示指定する運用や、複数モデル間でのベンチマーク定期比較を取り入れておくと品質変動リスクを抑えられる。</p>
 </div></div>
