@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP 仕様、毎年3月・9月の「半年ごと定期アップデート」へ移行――Agentic AI Foundation が開発基盤の予見可能性を強化<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,14 +91,16 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#その他AI</span></dd>
+      <dt>読了目安</dt><dd>約1分（613文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>AI エージェントと外部ツール・業務データを接続する標準プロトコル「Model Context Protocol（MCP）」のガバナンスを担う Linux Foundation 傘下の Agentic AI Foundation（AAIF）が、今後の仕様リリースサイクルを半年ごとの定期スケジュールへ移行する方針を公表し、2026年11月30日付の Publickey で日本語解説が掲載された。</p>
-<h3 class="sec">技術詳細・変更点</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点</h3>
 <p class="li">・定期リリース日: 今後の MCP 仕様アップデートは、毎年 <strong>3月および9月の最終火曜日</strong> に半年周期で実施される。</p>
 <p class="li">・狙い: これまで急ピッチで進んできた随時アップデートから計画的なリリースサイクルへ移行することで、MCP サーバー・クライアント実装者や企業システム運用者が、破壊的変更への対応や検証スケジュールを事前に組み込めるようにする。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・Google Workspace や Microsoft 365 周辺でも公式 MCP サーバーや業務連携ツールの採用が広がるなか、プロトコル仕様の更新時期が年2回（3月末・9月末）に固定されることで、社内連携基盤の定期メンテナンス計画（SDK 更新・回帰テスト）と合わせやすくなる。</p>
 <p class="li">・<span class="mitate">見立て</span>独自 MCP サーバーやエージェント連携を運用するチームでは、毎年4月・10月を「MCP 新仕様の追従・互換性点検月間」として運用カレンダーに組み込んでおくと安定運用しやすい。</p>
 </div></div>
