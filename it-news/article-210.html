@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenAI「Agent Builder」「/v1/prompts」「旧 Evals プラットフォーム」が11月30日に正式廃止――Agents SDK 等への移行期限が到来<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,15 +91,17 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#ChatGPT</span></dd>
+      <dt>読了目安</dt><dd>約1分（629文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点（対象範囲と後継）</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>OpenAI Platform の公式 Deprecations ドキュメントで2026年6月3日付で事前告知されていた開発者向け旧機能群の正式廃止（Shutdown）日が、本日2026年11月30日に到来した。</p>
-<h3 class="sec">技術詳細・変更点（対象範囲と後継）</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点（対象範囲と後継）</h3>
 <p class="li">・廃止対象: ①ビジュアル構築型の旧「Agent Builder」、②再利用プロンプト管理用の「/v1/prompts」API エンドポイント、③旧「Evals プラットフォーム」。</p>
 <p class="li">・公式の移行先: OpenAI は後継としてコードベースの「Agents SDK」および「ChatGPT Workspace Agents」等への移行を案内している。</p>
 <p class="li">・位置づけ: 本件は新規の緊急発表ではなく既定スケジュールの発効マイルストーンだが、発効日以降は未移行の API 呼び出しや評価パイプラインがエラーとなる。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・社内ツール、検証用スクリプト、Power Automate や外部自動化基盤から OpenAI API の `/v1/prompts` や旧 Evals API を呼び出している箇所がないか、エラーログとソースコードを念のため点検したい。</p>
 <p class="li">・<span class="mitate">見立て</span>AI プラットフォームの周辺ツール群（ビジュアルビルダーや評価基盤）は API 本体よりもライフサイクルが短い傾向があるため、業務自動化ではプロンプト定義や評価ロジックを Git リポジトリ側で独立管理し、ベンダー固有の管理 UI へのロックインを避ける構成が安全である。</p>
 </div></div>
