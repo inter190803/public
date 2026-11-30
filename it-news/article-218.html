@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 駆動リバースエンジニアリングで開発された Rust 製オープンソース NVIDIA ドライバ「NVDRIVER v0.1」公開――CUDA / PyTorch 互換を目指す実験実装<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,14 +91,16 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#NVIDIA</span></dd>
+      <dt>読了目安</dt><dd>約1分（691文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>2026年11月29日（米国時間、JST 11月30日 02:58）、QuixiAI による実験的オープンソースプロジェクト「NVDRIVER v0.1」が GitHub で公開され、Phoronix が詳細を報じた。AI を活用したリバースエンジニアリングによって構築された Rust 製 NVIDIA GPU ドライバである点が開発者コミュニティで大きな話題となっている。</p>
-<h3 class="sec">技術詳細・変更点</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点</h3>
 <p class="li">・設計目標: 既存のユーザー空間ライブラリ（CUDA、PyTorch、llama.cpp 等）を変更せずにそのまま動かせるドロップイン互換を目指し、Maxwell 世代から Rubin 世代までの幅広い NVIDIA GPU 対応を謳う。</p>
 <p class="li">・性能と現状: 一部のメモリ帯域制約ワークロードでは NVIDIA 公式ドライバに迫る性能を示したと報告されている。ただし現時点はあくまで実験的な v0.1 リリースであり、本番環境での利用は想定されていない。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・本ドライバ自体を直ちに業務サーバーへ導入する段階ではないが、これまで極めて参入障壁が高かった GPU ドライバや OS 低レイヤーのリバースエンジニアリング領域にまで AI コーディング＋Rust の組み合わせが到達した点は技術トレンドとして見逃せない。</p>
 <p class="li">・<span class="mitate">見立て</span>AI 推論基盤のコスト構造において GPU ソフトウェアスタック（CUDA エコシステム）のロックインは長年の課題だった。今後のオープンソース互換層・代替ドライバの成熟動向をウォッチしつつ、検証・運用環境でもコンテナや抽象化フレームワークでハードウェア依存を最小化しておく姿勢が引き続き有効である。</p>
 </div></div>
