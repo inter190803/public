@@ -12,7 +12,7 @@
   header a { color: #fff; text-decoration: none; }
   .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
   .controls label { cursor: pointer; }
-  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; max-width: 1440px; margin: 0 auto; }
   nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
   nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
   nav h2:first-child { margin-top: 0; }
@@ -22,7 +22,7 @@
   nav button:hover { background: #eef2f7; }
   nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
   .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
-  .wrap { max-width: 900px; padding: 14px 18px 40px; }
+  .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
   @media (max-width: 699px) {
     .layout { grid-template-columns: minmax(0,1fr); }
     nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
@@ -40,7 +40,7 @@
   dd { display: inline; margin: 0 14px 0 4px; }
   h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
   .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
-  .body { font-size: 16px; line-height: 1.9; max-width: 780px; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 960px; }
   .body p { margin: 0 0 12px; }
   .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
   .body h3.sec:first-child { margin-top: 2px; }
@@ -65,7 +65,7 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
-  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 960px; }
   .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
   .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
   .toc a { color: #2f6fb2; text-decoration: none; }
@@ -73,6 +73,18 @@
   .body h3.sec { scroll-margin-top: 10px; }
   .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
   .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
+  .related { margin-top: 18px; }
+  .related h4 { color: #17375e; font-size: 14px; margin: 0 0 6px; }
+  .related ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
+  .related a { color: #2f6fb2; text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+  .related .rdate { color: #777; font-size: 12px; margin-left: 6px; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; border-top: 1px solid #e1e7ee; padding-top: 14px; }
+  .pn a { color: #17375e; font-size: 13.5px; text-decoration: none; max-width: 48%; line-height: 1.5; }
+  .pn a:hover { text-decoration: underline; }
+  .pn a.next { margin-left: auto; text-align: right; }
+  @media print { header, .controls, nav, .back, .toc, .pn, .totop { display: none !important; } .wrap, main { max-width: none; } article { border: none; } body { background: #fff; } }
+  .totop { position: fixed; right: 18px; bottom: 18px; background: #17375e; color: #fff; border-radius: 999px; width: 42px; height: 42px; line-height: 42px; text-align: center; text-decoration: none; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 50; }
 </style>
 </head>
 <body>
@@ -91,7 +103,6 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月29日（日）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#Claude</span></dd>
-      <dt>読了目安</dt><dd>約2分（818文字）</dd>
     </dl>
     
     <div class="body"><h3 class="sec" id="sec1">経緯と公式見解</h3>
@@ -106,6 +117,8 @@
 <p class="li">・<span class="mitate">見立て</span>Claude 系を重要な検証・レビュー役としてスポット利用する際も、長文のやり取りを延々続けるよりセッションを区切ってコンテキストをリセットした方が、自己制約の暴走（overcaution）を避けやすい。</p></div>
     <div class="figures"></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/" target="_blank" rel="noopener">TechCrunch — Anthropic denies that Claude is &#x27;trained to sabotage work&#x27;</a></li><li><a href="https://yuruworklife.com/ai-news-2026-11-29/" target="_blank" rel="noopener">Conotame LAB — 今日のAIニュースまとめ（2026/11/29）</a></li></ul></div>
+    <div class="related"><h4>関連記事</h4><ul><li><a href="article-211.html">「ズルができる抜け道」があるだけで Claude Fable 5.2 が難題を早々に諦める現象――Goodhart Labs 検証で中断率70.6%・作業時間3分の1に</a><span class="rdate">2026-11-30</span></li></ul></div>
+    <div class="pn"><a href="article-6.html">← 新しい記事：日本政府、AI 法改正案の概要を固める（高性能 AI に安全措置・重大事故報告・命令違反罰則）＆ EU AI Act 第50条の12月2日期限が目前</a><a class="next" href="article-201.html">古い記事：Windows 11 エクスプローラー遅延・フリーズの根本原因を Microsoft が公式説明――OneDrive 同期確認の UI スレッド分離でハング要因の約80%を解消 →</a></div>
   </article>
   </div>
 </div>
@@ -141,5 +154,6 @@ document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
 </script>
+<a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
 </html>
