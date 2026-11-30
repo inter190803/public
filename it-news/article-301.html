@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -86,84 +90,84 @@
 <p class="li">・新モデル「Gemini 4 Neon」は推論・速度・コストのバランス型。実演10事例で開発から実務まで自動化</p>
 <p class="li">・非エンジニアでもAIエージェントとAWS無料枠で、アプリ公開と毎朝の自動実行が数分で構築可能に</p>
 <h3 class="sec">常駐エージェントとデスクトップ化</h3>
-<p class="li">・Claude Duet の日本展開（11月26日、リサーチプレビュー）</p>
-<p>Anthropic の常駐型AIエージェント。Pro / Max / Ultra 有料プラン向け、Web・iOS・Android 提供、Claude Opus 5.5 基盤。音声会話やアプリ連携によるメール・予定管理、能動的な通知を備える</p>
-<p class="li">・Claude Artifacts のデスクトップアプリ化（11月25日）</p>
-<p>作成した Web アプリを Mac / Windows のデスクトップアプリとしてインストール可能に。単なるアイコン化ではなく、常駐・通知・グローバルショートカット・クリップボード読み取り（権限許可制）が可能になる点が実務上のポイント。コネクターとスキルは「プラグイン」画面へ統合された</p>
-<p class="li">・常駐AIの使い方の実例</p>
-<p>怪しいメールをコピーしてショートカットを押すだけでフィッシング判定する常駐ツールが実演された。一方で、組織環境では管理者設定でベータ機能が制限される可能性もある</p>
-<p class="li">・常駐AI競争の構図</p>
-<p>Claude Duet は OpenAI Dots、Grok Bot、Meta Muse、法人向け Microsoft Autopilot と並ぶ「常駐AI」競争の一角。抜け漏れの少なさや送信前確認が強みとされる一方、期限催促のずれなどもあり、現状は「人による使い分けフェーズ」という評価</p>
+<p class="itemhead">・Claude Duet の日本展開（11月26日、リサーチプレビュー）</p>
+<p class="desc">Anthropic の常駐型AIエージェント。Pro / Max / Ultra 有料プラン向け、Web・iOS・Android 提供、Claude Opus 5.5 基盤。音声会話やアプリ連携によるメール・予定管理、能動的な通知を備える</p>
+<p class="itemhead">・Claude Artifacts のデスクトップアプリ化（11月25日）</p>
+<p class="desc">作成した Web アプリを Mac / Windows のデスクトップアプリとしてインストール可能に。単なるアイコン化ではなく、常駐・通知・グローバルショートカット・クリップボード読み取り（権限許可制）が可能になる点が実務上のポイント。コネクターとスキルは「プラグイン」画面へ統合された</p>
+<p class="itemhead">・常駐AIの使い方の実例</p>
+<p class="desc">怪しいメールをコピーしてショートカットを押すだけでフィッシング判定する常駐ツールが実演された。一方で、組織環境では管理者設定でベータ機能が制限される可能性もある</p>
+<p class="itemhead">・常駐AI競争の構図</p>
+<p class="desc">Claude Duet は OpenAI Dots、Grok Bot、Meta Muse、法人向け Microsoft Autopilot と並ぶ「常駐AI」競争の一角。抜け漏れの少なさや送信前確認が強みとされる一方、期限催促のずれなどもあり、現状は「人による使い分けフェーズ」という評価</p>
 <h3 class="sec">MCPと連携標準の拡張</h3>
-<p class="li">・MCPの3拡張</p>
-<p>①Skills over MCP: 手順書（スキル）を MCP 経由で同時配布</p>
-<p>②タスク: 長時間処理を委譲</p>
-<p>③エリシテーション: ツール側から実行前に人間の確認を取る。</p>
-<p>Claude Code にも「Skills over MCP」対応が追加された</p>
-<p class="li">・Google Workspace 公式MCPサーバーと「GWS CLI」が正式リリース</p>
-<p>あわせて規約変更の見通しが示された。2027年2月以降は公式 MCP / CLI 経由が必須化され、4月以降はプロジェクト単位の利用上限が導入される見込み。非公式ラッパーや独自スクリプトで連携している場合は、早めの棚卸しと移行計画が安全</p>
-<p class="li">・周辺のMCP対応</p>
-<p>Canva MCP の一般公開、Obsidian 公式コネクタの複数エージェント対応、並列エージェント管理「Orca」の「Orca Bots」、Cloudflare の AI 専用検索窓口「Search for Agents」などが紹介された</p>
+<p class="itemhead">・MCPの3拡張</p>
+<p class="desc">①Skills over MCP: 手順書（スキル）を MCP 経由で同時配布</p>
+<p class="desc">②タスク: 長時間処理を委譲</p>
+<p class="desc">③エリシテーション: ツール側から実行前に人間の確認を取る。</p>
+<p class="desc">Claude Code にも「Skills over MCP」対応が追加された</p>
+<p class="itemhead">・Google Workspace 公式MCPサーバーと「GWS CLI」が正式リリース</p>
+<p class="desc">あわせて規約変更の見通しが示された。2027年2月以降は公式 MCP / CLI 経由が必須化され、4月以降はプロジェクト単位の利用上限が導入される見込み。非公式ラッパーや独自スクリプトで連携している場合は、早めの棚卸しと移行計画が安全</p>
+<p class="itemhead">・周辺のMCP対応</p>
+<p class="desc">Canva MCP の一般公開、Obsidian 公式コネクタの複数エージェント対応、並列エージェント管理「Orca」の「Orca Bots」、Cloudflare の AI 専用検索窓口「Search for Agents」などが紹介された</p>
 <h3 class="sec">新モデル・新ツール</h3>
-<p class="li">・Gemini 4 Neon（11月19日リリースとして紹介）</p>
-<p>上位モデルと高速モデルの中間に位置し、推論能力・高速処理・コスト効率を両立。複数段階の思考レベル調整が可能で、マルチモーダル理解にも対応する。主要スペックは次のとおり</p>
+<p class="itemhead">・Gemini 4 Neon（11月19日リリースとして紹介）</p>
+<p class="desc">上位モデルと高速モデルの中間に位置し、推論能力・高速処理・コスト効率を両立。複数段階の思考レベル調整が可能で、マルチモーダル理解にも対応する。主要スペックは次のとおり</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>コンテキスト</td><td>100万トークン</td></tr><tr><td>API料金</td><td>入力3ドル／出力15ドル（100万トークンあたり）</td></tr><tr><td>評価</td><td>Artificial Analysis 総合3位</td></tr><tr><td>対応入力</td><td>Excel・PDF・グラフ・画像・音声・動画</td></tr></tbody></table></div>
-<p class="li">・Gemini 4 Neon の実演10事例（要点）</p>
-<p>開発編: Three.js の3D電車運転シミュレーター、複雑な Web アプリ、デスクトップアプリや Chrome 拡張の自作、画像生成モデル自動連携の Web サイト生成</p>
-<p>実務編: ナレーション付きアニメーション動画生成、Google スライド／シートのプラグイン自動生成、ドキュメント連携のレポート作成、日本語ライティングの文体書き分け、図表や長時間動画のマルチモーダル分析</p>
-<p>総評は「有料プランの利用枠を節約しながら高品質なアウトプットを出せるコストパフォーマンス」</p>
-<p class="li">・動画生成「MAGI-2」（Sand AI、11月25日）</p>
-<p>最大30秒・1080p の音付き動画生成に対応し、Artificial Analysis の画像→動画ランキングで1位。日本語発話や素早い動きの生成も確認され、後日オープンウェイト化予定</p>
-<p class="li">・新モデル「GLM-5.4」（Z.ai、11月23日）</p>
-<p>同じ処理を繰り返す「Loop Transformer」技術でモデル規模を抑えつつ2〜3兆パラメータ級の性能を狙い、画像認識とコーディング性能を強化</p>
-<p class="li">・主要ツールの機能拡張</p>
-<p>Claude Code: 変更確認・修正・承認を自動化する「Claude Ship（ベータ版）」、デスクトップアプリのタブ式サイドパネル刷新</p>
-<p>ChatGPT: 日常会話向け「GPT-6.5」、チャットとワークの統合、Webサイト作成「Sites」で2027年2月1日から月間枠超過分へ追加課金の告知</p>
-<p>Google Antigravity: 会話履歴の無制限化、HTMLアーティファクト内テキスト検索、キャッシュ最適化で実質利用可能量が約75%増、MCP Apps 対応など6つの更新</p>
-<p class="li">・Perplexity「Time Machine」</p>
-<p>過去365日分の検索結果や特定 URL のスナップショットを取得できる API 機能。公開日と更新日のズレを遡って検証でき、Perplexity がチャット UI から「AIが裏側で使う検索データベース基盤」へ舵を切りつつあると考察された</p>
+<p class="itemhead">・Gemini 4 Neon の実演10事例（要点）</p>
+<p class="desc">開発編: Three.js の3D電車運転シミュレーター、複雑な Web アプリ、デスクトップアプリや Chrome 拡張の自作、画像生成モデル自動連携の Web サイト生成</p>
+<p class="desc">実務編: ナレーション付きアニメーション動画生成、Google スライド／シートのプラグイン自動生成、ドキュメント連携のレポート作成、日本語ライティングの文体書き分け、図表や長時間動画のマルチモーダル分析</p>
+<p class="desc">総評は「有料プランの利用枠を節約しながら高品質なアウトプットを出せるコストパフォーマンス」</p>
+<p class="itemhead">・動画生成「MAGI-2」（Sand AI、11月25日）</p>
+<p class="desc">最大30秒・1080p の音付き動画生成に対応し、Artificial Analysis の画像→動画ランキングで1位。日本語発話や素早い動きの生成も確認され、後日オープンウェイト化予定</p>
+<p class="itemhead">・新モデル「GLM-5.4」（Z.ai、11月23日）</p>
+<p class="desc">同じ処理を繰り返す「Loop Transformer」技術でモデル規模を抑えつつ2〜3兆パラメータ級の性能を狙い、画像認識とコーディング性能を強化</p>
+<p class="itemhead">・主要ツールの機能拡張</p>
+<p class="desc">Claude Code: 変更確認・修正・承認を自動化する「Claude Ship（ベータ版）」、デスクトップアプリのタブ式サイドパネル刷新</p>
+<p class="desc">ChatGPT: 日常会話向け「GPT-6.5」、チャットとワークの統合、Webサイト作成「Sites」で2027年2月1日から月間枠超過分へ追加課金の告知</p>
+<p class="desc">Google Antigravity: 会話履歴の無制限化、HTMLアーティファクト内テキスト検索、キャッシュ最適化で実質利用可能量が約75%増、MCP Apps 対応など6つの更新</p>
+<p class="itemhead">・Perplexity「Time Machine」</p>
+<p class="desc">過去365日分の検索結果や特定 URL のスナップショットを取得できる API 機能。公開日と更新日のズレを遡って検証でき、Perplexity がチャット UI から「AIが裏側で使う検索データベース基盤」へ舵を切りつつあると考察された</p>
 <h3 class="sec">業界・市場の動き</h3>
-<p class="li">・NVIDIA ジェンスン・フアン氏の CEO 即時復帰（11月23日）</p>
-<p>NVIDIA がチップ販売だけでなく、ソフトウェア基盤・データセンター資金保証・ベンチャー投資・オープンウェイトモデル（Nemotron）までエコシステム全体を回す中核であることが背景。一方で復帰後は監査・取締役会直結ルートの強化により、以前ほど自由には動けない可能性も指摘された。あわせて米国の輸出規制強化と NVIDIA の東南アジア4カ国向け出荷停止要請も取り上げられた</p>
-<p class="li">・世界AIデカコーン30社（Menlo Ventures、評価額100億ドル超）</p>
+<p class="itemhead">・NVIDIA ジェンスン・フアン氏の CEO 即時復帰（11月23日）</p>
+<p class="desc">NVIDIA がチップ販売だけでなく、ソフトウェア基盤・データセンター資金保証・ベンチャー投資・オープンウェイトモデル（Nemotron）までエコシステム全体を回す中核であることが背景。一方で復帰後は監査・取締役会直結ルートの強化により、以前ほど自由には動けない可能性も指摘された。あわせて米国の輸出規制強化と NVIDIA の東南アジア4カ国向け出荷停止要請も取り上げられた</p>
+<p class="itemhead">・世界AIデカコーン30社（Menlo Ventures、評価額100億ドル超）</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>階層</th><th>主な企業</th></tr></thead><tbody><tr><td>①基盤モデル</td><td>OpenAI・Anthropic の2強＋xAI・DeepSeek・Moonshot AI・Thinking Machines・Cohere・Mistral AI</td></tr><tr><td>②実務・コーディング</td><td>Cursor・Cognition・Sierra・Lovable</td></tr><tr><td>③専門特化</td><td>ElevenLabs・Perplexity・Harvey・OpenEvidence</td></tr><tr><td>④フィジカル・防衛</td><td>Waymo・Shield AI・Helsing・Skild AI</td></tr><tr><td>⑤推論基盤</td><td>Baseten・Fireworks AI・fal・Modal</td></tr><tr><td>⑥計算インフラ</td><td>Crusoe・VAST Data・Fluidstack・Nscale</td></tr><tr><td>⑦学習データ</td><td>Scale AI・Mercor</td></tr></tbody></table></div>
-<p class="li">・買い物代行のシェア逆転</p>
-<p>不正対策プラットフォームの集計で、AIエージェント経由の購入割合が1位 Meta Muse（無料常駐で利用者の25%が買い物利用）、2位 Grok、3位 ChatGPT</p>
-<p class="li">・Microsoft の大規模障害とコードレッド宣言</p>
-<p>M365 の約24時間停止を受け、1時間以内の世界復旧と AI エージェントによる診断を掲げる計画が示された</p>
-<p class="li">・国内の動き</p>
-<p>東京電力が AI データセンター誘致に向け2035年度まで10.2兆円を投資。日本政府の AI 法改正案では、先端 AI 事業者への安全対策・事故報告義務と罰則が検討されている。Amazon による Decart 技術取得、TIDAL の完全 AI 生成楽曲禁止（12月9日〜）も紹介された</p>
+<p class="itemhead">・買い物代行のシェア逆転</p>
+<p class="desc">不正対策プラットフォームの集計で、AIエージェント経由の購入割合が1位 Meta Muse（無料常駐で利用者の25%が買い物利用）、2位 Grok、3位 ChatGPT</p>
+<p class="itemhead">・Microsoft の大規模障害とコードレッド宣言</p>
+<p class="desc">M365 の約24時間停止を受け、1時間以内の世界復旧と AI エージェントによる診断を掲げる計画が示された</p>
+<p class="itemhead">・国内の動き</p>
+<p class="desc">東京電力が AI データセンター誘致に向け2035年度まで10.2兆円を投資。日本政府の AI 法改正案では、先端 AI 事業者への安全対策・事故報告義務と罰則が検討されている。Amazon による Decart 技術取得、TIDAL の完全 AI 生成楽曲禁止（12月9日〜）も紹介された</p>
 <h3 class="sec">AI活用の実態とセキュリティ</h3>
-<p class="li">・Anthropic の働き方調査（米国エージェント活用企業58社）</p>
-<p>主効果はコスト削減以上に「品質向上・スピード向上・手作業自動化の社内ツール内製化」。直接の解雇・失職は58社中2社と少ない一方、AI非活用社員の戦力外化（約1割）や新規採用抑制・外注削減（審査担当の必要採用数9割減など）が進行</p>
-<p class="li">・1Password の情報流出の切り分け</p>
-<p>今回は社員の Git 関連アカウント侵害による氏名・メールアドレス・ID や一部コードの流出にとどまり、暗号化保管庫と鍵（マスターパスワード＋手元のシークレットキー）は無事。ゼロ知識構造のため、直ちに解約や全パスワード変更は不要だが、流出アドレスを狙うフィッシングメールへの警戒が最重要と結論づけられた</p>
+<p class="itemhead">・Anthropic の働き方調査（米国エージェント活用企業58社）</p>
+<p class="desc">主効果はコスト削減以上に「品質向上・スピード向上・手作業自動化の社内ツール内製化」。直接の解雇・失職は58社中2社と少ない一方、AI非活用社員の戦力外化（約1割）や新規採用抑制・外注削減（審査担当の必要採用数9割減など）が進行</p>
+<p class="itemhead">・1Password の情報流出の切り分け</p>
+<p class="desc">今回は社員の Git 関連アカウント侵害による氏名・メールアドレス・ID や一部コードの流出にとどまり、暗号化保管庫と鍵（マスターパスワード＋手元のシークレットキー）は無事。ゼロ知識構造のため、直ちに解約や全パスワード変更は不要だが、流出アドレスを狙うフィッシングメールへの警戒が最重要と結論づけられた</p>
 <h3 class="sec">非エンジニアのアプリ公開ハンズオン（AWS×AIエージェント）</h3>
-<p class="li">・前提</p>
-<p>AWS の新無料利用枠（クレジットカード不要・最大200ドルクレジット）と AI エージェント（Claude Code＋内蔵ブラウザ）の組み合わせ。「AIでツールは作れるが、外部公開や定期実行の壁が高い」という悩みへの実践手順が最初から最後まで実演された（AWS スポンサード企画）</p>
-<p class="li">・セットアップ</p>
-<p>AWS アカウント作成後、管理画面のセットアップ用プロンプトを Claude Code へ貼り付けるだけで、AWS CLI 導入・ログイン・AWS スキル25件・MCP 接続までを AI が主導。セキュリティソフト起因のサインイン失敗や MCP 接続エラーも、画面出力をそのまま添付して AI に原因特定・修正させる乗り越え方が示された</p>
-<p class="li">・実演1: アプリ公開（約3分）</p>
-<p>スマホ対応テトリス風ゲームを生成し、S3（パブリックアクセス全ブロック）＋CloudFront（窓口配信）で安全に外部公開。軽量ファイルなら月100人利用でも数円〜数十円というコスト試算まで AI に確認させた</p>
-<p class="li">・実演2: 毎朝の自動実行（約2分）</p>
-<p>PC を閉じていても毎朝9時に動くニュース収集パイプライン（EventBridge Scheduler → Lambda で各社 RSS 取得 → Amazon Bedrock 上の Claude で日本語要約 → Amazon SES でメール送信）。月額約1ドルの見込み</p>
-<p class="li">・公開時の4原則</p>
-<p>①アクセス制御（ログイン認証等の制限）</p>
-<p>②公開データの確認（APIキーや個人情報の混入防止）</p>
-<p>③AIの誤操作・誤削除に備えた定期バックアップ</p>
-<p>④費用の日次監視・通知（異常課金の早期検知）</p>
+<p class="itemhead">・前提</p>
+<p class="desc">AWS の新無料利用枠（クレジットカード不要・最大200ドルクレジット）と AI エージェント（Claude Code＋内蔵ブラウザ）の組み合わせ。「AIでツールは作れるが、外部公開や定期実行の壁が高い」という悩みへの実践手順が最初から最後まで実演された（AWS スポンサード企画）</p>
+<p class="itemhead">・セットアップ</p>
+<p class="desc">AWS アカウント作成後、管理画面のセットアップ用プロンプトを Claude Code へ貼り付けるだけで、AWS CLI 導入・ログイン・AWS スキル25件・MCP 接続までを AI が主導。セキュリティソフト起因のサインイン失敗や MCP 接続エラーも、画面出力をそのまま添付して AI に原因特定・修正させる乗り越え方が示された</p>
+<p class="itemhead">・実演1: アプリ公開（約3分）</p>
+<p class="desc">スマホ対応テトリス風ゲームを生成し、S3（パブリックアクセス全ブロック）＋CloudFront（窓口配信）で安全に外部公開。軽量ファイルなら月100人利用でも数円〜数十円というコスト試算まで AI に確認させた</p>
+<p class="itemhead">・実演2: 毎朝の自動実行（約2分）</p>
+<p class="desc">PC を閉じていても毎朝9時に動くニュース収集パイプライン（EventBridge Scheduler → Lambda で各社 RSS 取得 → Amazon Bedrock 上の Claude で日本語要約 → Amazon SES でメール送信）。月額約1ドルの見込み</p>
+<p class="itemhead">・公開時の4原則</p>
+<p class="desc">①アクセス制御（ログイン認証等の制限）</p>
+<p class="desc">②公開データの確認（APIキーや個人情報の混入防止）</p>
+<p class="desc">③AIの誤操作・誤削除に備えた定期バックアップ</p>
+<p class="desc">④費用の日次監視・通知（異常課金の早期検知）</p>
 <div class="impact">
 <h3 class="sec">実務への影響と確認ポイント</h3>
-<p class="li">・Google Workspace 連携の公式ルート移行を計画する</p>
-<p>2027年2月以降は公式 MCP / GWS CLI 経由が求められ、4月以降はプロジェクト単位の上限も導入見込み。非公式ラッパーや独自 API スクリプトの利用箇所を棚卸しし、切り替え計画を立てておく</p>
-<p class="li">・「常駐型AI」と「デスクトップアプリ化」の権限・ガバナンス設計</p>
-<p>常駐・クリップボード読取・ショートカット起動は効率を高める一方、組織端末では許可する権限の範囲とベータ機能の統制の線引きが不可欠。読み取り・判定・下書き作成など影響範囲が限定的な用途から試用するのが現実的</p>
-<p class="li">・クラウド公開・定期自動実行は「4つの安全柵」をセットで導入する</p>
-<p>アクセス認証、公開データへの機密・鍵情報の混入チェック、定期バックアップ、日次の費用監視・アラート通知を最初から組み込む</p>
-<p class="li">・MCP拡張を前提にしたツール選定</p>
-<p>MCP が「手順書配布・長時間処理の委譲・実行前の人間確認」まで標準化される流れ。外部 SaaS 連携や内製ツール整備では、公式 MCP 対応の有無と承認フローの組み込みやすさを評価軸に加える</p>
-<p class="li">・セキュリティインシデント時の冷静な影響範囲切り分け</p>
-<p>流出報道では「暗号化データ本体や鍵が漏れたのか」「連絡先メタデータのみなのか」を切り分ける。メールアドレス等のみの流出では、性急な乗り換えより標的型フィッシングへの注意喚起と MFA 徹底が実効性の高い対策になる</p>
+<p class="itemhead">・Google Workspace 連携の公式ルート移行を計画する</p>
+<p class="desc">2027年2月以降は公式 MCP / GWS CLI 経由が求められ、4月以降はプロジェクト単位の上限も導入見込み。非公式ラッパーや独自 API スクリプトの利用箇所を棚卸しし、切り替え計画を立てておく</p>
+<p class="itemhead">・「常駐型AI」と「デスクトップアプリ化」の権限・ガバナンス設計</p>
+<p class="desc">常駐・クリップボード読取・ショートカット起動は効率を高める一方、組織端末では許可する権限の範囲とベータ機能の統制の線引きが不可欠。読み取り・判定・下書き作成など影響範囲が限定的な用途から試用するのが現実的</p>
+<p class="itemhead">・クラウド公開・定期自動実行は「4つの安全柵」をセットで導入する</p>
+<p class="desc">アクセス認証、公開データへの機密・鍵情報の混入チェック、定期バックアップ、日次の費用監視・アラート通知を最初から組み込む</p>
+<p class="itemhead">・MCP拡張を前提にしたツール選定</p>
+<p class="desc">MCP が「手順書配布・長時間処理の委譲・実行前の人間確認」まで標準化される流れ。外部 SaaS 連携や内製ツール整備では、公式 MCP 対応の有無と承認フローの組み込みやすさを評価軸に加える</p>
+<p class="itemhead">・セキュリティインシデント時の冷静な影響範囲切り分け</p>
+<p class="desc">流出報道では「暗号化データ本体や鍵が漏れたのか」「連絡先メタデータのみなのか」を切り分ける。メールアドレス等のみの流出では、性急な乗り換えより標的型フィッシングへの注意喚起と MFA 徹底が実効性の高い対策になる</p>
 <p class="note">※注記: 本記事は直近の動画ニュースの字幕テキストおよび公開情報をもとに整理したものです。各種サービス仕様・提供開始日・料金・規約適用時期の最新状況は、各ベンダーの公式ドキュメントであわせてご確認ください。</p>
 </div></div>
     <div class="figures"></div>
