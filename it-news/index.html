@@ -103,8 +103,10 @@ function renderNav() {
     });
     h += "</ul>";
   });
+  h += '<h2>AI</h2><ul><li><button data-ext="channels">AIチャンネル一覧</button></li></ul>';
   nav.innerHTML = h;
   nav.querySelectorAll("button").forEach(b => b.onclick = () => { selectedTag = b.dataset.tag || null; renderList(); renderNav(); });
+  nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = "channels.html"; });
 }
 function visible() {
   let v = ARTICLES.slice();
