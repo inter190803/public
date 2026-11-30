@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power Automate デザイナー内 Copilot が11月30日で廃止――Power Platform 管理エクスポート終了と Power BI Copilot 再編への移行整理 | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,10 +91,12 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月29日（日）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#Power Automate</span></dd>
+      <dt>読了目安</dt><dd>約3分（1602文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点（対象範囲と期限）</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>Microsoft Learn の Power Platform 重要変更（非推奨・廃止）ドキュメントおよび Power BI 2026年11月機能サマリーにより、Power Platform 全体の組み込み AI 作成機能と管理機能の大きな整理が確定している。直近の節目となる2026年11月30日（明日）をもって、Power Automate デザイナー内の Copilot 関連機能が廃止される。</p>
-<h3 class="sec">技術詳細・変更点（対象範囲と期限）</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点（対象範囲と期限）</h3>
 <p>1. Power Automate（2026年11月30日廃止）</p>
 <p class="li">・クラウドフローおよびエージェントフローのデザイナー内 Copilot ペインが廃止され、デザイナー上のチャットによるフロー作成・編集・式生成・エラー調査ができなくなる。</p>
 <p class="li">・自然言語からクラウドフローを生成する「Describe it to design it」も同日で終了する。</p>
@@ -98,7 +109,7 @@
 <p class="li">・Web / Teams / モバイルのスタンドアロン版 Power BI Copilot を段階的に終了し、2027年1月に完全廃止する方針が示された。</p>
 <p class="li">・機能は対象レポート内への統合体験、Microsoft 365 Copilot Chat、および Fabric IQ へ集約される。あわせてセマンティックモデルから対話的にアプリを作成できる「Power BI Desktop for Apps（プレビュー）」も発表された。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p>【Microsoft 365 / Power Platform を運用する現場では】</p>
 <p class="li">・明日（11月30日）から Power Automate のデザイナー内 Copilot が使えなくなるため、月次処理や定型自動化フローの改修時に「デザイナー内チャットで式（fx）を組む」手順を前提にしているメンバーがいれば、事前に周知しておくと混乱を防げる（既存フローの停止リスクはなし）。</p>
 <p class="li">・<span class="mitate">見立て</span>今後は「M365 Copilot Chat / ChatGPT Enterprise で式やロジックを設計 → ビジュアルデザイナーの fx へ貼り付け」または「Copilot Studio / 外部コーディング支援の Power Automate プラグイン」へ運用を切り替えるのが現実的。</p>
