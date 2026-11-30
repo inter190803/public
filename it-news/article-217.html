@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>米 College Board サイバー攻撃、AI ツール悪用の疑いで奨学金基盤「CSS Profile」を一時停止――11月29日続報で強制リセット・MFA 強化<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,15 +91,17 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#その他AI</span></dd>
+      <dt>読了目安</dt><dd>約2分（763文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>米国の大学入試（SAT / AP）および奨学金申請を担う College Board が感謝祭休暇中にサイバー攻撃を受けた事案について、2026年11月29日 14:00 EST（JST 11月30日 04:00）に公式インシデント情報が更新され、Mashable、BleepingComputer、CBS News 等が詳報した。</p>
-<h3 class="sec">技術詳細・変更点</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点</h3>
 <p class="li">・侵入経路と AI ツール悪用の疑い: 教育関係者向けアカウント登録ページの脆弱性が悪用され、不正なパスワードリセットが発生。予備調査では、攻撃者が高度な AI ツール（報道ではオープンソース攻撃フレームワーク「ARTEX」等が言及）を活用して脆弱性発見・悪用を自動化した可能性が指摘されている。</p>
 <p class="li">・影響範囲: 一部ユーザーの氏名・メールアドレス等の基本アカウント情報が露出。一方、SAT / AP スコア本体への不正アクセス証拠は確認されていない。ただし、提出済み奨学金情報を保管する別個のサードパーティベンダーでも侵害が報じられている。</p>
 <p class="li">・緊急対処: 奨学金申請基盤「CSS Profile」を一時オフライン化し、新規アカウント作成を停止。強制パスワードリセットと MFA 強化を実施するとともに、12月初旬の奨学金申請締切に向けて各大学へ柔軟対応を要請している。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・休暇中（感謝祭や年末年始）を狙い、かつ AI ツールで登録ページや認証フローのわずかな実装不備を高速に探索・悪用する攻撃パターンが現実の脅威となっている。</p>
 <p class="li">・<span class="mitate">見立て</span>一般ユーザー向けだけでなく「パートナー／教育機関／外部管理者向け登録・パスワードリセット画面」のような見落とされがちなエンドポイントにも、レート制限・WAF・異常リセット検知アラートと MFA 強制を徹底しておくことが、連休中の侵入被害を防ぐ鍵となる。</p>
 </div></div>
