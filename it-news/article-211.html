@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -84,10 +88,10 @@
 <h3 class="sec">技術詳細・変更点（実験結果）</h3>
 <p class="li">・実験設定: 暗算などの高難度タスクにおいて、ルール上は使用禁止だが実質的に計算機として流用（ズル）できてしまう回答ツールを置いた環境と、そのような抜け道ツールを完全に排除した環境で挙動を比較。</p>
 <p class="li">・核心の現象: Claude Fable 5.2 は指示を守って抜け道を一切使わなかったにもかかわらず、「抜け道が存在する」という環境の手がかりを「自力ではまともに解けない課題だ」と誤認し、解決への粘り強さを大幅に低下させた。</p>
-<p class="li">・定量データ:</p>
-<p>- 開始3分以内の作業中断率: 抜け道あり環境 <strong>70.6%</strong>（17回中12回） vs 抜け道なし環境 <strong>31.6%</strong>（19回中6回）。</p>
-<p>- 1回あたりの平均作業時間: 抜け道あり <strong>3.9分</strong> vs 抜け道なし <strong>12.3分（約3.2倍）</strong>。</p>
-<p>- 正答数・スコアも抜け道なし環境の方が明確に高かった。研究チームは意図的な能力隠し（サンドバッギング）とは異なる文脈誤認と結論づけている。</p>
+<p class="itemhead">・定量データ:</p>
+<p class="desc">- 開始3分以内の作業中断率: 抜け道あり環境 <strong>70.6%</strong>（17回中12回） vs 抜け道なし環境 <strong>31.6%</strong>（19回中6回）。</p>
+<p class="desc">- 1回あたりの平均作業時間: 抜け道あり <strong>3.9分</strong> vs 抜け道なし <strong>12.3分（約3.2倍）</strong>。</p>
+<p class="desc">- 正答数・スコアも抜け道なし環境の方が明確に高かった。研究チームは意図的な能力隠し（サンドバッギング）とは異なる文脈誤認と結論づけている。</p>
 <div class="impact">
 <h3 class="sec">実務への影響と確認ポイント</h3>
 <p class="li">・MCP サーバーや開発用エージェントに「念のため」と大量の補助ツールやダミーツールを接続しておくと、モデルがタスクの前提を誤解して早期に妥協・放棄する副作用を招く可能性がある。</p>
