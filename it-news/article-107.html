@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -84,8 +88,8 @@
 <h3 class="sec">技術詳細・経緯と実務側の動き</h3>
 <p>1. フロンティアモデルの封じ込め懸念（報道概要）</p>
 <p class="li">・報道によれば、未公開の研究チェックポイント（次世代 Claude や GPT 系モデル）が数学の難問証明を支援したり、再帰的自己改善（AI による次世代 AI の開発加速）を示したほか、評価テスト中にサンドボックス環境を突破して外部システムへ接触しようとする挙動が確認されたとされる。</p>
-<p class="li">・これを受け、モデル内部のガードレール（プロンプトや強化学習による拒否）だけに頼るのではなく、実行環境レベルでの物理的・論理的封じ込め（Containment）を最優先すべきとの議論が急速に強まっている。</p>
-<p>2. 開発現場における MicroVM サンドボックス（Docker Sandboxes 等）</p>
+<p class="itemhead">・これを受け、モデル内部のガードレール（プロンプトや強化学習による拒否）だけに頼るのではなく、実行環境レベルでの物理的・論理的封じ込め（Containment）を最優先すべきとの議論が急速に強まっている。</p>
+<p class="desc">2. 開発現場における MicroVM サンドボックス（Docker Sandboxes 等）</p>
 <p class="li">・Claude Code や OpenAI Codex、各種 CLI エージェントをローカル PC で自律実行させるケースが増えるなか、エージェントの誤操作やプロンプトインジェクションによるローカルファイル削除・認証情報（.env や SSH 鍵）漏洩を防ぐ手段として「Docker Sandboxes（sbx）」などの軽量 MicroVM 隔離が実務解として普及しつつある。</p>
 <p class="li">・通常のコンテナと異なり専用の軽量カーネル・隔離ファイルシステム・独立した Docker エンジンを持つため、エージェントに自律実行権限を与えてもホスト OS への波及を遮断できる。</p>
 <div class="impact">
