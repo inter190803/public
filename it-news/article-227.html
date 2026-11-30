@@ -7,8 +7,9 @@
 <style>
   html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
-  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
   header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
   header a { color: #fff; text-decoration: none; }
   .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
   .controls label { cursor: pointer; }
@@ -88,7 +89,7 @@
 </style>
 </head>
 <body>
-<header><h1><a href="index.html">ITニュース</a></h1></header>
+<header><h1><a href="index.html">ITニュース</a></h1><a class="mslink" href="microsoft-blogs.html">Microsoft公式ブログ</a></header>
 <div class="controls">
   <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
   <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
