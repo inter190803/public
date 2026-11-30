@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -85,8 +89,8 @@
 <p>1. Windows Baseline Protection（Insider プレビュー中／2027年春 GA 予定）</p>
 <p class="li">・セキュアブート、仮想化ベースのセキュリティ（VBS）、メモリ整合性（HVCI）、セキュリティプロセッサ（TPM）、脆弱なドライバのブロックなど、初期版で計8項目のセキュリティ保護機能を1つのバージョン管理された「デバイスセキュリティ状態」として統合評価する。</p>
 <p class="li">・アプリ開発者（金融・オンライン試験・業務アプリ等）は単一の照会インターフェースやハードウェア認証トークンを通じて端末の適合可否を判定でき、基準未達端末への警告や機能制限・起動拒否を実装しやすくなる。</p>
-<p class="li">・IT 管理者は管理センター側から端末群の準拠状態を一元把握できる。</p>
-<p>2. Microsoft Execution Containers（MXC）</p>
+<p class="itemhead">・IT 管理者は管理センター側から端末群の準拠状態を一元把握できる。</p>
+<p class="desc">2. Microsoft Execution Containers（MXC）</p>
 <p class="li">・ローカル PC 上で動作する AI エージェントがファイルやネットワークへ無制限にアクセスして情報漏洩や誤操作を起こすリスクを抑えるため、JSON ポリシー等でアクセス可能なファイルパス・通信先・UI 操作を厳格に制限する隔離基盤。</p>
 <p class="li">・プロセス分離（AppContainer 等）、独立セッション、WSL コンテナ、ローカルマイクロ VM までワークロードに応じた分離レベルを選択でき、制限強制前に挙動を観察できる「学習・許容モード」も展開されている。</p>
 <div class="impact">
