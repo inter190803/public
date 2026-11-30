@@ -53,6 +53,10 @@
   .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
   .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
   .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
@@ -84,8 +88,8 @@
 <h3 class="sec">技術詳細・変更点</h3>
 <p>1. AMD「GAIA 0.27.0」（公式 OSS エージェント基盤）</p>
 <p class="li">・従来の Python 版（約412MB）に代わる軽量 C++ ネイティブ版 `gaiacpp`（ベータ）を新設し、バイナリ約7MB・メモリ消費数MB・即時起動を実現。</p>
-<p class="li">・16GB RAM 端末向けに軽量モデル（Qwen 3.5 等）をデフォルト化したほか、暗号化資格情報ボルト、ブラウザサイドカー、オフィス文書・スライド・ログトリアージ向けスキルを追加した。</p>
-<p>2.「llama-cpp-rdna-boosts」（コミュニティ最適化パッチ集）</p>
+<p class="itemhead">・16GB RAM 端末向けに軽量モデル（Qwen 3.5 等）をデフォルト化したほか、暗号化資格情報ボルト、ブラウザサイドカー、オフィス文書・スライド・ログトリアージ向けスキルを追加した。</p>
+<p class="desc">2.「llama-cpp-rdna-boosts」（コミュニティ最適化パッチ集）</p>
 <p class="li">・開発者 stew675 氏が公開した RDNA アーキテクチャ（ROCm / HIP）向けのパッチ群（約19本）。RDNA 3（RX 7900系）、RDNA 3.5（Strix Point / Strix Halo APU）、RDNA 4（RX 9060 / 9070系）を公式対象とする。</p>
 <p class="li">・BF16 KV キャッシュのネイティブ処理、WMMA 活用の Flash-Attention 最適化、MoE・k-quant 経路改善、数 GiB 単位の VRAM 節約を実装。コミュニティ検証（Radeon AI PRO R9700 等）ではプリフィル速度が約700 t/s から約1,300 t/s へ約2倍に向上したと報告されている。</p>
 <div class="impact">
