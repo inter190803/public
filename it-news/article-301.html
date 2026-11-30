@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>【動画ニュース第1回】常駐エージェント日本上陸・MCP拡張・非エンジニアのアプリ公開まで――直近のAI動画4本から読むAI実務の現在地<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,14 +91,16 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#動画ニュース</span></dd>
+      <dt>読了目安</dt><dd>約10分（4984文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">今回のハイライト</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">今回のハイライト</a></li><li><a href="#sec2">常駐エージェントとデスクトップ化</a></li><li><a href="#sec3">MCPと連携標準の拡張</a></li><li><a href="#sec4">新モデル・新ツール</a></li><li><a href="#sec5">業界・市場の動き</a></li><li><a href="#sec6">AI活用の実態とセキュリティ</a></li><li><a href="#sec7">非エンジニアのアプリ公開ハンズオン（AWS×AIエージェント）</a></li><li><a href="#sec8">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">今回のハイライト</h3>
 <p class="li">・常駐型AIエージェント「Claude Duet」が日本展開を開始。AIは「相談相手」から「常駐して仕事を完遂する存在」へ</p>
 <p class="li">・MCPが大きく拡張。手順書の配布（Skills over MCP）、長時間処理の委譲、実行前の人間確認まで標準化の流れ</p>
 <p class="li">・Google Workspace連携は公式MCP/CLIへの移行が必須化へ（2027年2月〜）。非公式連携の棚卸しが必要</p>
 <p class="li">・新モデル「Gemini 4 Neon」は推論・速度・コストのバランス型。実演10事例で開発から実務まで自動化</p>
 <p class="li">・非エンジニアでもAIエージェントとAWS無料枠で、アプリ公開と毎朝の自動実行が数分で構築可能に</p>
-<h3 class="sec">常駐エージェントとデスクトップ化</h3>
+<h3 class="sec" id="sec2">常駐エージェントとデスクトップ化</h3>
 <p class="itemhead">・Claude Duet の日本展開（11月26日、リサーチプレビュー）</p>
 <p class="desc">Anthropic の常駐型AIエージェント。Pro / Max / Ultra 有料プラン向け、Web・iOS・Android 提供、Claude Opus 5.5 基盤。音声会話やアプリ連携によるメール・予定管理、能動的な通知を備える</p>
 <p class="itemhead">・Claude Artifacts のデスクトップアプリ化（11月25日）</p>
@@ -98,7 +109,7 @@
 <p class="desc">怪しいメールをコピーしてショートカットを押すだけでフィッシング判定する常駐ツールが実演された。一方で、組織環境では管理者設定でベータ機能が制限される可能性もある</p>
 <p class="itemhead">・常駐AI競争の構図</p>
 <p class="desc">Claude Duet は OpenAI Dots、Grok Bot、Meta Muse、法人向け Microsoft Autopilot と並ぶ「常駐AI」競争の一角。抜け漏れの少なさや送信前確認が強みとされる一方、期限催促のずれなどもあり、現状は「人による使い分けフェーズ」という評価</p>
-<h3 class="sec">MCPと連携標準の拡張</h3>
+<h3 class="sec" id="sec3">MCPと連携標準の拡張</h3>
 <p class="itemhead">・MCPの3拡張</p>
 <p class="desc">①Skills over MCP: 手順書（スキル）を MCP 経由で同時配布</p>
 <p class="desc">②タスク: 長時間処理を委譲</p>
@@ -108,7 +119,7 @@
 <p class="desc">あわせて規約変更の見通しが示された。2027年2月以降は公式 MCP / CLI 経由が必須化され、4月以降はプロジェクト単位の利用上限が導入される見込み。非公式ラッパーや独自スクリプトで連携している場合は、早めの棚卸しと移行計画が安全</p>
 <p class="itemhead">・周辺のMCP対応</p>
 <p class="desc">Canva MCP の一般公開、Obsidian 公式コネクタの複数エージェント対応、並列エージェント管理「Orca」の「Orca Bots」、Cloudflare の AI 専用検索窓口「Search for Agents」などが紹介された</p>
-<h3 class="sec">新モデル・新ツール</h3>
+<h3 class="sec" id="sec4">新モデル・新ツール</h3>
 <p class="itemhead">・Gemini 4 Neon（11月19日リリースとして紹介）</p>
 <p class="desc">上位モデルと高速モデルの中間に位置し、推論能力・高速処理・コスト効率を両立。複数段階の思考レベル調整が可能で、マルチモーダル理解にも対応する。主要スペックは次のとおり</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>コンテキスト</td><td>100万トークン</td></tr><tr><td>API料金</td><td>入力3ドル／出力15ドル（100万トークンあたり）</td></tr><tr><td>評価</td><td>Artificial Analysis 総合3位</td></tr><tr><td>対応入力</td><td>Excel・PDF・グラフ・画像・音声・動画</td></tr></tbody></table></div>
@@ -126,7 +137,7 @@
 <p class="desc">Google Antigravity: 会話履歴の無制限化、HTMLアーティファクト内テキスト検索、キャッシュ最適化で実質利用可能量が約75%増、MCP Apps 対応など6つの更新</p>
 <p class="itemhead">・Perplexity「Time Machine」</p>
 <p class="desc">過去365日分の検索結果や特定 URL のスナップショットを取得できる API 機能。公開日と更新日のズレを遡って検証でき、Perplexity がチャット UI から「AIが裏側で使う検索データベース基盤」へ舵を切りつつあると考察された</p>
-<h3 class="sec">業界・市場の動き</h3>
+<h3 class="sec" id="sec5">業界・市場の動き</h3>
 <p class="itemhead">・NVIDIA ジェンスン・フアン氏の CEO 即時復帰（11月23日）</p>
 <p class="desc">NVIDIA がチップ販売だけでなく、ソフトウェア基盤・データセンター資金保証・ベンチャー投資・オープンウェイトモデル（Nemotron）までエコシステム全体を回す中核であることが背景。一方で復帰後は監査・取締役会直結ルートの強化により、以前ほど自由には動けない可能性も指摘された。あわせて米国の輸出規制強化と NVIDIA の東南アジア4カ国向け出荷停止要請も取り上げられた</p>
 <p class="itemhead">・世界AIデカコーン30社（Menlo Ventures、評価額100億ドル超）</p>
@@ -137,12 +148,12 @@
 <p class="desc">M365 の約24時間停止を受け、1時間以内の世界復旧と AI エージェントによる診断を掲げる計画が示された</p>
 <p class="itemhead">・国内の動き</p>
 <p class="desc">東京電力が AI データセンター誘致に向け2035年度まで10.2兆円を投資。日本政府の AI 法改正案では、先端 AI 事業者への安全対策・事故報告義務と罰則が検討されている。Amazon による Decart 技術取得、TIDAL の完全 AI 生成楽曲禁止（12月9日〜）も紹介された</p>
-<h3 class="sec">AI活用の実態とセキュリティ</h3>
+<h3 class="sec" id="sec6">AI活用の実態とセキュリティ</h3>
 <p class="itemhead">・Anthropic の働き方調査（米国エージェント活用企業58社）</p>
 <p class="desc">主効果はコスト削減以上に「品質向上・スピード向上・手作業自動化の社内ツール内製化」。直接の解雇・失職は58社中2社と少ない一方、AI非活用社員の戦力外化（約1割）や新規採用抑制・外注削減（審査担当の必要採用数9割減など）が進行</p>
 <p class="itemhead">・1Password の情報流出の切り分け</p>
 <p class="desc">今回は社員の Git 関連アカウント侵害による氏名・メールアドレス・ID や一部コードの流出にとどまり、暗号化保管庫と鍵（マスターパスワード＋手元のシークレットキー）は無事。ゼロ知識構造のため、直ちに解約や全パスワード変更は不要だが、流出アドレスを狙うフィッシングメールへの警戒が最重要と結論づけられた</p>
-<h3 class="sec">非エンジニアのアプリ公開ハンズオン（AWS×AIエージェント）</h3>
+<h3 class="sec" id="sec7">非エンジニアのアプリ公開ハンズオン（AWS×AIエージェント）</h3>
 <p class="itemhead">・前提</p>
 <p class="desc">AWS の新無料利用枠（クレジットカード不要・最大200ドルクレジット）と AI エージェント（Claude Code＋内蔵ブラウザ）の組み合わせ。「AIでツールは作れるが、外部公開や定期実行の壁が高い」という悩みへの実践手順が最初から最後まで実演された（AWS スポンサード企画）</p>
 <p class="itemhead">・セットアップ</p>
@@ -157,7 +168,7 @@
 <p class="desc">③AIの誤操作・誤削除に備えた定期バックアップ</p>
 <p class="desc">④費用の日次監視・通知（異常課金の早期検知）</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec8">実務への影響と確認ポイント</h3>
 <p class="itemhead">・Google Workspace 連携の公式ルート移行を計画する</p>
 <p class="desc">2027年2月以降は公式 MCP / GWS CLI 経由が求められ、4月以降はプロジェクト単位の上限も導入見込み。非公式ラッパーや独自 API スクリプトの利用箇所を棚卸しし、切り替え計画を立てておく</p>
 <p class="itemhead">・「常駐型AI」と「デスクトップアプリ化」の権限・ガバナンス設計</p>
