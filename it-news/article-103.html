@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Windows 11 11月更新後の NTLM 認証エラーを Microsoft が公式確認（KB5135557）――署名強化フェーズ1とプロキシ／SSO 環境の一時回避策 | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,10 +91,12 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月24日（火）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#Windows 11</span></dd>
+      <dt>読了目安</dt><dd>約2分（1102文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点（原因と回避策）</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>2026年11月10日の月例セキュリティ更新（Patch Tuesday）適用後、Windows クライアントから一部の認証プロキシサーバーやシングルサインオン（SSO）製品、アプリ配布ツール等への NTLM 認証が失敗する事象について、Microsoft が既知の互換性問題としてサポート記事 KB5135557 を公開し、11月下旬に BleepingComputer 等が詳細を報じた。</p>
-<h3 class="sec">技術詳細・変更点（原因と回避策）</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点（原因と回避策）</h3>
 <p>1. 発生原因（NTLM 署名強化フェーズ1）</p>
 <p class="li">・11月の更新プログラムでは、CVE-2026-118737（NTLM メッセージ署名／RPC リモートコード実行関連）への対策として「NTLM 署名セキュリティ強化（Phase 1）」が有効化され、Windows クライアントがデフォルトで正規の NTLM メッセージ署名を要求するようになった。</p>
 <p class="itemhead">・この結果、サードパーティ製品側が NTLM プロトコルを厳密に実装していない場合（例: チャレンジ応答で NTLMSSP_NEGOTIATE_TARGET_INFO フラグを立てながら TargetInfo フィールドを空または不完全なまま返す実装など）に、Windows 側が検証エラーとして認証を拒否する。</p>
@@ -95,7 +106,7 @@
 <p class="desc">- 値（REG_DWORD）: ClientAllowUnsignedNtlm = 1</p>
 <p class="li">・Microsoft は、このレジストリキーはあくまで短期的な緩和策であり、将来の更新プログラムで削除される可能性があることを明記している。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <h4 class="sub">【Windows 11 / 認証基盤を運用する現場では】</h4>
 <p class="li">・11月パッチ展開後に「社内プロキシ認証が通らない」「レガシー業務アプリやパッケージ配布ツールの SSO が弾かれる」といった問い合わせが出た場合、まず KB5135557 の症状に該当しないか切り分ける。</p>
 <p class="li">・<span class="mitate">見立て</span>レジストリ回避策（ClientAllowUnsignedNtlm = 1）を全社へ一括適用するとリレー攻撃への耐性強化を無効化することになるため、影響を受けるシステム・端末グループに限定して暫定適用しつつ、並行してベンダー側へ「11月以降の Windows NTLM 署名強化への対応版」を確認・Kerberos 移行を計画するのが安全である。</p>
