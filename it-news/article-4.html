@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenAI、ChatGPT の「Chat」と「Work」UI統合と利用枠プールの共通化を開始――ヘビーユーザーは上限到達が早まる可能性 | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,16 +91,18 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月29日（日）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#ChatGPT Enterprise</span></dd>
+      <dt>読了目安</dt><dd>約2分（1053文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>TechCrunch の報道によると、OpenAI は11月下旬より一部の Pro 契約者向けに、ChatGPT 内の「Chat」タブと「Work」タブを1つの体験へ統合するアップデートを開始した。これに伴い、これまで別枠で管理されていた利用上限を単一の共有トークンプールへ統合する仕様変更が進められており、12月には Plus / Pro / Business 各プランへ広く展開される予定である。</p>
-<h3 class="sec">技術詳細・変更点</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点</h3>
 <p class="li">・共有利用枠（Shared Usage Pool）: 統合後は Chat、Work、およびコーディングツールの Codex がすべて1つのトークン利用枠から消費される。</p>
 <p class="li">・ヘビーユーザーへの影響: OpenAI は大半のユーザーでは上限リセット頻度は変わらないと説明しつつも、同社広報は「ごく一部のヘビーユーザーは以前より早く上限に達する可能性がある」と認めた。特に高度な推論モデルを連続使用する作業では消費が早くなりやすい。</p>
 <p class="li">・Instant モデルの例外扱い: 日常用途の Instant モデルでのチャットは引き続き無制限であり、共有利用枠を消費しない。主枠を使い切った後でも Instant モデルでの利用は継続できる。</p>
 <p class="li">・ユーザー側の反応: 有料契約者やコミュニティからは、料金据え置きのまま実質的に高度推論モデルの利用余力が狭まるのではないかという懸念や、従来方式との切替トグルを求める声が上がっている。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <h4 class="sub">【ChatGPT Enterprise を利用する組織では】</h4>
 <p class="li">・今回の12月展開対象として明示されているのは Plus / Pro / Business プランであり、Enterprise 契約への具体的な適用時期・枠仕様は OpenAI からの個別案内または管理コンソール通知での確認が必要。</p>
 <p class="li">・<span class="mitate">見立て</span>将来的に Enterprise でも Chat / Work / Codex の共有枠化が進む場合、高度な推論モデルを日常の軽い質問（メール推敲や要約など）に使い続けると、肝心の設計・調査・コード生成時に枠不足へ陥るリスクがある。メンバー向けに「日常の軽い作業＝Instant モデル、複雑な分析・コーディング＝上位推論モデル」という使い分け指針を用意しておくと、上限到達トラブルを予防しやすい。</p>
