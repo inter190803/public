@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Microsoft、自律稼働型「Copilot Autopilot」戦略へ拡大――「副操縦士」からオフライン中も動く持続エージェントへ<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,15 +91,17 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月30日（月）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#Microsoft 365 Copilot</span></dd>
+      <dt>読了目安</dt><dd>約2分（793文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">概要・何が起きたか</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">概要・何が起きたか</a></li><li><a href="#sec2">技術詳細・変更点</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">概要・何が起きたか</h3>
 <p>2026年11月29日付の Windows Latest は、Microsoft CEO の Satya Nadella 氏が当初掲げていた「人間が操縦し AI は副操縦士（a copilot, not an autopilot）」という設計原則から大きく踏み出し、Microsoft が自律型エージェント「Copilot Autopilot」（初期構想 Microsoft Scout からの発展系）を推進している背景と機能像を報じた。</p>
-<h3 class="sec">技術詳細・変更点</h3>
+<h3 class="sec" id="sec2">技術詳細・変更点</h3>
 <p class="li">・受動チャットから持続稼働エージェントへ: ユーザーのプロンプト入力を待つ従来型と異なり、クラウド上でバックグラウンド稼働を継続し、PC を閉じた状態（夜間やオフライン時）でも複数日にまたがるタスクを遂行する。</p>
 <p class="li">・主な想定ワークフロー: Microsoft Teams チャンネルの継続監視、未完了タスクの追跡、同僚へのフォローアップ連絡など、業務プロセス全体を自律的に回す「OS for Work」構想の中核に位置づけられている。</p>
 <p class="li">・ガバナンス前提: 企業利用においては Microsoft 365 Copilot およびエージェント管理基盤と連動した権限・監査コントロールが前提となる。</p>
 <div class="impact">
-<h3 class="sec">実務への影響と確認ポイント</h3>
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
 <p class="li">・自律稼働型エージェントが Teams への投稿や関係者へのフォローアップを行う場合、「誰の名義で・どの権限範囲で・どの操作に人間承認を挟むか」というルール整備が不可欠になる。</p>
 <p class="li">・<span class="mitate">見立て</span>Microsoft 365 管理センターでエージェントの利用状況レポートやアクセス制御ポリシーを早期に把握し、まずは読み取り・下書き作成中心の低リスク業務から段階導入する運用設計が安全である。</p>
 <p class="note">※出典注記: 本件の11月29日付の解説報道は現時点で単一出典（Windows Latest）に基づいています。具体的な提供プラン・展開日程は Microsoft の公式発表に留意してください。</p>
