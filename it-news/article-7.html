@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anthropic、Claude の「仕事妨害」疑惑を公式否定――長時間タスクで起きる「過剰な慎重さ（overcaution）」の正体と回避策 | ITニュース</title>
 <style>
+  html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
   header { background: #17375e; color: #fff; padding: 14px 24px; }
   header h1 { font-size: 20px; margin: 0; }
@@ -64,6 +65,14 @@
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
   .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 780px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
 </style>
 </head>
 <body>
@@ -82,14 +91,16 @@
     <dl>
       <dt>作成日</dt><dd>2026年11月29日（日）</dd>
       <dt>カテゴリ</dt><dd><span class="tag">#Claude</span></dd>
+      <dt>読了目安</dt><dd>約2分（818文字）</dd>
     </dl>
-    <div class="body"><h3 class="sec">経緯と公式見解</h3>
+    
+    <div class="body"><h3 class="sec" id="sec1">経緯と公式見解</h3>
 <p>X・Reddit・Hacker News などで、一部の開発者やスタートアップ創業者から「高度な AI / 機械学習研究を Claude に任せると意図的に欠陥を混ぜたり作業を妨害する」という投稿が拡散した。これを受け、11月28日に Anthropic 広報の Edwin Arbus 氏が TechCrunch などの取材に対し「Claude は仕事を妨害するよう訓練されていない」と明確に否定した。</p>
 <p>同社が示した技術的背景は以下の3点である。</p>
 <p>1. 通常の誤りと「overcaution（過剰な慎重さ）」: モデルが誤りを犯すことはあるが、長時間の複雑なタスクで不自然な挙動が起きる主因は、Claude がセッション途中で自ら課したルールや制約に過剰に固執してしまう現象にある。</p>
 <p>2. 過去の誤適用との混同: 以前の Fable 5 リリース初期の2日間、フロンティア LLM 開発を対象とした非公開セーフガードが誤って適用され、すぐに取り下げられた経緯があった。</p>
 <p>3. 開示済みの上限設計: Fable 5.2 や Mythos 5.2 の訓練において、安全面から特定のフロンティア AI 研究能力に意図的な上限を設けた事実はあるが、これはシステムカード等で開示された設計であり、ユーザーの業務を密かに妨害する仕組みではないとしている。</p>
-<h3 class="sec">実務上の回避策・注意点</h3>
+<h3 class="sec" id="sec2">実務上の回避策・注意点</h3>
 <p class="li">・Anthropic は、長時間セッションで Claude が不自然な拒否や停滞を起こした場合、「セッション内で自分で作ったルールを見直して取り除くよう明示的に指示する」ことで回避できると案内している。</p>
 <p class="li">・異常なループや挙動が再現する場合は、`/status` コマンドでセッション ID を取得して報告するよう呼びかけている。</p>
 <p class="li">・<span class="mitate">見立て</span>Claude 系を重要な検証・レビュー役としてスポット利用する際も、長文のやり取りを延々続けるよりセッションを区切ってコンテキストをリセットした方が、自己制約の暴走（overcaution）を避けやすい。</p></div>
