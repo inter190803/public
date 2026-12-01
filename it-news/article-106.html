@@ -22,6 +22,12 @@
   nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
   nav button:hover { background: #eef2f7; }
   nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
   .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
   .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
   @media (max-width: 699px) {
@@ -89,9 +95,10 @@
 </style>
 </head>
 <body>
-<header><h1><a href="index.html">ITニュース</a></h1><a class="mslink" href="microsoft-blogs.html">Microsoft公式ブログ</a></header>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
 <div class="controls">
   <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
   <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
 </div>
 <div class="layout">
@@ -130,15 +137,33 @@
   </div>
 </div>
 <script>
-const SLIM = [{"date": "2026-11-30", "subcategory": "video-news", "related": []}, {"date": "2026-11-30", "subcategory": "ai-industry", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-industry", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "claude", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt", "related": []}, {"date": "2026-11-30", "subcategory": "gemini", "related": []}, {"date": "2026-11-30", "subcategory": "apple-other", "related": []}, {"date": "2026-11-30", "subcategory": "iphone", "related": []}, {"date": "2026-11-30", "subcategory": "apple-other", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-11-30", "subcategory": "windows11", "related": []}, {"date": "2026-11-30", "subcategory": "m365-copilot", "related": []}, {"date": "2026-11-30", "subcategory": "windows11", "related": []}, {"date": "2026-11-29", "subcategory": "claude", "related": []}, {"date": "2026-11-29", "subcategory": "ai-industry", "related": []}, {"date": "2026-11-29", "subcategory": "mac", "related": []}, {"date": "2026-11-29", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-11-29", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-11-29", "subcategory": "m365-other", "related": []}, {"date": "2026-11-29", "subcategory": "powerautomate", "related": []}, {"date": "2026-11-26", "subcategory": "ai-other", "related": []}, {"date": "2026-11-25", "subcategory": "powerbi", "related": []}, {"date": "2026-11-25", "subcategory": "sharepoint", "related": []}, {"date": "2026-11-24", "subcategory": "windows11", "related": []}, {"date": "2026-11-23", "subcategory": "gemini", "related": []}, {"date": "2026-11-23", "subcategory": "intune", "related": []}, {"date": "2026-11-23", "subcategory": "entra", "related": []}];
-const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const SLIM = [{"date": "2026-11-30", "subcategory": "video-news", "related": []}, {"date": "2026-11-30", "subcategory": "ai-industry", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-industry", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "claude", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt", "related": []}, {"date": "2026-11-30", "subcategory": "gemini", "related": []}, {"date": "2026-11-30", "subcategory": "apple", "related": []}, {"date": "2026-11-30", "subcategory": "apple", "related": []}, {"date": "2026-11-30", "subcategory": "apple", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-11-30", "subcategory": "windows", "related": []}, {"date": "2026-11-30", "subcategory": "m365-copilot", "related": []}, {"date": "2026-11-30", "subcategory": "windows", "related": []}, {"date": "2026-11-29", "subcategory": "claude", "related": []}, {"date": "2026-11-29", "subcategory": "ai-industry", "related": []}, {"date": "2026-11-29", "subcategory": "apple", "related": []}, {"date": "2026-11-29", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-11-29", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-11-29", "subcategory": "m365-other", "related": []}, {"date": "2026-11-29", "subcategory": "powerautomate", "related": []}, {"date": "2026-11-26", "subcategory": "ai-other", "related": []}, {"date": "2026-11-25", "subcategory": "powerbi", "related": []}, {"date": "2026-11-25", "subcategory": "sharepoint", "related": []}, {"date": "2026-11-24", "subcategory": "windows", "related": []}, {"date": "2026-11-23", "subcategory": "gemini", "related": []}, {"date": "2026-11-23", "subcategory": "intune", "related": []}, {"date": "2026-11-23", "subcategory": "entra", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "security": "セキュリティ・脆弱性／不具合", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
 const GROUPS = [
-  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
-  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","ai-industry"]],
-  ["バズ・トレンド", ["buzz"]],
+  ["仕事に直結", ["windows","wsus","intune","defender","security","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple","workspace","gemini-enterprise","chatgpt-enterprise"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
   ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
 ];
-const CH_LINKS = {};
+const CH_LINKS = {"仕事に直結": ["microsoft-blogs.html", "Microsoft公式ブログ"]};
+const ARCHIVES = [{"ym": "2026-12", "count": 10, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
+const PAGE_MONTH = "2026-11";
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
 const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 const tagsOf = a => [a.subcategory].filter(Boolean);
 const params = new URLSearchParams(location.search);
@@ -147,19 +172,25 @@ const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
 const c = {}, nt = new Set();
 base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
 SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
-let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
-GROUPS.forEach(([g, tags]) => {
-  const present = tags.filter(tg => c[tg]);
-  if (!present.length && !CH_LINKS[g]) return;
-  h += "<h2>" + g + "</h2><ul>";
-  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
-  if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
-  h += "</ul>";
-});
-const nav = document.getElementById("nav");
-nav.innerHTML = h;
-nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  h += archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
   nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
