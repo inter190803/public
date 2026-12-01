@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic の未公開モデルが格子暗号の理論的弱点を発見――「RSA・現行暗号破綻」パニックに対し公式と暗号専門家21名が実害ゼロを明言<span class="newbadge">NEW</span> | ITニュース</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; max-width: 1440px; margin: 0 auto; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 960px; }
+  .body p { margin: 0 0 12px; }
+  .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: #8a6414; color: #fff; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 14.5px; font-weight: 700; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 14px 0 8px; }
+  .body .tblwrap { overflow-x: auto; margin: 12px 0 18px; }
+  .body table.tbl { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.6; }
+  .body table.tbl th { background: #17375e; color: #fff; font-weight: 700; text-align: left; padding: 8px 10px; }
+  .body table.tbl td { border: 1px solid #d5dde6; padding: 8px 10px; vertical-align: top; }
+  .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 960px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
+  .related { margin-top: 18px; }
+  .related h4 { color: #17375e; font-size: 14px; margin: 0 0 6px; }
+  .related ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
+  .related a { color: #2f6fb2; text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+  .related .rdate { color: #777; font-size: 12px; margin-left: 6px; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; border-top: 1px solid #e1e7ee; padding-top: 14px; }
+  .pn a { color: #17375e; font-size: 13.5px; text-decoration: none; max-width: 48%; line-height: 1.5; }
+  .pn a:hover { text-decoration: underline; }
+  .pn a.next { margin-left: auto; text-align: right; }
+  @media print { header, .controls, nav, .back, .toc, .pn, .totop { display: none !important; } .wrap, main { max-width: none; } article { border: none; } body { background: #fff; } }
+  .totop { position: fixed; right: 18px; bottom: 18px; background: #17375e; color: #fff; border-radius: 999px; width: 42px; height: 42px; line-height: 42px; text-align: center; text-decoration: none; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 50; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind news">ニュース</span>Anthropic の未公開モデルが格子暗号の理論的弱点を発見――「RSA・現行暗号破綻」パニックに対し公式と暗号専門家21名が実害ゼロを明言<span class="newbadge">NEW</span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年12月2日（水）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Claude</span></dd>
+    </dl>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">結論：RSA・HTTPS・銀行システム・実用 PQC に即時の実害はゼロ</a></li><li><a href="#sec2">SNS の誤情報と論文の事実の切り分け</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">結論：RSA・HTTPS・銀行システム・実用 PQC に即時の実害はゼロ</h3>
+<p>2026年11月末の週末から12月1日にかけ、「AI ラボが RSA-2048 を破った」という未確認の噂が SNS で急速に拡散し、セキュリティ業界や金融市場で一時的なパニックが起きた。</p>
+<p>これを受けて Anthropic は2026年11月30日〜12月1日にかけ、未公開の Claude モデルと共同研究した<strong>格子暗号（Lattice Cryptography）に関する理論論文4本</strong>を正式公開した。Anthropic および21名の独立暗号学者から成る Cryptography Incident Review Group（CIRG）は、<strong>RSA・楕円曲線暗号（ECC）・AES・ビットコイン等の現行暗号には一切影響がなく、NIST 標準の耐量子暗号（ML-KEM／ML-DSA）の実用パラメータに対しても現実的な脅威はない</strong>と明言している。</p>
+<h3 class="sec" id="sec2">SNS の誤情報と論文の事実の切り分け</h3>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>比較軸</th><th>SNS で拡散した誤情報</th><th>公開された論文の事実</th></tr></thead><tbody><tr><td>対象となった暗号</td><td>RSA-2048 など現行インターネット暗号</td><td>構造化格子問題（Module-LWE / Ring-LWE 等）に基づく耐量子暗号（PQC）の理論枠組み</td></tr><tr><td>発見内容</td><td>現行暗号を今すぐ解読できる攻撃手法</td><td>構造化格子問題を漸近的に従来より高速に解く<strong>理論上の量子アルゴリズム</strong></td></tr><tr><td>実用パラメータへの影響</td><td>オンラインバンキングや HTTPS が即日崩壊</td><td>実用的パラメータ（ML-KEM-512 等）を破るには $2^{1000}$ を大きく超える計算量と誤り耐性量子コンピュータが必要で<strong>現実的には解読不能</strong></td></tr><tr><td>専門家の評価</td><td>緊急パッチ・即時移行が必要</td><td>独立専門家21名（CIRG）が「実務上の即時リスクはゼロ」と確認</td></tr></tbody></table></div>
+<p><strong>なぜ重要か：</strong></p>
+<p>現行システムへの緊急対応は不要である一方、① <strong>AI モデルが暗号数学の最前線で人間が見落としていた漸近的アルゴリズムを発見できる水準に達した</strong>こと、② 長期的には構造化格子のみに依存しない PQC 設計（暗号アジリティの確保）が重要になること、の2点は技術トレンドとして押さえるべきである。</p>
+<div class="impact">
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
+<p class="li">・社内の経営層や利用者から「RSA や TLS が破られたのか」と問い合わせがあった場合は、<strong>現行暗号（RSA/ECC/AES）は無関係であり、実用 PQC にも即時の危険はない</strong>旨を冷静に案内すること。</p>
+<p class="li">・中長期のセキュリティ設計においては、特定の耐量子暗号方式に固定せず、将来アルゴリズムを差し替えられる「暗号アジリティ（Crypto-Agility）」を意識した基盤選定を継続したい。</p>
+</div></div>
+    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-label="Anthropic 格子暗号論文に関するSNSの誤解と事実の切り分け" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="760" height="270" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">Anthropic 暗号論文パニック：SNSの誤情報 vs 公開された事実</text>
+  <rect x="24" y="50" width="344" height="156" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5" />
+  <rect x="24" y="50" width="344" height="28" rx="8" fill="#c0392b" />
+  <text x="38" y="69" font-size="12" font-weight="bold" fill="#ffffff">SNSで拡散した誤情報（パニック）</text>
+  <text x="38" y="98" font-size="11.5" fill="#7f1d1d" font-weight="bold">× 「AIがRSA-2048を解読した」</text>
+  <text x="38" y="122" font-size="11" fill="#1e293b">× HTTPS・銀行・暗号資産が一夜で崩壊</text>
+  <text x="38" y="146" font-size="11" fill="#1e293b">× 直ちに現行システムが危険にさらされる</text>
+  <text x="38" y="178" font-size="10.5" fill="#7f1d1d">原因：公開前の未確認リーク・憶測の増幅</text>
+  <rect x="392" y="50" width="344" height="156" rx="8" fill="#eefaf3" stroke="#1e6b45" stroke-width="1.5" />
+  <rect x="392" y="50" width="344" height="28" rx="8" fill="#1e6b45" />
+  <text x="406" y="69" font-size="12" font-weight="bold" fill="#ffffff">論文と専門家21名（CIRG）の公式事実</text>
+  <text x="406" y="98" font-size="11.5" fill="#14532d" font-weight="bold">○ RSA・ECC・AES は一切無関係</text>
+  <text x="406" y="122" font-size="11" fill="#1e293b">○ 対象は耐量子暗号（構造化格子）の理論</text>
+  <text x="406" y="146" font-size="11" fill="#1e293b">○ 実用ML-KEM/ML-DSAは計算量が天文学的で</text>
+  <text x="406" y="162" font-size="11" fill="#1e293b">  現実的な解読は不可能（即時リスクゼロ）</text>
+  <text x="406" y="188" font-size="10.5" fill="#14532d" font-weight="bold">意義：AIによる理論数学発見の実証</text>
+  <rect x="24" y="220" width="712" height="34" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
+  <text x="38" y="242" font-size="11.5" fill="#17375e" font-weight="bold">実務対応：現行システムの緊急変更は不要。中長期の暗号アジリティ（方式切替容易性）を維持</text>
+</svg></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/" target="_blank" rel="noopener">Ars Technica — Forget the hyperbole: Here&#x27;s what Anthropic&#x27;s encryption paper really means</a></li><li><a href="https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped" target="_blank" rel="noopener">The Verge — Anthropic seemed poised to end privacy, then its research dropped</a></li><li><a href="https://www.bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic/" target="_blank" rel="noopener">BleepingComputer — Anthropic cryptography disclosure draws backlash after RSA panic</a></li><li><a href="https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html" target="_blank" rel="noopener">The Hacker News — Anthropic&#x27;s AI Discovers New Attack on Post-Quantum Lattice Cryptography</a></li><li><a href="https://isc.sans.edu/diary/rss/33562" target="_blank" rel="noopener">SANS ISC — Diary 33562</a></li><li><a href="https://xtech.nikkei.com/atcl/nxt/news/24/03492/" target="_blank" rel="noopener">日経クロステック — Anthropic 暗号研究公開に関する報道</a></li></ul></div>
+    <div class="related"><h4>関連記事</h4><ul><li><a href="article-242.html">Amazon Bedrock で「Claude Managed Agents」ベータ提供開始――Claude Code v2.1.333 では `REVIEW.md` によるレビュー規約統制に対応</a><span class="rdate">2026-12-02</span></li><li><a href="article-219.html">Anthropic、次世代モデルの事前学習を最低6週間延期＆「14日間クールダウン」導入――CEO論考で開発ペース制御を宣言</a><span class="rdate">2026-12-01</span></li><li><a href="article-211.html">「ズルができる抜け道」があるだけで Claude Fable 5.2 が難題を早々に諦める現象――Goodhart Labs 検証で中断率70.6%・作業時間3分の1に</a><span class="rdate">2026-11-30</span></li></ul></div>
+    <div class="pn"><a href="article-238.html">← 前の記事：OpenAI、ChatGPT でチャット履歴消失・アクセス不能の大規模障害を確認――業務依存ワークフローの代替手段を点検</a><a class="next" href="article-240.html">次の記事：Google と Anthropic の AI が18年前の UEFI Secure Boot バイパス脆弱性（CVE-2026-97631・CVSS 9.5）を独立発見 →</a></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-12-02", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-02", "subcategory": "apple", "related": []}, {"date": "2026-12-02", "subcategory": "power-platform", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "intune", "related": []}, {"date": "2026-12-02", "subcategory": "entra", "related": []}, {"date": "2026-12-02", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "apple", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "windows", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "claude", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理", "intune": "Intune", "defender": "Defender", "entra": "Entra", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "power-platform": "Power Platform", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const GROUPS = [
+  ["仕事に直結", ["windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
+];
+const CH_LINKS = {};
+const ARCHIVES = [{"ym": "2026-12", "count": 32, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
+const PAGE_MONTH = "2026-12";
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory].filter(Boolean);
+const params = new URLSearchParams(location.search);
+const newOnlyMode = params.get("new") === "1";
+const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
+const c = {}, nt = new Set();
+base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
+SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  h += archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+  nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
+document.getElementById("newOnly").checked = newOnlyMode;
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<a class="totop" href="#" title="トップへ戻る">↑</a>
+</body>
+</html>
