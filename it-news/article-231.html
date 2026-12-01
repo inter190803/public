@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Erlang/OTP の TLS 認証回避脆弱性（CVE-2026-124286・CVSS 9.1）と RabbitMQ 管理 OAuth2 欠陥――ブローカー基盤の緊急点検が必要<span class="newbadge">NEW</span> | ITニュース</title>
+<title>Microsoft Intune、個人用 iOS／iPadOS の BYOD 登録で「Web ベース登録」を2027年初頭から既定方式へ変更<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
   html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
-  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
   header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
   header a { color: #fff; text-decoration: none; }
   .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
   .controls label { cursor: pointer; }
@@ -21,6 +22,12 @@
   nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
   nav button:hover { background: #eef2f7; }
   nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
   .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
   .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
   @media (max-width: 699px) {
@@ -91,6 +98,7 @@
 <header><h1><a href="index.html">ITニュース</a></h1></header>
 <div class="controls">
   <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
   <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
 </div>
 <div class="layout">
@@ -98,42 +106,60 @@
   <div class="wrap">
   <a class="back" href="index.html">← 一覧に戻る</a>
   <article>
-    <h2><span class="kind news">ニュース</span>Erlang/OTP の TLS 認証回避脆弱性（CVE-2026-124286・CVSS 9.1）と RabbitMQ 管理 OAuth2 欠陥――ブローカー基盤の緊急点検が必要<span class="newbadge">NEW</span></h2>
+    <h2><span class="kind news">ニュース</span>Microsoft Intune、個人用 iOS／iPadOS の BYOD 登録で「Web ベース登録」を2027年初頭から既定方式へ変更<span class="newbadge">NEW</span></h2>
     
     <dl>
-      <dt>作成日</dt><dd>2026年12月1日（火）</dd>
-      <dt>カテゴリ</dt><dd><span class="tag">#その他AI</span></dd>
+      <dt>作成日</dt><dd>2026年12月2日（水）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Intune</span></dd>
     </dl>
-    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">11月30日報道：Erlang/OTP と RabbitMQ に連続する緊急脆弱性</a></li><li><a href="#sec2">2つの脆弱性の技術詳細と修正版</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
-    <div class="body"><h3 class="sec" id="sec1">11月30日報道：Erlang/OTP と RabbitMQ に連続する緊急脆弱性</h3>
-<p>2026年11月30日付の The Hacker News 等の報道により、分散システムやメッセージキュー基盤の中核である <strong>Erlang/OTP</strong> と <strong>RabbitMQ</strong> に関連する2件の重大脆弱性が相次いで明らかになった。</p>
-<p>1件目は中間者攻撃によるサーバーなりすまし・暗号通信傍受を許す Erlang/OTP の TLS クライアント欠陥（<strong>CVE-2026-124286 / CVSS 9.1</strong>）、2件目は認証なしで管理者権限トークンを発行され得る RabbitMQ 管理インターフェースの OAuth2 欠陥（<strong>GHSA-cfvg-5q96-8mhm</strong>）である。</p>
-<h3 class="sec" id="sec2">2つの脆弱性の技術詳細と修正版</h3>
-<div class="tblwrap"><table class="tbl"><thead><tr><th>対象・識別子</th><th>深刻度・種別</th><th>影響と修正・対策</th></tr></thead><tbody><tr><td>Erlang/OTP（CVE-2026-124286）</td><td>CVSS 9.1（緊急）・TLS 1.2 / DTLS 認証回避</td><td>サーバー側が Certificate メッセージを省略した際に適切な検証なくハンドシェイクが完了し、通信傍受・なりすましが可能。修正版 <strong>29.0.3 / 28.5.0.9 / 27.3.4.14</strong> への更新、または TLS 1.3 移行で対策</td></tr><tr><td>RabbitMQ（GHSA-cfvg-5q96-8mhm）</td><td>緊急・OAuth2 管理インターフェース欠陥</td><td>未認証の攻撃者が管理者権限トークンを不正発行し、認証情報なしで管理アクセスを奪取可能。修正版への更新と管理 UI のネットワーク隔離が必要</td></tr></tbody></table></div>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">2027年初頭から BYOD iOS／iPadOS の標準登録方式が Web ベースへ</a></li><li><a href="#sec2">従来のポータルサイト登録との違い</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">2027年初頭から BYOD iOS／iPadOS の標準登録方式が Web ベースへ</h3>
+<p>Microsoft Intune の個人所有（BYOD）iOS／iPadOS デバイス登録において、<strong>Web ベースデバイス登録（Web-based device enrollment）が2027年初頭から既定の推奨エクスペリエンス</strong>になる。</p>
+<p>従来は利用者が App Store から「ポータルサイト（Company Portal）」アプリを事前に導入して登録する必要があったが、新方式では Microsoft Teams や Outlook などの業務アプリ、または Safari ブラウザから直接登録フローを開始できる。</p>
+<h3 class="sec" id="sec2">従来のポータルサイト登録との違い</h3>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>比較項目</th><th>従来方式（ポータルサイト必須）</th><th>新既定方式（Web ベース登録）</th></tr></thead><tbody><tr><td>事前アプリ導入</td><td>Company Portal アプリの事前インストールが必須</td><td>不要（Teams / Outlook / Safari から直接開始）</td></tr><tr><td>認証体験</td><td>複数回のサインイン要求が発生しやすい</td><td>Microsoft Authenticator と Entra ID SSO 拡張＋JIT 登録により1回の認証へ簡素化</td></tr><tr><td>適用対象</td><td>既存構成は継続利用可能（Company Portal も選択肢として残存）</td><td>新規作成の登録プロファイルおよび未構成のテナントに自動適用</td></tr></tbody></table></div>
 <p><strong>なぜ重要か：</strong></p>
-<p>RabbitMQ や Elixir/Erlang 製マイクロサービスは業務システムの非同期連携やイベント駆動基盤の裏側で稼働していることが多く、TLS 1.2 接続や OAuth2 管理画面が露出していると横展開の足掛かりになりやすい。</p>
+<p>BYOD 運用で最も離脱や問い合わせが多い「初期登録手順の煩雑さ」を大幅に軽減できる。Just-In-Time（JIT）登録と Entra ID の SSO 拡張を組み合わせることで、認証回数を抑えつつ管理プロファイルを適用できる点が実務上のメリットである。</p>
 <div class="impact">
 <h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
-<p class="li">・社内システムやコンテナイメージで Erlang/OTP または RabbitMQ を利用している場合は、ランタイムバージョンと RabbitMQ の OAuth2 管理プラグイン設定を棚卸しし、修正版へ速やかに計画更新したい。</p>
-<p class="li">・あわせて、RabbitMQ 管理ポートがインターネットや不要なセグメントへ公開されていないか、TLS 1.3 強制が可能かを確認しておくことが有効である。</p>
+<p class="li">・個人所有の iPhone／iPad を Intune で管理している組織では、2027年初頭の既定切り替えに備え、社内向けの「BYOD 端末登録マニュアル」の改訂要否を確認しておくこと。</p>
+<p class="li">・既存のポータルサイトベース登録を継続したい場合でもオプションとして残るが、新規プロファイルでは Web ベースが既定となるため、条件付きアクセスやアプリ保護ポリシー（MAM）との組み合わせ動作をテスト端末で事前検証しておきたい。</p>
 </div></div>
     <div class="figures"></div>
-    <div class="sources"><h4>出典</h4><ul><li><a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html" target="_blank" rel="noopener">The Hacker News — Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic</a></li><li><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" target="_blank" rel="noopener">The Hacker News — Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124286" target="_blank" rel="noopener">NVD — CVE-2026-124286 Detail</a></li></ul></div>
-    <div class="related"><h4>関連記事</h4><ul><li><a href="article-224.html">Microsoft Research、AI モデルの「忘却（Machine Unlearning）」限界を実証――敵対的プロンプトで72.8〜84.3%が情報漏洩</a><span class="rdate">2026-12-01</span></li><li><a href="article-229.html">英年金雇用省（DWP）の大規模オンライン障害は「AI を悪用したサイバー攻撃」――11月30日に英首相らが公式確認</a><span class="rdate">2026-12-01</span></li><li><a href="article-230.html">WordPress 人気キャッシュプラグイン「WP Rocket」に未認証 RCE 脆弱性（CVE-2026-125812・CVSS 9.8）――自動攻撃が活発化、3.24.2 へ緊急更新が必須</a><span class="rdate">2026-12-01</span></li></ul></div>
-    <div class="pn"><a href="article-230.html">← 新しい記事：WordPress 人気キャッシュプラグイン「WP Rocket」に未認証 RCE 脆弱性（CVE-2026-125812・CVSS 9.8）――自動攻撃が活発化、3.24.2 へ緊急更新が必須</a><a class="next" href="article-232.html">古い記事：RealVNC に認証前 RCE 脆弱性（CVE-2026-137738／RVNC-2026-001）――細工された UDP パケットで root 権限奪取の恐れ、即時更新を推奨 →</a></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://petri.com/microsoft-intune-byod-enrollment/" target="_blank" rel="noopener">Petri IT Knowledgebase — Microsoft Intune BYOD Enrollment Shifts to Web-Based Experience</a></li></ul></div>
+    <div class="related"><h4>関連記事</h4><ul><li><a href="article-102.html">Microsoft Intune SR 2611：Windows 更新の「メンテナンスウィンドウ」制御が本格展開――共有端末・業務時間外の再起動制御をクラウド完結で実現</a><span class="rdate">2026-11-23</span></li></ul></div>
+    <div class="pn"><a href="article-230.html">← 前の記事：Microsoft Entra ID、電話ベース MFA にボット対策を展開――Seamless SSO チャネルバインディング強制と iOS 移行改善も実施</a><a class="next" href="article-232.html">次の記事：Azure Windows VM 向け新復旧機能「Windows Remote Recovery」がパブリックプレビュー――OS ディスク切り離し不要で WinRE 修復 →</a></div>
   </article>
   </div>
 </div>
 <script>
-const SLIM = [{"date": "2026-12-01", "subcategory": "claude", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "nvidia", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "windows11", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "mac", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}];
-const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const SLIM = [{"date": "2026-12-02", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-02", "subcategory": "apple", "related": []}, {"date": "2026-12-02", "subcategory": "power-platform", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "intune", "related": []}, {"date": "2026-12-02", "subcategory": "entra", "related": []}, {"date": "2026-12-02", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "apple", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "windows", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "claude", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理", "intune": "Intune", "defender": "Defender", "entra": "Entra", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "power-platform": "Power Platform", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
 const GROUPS = [
-  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
-  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
-  ["バズ・トレンド", ["buzz"]],
-  ["動画ニュース", ["ai-related", "antigravity", "muse", "shigodeki", "jitsumu-related"]]
+  ["仕事に直結", ["windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
 ];
 const CH_LINKS = {};
+const ARCHIVES = [{"ym": "2026-12", "count": 32, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
+const PAGE_MONTH = "2026-12";
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
 const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 const tagsOf = a => [a.subcategory].filter(Boolean);
 const params = new URLSearchParams(location.search);
@@ -142,19 +168,25 @@ const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
 const c = {}, nt = new Set();
 base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
 SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
-let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
-GROUPS.forEach(([g, tags]) => {
-  const present = tags.filter(tg => c[tg]);
-  if (!present.length && !CH_LINKS[g]) return;
-  h += "<h2>" + g + "</h2><ul>";
-  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
-  if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
-  h += "</ul>";
-});
-const nav = document.getElementById("nav");
-nav.innerHTML = h;
-nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  h += archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
   nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
