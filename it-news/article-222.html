@@ -136,13 +136,14 @@
 </div>
 <script>
 const SLIM = [{"date": "2026-12-01", "subcategory": "apple", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "windows", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "claude", "related": []}];
-const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "security": "セキュリティ・脆弱性／不具合", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理", "intune": "Intune", "defender": "Defender", "entra": "Entra", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "power-platform": "Power Platform", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
 const GROUPS = [
-  ["仕事に直結", ["windows","wsus","intune","defender","security","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple","workspace","gemini-enterprise","chatgpt-enterprise"]],
+  ["仕事に直結", ["apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
   ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
-  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]],
+  ["Microsoft", ["windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform"]]
 ];
-const CH_LINKS = {"仕事に直結": ["microsoft-blogs.html", "Microsoft公式ブログ"]};
+const CH_LINKS = {};
 const ARCHIVES = [{"ym": "2026-12", "count": 10, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
 const PAGE_MONTH = "2026-12";
 function archiveHtml(cur) {
