@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>独自エンジン開発の Web ブラウザ「Ladybird」がアルファ版に到達――Chromium/Gecko/WebKit 非依存の実装が macOS・Linux で一般テスト可能に<span class="newbadge">NEW</span> | ITニュース</title>
+<title>Microsoft Store 上の偽 2FA／AI アプリにバックドア混入が発覚――公式ストア経由の導入リスクとアプリ統制の要点<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
   html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
-  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
   header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
   header a { color: #fff; text-decoration: none; }
   .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
   .controls label { cursor: pointer; }
@@ -21,6 +22,12 @@
   nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
   nav button:hover { background: #eef2f7; }
   nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
   .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
   .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
   @media (max-width: 699px) {
@@ -91,6 +98,7 @@
 <header><h1><a href="index.html">ITニュース</a></h1></header>
 <div class="controls">
   <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
   <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
 </div>
 <div class="layout">
@@ -98,43 +106,61 @@
   <div class="wrap">
   <a class="back" href="index.html">← 一覧に戻る</a>
   <article>
-    <h2><span class="kind official">公式発表</span>独自エンジン開発の Web ブラウザ「Ladybird」がアルファ版に到達――Chromium/Gecko/WebKit 非依存の実装が macOS・Linux で一般テスト可能に<span class="newbadge">NEW</span></h2>
+    <h2><span class="kind news">ニュース</span>Microsoft Store 上の偽 2FA／AI アプリにバックドア混入が発覚――公式ストア経由の導入リスクとアプリ統制の要点<span class="newbadge">NEW</span></h2>
     
     <dl>
-      <dt>作成日</dt><dd>2026年12月1日（火）</dd>
-      <dt>カテゴリ</dt><dd><span class="tag">#その他AI</span></dd>
+      <dt>作成日</dt><dd>2026年12月2日（水）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Windows</span></dd>
     </dl>
-    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">11月30日報道：完全独自エンジン「Ladybird」がアルファ版へ</a></li><li><a href="#sec2">技術的な特徴と Web エコシステム上の意義</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
-    <div class="body"><h3 class="sec" id="sec1">11月30日報道：完全独自エンジン「Ladybird」がアルファ版へ</h3>
-<p>Chromium（Blink）、Firefox（Gecko）、Safari（WebKit）のいずれにも依存せず、HTML パーサ・CSS・レイアウト・JavaScript エンジンまでをゼロから構築しているオープンソースの Web ブラウザプロジェクト <strong>「Ladybird」がアルファ版に到達</strong>した。</p>
-<p>11月30日付の Publickey 等の報道によれば、これまで開発者向けのソースコードビルドが中心だった同プロジェクトが、<strong>macOS および Linux 向けに一般ユーザーや開発者が直接ダウンロードして試用できるアルファビルド</strong>の提供を開始した。</p>
-<h3 class="sec" id="sec2">技術的な特徴と Web エコシステム上の意義</h3>
-<p><strong>何が新しいか：</strong></p>
-<p>独自レンダリングエンジン「<strong>LibWeb</strong>」および独自 JavaScript エンジン「<strong>LibJS</strong>」を採用し、既存エンジンの派生（フォーク）ではない第4の独立ブラウザエンジンが、初めてビルド不要で試せるアルファ段階へ入った点である。</p>
-<p><strong>なぜ重要か：</strong></p>
-<p>現代の Web ブラウザ市場は Chromium 系への一極集中が続いており、Web 標準の健全性や多様性の観点から独立エンジンの存続が課題視されてきた。アルファ版到達により、開発者やテスターが実サイトでの互換性検証やバグ報告へ参加しやすい環境が整った。</p>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">公式 Microsoft Store 審査をすり抜けた偽 2FA／AI アプリ</a></li><li><a href="#sec2">なぜ公式ストア経由の脅威が危険なのか</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">公式 Microsoft Store 審査をすり抜けた偽 2FA／AI アプリ</h3>
+<p>BleepingComputer の報道によると、Microsoft Store 上で <strong>二要素認証（2FA）ユーティリティや話題の AI ツールを装った悪性アプリ</strong>が公開され、インストールした Windows 端末にバックドアを仕込む攻撃が確認された。</p>
+<p>業務端末の利用者は「公式ストアにあるアプリなら安全」と誤認しやすく、特に AI ツールや認証系アプリは業務効率化やログイン準備の目的で自発的に検索・導入されやすい点が狙われている。</p>
+<h3 class="sec" id="sec2">なぜ公式ストア経由の脅威が危険なのか</h3>
+<p>① <strong>ユーザーの警戒心が下がりやすい</strong></p>
+<p>Web サイトからの野良インストーラー（`.exe` / `.msi`）と異なり、Microsoft Store 経由の導入は心理的ハードルが低く、署名付きパッケージとして標準権限ユーザーでも導入できるケースがある。</p>
+<p>② <strong>認証情報・業務データへのアクセスリスク</strong></p>
+<p>2FA アプリを装う偽アプリは認証コードやアカウント情報を直接狙いやすく、バックドア経由で端末の遠隔操作や追加マルウェア展開につながる危険性が高い。</p>
 <div class="impact">
 <h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
-<p class="li">・現時点ではあくまで開発途上のアルファ版であり、業務標準ブラウザの置き換え対象ではない。</p>
-<p class="li">・Web アプリ開発者やフロントエンド担当者は、将来のクロスブラウザ動向を把握する検証環境として macOS / Linux 上で動作を把握しておくとよい。</p>
+<p class="li">・Windows 端末の Microsoft Store を無制限に開放している環境では、Microsoft Intune のポリシーを用いて <strong>「プライベートストア／許可リスト方式」または管理者承認制</strong>へ切り替えることを検討すること。</p>
+<p class="li">・Microsoft Defender for Endpoint のソフトウェアインベントリ機能を利用し、管理下端末に未承認の 2FA アプリや非公式 AI クライアントが導入されていないか定期棚卸しを実施したい。</p>
 </div></div>
     <div class="figures"></div>
-    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.publickey1.jp/2026/ladybird-alpha01.html" target="_blank" rel="noopener">Publickey — ゼロから新たにレンダリングエンジンやJavaScriptエンジンを開発するWebブラウザ「Ladybird」がアルファ版に到達</a></li><li><a href="https://ladybird.org/" target="_blank" rel="noopener">Ladybird Official — Ladybird Browser Project</a></li></ul></div>
-    <div class="related"><h4>関連記事</h4><ul><li><a href="article-224.html">Microsoft Research、AI モデルの「忘却（Machine Unlearning）」限界を実証――敵対的プロンプトで72.8〜84.3%が情報漏洩</a><span class="rdate">2026-12-01</span></li><li><a href="article-229.html">英年金雇用省（DWP）の大規模オンライン障害は「AI を悪用したサイバー攻撃」――11月30日に英首相らが公式確認</a><span class="rdate">2026-12-01</span></li><li><a href="article-230.html">WordPress 人気キャッシュプラグイン「WP Rocket」に未認証 RCE 脆弱性（CVE-2026-125812・CVSS 9.8）――自動攻撃が活発化、3.24.2 へ緊急更新が必須</a><span class="rdate">2026-12-01</span></li></ul></div>
-    <div class="pn"><a href="article-232.html">← 新しい記事：RealVNC に認証前 RCE 脆弱性（CVE-2026-137738／RVNC-2026-001）――細工された UDP パケットで root 権限奪取の恐れ、即時更新を推奨</a></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/" target="_blank" rel="noopener">BleepingComputer — Fake 2FA and AI apps on Microsoft Store hide backdoors</a></li></ul></div>
+    <div class="related"><h4>関連記事</h4><ul><li><a href="article-232.html">Azure Windows VM 向け新復旧機能「Windows Remote Recovery」がパブリックプレビュー――OS ディスク切り離し不要で WinRE 修復</a><span class="rdate">2026-12-02</span></li><li><a href="article-226.html">Windows で「Telnet クライアント」「Family Safety アプリ」「Bluetooth 経由 MTP」が正式非推奨化――旧ツール廃止へ移行準備が必要</a><span class="rdate">2026-12-01</span></li><li><a href="article-203.html">Windows 11「Windows Baseline Protection」とエージェント隔離基盤「MXC」の最新整理――8項目のOS保護を一元検証・2027年春GAへ</a><span class="rdate">2026-11-30</span></li></ul></div>
+    <div class="pn"><a href="article-232.html">← 前の記事：Azure Windows VM 向け新復旧機能「Windows Remote Recovery」がパブリックプレビュー――OS ディスク切り離し不要で WinRE 修復</a><a class="next" href="article-234.html">次の記事：Microsoft Purview・Teams のデータ保護と容量最適化が強化――保持データのバージョントリミングと会議録画の秘密度ラベル継承 →</a></div>
   </article>
   </div>
 </div>
 <script>
-const SLIM = [{"date": "2026-12-01", "subcategory": "claude", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "nvidia", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "windows11", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "mac", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}];
-const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const SLIM = [{"date": "2026-12-02", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-02", "subcategory": "apple", "related": []}, {"date": "2026-12-02", "subcategory": "power-platform", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "intune", "related": []}, {"date": "2026-12-02", "subcategory": "entra", "related": []}, {"date": "2026-12-02", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "apple", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "windows", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "claude", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理", "intune": "Intune", "defender": "Defender", "entra": "Entra", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "power-platform": "Power Platform", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
 const GROUPS = [
-  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
-  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
-  ["バズ・トレンド", ["buzz"]],
-  ["動画ニュース", ["ai-related", "antigravity", "muse", "shigodeki", "jitsumu-related"]]
+  ["仕事に直結", ["windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
 ];
 const CH_LINKS = {};
+const ARCHIVES = [{"ym": "2026-12", "count": 32, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
+const PAGE_MONTH = "2026-12";
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
 const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 const tagsOf = a => [a.subcategory].filter(Boolean);
 const params = new URLSearchParams(location.search);
@@ -143,19 +169,25 @@ const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
 const c = {}, nt = new Set();
 base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
 SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
-let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
-GROUPS.forEach(([g, tags]) => {
-  const present = tags.filter(tg => c[tg]);
-  if (!present.length && !CH_LINKS[g]) return;
-  h += "<h2>" + g + "</h2><ul>";
-  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
-  if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
-  h += "</ul>";
-});
-const nav = document.getElementById("nav");
-nav.innerHTML = h;
-nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  h += archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
   nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
