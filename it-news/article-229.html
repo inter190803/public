@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>英年金雇用省（DWP）の大規模オンライン障害は「AI を悪用したサイバー攻撃」――11月30日に英首相らが公式確認<span class="newbadge">NEW</span> | ITニュース</title>
+<title>企業向け Microsoft Copilot、M365 サブスクなしの単体購入が解禁――日次利用指標エクスポートなど管理・利用機能も拡充<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
   html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
-  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
   header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
   header a { color: #fff; text-decoration: none; }
   .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
   .controls label { cursor: pointer; }
@@ -21,6 +22,12 @@
   nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
   nav button:hover { background: #eef2f7; }
   nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
   .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
   .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
   @media (max-width: 699px) {
@@ -91,6 +98,7 @@
 <header><h1><a href="index.html">ITニュース</a></h1></header>
 <div class="controls">
   <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
   <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
 </div>
 <div class="layout">
@@ -98,43 +106,82 @@
   <div class="wrap">
   <a class="back" href="index.html">← 一覧に戻る</a>
   <article>
-    <h2><span class="kind news">ニュース</span>英年金雇用省（DWP）の大規模オンライン障害は「AI を悪用したサイバー攻撃」――11月30日に英首相らが公式確認<span class="newbadge">NEW</span></h2>
+    <h2><span class="kind official">公式発表</span>企業向け Microsoft Copilot、M365 サブスクなしの単体購入が解禁――日次利用指標エクスポートなど管理・利用機能も拡充<span class="newbadge">NEW</span></h2>
     
     <dl>
-      <dt>作成日</dt><dd>2026年12月1日（火）</dd>
-      <dt>カテゴリ</dt><dd><span class="tag">#その他AI</span></dd>
+      <dt>作成日</dt><dd>2026年12月2日（水）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Microsoft 365 Copilot</span></dd>
     </dl>
-    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">11月30日公式確認：国家インフラへの AI 悪用攻撃が顕在化</a></li><li><a href="#sec2">攻撃の特徴と公的機関の対応</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
-    <div class="body"><h3 class="sec" id="sec1">11月30日公式確認：国家インフラへの AI 悪用攻撃が顕在化</h3>
-<p>英国の年金雇用省（Department for Work and Pensions：DWP）で11月26〜27日頃から続いていた大規模なオンラインシステム停止について、<strong>2026年11月30日、Andy Burnham 首相および英政府当局が「AI を悪用したサイバー攻撃（AI-enabled）」であったことを公式に認めた</strong>。</p>
-<p>Universal Credit や公的年金、PIP（個人自立給付金）などのオンライン申請ポータルが複数日にわたりオフライン化された一方、既存の定期給付・年金支払い自体は正常に継続されており、現時点で個人データ窃取の直接的な証拠は確認されていないと説明している。</p>
-<h3 class="sec" id="sec2">攻撃の特徴と公的機関の対応</h3>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">12月1日発効：M365 未契約環境でも法人向け Copilot の単体導入が可能に</a></li><li><a href="#sec2">あわせて展開される Copilot 管理・利用体験の主要更新</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">12月1日発効：M365 未契約環境でも法人向け Copilot の単体導入が可能に</h3>
+<p>Microsoft は2026年12月1日付で、従来の前提条件であった <strong>Microsoft 365 ベースライセンス（Business Basic / Standard 等）なしで法人向け Copilot を単体購入できる</strong>ライセンス体系へ移行した。他社製グループウェアを利用する組織や、一部門のみで Copilot を試験導入したい現場のハードルが大きく下がる。</p>
+<p>ただし、ライセンス自体は単体で購入できても、<strong>Microsoft Entra ID アカウントや Exchange Online メールボックス等の基盤要素</strong>がなければメール・予定表・Office アプリ連携のフル機能は発揮できない点に注意が必要である。</p>
+<h3 class="sec" id="sec2">あわせて展開される Copilot 管理・利用体験の主要更新</h3>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>対象機能</th><th>Message Center ID</th><th>主な変更内容</th><th>実務上の効果</th></tr></thead><tbody><tr><td>Copilot ダッシュボード</td><td>MC1222978</td><td>28日間の日次・匿名化利用指標のエクスポート（パブリックプレビュー）</td><td>情報システム部門による定着度・ROI 計測の自動化</td></tr><tr><td>Teams 会議 Facilitator</td><td>MC1574663</td><td>会議チャットで `@Facilitator` を毎回付けずに文脈で追加指示できるフォローアップモード</td><td>会議中の議事整理・追加質問の操作負担を軽減</td></tr><tr><td>Copilot デスクトップアプリ</td><td>MC1574669</td><td>内蔵ブラウザへの「新しいタブ」機能追加</td><td>業務調査時に複数 Web ページを並行参照可能</td></tr></tbody></table></div>
 <p><strong>何が新しいか：</strong></p>
-<p>主要国の政府中枢機関に対する実攻撃について、政府首脳が公式に「攻撃の高速化と高度化に AI が利用された」と明言した点である。</p>
-<p><strong>なぜ重要か：</strong></p>
-<p>前日報道された米 College Board への AI ツール悪用攻撃に続き、認証突破や自動探索・高頻度アクセスに生成 AI／AI エージェントを組み合わせた攻撃が、企業だけでなく公共インフラの現場でも現実の脅威フェーズへ入ったことを示している。英政府は国家サイバー防衛調整機関と連携して緊急措置と復旧を進めている。</p>
+<p>単体ライセンス解禁により、M365 フルスイートへの全面移行を待たずに Copilot だけを部門単位で契約できるようになった。さらに管理面では、ダッシュボードから日次・匿名化データを出力できるようになり、導入効果の定量評価が現実的になった。</p>
 <div class="impact">
 <h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
-<p class="li">・AI 支援による攻撃は、従来の手動攻撃に比べて探索・試行・横展開の速度が桁違いに速い点が特徴である。</p>
-<p class="li">・外部公開ポータルや認証基盤を運用する組織では、レート制限・WAF・MFA（フィッシング耐性のある FIDO2 等）に加え、異常なログイン試行やパスワードリセット急増を自動遮断・即時検知できるアラート設計を見直しておきたい。</p>
+<p class="li">・M365 未契約の拠点・子会社や Google Workspace 併用部門で Copilot 導入を検討する場合、単体ライセンスで「何が使えて、何が Entra ID や Exchange Online を前提とするか」を事前にライセンス条件表で切り分けておくこと。</p>
+<p class="li">・すでに Copilot を導入済みの環境では、MC1222978 の日次・匿名化エクスポート機能を管理センターで確認し、月次レポートや定着度モニタリングの指標として活用できるか検証したい。</p>
 </div></div>
-    <div class="figures"></div>
-    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.theguardian.com/uk-news/2026/nov/30/dwp-hack-was-enabled-by-ai-andy-burnham-tells-mps" target="_blank" rel="noopener">The Guardian — DWP hack was enabled by AI, Andy Burnham tells MPs</a></li><li><a href="https://www.securityweek.com/" target="_blank" rel="noopener">SecurityWeek — UK Department for Work and Pensions confirms cyberattack (2026-11-30 報道)</a></li></ul></div>
-    <div class="related"><h4>関連記事</h4><ul><li><a href="article-224.html">Microsoft Research、AI モデルの「忘却（Machine Unlearning）」限界を実証――敵対的プロンプトで72.8〜84.3%が情報漏洩</a><span class="rdate">2026-12-01</span></li><li><a href="article-230.html">WordPress 人気キャッシュプラグイン「WP Rocket」に未認証 RCE 脆弱性（CVE-2026-125812・CVSS 9.8）――自動攻撃が活発化、3.24.2 へ緊急更新が必須</a><span class="rdate">2026-12-01</span></li><li><a href="article-231.html">Erlang/OTP の TLS 認証回避脆弱性（CVE-2026-124286・CVSS 9.1）と RabbitMQ 管理 OAuth2 欠陥――ブローカー基盤の緊急点検が必要</a><span class="rdate">2026-12-01</span></li></ul></div>
-    <div class="pn"><a href="article-228.html">← 新しい記事：Apple、iOS 27.3・macOS 27.3 開発者ベータ3を公開――Siri AI アプリ横断連携拡張、macOS に AI エージェント向け細粒度ディスク制御</a><a class="next" href="article-230.html">古い記事：WordPress 人気キャッシュプラグイン「WP Rocket」に未認証 RCE 脆弱性（CVE-2026-125812・CVSS 9.8）――自動攻撃が活発化、3.24.2 へ緊急更新が必須 →</a></div>
+    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-label="Microsoft 365 Copilot 単体購入解禁と管理・機能更新の整理" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="760" height="270" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">Microsoft 365 Copilot ライセンス変更と管理・利用体験の主要更新</text>
+  <rect x="24" y="50" width="344" height="156" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
+  <rect x="24" y="50" width="344" height="28" rx="8" fill="#17375e" />
+  <text x="38" y="69" font-size="12" font-weight="bold" fill="#ffffff">1. 法人向け単体購入の解禁（12/1〜）</text>
+  <text x="38" y="98" font-size="11.5" fill="#17375e" font-weight="bold">・M365 ベース契約なしで契約可能に</text>
+  <text x="38" y="120" font-size="11" fill="#1e293b">・他社グループウェア併用組織や</text>
+  <text x="38" y="136" font-size="11" fill="#1e293b">  一部門での試験導入が容易に</text>
+  <text x="38" y="162" font-size="11" fill="#991b1b" font-weight="bold">・注意点：メール/アプリ連携には</text>
+  <text x="38" y="178" font-size="11" fill="#991b1b">  Entra ID・Exchange Online 等が別途前提</text>
+  <rect x="392" y="50" width="344" height="156" rx="8" fill="#eefaf3" stroke="#1e6b45" stroke-width="1.5" />
+  <rect x="392" y="50" width="344" height="28" rx="8" fill="#1e6b45" />
+  <text x="406" y="69" font-size="12" font-weight="bold" fill="#ffffff">2. 管理・利用機能の3大アップデート</text>
+  <text x="406" y="98" font-size="11" fill="#14532d" font-weight="bold">・日次・匿名化指標エクスポート（MC1222978）</text>
+  <text x="406" y="114" font-size="10.5" fill="#1e293b">  28日分の利用データを出力しROI計測を支援</text>
+  <text x="406" y="138" font-size="11" fill="#14532d" font-weight="bold">・Teams Facilitator フォローアップ（MC1574663）</text>
+  <text x="406" y="154" font-size="10.5" fill="#1e293b">  @メンション不要で文脈に沿った追加指示</text>
+  <text x="406" y="178" font-size="11" fill="#14532d" font-weight="bold">・アプリ内蔵ブラウザの新タブ（MC1574669）</text>
+  <text x="406" y="194" font-size="10.5" fill="#1e293b">  デスクトップアプリ内で複数ページを並行表示</text>
+  <rect x="24" y="220" width="712" height="34" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
+  <text x="38" y="242" font-size="11.5" fill="#17375e" font-weight="bold">運用ポイント：単体契約時の機能範囲を事前確認し、日次エクスポートで定着度を定量把握</text>
+</svg></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.neowin.net/news/businesses-can-now-buy-copilot-without-a-microsoft-365-subscription/?utm_source=rss" target="_blank" rel="noopener">Neowin — Businesses can now buy Copilot without a Microsoft 365 subscription</a></li><li><a href="https://mc.merill.net/message/MC1222978" target="_blank" rel="noopener">Microsoft 365 Message Center Archive — MC1222978（Copilot ダッシュボード日次・匿名化利用指標エクスポート）</a></li><li><a href="https://mc.merill.net/message/MC1574663" target="_blank" rel="noopener">Microsoft 365 Message Center Archive — MC1574663（Teams 会議 Facilitator フォローアップモード）</a></li><li><a href="https://mc.merill.net/message/MC1574669" target="_blank" rel="noopener">Microsoft 365 Message Center Archive — MC1574669（Copilot デスクトップアプリ内蔵ブラウザ新タブ）</a></li></ul></div>
+    <div class="related"><h4>関連記事</h4><ul><li><a href="article-227.html">GitHub Copilot、11月30日で「Claude Opus 4.8 (fast)」をモデル選択肢から正式廃止――Business/Enterprise のポリシー確認が必要</a><span class="rdate">2026-12-01</span></li><li><a href="article-202.html">Microsoft、自律稼働型「Copilot Autopilot」戦略へ拡大――「副操縦士」からオフライン中も動く持続エージェントへ</a><span class="rdate">2026-11-30</span></li></ul></div>
+    <div class="pn"><a href="article-228.html">← 前の記事：Apple、iOS 27.3・macOS 27.3 開発者ベータ3を公開――Siri AI アプリ横断連携拡張、macOS に AI エージェント向け細粒度ディスク制御</a><a class="next" href="article-230.html">次の記事：Microsoft Entra ID、電話ベース MFA にボット対策を展開――Seamless SSO チャネルバインディング強制と iOS 移行改善も実施 →</a></div>
   </article>
   </div>
 </div>
 <script>
-const SLIM = [{"date": "2026-12-01", "subcategory": "claude", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "nvidia", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "windows11", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "mac", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}];
-const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const SLIM = [{"date": "2026-12-02", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-02", "subcategory": "apple", "related": []}, {"date": "2026-12-02", "subcategory": "power-platform", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "intune", "related": []}, {"date": "2026-12-02", "subcategory": "entra", "related": []}, {"date": "2026-12-02", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "apple", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "windows", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "claude", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理", "intune": "Intune", "defender": "Defender", "entra": "Entra", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "power-platform": "Power Platform", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
 const GROUPS = [
-  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
-  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
-  ["バズ・トレンド", ["buzz"]],
-  ["動画ニュース", ["ai-related", "antigravity", "muse", "shigodeki", "jitsumu-related"]]
+  ["仕事に直結", ["windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
 ];
 const CH_LINKS = {};
+const ARCHIVES = [{"ym": "2026-12", "count": 32, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
+const PAGE_MONTH = "2026-12";
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
 const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 const tagsOf = a => [a.subcategory].filter(Boolean);
 const params = new URLSearchParams(location.search);
@@ -143,19 +190,25 @@ const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
 const c = {}, nt = new Set();
 base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
 SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
-let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
-GROUPS.forEach(([g, tags]) => {
-  const present = tags.filter(tg => c[tg]);
-  if (!present.length && !CH_LINKS[g]) return;
-  h += "<h2>" + g + "</h2><ul>";
-  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
-  if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
-  h += "</ul>";
-});
-const nav = document.getElementById("nav");
-nav.innerHTML = h;
-nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  h += archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
   nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
