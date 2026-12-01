@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITニュース 固定収集ソース候補一覧</title>
+<style>
+:root{--navy:#0f2a52;--ink:#1c2733;--mut:#5b6b7d;--line:#d8e0ea;--bg:#f4f6f9;--card:#fff;--accent:#175cd3}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.wrap{max-width:1020px;margin:0 auto;padding:24px 16px 64px}
+header.top{background:var(--navy);color:#fff;border-radius:14px;padding:28px 26px;margin-bottom:22px}
+header.top h1{margin:0 0 8px;font-size:1.55rem;line-height:1.4}
+header.top p{margin:4px 0;color:#cfe0f4;font-size:.95rem}
+h2.sec{background:var(--navy);color:#fff;border-radius:8px;padding:10px 16px;font-size:1.15rem;margin:34px 0 14px}
+h3.cat{font-size:1.02rem;color:var(--navy);border-left:5px solid var(--navy);padding-left:10px;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card.best{border:2px solid var(--accent)}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+.card h3 a{color:var(--accent);text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card p{margin:6px 0;font-size:.93rem}
+.card .about{color:var(--ink)}
+.card .reason{color:#33475e}
+.card .meta{color:var(--mut);font-size:.82rem}
+.label{display:inline-block;background:var(--navy);color:#fff;border-radius:4px;font-size:.72rem;padding:1px 7px;margin-right:8px;vertical-align:1px}
+footer{color:var(--mut);font-size:.85rem;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>ITニュース 固定収集ソース候補一覧</h1>
+<p>日次ニュース生産の「固定収集ソース」（スクリプトで機械収集する対象）を選ぶための候補リスト。2026-12-01 調査（Web Gemini）。</p>
+<p>Web サイト候補 45 件 ／ YouTube チャンネル候補 18 件（いずれも既存の固定リストと重複しない候補）。各候補に、どんな情報が載っているか・採用理由・フィードの有無・更新頻度を付けています。</p>
+</header>
+
+<h2 class="sec">特に推したい候補： Web サイト ベスト5</h2>
+<div class="grid"><article class="card best">
+<h3><a href="https://mc.merill.net/" target="_blank" rel="noopener">Microsoft 365 Message Center Archive</a></h3>
+<p class="reason"><span class="label">推し理由</span>通常は管理センターにログインしないと見られない M365／Entra／Intune／Copilot の仕様変更・廃止予定・ロールアウト変更を、Web 上で機械収集できる希少なソース。情シスが本当に困る直近の変更を最速で押さえられる。</p>
+</article><article class="card best">
+<h3><a href="https://entra.news/" target="_blank" rel="noopener">Entra.News</a></h3>
+<p class="reason"><span class="label">推し理由</span>Entra ID・ゼロトラスト・AI エージェント認証（Entra Agent ID 等）の一次情報と MVP 解説が毎週ノイズなく厳選され、RSS で自動収集しやすい。Entra 管理の軸を最も低コスト・高品質に強化できる。</p>
+</article><article class="card best">
+<h3><a href="https://docs.cloud.google.com/gemini/enterprise/docs/release-notes" target="_blank" rel="noopener">Gemini Enterprise Release Notes</a></h3>
+<p class="reason"><span class="label">推し理由</span>法人向けプラットフォーム Gemini Enterprise の管理機能・エージェント基盤の細かな更新を公式リリースノートで確実に捕捉できる。Microsoft 365 Copilot と並ぶ企業 AI 軸の精度が上がる。</p>
+</article><article class="card best">
+<h3><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities (KEV) Catalog</a></h3>
+<p class="reason"><span class="label">推し理由</span>JSON/CSV で機械収集に完全対応。「実際に悪用が確認された最優先の脆弱性」だけを、Windows・M365・Apple・Android・ブラウザ横断で正確に抽出できる。</p>
+</article><article class="card best">
+<h3><a href="https://cloud.watch.impress.co.jp/" target="_blank" rel="noopener">クラウド Watch</a></h3>
+<p class="reason"><span class="label">推し理由</span>法人向け Microsoft 365・Copilot・Google Workspace・企業向け AI ニュースの密度と RSS 収集の安定性で、日本語メディアの中で頭一つ抜けている。国内の導入事例や日本語の公式発表を毎日拾える。</p>
+</article></div>
+<h2 class="sec">特に推したい候補： YouTube ベスト3</h2>
+<div class="grid"><article class="card best">
+<h3><a href="https://www.youtube.com/user/OfficeGarageSeries" target="_blank" rel="noopener">Microsoft Mechanics</a></h3>
+<p class="reason"><span class="label">推し理由</span>Microsoft 公式の管理者向け技術番組。M365 Copilot、Intune、Entra、Defender の新機能を開発チームの PM が実機デモ付きで解説する。固定8チャンネルで手薄な「公式の管理画面デモ」を補える。</p>
+</article><article class="card best">
+<h3><a href="https://www.youtube.com/channel/UC-ReJ_RTLGCTdOmLUq-F_xw" target="_blank" rel="noopener">MCT Community Japan</a></h3>
+<p class="reason"><span class="label">推し理由</span>Microsoft 認定トレーナーのコミュニティによる日本語技術解説。M365・Azure・Entra・Copilot の管理者向け解説を継続発信する数少ない良質チャンネルで、固定8の隙間を日本語のまま埋められる。</p>
+</article><article class="card best">
+<h3><a href="https://www.youtube.com/user/NTFAQGuy" target="_blank" rel="noopener">John Savill&#x27;s Technical Training</a></h3>
+<p class="reason"><span class="label">推し理由</span>毎週のアップデート総まとめが極めて網羅的。Entra ID・Azure・セキュリティ・AI 基盤の重要変化を1本で俯瞰でき、週次の振り返りや深掘り記事のネタ元として費用対効果が高い。</p>
+</article></div><h2 class="sec">Web サイト候補（45件）</h2><h3 class="cat">カテゴリA：Microsoft 一次情報・公式リリースノート・日本サポートブログ（9件）</h3><div class="grid"><article class="card">
+<h3><a href="https://learn.microsoft.com/ja-jp/microsoft-365/copilot/release-notes" target="_blank" rel="noopener">Microsoft 365 Copilot リリース ノート（Microsoft Learn）</a></h3>
+<p class="about">Microsoft 365 Copilot で一般提供（GA）に達した新機能・仕様変更をプラットフォーム別（Web、デスクトップ、モバイル等）かつ時系列で記録する公式リリースノート。ブログ記事化されない細かい機能改善やエージェント統合の変更も網羅される。</p>
+<p class="reason"><span class="label">採用理由</span>Microsoft 365 Copilot / Copilot Cowork 軸の最も確実な一次情報源。新機能の正式提供タイミングや管理・利用への実務影響を正確に追うニュースの材料になる。</p>
+<p class="meta">フィード: なし（Microsoft Learn の静的ページ。HTML 差分監視または GitHub リポジトリ監視が有効） ／ 更新: 週数回〜月数回（機能ロールアウトに合わせて随時更新）</p>
+</article><article class="card">
+<h3><a href="https://learn.microsoft.com/ja-jp/officeupdates/update-history-microsoft365-apps-by-date" target="_blank" rel="noopener">Microsoft 365 Apps の更新履歴・リリースノート（Office Release Notes）</a></h3>
+<p class="about">Windows 版 Microsoft 365 Apps（Word / Excel / PowerPoint / Outlook 等）のビルド番号、セキュリティ修正、機能更新、チャネル別（最新・月次エンタープライズ・半期）のリリース内容を日付順に一覧化する公式ドキュメント。</p>
+<p class="reason"><span class="label">採用理由</span>Microsoft 365・Windows クライアント運用管理の一次情報。月例パッチやビルド更新に伴う不具合・仕様変更ニュースの裏取りおよび定例トピックに効く。</p>
+<p class="meta">フィード: 要確認（Learn ページの差分監視または公式更新ページからのスクレイピング推奨） ／ 更新: 月数回（毎月第2火曜日の定例更新＋随時リリース）</p>
+</article><article class="card">
+<h3><a href="https://learn.microsoft.com/en-us/officeupdates/update-history-office-for-mac" target="_blank" rel="noopener">Update history for Office for Mac（Office Release Notes）</a></h3>
+<p class="about">macOS 向け Microsoft 365 Apps（Office for Mac）のビルド履歴、セキュリティ更新、新機能、対応 macOS バージョン要件をまとめた公式ページ。</p>
+<p class="reason"><span class="label">採用理由</span>Intune 等で Mac 端末上の Microsoft 365 環境を管理する軸に直結。Windows 版とは更新周期や既知の問題が異なるため、Mac 管理向けニュースの独立ソースとして有用。</p>
+<p class="meta">フィード: 要確認（HTML 差分監視向け） ／ 更新: 月1〜2回</p>
+</article><article class="card">
+<h3><a href="https://www.microsoft.com/en-us/power-platform/blog/" target="_blank" rel="noopener">Microsoft Power Platform Blog</a></h3>
+<p class="about">Power Apps、Power Automate、Power Pages、Dataverse、Copilot Studio に関する Microsoft 公式製品ブログ。Copilot Cowork 向け Dataverse プラグインや新機能発表、Ignite 等のイベント連動記事が掲載される（なお、従来の Power Platform リリースプランは 2026年9月以降「AI at Work ロードマップ」へ統合）。</p>
+<p class="reason"><span class="label">採用理由</span>Power Platform および Copilot 連携業務自動化の公式一次情報。既出リストに含まれておらず、Power Platform 軸の抜け漏れを防ぐ必須ソース。</p>
+<p class="meta">フィード: あり（WordPress ベース。`/feed/` 等を要確認） ／ 更新: 週数回</p>
+</article><article class="card">
+<h3><a href="https://blogs.windows.com/windows-insider/" target="_blank" rel="noopener">Windows Insider Blog</a></h3>
+<p class="about">Windows Insider Program（Canary / Dev / Beta / Release Preview チャネル）のビルド変更点、Copilot Actions や Agent Workspace などの先行機能、既知の問題を詳細に告知する公式ブログ。</p>
+<p class="reason"><span class="label">採用理由</span>Windows および Windows 上の Copilot 機能が一般提供される数週間〜数ヶ月前の動向を先取りできる。将来の情シス対応を見据えた速報・解説記事の材料に効く。</p>
+<p class="meta">フィード: あり（`https://blogs.windows.com/windows-insider/feed/` 等） ／ 更新: 週数回</p>
+</article><article class="card">
+<h3><a href="https://mc.merill.net/" target="_blank" rel="noopener">Microsoft 365 Message Center Archive（mc.merill.net）</a></h3>
+<p class="about">Microsoft MVP の Merill Fernando 氏が運営する、Microsoft 365 管理センターの Message Center 投稿・Roadmap・Azure Updates の非公式公開アーカイブ。通常はテナント管理者ログインが必要な MC 番号付き通知を Web 上で検索・閲覧できる。</p>
+<p class="reason"><span class="label">採用理由</span>Microsoft 365・Entra・Intune・Teams・Copilot の「現場に直撃する仕様変更・廃止予定・ロールアウト延期」を最速で機械収集できる希少なソース。情シス向けニュースの価値を大きく引き上げる。</p>
+<p class="meta">フィード: 要確認（Web ページ一覧・JSON 取得の可否を含め要確認） ／ 更新: 毎日</p>
+</article><article class="card">
+<h3><a href="https://jpwinsup.github.io/blog/" target="_blank" rel="noopener">Microsoft Japan Windows Technology Support Blog</a></h3>
+<p class="about">日本マイクロソフトの Windows サポートチームが GitHub Pages 上で運営する公式技術ブログ。Secure Boot、認証、Windows Update、トラブルシューティングなど、国内サポート現場で問い合わせの多い実務解説を日本語で公開している。</p>
+<p class="reason"><span class="label">採用理由</span>Windows 管理・セキュリティ運用の日本語一次情報。英語の公式ドキュメントだけでは分かりにくい既知の挙動や国内環境特有の注意点を記事化できる。</p>
+<p class="meta">フィード: あり（GitHub Pages / Hexo・Jekyll 系フィード。パスは要確認） ／ 更新: 月数回〜不定期</p>
+</article><article class="card">
+<h3><a href="https://jpazureid.github.io/blog/" target="_blank" rel="noopener">Japan Azure Identity Support Blog</a></h3>
+<p class="about">日本マイクロソフトの Identity（Microsoft Entra ID / 旧 Azure AD、AD FS、条件付きアクセス、認証周り）サポートチーム公式ブログ。仕様変更に伴う対応手順や、問い合わせ前に役立つ公開情報まとめが充実している。</p>
+<p class="reason"><span class="label">採用理由</span>Entra ID による認証・アクセス制御の軸に直結。トークン・MFA・条件付きアクセス等の実務トラブル回避ネタとして極めて信頼性が高い。</p>
+<p class="meta">フィード: あり（GitHub Pages 系フィード。パスは要確認） ／ 更新: 月数回〜不定期</p>
+</article><article class="card">
+<h3><a href="https://jpmem.github.io/blog/" target="_blank" rel="noopener">Japan Microsoft Configuration Manager Support Team Blog（＆ 日本サポートポータル）</a></h3>
+<p class="about">日本マイクロソフトの Configuration Manager / WSUS サポートチーム公式ブログ。ポータル（`cssjpn.github.io`）からは Intune やセキュリティ製品を含む国内サポートブログ群へ横断アクセスできる。</p>
+<p class="reason"><span class="label">採用理由</span>オンプレミス資産を含む Windows 端末管理・パッチ運用（WSUS / MECM / Intune 移行）の一次情報源。更新トラブルやサポート終了関連の注意喚起に効く。</p>
+<p class="meta">フィード: あり（GitHub Pages 系フィード。パスは要確認） ／ 更新: 月数回〜不定期</p>
+</article></div><h3 class="cat">カテゴリB：Google Workspace / Gemini Enterprise / ChatGPT Enterprise / Claude 一次情報（10件）</h3><div class="grid"><article class="card">
+<h3><a href="https://docs.cloud.google.com/gemini/enterprise/docs/release-notes" target="_blank" rel="noopener">Gemini Enterprise Release Notes（Google Cloud Documentation）</a></h3>
+<p class="about">Google Cloud が提供する法人向け AI プラットフォーム「Gemini Enterprise」の新機能、仕様変更、不具合修正、非推奨機能を時系列で掲載する公式リリースノート。</p>
+<p class="reason"><span class="label">採用理由</span>収集軸である「Gemini Enterprise」のど真ん中の一次情報。既出の Google Blog では拾いきれない管理機能・ガバナンス・コネクタ追加を確実に捕捉できる。</p>
+<p class="meta">フィード: 要確認（Google Cloud Docs は一部 Atom/XML フィード提供あり） ／ 更新: 週数回〜随時</p>
+</article><article class="card">
+<h3><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes" target="_blank" rel="noopener">Gemini Enterprise Agent Platform Release Notes</a></h3>
+<p class="about">Gemini Enterprise Agent Platform（エージェント構築・Workbench・モデルバージョン・CodeMender 等）の変更履歴をまとめた Google Cloud 公式リリースノート。</p>
+<p class="reason"><span class="label">採用理由</span>Gemini Enterprise のエージェント運用・企業内自動化に関する技術アップデートを一次情報で追うための重要ソース。</p>
+<p class="meta">フィード: 要確認 ／ 更新: 週1〜数回</p>
+</article><article class="card">
+<h3><a href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener">Gemini API Release Notes（Google AI Studio）</a></h3>
+<p class="about">Gemini API の新モデル投入、パラメータ変更、マルチモーダル／動画・音声生成モデルの更新、非推奨スケジュールを記録する公式チェンジログ。</p>
+<p class="reason"><span class="label">採用理由</span>Gemini 連携の API 活用や開発・自動化パイプラインに影響する変更を最速で把握でき、AI 開発・自動化カテゴリの確かな裏付けになる。</p>
+<p class="meta">フィード: なし（HTML 差分監視向け） ／ 更新: 週1〜数回</p>
+</article><article class="card">
+<h3><a href="https://cloud.google.com/blog/products/ai-machine-learning" target="_blank" rel="noopener">Google Cloud Blog — AI &amp; Machine Learning</a></h3>
+<p class="about">Google Cloud の法人向け AI 製品（Vertex AI、Gemini Enterprise、エージェント基盤、企業導入事例）の公式発表・技術解説を掲載するブログ。</p>
+<p class="reason"><span class="label">採用理由</span>既出の一般向け Google Blog よりもエンタープライズ・業務導入寄りの記事が濃く、Gemini Enterprise と Google Workspace 連携の企業活用ニュースの柱になる。</p>
+<p class="meta">フィード: 全体フィードあり（`https://cloudblog.withgoogle.com/rss/`。カテゴリ専用 RSS はなしのためフィルタ抽出が有効） ／ 更新: 週数回（約週4回）</p>
+</article><article class="card">
+<h3><a href="https://developers.googleblog.com/" target="_blank" rel="noopener">Google Developers Blog</a></h3>
+<p class="about">Google の開発者向け製品・API・MCP サーバー・認証連携（Workforce/Workload Identity Federation、OAuth 等）・AI 開発ツールの公式発表を扱うブログ。</p>
+<p class="reason"><span class="label">採用理由</span>Google Workspace や Gemini の API 連携・MCP・認証基盤の技術動向を拾うのに最適。Microsoft Graph / Power Platform との比較材料にもなる。</p>
+<p class="meta">フィード: あり（公式 RSS/Atom 提供。URL は要確認） ／ 更新: 週数回</p>
+</article><article class="card">
+<h3><a href="https://android-developers.googleblog.com/" target="_blank" rel="noopener">Android Developers Blog</a></h3>
+<p class="about">Android OS の新バージョン、プラットフォーム仕様変更、セキュリティ・プライバシー強化、開発者・企業向け管理機能（Android Enterprise 関連含む）を告知する公式ブログ。</p>
+<p class="reason"><span class="label">採用理由</span>Intune による Android 端末管理（MDM/MAM）に影響する OS 側の仕様変更や制限強化を早期に把握できる。</p>
+<p class="meta">フィード: あり（Blogger/Feed 形式。URL は要確認） ／ 更新: 週数回</p>
+</article><article class="card">
+<h3><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">ChatGPT Release Notes（OpenAI Help Center）</a></h3>
+<p class="about">ChatGPT の全プラン共通および機能別の最新アップデート（モデル切り替え、Voice、Memory、Canvas、コネクタ等）を日付順に記録する OpenAI 公式リリースノート。</p>
+<p class="reason"><span class="label">採用理由</span>既出の OpenAI News は大型発表のみだが、こちらは日々の実務に直結する細かな機能追加・仕様廃止（例：音声モード変更など）を漏らさず拾える。</p>
+<p class="meta">フィード: なし（HTML 差分監視向け） ／ 更新: 週数回</p>
+</article><article class="card">
+<h3><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">ChatGPT Work and Codex（ChatGPT Enterprise &amp; Edu Release Notes）</a></h3>
+<p class="about">ChatGPT Enterprise / Edu 向けの管理コンソール機能、セキュリティ統制、SSO/権限管理、Codex 連携などの法人向け製品アップデートをまとめた OpenAI 公式リリースノート。</p>
+<p class="reason"><span class="label">採用理由</span>収集軸の「ChatGPT Enterprise」に直接対応する一次情報源。企業の情報システム部門が把握すべき管理・ガバナンス機能の更新をピンポイントで取得できる。</p>
+<p class="meta">フィード: なし（HTML 差分監視向け） ／ 更新: 週1〜数回</p>
+</article><article class="card">
+<h3><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Claude Platform Release Notes（Anthropic）</a></h3>
+<p class="about">Anthropic の Claude API・モデル提供形態（Google Cloud 経由の Claude Models 等を含む）・レート制限・新機能に関する公式リリースノート。</p>
+<p class="reason"><span class="label">採用理由</span>既出の Anthropic News より技術的・実務的な変更が細かく載るため、企業向け AI エージェント基盤やクラウド連携の比較・最新動向の材料として有用。</p>
+<p class="meta">フィード: 要確認（HTML 差分監視向け） ／ 更新: 週1〜数回</p>
+</article><article class="card">
+<h3><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code Documentation（Overview / Changelog）</a></h3>
+<p class="about">Anthropic のエージェント型コーディングツール「Claude Code」の公式ドキュメント。機能概要、CLI/IDE 統合、MCP・Hooks・権限設定などの最新仕様が随時更新される。</p>
+<p class="reason"><span class="label">採用理由</span>AI エージェントによる業務自動化・開発効率化の最前線を追うための公式一次情報。Copilot Cowork や Gemini エージェントとの比較記事にも活きる。</p>
+<p class="meta">フィード: なし（差分監視または GitHub リリース監視向け） ／ 更新: 週数回</p>
+</article></div><h3 class="cat">カテゴリC：エンドポイント OS（Apple / Android）＆ 脆弱性・脅威インテリジェンス一次情報（12件）</h3><div class="grid"><article class="card">
+<h3><a href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener">Apple Security Releases（Apple サポート公式）</a></h3>
+<p class="about">macOS、iOS、iPadOS、Safari 等の全 Apple 製品向けセキュリティアップデートの公開日、対象バージョン、修正された CVE 一覧を集約する公式ページ。</p>
+<p class="reason"><span class="label">採用理由</span>Intune による Mac・iOS 端末管理の必須一次情報。ゼロデイ修正や緊急アップデートの配信タイミングを即座に検知し、端末更新ニュースとして届けられる。</p>
+<p class="meta">フィード: なし（HTML 差分監視向け） ／ 更新: 月数回（緊急セキュリティ対応時は随時）</p>
+</article><article class="card">
+<h3><a href="https://source.android.com/docs/security/bulletin" target="_blank" rel="noopener">Android Security and Update Bulletins（AOSP 公式）</a></h3>
+<p class="about">Android OS および Pixel / チップセット向けの月例セキュリティ情報（Security Patch Level）と深刻度・修正 CVE を公開する Google 公式ドキュメント。</p>
+<p class="reason"><span class="label">採用理由</span>Intune で Android 端末のコンプライアンスポリシー（最小セキュリティパッチレベル等）を運用する上で欠かせない一次情報。</p>
+<p class="meta">フィード: なし（毎月月初更新の定期チェック・差分監視向け） ／ 更新: 月1回（毎月月初）＋四半期・随時更新</p>
+</article><article class="card">
+<h3><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities (KEV) Catalog</a></h3>
+<p class="about">米国サイバーセキュリティ・インフラストラクチャセキュリティ庁（CISA）が「実際に悪用が確認された脆弱性」を登録し、連邦機関向けの対応期限とともに公開しているカタログ。</p>
+<p class="reason"><span class="label">採用理由</span>Windows、Microsoft 365、Apple、Android、ブラウザ等の脆弱性のうち「今すぐパッチを当てるべき最優先事項」を機械的に抽出できる。JSON/CSV 形式での自動取得にも対応しており、日次ニュースの緊急枠に最適。</p>
+<p class="meta">フィード: JSON / CSV フィードあり（機械収集に極めて最適） ／ 更新: 週数回〜毎日</p>
+</article><article class="card">
+<h3><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">CISA Cybersecurity Alerts &amp; Advisories</a></h3>
+<p class="about">CISA が発出するサイバーセキュリティ警告、ランサムウェア対策アドバイザリ、クラウド・ID 基盤（Entra / M365 等）を狙う攻撃キャンペーンの公式注意喚起一覧。</p>
+<p class="reason"><span class="label">採用理由</span>Microsoft Defender や Entra の防御設定に直結する攻撃手法（TTP）と緩和策を、公的機関の一次情報として迅速に取り込める。</p>
+<p class="meta">フィード: あり（公式サイトに RSS 配信あり） ／ 更新: 週数回</p>
+</article><article class="card">
+<h3><a href="https://www.jpcert.or.jp/" target="_blank" rel="noopener">JPCERT/CC（注意喚起・Weekly Report）</a></h3>
+<p class="about">日本国内のサイバーセキュリティ調整機関 JPCERT/CC による緊急注意喚起、Weekly Report、国内標的型攻撃やクラウド認証悪用の解説記事。</p>
+<p class="reason"><span class="label">採用理由</span>Windows・M365・ネットワーク機器の脆弱性について、日本企業への実害・国内観測状況を踏まえた日本語一次情報を機械収集できる。</p>
+<p class="meta">フィード: あり（`https://www.jpcert.or.jp/rss/jpcert.rdf`） ／ 更新: 週1〜数回</p>
+</article><article class="card">
+<h3><a href="https://www.ipa.go.jp/security/security-alert/index.html" target="_blank" rel="noopener">IPA 重要なセキュリティ情報</a></h3>
+<p class="about">独立行政法人 情報処理推進機構（IPA）が公開する「緊急」「注意」レベルの脆弱性対策情報、およびクラウドサービスの不正アクセス対策・MFA 強化などの経営者・管理者向け注意喚起。</p>
+<p class="reason"><span class="label">採用理由</span>日本の情シス・管理部門が社内周知や経営報告の根拠として最も引用しやすい公的ソース。Microsoft 365 や OS 関連の重大事案の日本語要約に効く。</p>
+<p class="meta">フィード: あり（IPA セキュリティ RSS 提供あり。URL は要確認） ／ 更新: 週数回〜随時</p>
+</article><article class="card">
+<h3><a href="https://jvn.jp/" target="_blank" rel="noopener">JVN（Japan Vulnerability Notes）</a></h3>
+<p class="about">JPCERT/CC と IPA が共同運営する日本国内の脆弱性対策情報ポータル。国内製品や広く利用されるソフトウェア・Web サービスの脆弱性番号（JVN#）と対策を配信。</p>
+<p class="reason"><span class="label">採用理由</span>海外メディアだけでは漏れる国内向けソフトウェアや業務ツールの脆弱性を RSS で確実に拾える。</p>
+<p class="meta">フィード: あり（`https://jvn.jp/rss/jvn.rdf`） ／ 更新: 毎日〜週数回</p>
+</article><article class="card">
+<h3><a href="https://cloud.google.com/blog/topics/threat-intelligence" target="_blank" rel="noopener">Google Threat Intelligence Group (GTIG) Blog</a></h3>
+<p class="about">Google（旧 Mandiant 含む）の脅威インテリジェンス部門による、ゼロデイ悪用動向、AI を悪用したサイバー攻撃（Agentic Threat Activity 等）、ランサムウェア手口の高度な調査レポート。</p>
+<p class="reason"><span class="label">採用理由</span>Defender による防御や、生成 AI 時代の企業セキュリティリスク（AI 悪用・認証窃取・ゼロデイ加速）を深く解説するニュースの超一級ソース。</p>
+<p class="meta">フィード: 全体 Google Cloud Blog RSS（`https://cloudblog.withgoogle.com/rss/`）からフィルタ抽出可能 ／ 更新: 週1〜数回</p>
+</article><article class="card">
+<h3><a href="https://isc.sans.edu/" target="_blank" rel="noopener">SANS Internet Storm Center (ISC)</a></h3>
+<p class="about">世界中のセキュリティ実務家（Handler）が、最新のマルウェア解析、フィッシング手口、Windows / PowerShell を悪用する攻撃、パッチ適用時の現場知見を毎日日記形式（Handler&#x27;s Diary）で公開するサイト。</p>
+<p class="reason"><span class="label">採用理由</span>Defender や Windows 管理の現場に直結する「今まさに観測されている攻撃」の一次技術情報が RSS で安定取得できる。</p>
+<p class="meta">フィード: あり（`https://isc.sans.edu/rssfeed.xml`） ／ 更新: 毎日</p>
+</article><article class="card">
+<h3><a href="https://thehackernews.com/" target="_blank" rel="noopener">The Hacker News</a></h3>
+<p class="about">世界最大級のサイバーセキュリティ専門ニュースメディア。Microsoft 製品、クラウド認証（Entra / OAuth）、ブラウザ、Apple/Android、AI セキュリティに関する脆弱性・侵害事案を速報性高く報じる。</p>
+<p class="reason"><span class="label">採用理由</span>既出の BleepingComputer と双璧をなす速報ソース。特にクラウド ID 攻撃や企業向けマルウェア・パッチ情報の網羅性が高く、セキュリティカテゴリの取りこぼしを防げる。</p>
+<p class="meta">フィード: あり（公式 RSS 提供。URL は要確認） ／ 更新: 毎日（1日複数本）</p>
+</article><article class="card">
+<h3><a href="https://krebsonsecurity.com/" target="_blank" rel="noopener">Krebs on Security</a></h3>
+<p class="about">著名セキュリティジャーナリスト Brian Krebs 氏による調査報道ブログ。Microsoft の月例パッチ（Patch Tuesday）の要点まとめや、大規模ランサムウェア・認証情報窃取の裏側を深く掘り下げる。</p>
+<p class="reason"><span class="label">採用理由</span>単なる速報ではなく背景や実務への影響が整理されており、解説記事や週次まとめの質を高めるのに非常に効く。</p>
+<p class="meta">フィード: あり（WordPress 標準 `/feed/`） ／ 更新: 週1〜数回</p>
+</article><article class="card">
+<h3><a href="https://www.darkreading.com/" target="_blank" rel="noopener">Dark Reading</a></h3>
+<p class="about">エンタープライズ（企業）のセキュリティ担当者・CISO 向け専門メディア。エンドポイント保護（EDR）、ゼロトラスト、クラウドセキュリティ、AI ガバナンスのトレンド記事が多い。</p>
+<p class="reason"><span class="label">採用理由</span>企業の情シス・セキュリティ管理者の視点に立った論考が多く、Defender・Entra・企業向け AI のガバナンス話題を補強できる。</p>
+<p class="meta">フィード: あり（公式 RSS 提供。URL は要確認） ／ 更新: 毎日</p>
+</article></div><h3 class="cat">カテゴリD：M365 / Entra / Intune / AI 実務専門ブログ・ニュースレター（英語・MVP系）（7件）</h3><div class="grid"><article class="card">
+<h3><a href="https://entra.news/" target="_blank" rel="noopener">Entra.News（Merill Fernando）</a></h3>
+<p class="about">Microsoft Entra ID（PIM、条件付きアクセス、パスキー、Entra Agent ID、エッジセキュリティ等）の最新アップデートと MVP 記事を毎週厳選して届ける専門ニュースレター（Substack ベース）。</p>
+<p class="reason"><span class="label">採用理由</span>Entra 管理の軸における最高品質のキュレーション源。AI エージェントの認証・権限管理（PIM for agents 等）も最前線で追っており、収集効率が極めて高い。</p>
+<p class="meta">フィード: あり（Substack 標準の `/feed`） ／ 更新: 週1〜2回</p>
+</article><article class="card">
+<h3><a href="https://practical365.com/blog/" target="_blank" rel="noopener">Practical 365</a></h3>
+<p class="about">Microsoft MVP 陣が執筆する Microsoft 365（Exchange Online、Teams、SharePoint、Copilot、Graph、Entra、Purview）の実務解説・最新機能レビュー・運用ノウハウ専門メディア。</p>
+<p class="reason"><span class="label">採用理由</span>公式発表の「建前」ではなく、管理者が実際に直面する制約・ライセンス影響・PowerShell / Graph 運用まで踏み込んで解説しており、M365 実務ニュースの核になる。</p>
+<p class="meta">フィード: あり（`https://practical365.com/blog/feed/`） ／ 更新: 週数回</p>
+</article><article class="card">
+<h3><a href="https://office365itpros.com/" target="_blank" rel="noopener">Office 365 for IT Pros</a></h3>
+<p class="about">Tony Redmond 氏らベテラン Microsoft MVP による Microsoft 365 管理者向け専門ブログ。Message Center の重要変更の深掘り、Microsoft Graph PowerShell の実装例、Copilot の管理・課金実態を連日発信。</p>
+<p class="reason"><span class="label">採用理由</span>Microsoft 365・Graph API・Copilot 管理の深掘り解説において世界トップクラスの信頼性。既出リストにはない「管理者目線の実務影響」を補強できる。</p>
+<p class="meta">フィード: あり（`https://office365itpros.com/feed/`） ／ 更新: 週数回〜ほぼ毎日</p>
+</article><article class="card">
+<h3><a href="https://petri.com/" target="_blank" rel="noopener">Petri IT Knowledgebase</a></h3>
+<p class="about">IT 管理者向けに Microsoft Intune、Windows Autopilot（Device Preparation 等）、Windows 365、Entra ID、Microsoft 365 Copilot、Windows Server のニュースと実践ガイドを配信する老舗技術メディア。</p>
+<p class="reason"><span class="label">採用理由</span>Intune の新機能（OS バージョンフィルター、デプロイメントリング、Apple/Android 制御強化等）や Ignite 発表の管理者向けまとめが非常に充実している。</p>
+<p class="meta">フィード: あり（WordPress 系 RSS。URL は要確認） ／ 更新: 毎日〜週数回</p>
+</article><article class="card">
+<h3><a href="https://patchmypc.com/blog/" target="_blank" rel="noopener">Patch My PC Blog</a></h3>
+<p class="about">Intune / SCCM 向けサードパーティアプリ更新管理ツール大手 Patch My PC の技術ブログ。Intune の内部挙動（チェックインタイミング、コンプライアンス評価高速化、ソフトウェアコンプライアンスポリシー等）を極めて詳細に検証・解説する。</p>
+<p class="reason"><span class="label">採用理由</span>Intune による Windows 端末管理・パッチ運用の深い技術ニュース源。公式ドキュメントに書かれていない裏側の挙動解説が実務で役立つ。</p>
+<p class="meta">フィード: あり（WordPress 系 RSS。URL は要確認） ／ 更新: 週1〜数回</p>
+</article><article class="card">
+<h3><a href="https://andrewstaylor.com/" target="_blank" rel="noopener">Andrew Taylor&#x27;s Blog</a></h3>
+<p class="about">Microsoft MVP の Andrew Taylor 氏による、Microsoft Intune・Entra・Windows Autopilot の PowerShell / Microsoft Graph 自動化スクリプト、オープンソース管理ツール、Intune ニュースレターを公開する専門ブログ。</p>
+<p class="reason"><span class="label">採用理由</span>Intune ＋ Microsoft Graph API による管理自動化という収集軸にドンピシャ。実務でそのまま使える自動化アプローチや新機能検証ネタが得られる。</p>
+<p class="meta">フィード: あり（WordPress 標準 `/feed/`。要確認） ／ 更新: 週1回〜月数回</p>
+</article><article class="card">
+<h3><a href="https://simonwillison.net/" target="_blank" rel="noopener">Simon Willison&#x27;s Weblog</a></h3>
+<p class="about">Django 共同開発者である Simon Willison 氏の個人ブログ。Gemini、ChatGPT、Claude、MCP、AI エージェント、プロンプトインジェクション対策、新モデルのハンズオン検証を驚異的な頻度と技術的厳密さで発信している。</p>
+<p class="reason"><span class="label">採用理由</span>AI ラボ公式の発表を技術者の視点で即座に検証・比較しており、Gemini / ChatGPT / AI エージェント関連の「本質的な変化」を掴むのに最適なソース。Atom/RSS フィードも完備。</p>
+<p class="meta">フィード: あり（Atom フィード完備） ／ 更新: 毎日（1日複数回）</p>
+</article></div><h3 class="cat">カテゴリE：日本語 技術・クラウド・AI 専門メディア（＆ グローバル AI 速報）（7件）</h3><div class="grid"><article class="card">
+<h3><a href="https://cloud.watch.impress.co.jp/" target="_blank" rel="noopener">クラウド Watch（インプレス）</a></h3>
+<p class="about">法人向けクラウドサービス、Microsoft 365、Copilot、Google Workspace、生成 AI の企業導入、セキュリティ対策、SIer の動向を毎日報道する国内屈指のエンタープライズ IT メディア。</p>
+<p class="reason"><span class="label">採用理由</span>既出の「窓の杜」は個人・フリーソフト寄りだが、クラウド Watch は法人・情シス軸（M365・Google Workspace・Gemini/ChatGPT Enterprise）に完全合致。RSS で安定収集可能。</p>
+<p class="meta">フィード: あり（`https://cloud.watch.impress.co.jp/data/rss/1.0/clw/feed.rdf`） ／ 更新: 毎日（1日約9本前後）</p>
+</article><article class="card">
+<h3><a href="https://internet.watch.impress.co.jp/" target="_blank" rel="noopener">INTERNET Watch（インプレス）</a></h3>
+<p class="about">情報セキュリティ、脆弱性・フィッシング注意喚起、Microsoft / Google のクラウドサービス・OS 障害や新機能、認証・ネットワーク動向を日本語で毎日配信するニュースサイト。</p>
+<p class="reason"><span class="label">採用理由</span>国内のセキュリティ事案、IPA/JPCERT の注意喚起の噛み砕き、Microsoft 365 や Google サービス関連の速報を日本語で補完できる。</p>
+<p class="meta">フィード: あり（インプレス Watch 系 RDF/RSS 配信あり。URL は要確認） ／ 更新: 毎日</p>
+</article><article class="card">
+<h3><a href="https://pc.watch.impress.co.jp/" target="_blank" rel="noopener">PC Watch（インプレス）</a></h3>
+<p class="about">Windows 11・Copilot+ PC・AI PC ハードウェア、ローカル生成 AI、OS アップデート、周辺機器、企業のクライアント PC 動向を毎日報道する専門メディア。</p>
+<p class="reason"><span class="label">採用理由</span>Windows クライアントや Copilot+ PC、ローカル AI 実行環境の最新動向を日本語で追うのに最適。RSS 取得も安定している。</p>
+<p class="meta">フィード: あり（`https://pc.watch.impress.co.jp/data/rss/1.0/pcw/feed.rdf`） ／ 更新: 毎日</p>
+</article><article class="card">
+<h3><a href="https://www.publickey1.jp/" target="_blank" rel="noopener">Publickey</a></h3>
+<p class="about">エンタープライズ IT・クラウド基盤・Microsoft（Windows Server / Azure / M365 / Copilot）・Google Cloud・AWS・開発ツール・AI 基盤の重要ニュースを、技術的背景の丁寧な解説付きで毎日配信する人気メディア。</p>
+<p class="reason"><span class="label">採用理由</span>情報の選定眼が非常に高く、企業システム・クラウド・AI プラットフォームの重要トピックがノイズ少なく日本語でまとまっている。日次ニュースの骨格確認に極めて有用。</p>
+<p class="meta">フィード: あり（RSS/Atom 提供あり。URL は要確認） ／ 更新: 毎日（平日中心に1日数本）</p>
+</article><article class="card">
+<h3><a href="https://enterprisezine.jp/" target="_blank" rel="noopener">EnterpriseZine（エンタープライズジン）</a></h3>
+<p class="about">翔泳社が運営する企業 IT・情シス・セキュリティ・DX・生成 AI 活用の専門メディア。日本企業における Microsoft 365 Copilot や生成 AI の導入事例、ガバナンス設計、セキュリティ運用記事が豊富。</p>
+<p class="reason"><span class="label">採用理由</span>国内企業の情シス・管理部門のリアルな導入課題やベストプラクティスを拾えるため、製品発表ニュースに「国内実務の視点」を加える材料になる。</p>
+<p class="meta">フィード: あり（`https://enterprisezine.jp/help/rss/` にカテゴリ別 RSS あり） ／ 更新: 毎日</p>
+</article><article class="card">
+<h3><a href="https://ledge.ai/" target="_blank" rel="noopener">Ledge.ai</a></h3>
+<p class="about">生成 AI・AI エージェント・LLM・企業の AI 導入事例・主要ベンダー（OpenAI / Google / Microsoft / Anthropic 等）の最新動向を日本語で発信する AI 特化型ニュースメディア。</p>
+<p class="reason"><span class="label">採用理由</span>Gemini Enterprise、ChatGPT Enterprise、Copilot、AI エージェント関連の国内ニュースや実務ツール動向を日本語で幅広く押さえられる。</p>
+<p class="meta">フィード: 要確認 ／ 更新: 毎日</p>
+</article><article class="card">
+<h3><a href="https://aismiley.co.jp/" target="_blank" rel="noopener">AIsmiley（AIニュース）</a></h3>
+<p class="about">企業の DX・業務効率化向け AI サービス比較や、生成 AI・AI エージェント・Copilot / Gemini 関連の国内プレスリリース・導入事例を毎日配信するポータルメディア。</p>
+<p class="reason"><span class="label">採用理由</span>日本国内の法人向け AI ソリューションや Microsoft / Google 周辺パートナーの発表を日本語で効率よく把握できる。</p>
+<p class="meta">フィード: あり（RSS 提供あり。URL は要確認） ／ 更新: 毎日（1日約3本前後）</p>
+</article></div><h2 class="sec">YouTube チャンネル候補（18件・固定8チャンネル以外）</h2><h3 class="cat">日本語チャンネル（13件）</h3><div class="grid"><article class="card">
+<h3><a href="https://www.youtube.com/user/microsoftjapanvideos" target="_blank" rel="noopener">日本マイクロソフト株式会社 公式チャンネル</a></h3>
+<p class="about">日本マイクロソフト公式の YouTube チャンネル。Microsoft 365 Copilot、Windows、Azure、セキュリティ製品の日本語解説、国内イベント（Microsoft AI Tour / Ignite 振り返り等）のセッション・デモ動画を配信。</p>
+<p class="reason"><span class="label">採用理由</span>Microsoft 製品の国内向け公式発表や日本語デモを一次情報として確認でき、企業向け活用事例の材料になる。</p>
+<p class="meta">更新: 週数回〜不定期（イベント時期に集中）</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/user/Office2013j" target="_blank" rel="noopener">Microsoft 365 Japan</a></h3>
+<p class="about">日本マイクロソフトによる Microsoft 365・Copilot 特化の公式チャンネル。Teams、Word、Excel、Outlook、Copilot の新機能紹介やビジネス現場での具体的な使い方デモを短尺〜中尺で公開。</p>
+<p class="reason"><span class="label">採用理由</span>Microsoft 365 および Copilot の最新 UI や日本語環境での実動作を確認する一次情報として有用。</p>
+<p class="meta">更新: 月数回〜不定期</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UC-ReJ_RTLGCTdOmLUq-F_xw" target="_blank" rel="noopener">MCT Community Japan</a></h3>
+<p class="about">Microsoft 認定トレーナー（MCT）コミュニティによる日本語技術解説チャンネル。Microsoft 365、Azure、Entra ID、セキュリティ管理、Copilot、資格・実務知識をエンジニア・管理者視点で深く解説している。</p>
+<p class="reason"><span class="label">採用理由</span>既存の固定8チャンネルに不足しがちな「Microsoft 365・Entra・管理側」の正確な日本語技術解説を補える貴重なチャンネル。</p>
+<p class="meta">更新: 週1回〜月数回</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UCvmqT18HJ0VTdhBfwyz0bMg" target="_blank" rel="noopener">Microsoft 365・Azure 相談センター YOUTUBEチャンネル</a></h3>
+<p class="about">Microsoft 365 や Azure の導入・運用・管理・セキュリティ設定（Intune、Entra、Copilot 等を含む）に関する疑問や実務ポイントを、国内の企業 IT 担当者向けに分かりやすく解説するチャンネル。</p>
+<p class="reason"><span class="label">採用理由</span>情シス・管理者目線の Microsoft 365 運用ノウハウやライセンス・設定の勘所が日本語で得られる。</p>
+<p class="meta">更新: 週1〜数回（要確認）</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UCqla6F3J92SaBjiPyVS6GYQ" target="_blank" rel="noopener">吉田の備忘録</a></h3>
+<p class="about">Power Platform（Power Automate、Power Apps、Copilot Studio 等）や Microsoft 365 の実務活用・検証ノウハウを日本語で分かりやすく解説する技術チャンネル。</p>
+<p class="reason"><span class="label">採用理由</span>Power Platform による業務自動化や Copilot Studio の実務構築ノウハウを補完でき、既出チャンネルにない専門領域をカバーできる。</p>
+<p class="meta">更新: 週1回〜月数回</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UClAwgSz5vwnyJZNFA4g6p3w" target="_blank" rel="noopener">たく丸工房 - TAKUMARU KOBO - Power Platform work</a></h3>
+<p class="about">Microsoft Power Platform（Power Apps / Power Automate / Dataverse 等）を使った業務アプリ作成・自動化の実践手順をハンズオン形式で解説する日本語チャンネル。</p>
+<p class="reason"><span class="label">採用理由</span>Power Platform 軸の実務チュートリアル・自動化パターンの収集に効く。</p>
+<p class="meta">更新: 月数回〜不定期</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UCztd_jH3mU0Fnk64Nm_-tuA" target="_blank" rel="noopener">業務効率化・データ活用ちゃんねる</a></h3>
+<p class="about">Power Automate、Power BI、Excel、Microsoft 365 周辺ツールを使った日々の業務自動化・データ集計効率化の具体例を解説する日本語チャンネル。</p>
+<p class="reason"><span class="label">採用理由</span>現場のバックオフィス自動化・Power Platform 活用の具体的なユースケースを拾える。</p>
+<p class="meta">更新: 週1回〜月数回</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UClV_67P8ZRUPe-IyjVgCcig" target="_blank" rel="noopener">Copilotで仕事を終わらす🍊ponponchannel</a></h3>
+<p class="about">Microsoft 365 Copilot の実務での使い方、プロンプトの工夫、Word / Excel / PowerPoint / Teams での時短テクニックに特化して発信する日本語チャンネル。</p>
+<p class="reason"><span class="label">採用理由</span>Microsoft 365 Copilot の実務特化型ユースケースを効率よく追える。</p>
+<p class="meta">更新: 週1〜数回（要確認）</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UCxI0OxQ4QinxKazBLCXuYfA" target="_blank" rel="noopener">GoogleWorkspaceエンジニア岡田</a></h3>
+<p class="about">Google Workspace の管理・運用、AppSheet / GAS（Google Apps Script）による自動化、Gemini 連携の実務活用をエンジニア視点で解説する日本語チャンネル。</p>
+<p class="reason"><span class="label">採用理由</span>収集軸の「Google Workspace」「Gemini」における実務・管理者寄りの日本語チャンネルとしてバランスが良い。</p>
+<p class="meta">更新: 週1回〜月数回</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UC9buL3Iph_f7AZxdzmiBL8Q" target="_blank" rel="noopener">チャエン【AI研究所】〜仕事で使える最新のAI情報を発信〜 Byデジライズ</a></h3>
+<p class="about">ChatGPT、Gemini、Claude、AI エージェント、企業の生成 AI 導入トレンドなど、ビジネス実務で使える最新 AI ニュースとツール活用法を速報性高く解説する日本語チャンネル。</p>
+<p class="reason"><span class="label">採用理由</span>固定8チャンネル以外で影響力・速報性ともに高く、法人 AI 活用・最新モデルの比較検証トレンドを押さえるのに有効。</p>
+<p class="meta">更新: 週数回</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UCboaqA4fwGpljEKeUjO1iVQ" target="_blank" rel="noopener">SHIFT AI ニュース</a></h3>
+<p class="about">最新の生成 AI ニュース、Claude Code や各種 AI エージェントの実践デモ、業務自動化ワークフローの検証などを日本語で分かりやすく解説するチャンネル。</p>
+<p class="reason"><span class="label">採用理由</span>AI エージェントの実務導入・最新 AI ニュースのキャッチアップに強く、具体的なデモ付きでニュースの裏付け・補足材料になる。</p>
+<p class="meta">更新: 週数回〜毎日</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UCUAwcM9qsuxkVqq9RoCiVkg" target="_blank" rel="noopener">すぐる【ChatGPT・AIガチ勢】</a></h3>
+<p class="about">ChatGPT、Gemini、Claude などの最新アップデート検証、実践的なプロンプト設計、AI エージェント機能の使い比べを日本語で丁寧に解説するチャンネル。</p>
+<p class="reason"><span class="label">採用理由</span>新機能が出た直後の実務検証・比較視点が分かりやすく、ChatGPT / Gemini の活用ニュースを補完できる。</p>
+<p class="meta">更新: 週数回</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UCFosekpr5VnDni4X4h7s_-w" target="_blank" rel="noopener">とまだのAIエージェント解説</a></h3>
+<p class="about">AI エージェントの仕組み、Claude Code や各種エージェントツールの実践的な使い方、自動化ワークフロー設計に特化して解説する日本語チャンネル。</p>
+<p class="reason"><span class="label">採用理由</span>AI エージェント・自動化の実践解説という方向性にピンポイントで合致し、固定8チャンネルとの差別化がしやすい。</p>
+<p class="meta">更新: 週1〜数回</p>
+</article></div><h3 class="cat">英語チャンネル（5件）</h3><div class="grid"><article class="card">
+<h3><a href="https://www.youtube.com/user/NTFAQGuy" target="_blank" rel="noopener">John Savill&#x27;s Technical Training</a></h3>
+<p class="about">Microsoft クラウド・Entra ID・Azure・セキュリティ・AI 基盤の超定番技術解説チャンネル。毎週のアップデート総まとめ（Weekly Update）と、ホワイトボードを使った深い技術解説（Deep Dive）が世界的に高く評価されている。</p>
+<p class="reason"><span class="label">採用理由</span>Entra ID・Microsoft クラウド・セキュリティ管理の最新動向を週次で漏れなく押さえられる最高峰の情報源。英語字幕からの要約パイプラインとも相性抜群。</p>
+<p class="meta">更新: 週数回（毎週の定期アップデートあり）</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/user/OfficeGarageSeries" target="_blank" rel="noopener">Microsoft Mechanics</a></h3>
+<p class="about">Microsoft 公式の IT 管理者・エンジニア向け技術番組チャンネル。Microsoft 365 Copilot、Copilot Cowork、Intune、Entra、Defender、Windows の新機能を開発チームの PM 自身が実機デモ付きで解説する。</p>
+<p class="reason"><span class="label">採用理由</span>マーケティング動画ではなく「管理画面の実機デモとアーキテクチャ解説」が中心であり、Microsoft 365・セキュリティ管理の一次情報として抜群の価値がある。</p>
+<p class="meta">更新: 週数回</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UCfmMlhX5TW8cicxHw6ExYVA" target="_blank" rel="noopener">Intune Training</a></h3>
+<p class="about">Microsoft MVP らによる Microsoft Intune・Windows Autopilot・エンドポイント管理の専門解説チャンネル。新機能の検証や現場でのベストプラクティスを長尺デモ付きで詳細に扱う。</p>
+<p class="reason"><span class="label">採用理由</span>Intune による Windows / Mac / モバイル端末管理の専門チャンネルとして圧倒的な実績があり、管理実務の深いネタを拾える。</p>
+<p class="meta">更新: 週1回〜月数回</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UCF6q8UjlE5AFO52ht-G_L6A" target="_blank" rel="noopener">Get Rubix（Steve Weiner）</a></h3>
+<p class="about">Intune、Windows Autopilot（Device Preparation 含む）、Entra ID、Microsoft Graph を使ったモダンエンドポイント管理を実務目線でテンポよく解説する英語チャンネル。</p>
+<p class="reason"><span class="label">採用理由</span>Intune・Autopilot・Graph 自動化の最新トピックを実践的な検証ベースで追えるため、端末管理ニュースの質を高められる。</p>
+<p class="meta">更新: 週1〜数回</p>
+</article><article class="card">
+<h3><a href="https://www.youtube.com/channel/UCn8PsBlVsGUt8J3tZCKsMPA" target="_blank" rel="noopener">Microsoft Copilot Studio（公式）</a></h3>
+<p class="about">Microsoft 公式の Copilot Studio 特化チャンネル。自律型エージェントの構築手順、MCP・コネクタ連携、ガバナンス設定、Power Platform 連携の最新デモを公開している。</p>
+<p class="reason"><span class="label">採用理由</span>Copilot Studio・Power Platform・企業向け AI エージェント構築の一次情報として直接効く。</p>
+<p class="meta">更新: 週1〜数回</p>
+</article></div><footer>
+<p>注: このページは選定用の一覧です。既存の固定候補（Microsoft 公式ブログ群・MSRC・Roadmap・主要 AI ラボ公式・技術メディア等 29 サイトと、YouTube 固定 8 チャンネル）は別途選定済みのため含んでいません。フィードの有無は調査時点の見込みで、実装時に全件を確認します。</p>
+</footer>
+</div>
+</body>
+</html>
