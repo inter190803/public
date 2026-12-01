@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WordPress 人気キャッシュプラグイン「WP Rocket」に未認証 RCE 脆弱性（CVE-2026-125812・CVSS 9.8）――自動攻撃が活発化、3.24.2 へ緊急更新が必須<span class="newbadge">NEW</span> | ITニュース</title>
+<title>Microsoft Entra ID、電話ベース MFA にボット対策を展開――Seamless SSO チャネルバインディング強制と iOS 移行改善も実施<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
   html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
-  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
   header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
   header a { color: #fff; text-decoration: none; }
   .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
   .controls label { cursor: pointer; }
@@ -21,6 +22,12 @@
   nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
   nav button:hover { background: #eef2f7; }
   nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
   .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
   .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
   @media (max-width: 699px) {
@@ -91,6 +98,7 @@
 <header><h1><a href="index.html">ITニュース</a></h1></header>
 <div class="controls">
   <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
   <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
 </div>
 <div class="layout">
@@ -98,63 +106,88 @@
   <div class="wrap">
   <a class="back" href="index.html">← 一覧に戻る</a>
   <article>
-    <h2><span class="kind news">ニュース</span>WordPress 人気キャッシュプラグイン「WP Rocket」に未認証 RCE 脆弱性（CVE-2026-125812・CVSS 9.8）――自動攻撃が活発化、3.24.2 へ緊急更新が必須<span class="newbadge">NEW</span></h2>
+    <h2><span class="kind official">公式発表</span>Microsoft Entra ID、電話ベース MFA にボット対策を展開――Seamless SSO チャネルバインディング強制と iOS 移行改善も実施<span class="newbadge">NEW</span></h2>
     
     <dl>
-      <dt>作成日</dt><dd>2026年12月1日（火）</dd>
-      <dt>カテゴリ</dt><dd><span class="tag">#その他AI</span></dd>
+      <dt>作成日</dt><dd>2026年12月2日（水）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Entra</span></dd>
     </dl>
-    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">緊急警告：自動ボットによる未認証 RCE 攻撃が拡大中</a></li><li><a href="#sec2">影響範囲・発火条件と対処一覧</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
-    <div class="body"><h3 class="sec" id="sec1">緊急警告：自動ボットによる未認証 RCE 攻撃が拡大中</h3>
-<p>WordPress サイトで広く利用されている高速化・キャッシュプラグイン <strong>WP Rocket（バージョン 3.15〜3.24.1）</strong> において、パス・トラバーサルに起因する<strong>未認証リモートコード実行（RCE）脆弱性「CVE-2026-125812」（CVSS 9.8・緊急）</strong>が実環境で活発に悪用されていると、11月30日に BleepingComputer やセキュリティ各社が緊急警告した。</p>
-<p>攻撃者はログイン不要で公開エンドポイントを悪用し、外部から悪意のある PHP ファイル（Web シェル等）をサーバーへ書き込んで実行できる。修正版 <strong>3.24.2</strong> は11月19日に公開済みだが、未更新サイトを狙う自動スキャン・侵入が急増している。</p>
-<h3 class="sec" id="sec2">影響範囲・発火条件と対処一覧</h3>
-<div class="tblwrap"><table class="tbl"><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>対象バージョン</td><td>WP Rocket <strong>3.15 〜 3.24.1</strong></td></tr><tr><td>修正済みバージョン</td><td>WP Rocket <strong>3.24.2 以降</strong></td></tr><tr><td>攻撃成立条件1（初期値無効）</td><td>LazyLoad for CSS background images が有効</td></tr><tr><td>攻撃成立条件2（初期値無効）</td><td>Self-host Google Fonts（Host Fonts Locally）が有効</td></tr><tr><td>暫定回避策（更新不可時）</td><td>`WP Rocket &gt; Page Optimization &gt; Image &amp; Media` で上記2機能を即時無効化</td></tr></tbody></table></div>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">電話ベース MFA へのボット対策展開と FW 許可要件</a></li><li><a href="#sec2">あわせて押さえるべき Entra 認証基盤の2大更新</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">電話ベース MFA へのボット対策展開と FW 許可要件</h3>
+<p>Microsoft Entra ID において、SMS や音声通話による多要素認証（MFA）を狙う自動不正（国際収益分配詐欺＝IRSF 等）を防ぐため、<strong>リスクベースのボット対策チェック（Arkose Labs による検証）</strong>が展開された。すべてのサインインで表示されるわけではないが、高リスクと判定された認証試行ではコード送信や通話発信の前に検証ステップが挿入される。</p>
+<p>厳格なプロキシやファイアウォールを運用している環境では、この検証画面の読み込みがブロックされると <strong>SMS／音声 MFA が完了できずサインイン不能になる恐れ</strong>がある。Microsoft は TCP 443（HTTPS）での `*.arkoselabs.com` および `arkoselabs.com` への通信許可と、検証描画を妨げる TLS インスペクションからの除外を案内している。</p>
+<h3 class="sec" id="sec2">あわせて押さえるべき Entra 認証基盤の2大更新</h3>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>項目</th><th>対象・ID</th><th>変更内容</th><th>管理者が取るべき確認</th></tr></thead><tbody><tr><td>電話ベース MFA ボット対策</td><td>Entra ID（SMS・音声通話）</td><td>Arkose Labs によるリスクベース検証を自動適用</td><td>`*.arkoselabs.com` の通信許可確認。2027年2月1日からの電話 MFA 廃止を見据えパスキー／Authenticator へ移行</td></tr><tr><td>Kerberos チャネルバインディング強制</td><td>Entra Seamless SSO（MC1574657）</td><td>2026年11月下旬よりチャネルバインディング検証を強制強化</td><td>オンプレミス AD 連携環境・プロキシ経由認証の互換性テストとサインインログ確認</td></tr><tr><td>iOS 機種変更時の認証改善</td><td>Microsoft Authenticator（MC1574656）</td><td>iOS 版で「旧端末保持確認」プロンプトを追加</td><td>機種変更時の MFA 移行手順書を更新し、ヘルプデスク問い合わせ削減へ活用</td></tr></tbody></table></div>
 <div class="impact">
 <h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
-<p>① <strong>即時アップデート</strong></p>
-<p>WordPress サイトを運用している場合は、WP Rocket の導入有無とバージョンを確認し、<strong>3.24.2 以降へ直ちに更新</strong>する。ライセンス期限切れ等で自動更新が止まっているサイトは特に見落としやすいため優先棚卸しが必要である。</p>
-<p>② <strong>侵害痕跡の確認</strong></p>
-<p>すでに攻撃が活発化しているため、該当バージョンかつ上記2設定のいずれかが有効だったサイトでは、`wp-content/` および `wp-content/mu-plugins/` 配下に不審な `.php` ファイルが設置されていないか、身に覚えのない管理者アカウントが追加されていないかを必ず点検したい。</p>
+<p class="li">・厳格な Web フィルタリングや SSL 復号を適用しているネットワークでは、`*.arkoselabs.com` および `arkoselabs.com` がブロックされていないか直ちに確認すること。</p>
+<p class="li">・Microsoft は法人テナント向けの標準 SMS／音声 MFA を <strong>2027年2月1日から段階的に廃止</strong>する方針を示しており、この機会にパスキー（FIDO2）や Microsoft Authenticator アプリへの移行計画を前倒ししたい。</p>
+<p class="li">・オンプレミス AD と Entra Seamless SSO を併用している環境では、MC1574657 に伴う Kerberos 認証エラーが出ていないか Entra サインインログを点検すること。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-label="WP Rocket 脆弱性 CVE-2026-125812 の発火条件と即時対処手順" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
-  <rect x="0" y="0" width="760" height="270" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
-  <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">WP Rocket 未認証 RCE（CVE-2026-125812 / CVSS 9.8）の発火条件と対処</text>
-  <rect x="24" y="50" width="344" height="156" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5" />
-  <rect x="24" y="50" width="344" height="30" rx="8" fill="#c0392b" />
-  <text x="40" y="70" font-size="12.5" font-weight="bold" fill="#ffffff">攻撃成立条件（自動ボットが悪用中）</text>
-  <text x="38" y="102" font-size="11.5" fill="#7f1d1d" font-weight="bold">・対象：WP Rocket 3.15 〜 3.24.1</text>
-  <text x="38" y="124" font-size="11.5" fill="#1e293b">・以下のいずれかが有効（初期値は無効）：</text>
-  <text x="38" y="144" font-size="11.5" fill="#7f1d1d">  ① LazyLoad for CSS background images</text>
-  <text x="38" y="164" font-size="11.5" fill="#7f1d1d">  ② Self-host Google Fonts（ローカル配信）</text>
-  <text x="38" y="190" font-size="10.5" fill="#475569">被害：認証なしで任意PHP設置・Webシェル化</text>
-  <rect x="392" y="50" width="344" height="156" rx="8" fill="#eefaf3" stroke="#1e6b45" stroke-width="1.5" />
-  <rect x="392" y="50" width="344" height="30" rx="8" fill="#1e6b45" />
-  <text x="408" y="70" font-size="12.5" font-weight="bold" fill="#ffffff">優先対処ステップ（即時実施）</text>
-  <text x="406" y="102" font-size="11.5" fill="#14532d" font-weight="bold">1. WP Rocket 3.24.2 以降へ即時更新</text>
-  <text x="406" y="124" font-size="11.5" fill="#1e293b">2. 更新不可時は一時回避策として</text>
-  <text x="406" y="142" font-size="11.5" fill="#1e293b">   上記2オプションを管理画面で無効化</text>
-  <text x="406" y="166" font-size="11.5" fill="#1e293b">3. wp-content/・mu-plugins/ 内の不審PHPと</text>
-  <text x="406" y="184" font-size="11.5" fill="#1e293b">   新規管理者アカウントの有無を点検</text>
-  <rect x="24" y="220" width="712" height="34" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
-  <text x="40" y="242" font-size="11.5" fill="#17375e" font-weight="bold">注意：ライセンス期限切れ等で自動更新が止まっている公開WordPressサイトを優先棚卸し</text>
+    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 265" role="img" aria-label="Microsoft Entra ID の認証強化3項目と管理者確認ポイント" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="760" height="265" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">Microsoft Entra ID 認証セキュリティ強化と運用確認の3本柱</text>
+  <rect x="24" y="50" width="228" height="150" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5" />
+  <rect x="24" y="50" width="228" height="28" rx="8" fill="#c0392b" />
+  <text x="36" y="69" font-size="11.5" font-weight="bold" fill="#ffffff">1. 電話MFAボット対策</text>
+  <text x="36" y="96" font-size="11" fill="#1e293b">・SMS/音声通話MFAに</text>
+  <text x="36" y="112" font-size="11" fill="#1e293b">  Arkose Labs検証を導入</text>
+  <text x="36" y="136" font-size="10.5" fill="#7f1d1d" font-weight="bold">要確認：*.arkoselabs.com</text>
+  <text x="36" y="152" font-size="10.5" fill="#7f1d1d">TCP 443許可・SSL復号除外</text>
+  <text x="36" y="178" font-size="10" fill="#475569">2027/2/1〜電話MFA廃止へ</text>
+  <rect x="266" y="50" width="228" height="150" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
+  <rect x="266" y="50" width="228" height="28" rx="8" fill="#17375e" />
+  <text x="278" y="69" font-size="11.5" font-weight="bold" fill="#ffffff">2. Seamless SSO 強制強化</text>
+  <text x="278" y="96" font-size="11" fill="#1e293b">・MC1574657 告知</text>
+  <text x="278" y="114" font-size="11" fill="#17375e" font-weight="bold">・Kerberos チャネル</text>
+  <text x="278" y="130" font-size="11" fill="#17375e" font-weight="bold">  バインディング検証強制</text>
+  <text x="278" y="156" font-size="10.5" fill="#1e293b">要確認：オンプレAD連携・</text>
+  <text x="278" y="172" font-size="10.5" fill="#1e293b">プロキシ経由認証の互換性</text>
+  <rect x="508" y="50" width="228" height="150" rx="8" fill="#eefaf3" stroke="#1e6b45" stroke-width="1.5" />
+  <rect x="508" y="50" width="228" height="28" rx="8" fill="#1e6b45" />
+  <text x="520" y="69" font-size="11.5" font-weight="bold" fill="#ffffff">3. iOS Authenticator改善</text>
+  <text x="520" y="96" font-size="11" fill="#1e293b">・MC1574656 告知</text>
+  <text x="520" y="114" font-size="11" fill="#14532d" font-weight="bold">・機種変更時の旧端末保持</text>
+  <text x="520" y="130" font-size="11" fill="#14532d" font-weight="bold">  確認プロンプトを追加</text>
+  <text x="520" y="156" font-size="10.5" fill="#1e293b">効果：iOS端末移行時の</text>
+  <text x="520" y="172" font-size="10.5" fill="#1e293b">MFAロック・問合せを削減</text>
+  <rect x="24" y="214" width="712" height="36" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
+  <text x="38" y="237" font-size="11.5" fill="#17375e" font-weight="bold">優先対応：プロキシ許可リスト点検 → Seamless SSOログ監視 → パスキー/Authenticator移行推進</text>
 </svg></div>
-    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/" target="_blank" rel="noopener">BleepingComputer — Hackers exploit critical WordPress WP Rocket flaw to breach sites</a></li><li><a href="https://wp-rocket.me/help/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812" target="_blank" rel="noopener">WP Rocket — Security Advisory and Mitigation Steps for CVE-2026-125812</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125812" target="_blank" rel="noopener">NVD — CVE-2026-125812 Detail</a></li></ul></div>
-    <div class="related"><h4>関連記事</h4><ul><li><a href="article-224.html">Microsoft Research、AI モデルの「忘却（Machine Unlearning）」限界を実証――敵対的プロンプトで72.8〜84.3%が情報漏洩</a><span class="rdate">2026-12-01</span></li><li><a href="article-229.html">英年金雇用省（DWP）の大規模オンライン障害は「AI を悪用したサイバー攻撃」――11月30日に英首相らが公式確認</a><span class="rdate">2026-12-01</span></li><li><a href="article-231.html">Erlang/OTP の TLS 認証回避脆弱性（CVE-2026-124286・CVSS 9.1）と RabbitMQ 管理 OAuth2 欠陥――ブローカー基盤の緊急点検が必要</a><span class="rdate">2026-12-01</span></li></ul></div>
-    <div class="pn"><a href="article-229.html">← 新しい記事：英年金雇用省（DWP）の大規模オンライン障害は「AI を悪用したサイバー攻撃」――11月30日に英首相らが公式確認</a><a class="next" href="article-231.html">古い記事：Erlang/OTP の TLS 認証回避脆弱性（CVE-2026-124286・CVSS 9.1）と RabbitMQ 管理 OAuth2 欠陥――ブローカー基盤の緊急点検が必要 →</a></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-entra-id-gets-mfa-anti-bot-checks-to-block-automated-fraud/" target="_blank" rel="noopener">BleepingComputer — Microsoft Entra ID gets MFA anti-bot checks to block automated fraud</a></li><li><a href="https://mc.merill.net/message/MC1574657" target="_blank" rel="noopener">Microsoft 365 Message Center Archive — MC1574657（Entra Seamless SSO Kerberos チャネルバインディング検証強制）</a></li><li><a href="https://mc.merill.net/message/MC1574656" target="_blank" rel="noopener">Microsoft 365 Message Center Archive — MC1574656（iOS 版 Microsoft Authenticator サインイン改善）</a></li></ul></div>
+    <div class="related"><h4>関連記事</h4><ul><li><a href="article-101.html">Microsoft Entra Connect Health API に情報漏洩脆弱性（11月19日修正済）――テナントメタデータと管理者連絡先の露出とフィッシング警戒</a><span class="rdate">2026-11-23</span></li></ul></div>
+    <div class="pn"><a href="article-229.html">← 前の記事：企業向け Microsoft Copilot、M365 サブスクなしの単体購入が解禁――日次利用指標エクスポートなど管理・利用機能も拡充</a><a class="next" href="article-231.html">次の記事：Microsoft Intune、個人用 iOS／iPadOS の BYOD 登録で「Web ベース登録」を2027年初頭から既定方式へ変更 →</a></div>
   </article>
   </div>
 </div>
 <script>
-const SLIM = [{"date": "2026-12-01", "subcategory": "claude", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "nvidia", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "windows11", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "mac", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}, {"date": "2026-12-01", "subcategory": "ai-other", "related": []}];
-const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const SLIM = [{"date": "2026-12-02", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-02", "subcategory": "apple", "related": []}, {"date": "2026-12-02", "subcategory": "power-platform", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "intune", "related": []}, {"date": "2026-12-02", "subcategory": "entra", "related": []}, {"date": "2026-12-02", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "apple", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "windows", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "claude", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理", "intune": "Intune", "defender": "Defender", "entra": "Entra", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "power-platform": "Power Platform", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
 const GROUPS = [
-  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
-  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
-  ["バズ・トレンド", ["buzz"]],
-  ["動画ニュース", ["ai-related", "antigravity", "muse", "shigodeki", "jitsumu-related"]]
+  ["仕事に直結", ["windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
 ];
 const CH_LINKS = {};
+const ARCHIVES = [{"ym": "2026-12", "count": 32, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
+const PAGE_MONTH = "2026-12";
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
 const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 const tagsOf = a => [a.subcategory].filter(Boolean);
 const params = new URLSearchParams(location.search);
@@ -163,19 +196,25 @@ const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
 const c = {}, nt = new Set();
 base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
 SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
-let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
-GROUPS.forEach(([g, tags]) => {
-  const present = tags.filter(tg => c[tg]);
-  if (!present.length && !CH_LINKS[g]) return;
-  h += "<h2>" + g + "</h2><ul>";
-  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
-  if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
-  h += "</ul>";
-});
-const nav = document.getElementById("nav");
-nav.innerHTML = h;
-nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  h += archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
   nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
