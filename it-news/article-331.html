@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動画生成 AI「MAGI-2」の無料・従量実践手順と、常駐×複数 AI エージェント体制を構築する5ステップ<span class="newbadge">NEW</span> | ITニュース</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; max-width: 1440px; margin: 0 auto; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 960px; }
+  .body p { margin: 0 0 12px; }
+  .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: #8a6414; color: #fff; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 14.5px; font-weight: 700; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 14px 0 8px; }
+  .body .tblwrap { overflow-x: auto; margin: 12px 0 18px; }
+  .body table.tbl { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.6; }
+  .body table.tbl th { background: #17375e; color: #fff; font-weight: 700; text-align: left; padding: 8px 10px; }
+  .body table.tbl td { border: 1px solid #d5dde6; padding: 8px 10px; vertical-align: top; }
+  .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 960px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
+  .related { margin-top: 18px; }
+  .related h4 { color: #17375e; font-size: 14px; margin: 0 0 6px; }
+  .related ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
+  .related a { color: #2f6fb2; text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+  .related .rdate { color: #777; font-size: 12px; margin-left: 6px; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; border-top: 1px solid #e1e7ee; padding-top: 14px; }
+  .pn a { color: #17375e; font-size: 13.5px; text-decoration: none; max-width: 48%; line-height: 1.5; }
+  .pn a:hover { text-decoration: underline; }
+  .pn a.next { margin-left: auto; text-align: right; }
+  @media print { header, .controls, nav, .back, .toc, .pn, .totop { display: none !important; } .wrap, main { max-width: none; } article { border: none; } body { background: #fff; } }
+  .totop { position: fixed; right: 18px; bottom: 18px; background: #17375e; color: #fff; border-radius: 999px; width: 42px; height: 42px; line-height: 42px; text-align: center; text-decoration: none; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 50; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind news">ニュース</span>動画生成 AI「MAGI-2」の無料・従量実践手順と、常駐×複数 AI エージェント体制を構築する5ステップ<span class="newbadge">NEW</span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年12月3日（木）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#AI関連</span></dd>
+    </dl>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">今回のハイライト</a></li><li><a href="#sec2">ニュース</a></li><li><a href="#sec3">ノウハウ</a></li><li><a href="#sec4">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">今回のハイライト</h3>
+<p class="li">・Sand AI が最新動画生成モデル「MAGI-2」（総パラメータ数4,800億規模・最大30秒／1080p 音声付き）を公開し、Artificial Analysis の画像→動画部門で1位を獲得</p>
+<p class="li">・MAGI-2 は VidMuse の初回100クレジットで10秒動画を無料試行できるほか、Wavespeed AI での従量課金利用にも対応（日本語の音声・画面内文字は苦手という実測結果あり）</p>
+<p class="li">・業務自動化の現場では単発チャットから「エージェントアプリ＋フォルダ単位のルール管理＋定期実行＋複数 AI 連携＋24時間常駐」へ軸足が移行</p>
+<p class="li">・明日から段階導入できる実践5ステップと、`CLAUDE.md`／`AGENTS.md`・スキル・MCP（プラグイン）・CLI 相互呼び出しの具体的な組み方を詳説</p>
+<h3 class="sec" id="sec2">ニュース</h3>
+<p class="itemhead">・Sand AI、動画生成モデル「MAGI-2」を公開（画像→動画で世界1位）</p>
+<p class="desc">Sand AI は2026年11月下旬、総パラメータ数4,800億規模の動画生成 AI モデル「MAGI-2」を公開した。テキスト・参照画像（最大10枚）・参照動画（最大5本）・参照音声（最大5本）の合計最大20点から、<strong>最大30秒・1080p 解像度・音声付き・6種アスペクト比</strong> の動画を一度に生成できる。文字・映像・音声を単一ストリームで統合処理するため、口の動きとセリフ、動作と効果音の整合性が高く、大まかなストーリー指示だけでカメラアングルや視点切り替えも自動補完する。Artificial Analysis のランキングではテキスト→動画で7位、<strong>画像→動画で全モデル中1位</strong>（Seedance 2.5 や Kling 4.0 を上回る評価）を獲得した。価格は最高峰モデル群と比べてリーズナブルで、今後はオープンウェイト化と技術レポート公開も予定されている</p>
+<p class="itemhead">・MAGI-2 の公式認識している限界と提供形態</p>
+<p class="desc">公式リリース時点で「極端に速い動きでの物体軌跡・つながりの不自然さ」「中・遠距離映像での過度な滑らかさ」「複数音が重なる複雑な音響表現」には改善余地があると明記されている。基本は API 提供だが、公式パートナーの <strong>VidMuse</strong>（サブスクリプション）や従量課金型プラットフォーム <strong>Wavespeed AI</strong> からブラウザで利用できる</p>
+<p class="itemhead">・AI エージェント運用は「単体機能追い」から「常駐・横断体制」へ</p>
+<p class="desc">複数プロジェクトを並行推進する実務例では、1か月で約9,978セッション（1日最大1,000セッション、裏側ツール実行約20万回）を稼働させているものの、人間が直接開始した指示は約683本（約7％）にとどまり、残り約9,300セッション以上は定期実行やサブエージェントによる自動連鎖で処理されている。個別のチャット UI にデータを閉じ込めず、複数エージェントを横断管理ツール（Orca）とローカルフォルダで束ねる運用が定着しつつある</p>
+<h3 class="sec" id="sec3">ノウハウ</h3>
+<p class="itemhead">・MAGI-2 の使い方①：VidMuse で無料試行する手順</p>
+<p class="desc">1. VidMuse 公式サイトにアクセスし、画面上部の言語メニューから「日本語」を選択（一部 UI を日本語化）</p>
+<p class="desc">2. サインインボタンから Google アカウント等でログインすると <strong>初回100クレジット</strong> が付与され、MAGI-2 で10秒動画を1回無料で生成できる</p>
+<p class="desc">3. ログイン後、画面上部の <strong>`MAGI-2` ＞ `Try MAGI-2 Free`</strong> をクリック</p>
+<p class="desc">4. 画面下部の入力フォームにある <strong>`+` ボタン</strong> から画像・音声・動画などの参照素材をアップロードし、フォーム内で素材を指定しながら作りたい動画のイメージをテキスト入力して送信する</p>
+<p class="desc">5. 生成完了後に動画をダウンロードする</p>
+<p class="itemhead">・MAGI-2 の使い方②：Wavespeed AI で従量課金利用する手順</p>
+<p class="desc">1. Wavespeed AI 公式サイト上部のサインインボタンから Google アカウント等でログイン</p>
+<p class="desc">2. 画面上部の課金ボタンからクレジットを事前チャージする</p>
+<p class="desc">3. 画面上部のモデル検索フォームに `MAGI-2` と入力すると3種類の MAGI-2 モデルが表示され、モデル名右側に <strong>1秒あたりの生成コスト</strong> が明示される</p>
+<p class="desc">4. 目的のモデルを選び、テキストや参照画像をアップロードしたうえでアスペクト比と秒数を指定し、生成ボタンを実行してダウンロードする</p>
+<p class="itemhead">・MAGI-2 の実測による得意・不得意と使い分けの注意点</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>検証項目</th><th>実測評価</th><th>運用上のコツ・注意点</th></tr></thead><tbody><tr><td>画像参照・一貫性維持</td><td><strong>非常に得意</strong></td><td>参照画像の特徴を崩さず動画化でき、手の描写も安定</td></tr><tr><td>リップシンク（歌唱・音声参照）</td><td><strong>得意</strong></td><td>歌の音声＋動画のアップロードで口元が自然に同期</td></tr><tr><td>カメラワーク指示・実写/アニメ</td><td>良好</td><td>最高峰モデルに迫る品質でカメラ指定にも忠実</td></tr><tr><td>自動生成音声・日本語セリフ/歌唱</td><td><strong>苦手</strong></td><td>発音や言葉の誤りが多く、別撮りの参照音声併用を推奨</td></tr><tr><td>動画内の日本語テキスト表示</td><td><strong>苦手</strong></td><td>文字化け・誤字が出やすいためテロップは後付け編集が確実</td></tr></tbody></table></div>
+<p class="itemhead">・AI エージェント体制を構築する実践5ステップ（明日から段階導入）</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>ステップ</th><th>到達状態</th><th>使うツール・ファイル・設定の要点</th></tr></thead><tbody><tr><td>Level 1</td><td>エージェントアプリ導入</td><td>ブラウザチャット（相談役）から、Claude Code／Codex／ChatGPT Work／Antigravity（企業では Gemini Enterprise や Copilot Cowork）へ移行し、タスク完遂まで任せる</td></tr><tr><td>Level 2</td><td>フォルダ＝1エージェント化＋スキル＋MCP</td><td>案件ごとにローカルフォルダを分け、手順書を <strong>`CLAUDE.md`</strong>（Claude Code 用）や <strong>`AGENTS.md`</strong>（Codex・Antigravity 用）に保存。横断手順はスキル化、外部ツールは MCP（プラグイン／コネクター）で接続</td></tr><tr><td>Level 3</td><td>決まった仕事の定期自動実行</td><td>Codex や Claude のスケジュール機能（または Orca）で時間・条件トリガーを設定（例：04:00 バックアップ、08:00 状況通知、08:40 セキュリティ確認、09:00 日報集約）。データは Supabase 等の単一 DB へ集約すると分析・集計が容易</td></tr><tr><td>Level 4</td><td>複数 AI の役割分担と CLI 相互連携</td><td>定額サブスク枠を活かし「執筆・企画＝Claude」「ファクトチェック・細かい検証＝Codex」「画像・クリエイティブ＝Gemini（Antigravity）」「個人情報＝ローカル AI」と分担。同一ツール内でも Sonnet 主体＋サブエージェントに Haiku 等の軽量モデルを割り当ててコスト最適化</td></tr><tr><td>Level 5</td><td>24時間常駐端末＋司令塔＋物理操作</td><td>省電力・静音な Mac mini を常時稼働させ、管理ツール <strong>Orca</strong>（プロジェクト ＞ ワークスペース ＞ セッション構造）を司令塔に配置。外出先スマホや Windows PC からリモート指示し、手元では <strong>Stream Deck</strong> で完了セッションをワンタップ巡回確認</td></tr></tbody></table></div>
+<p class="itemhead">・Level 2 でつまずかないための設計ポイント（ベンダーロックイン回避と肥大化対策）</p>
+<p class="desc">1. <strong>ローカルフォルダ優先の原則</strong>：チャットサービスの独自メモリ機能だけに情報を貯めると他 AI へ移行できない。エージェントに「ルールや記録はこのフォルダ内に Markdown で保存して」と明示指示し、どのエージェントで開いても同じ文脈を引き継げる状態を作る</p>
+<p class="desc">2. <strong>設定ファイルの分割</strong>：`CLAUDE.md` や `AGENTS.md` に全情報を詰め込むと毎回全文を読み込んでコンテキストが膨張する。初期読込ファイルには基本方針だけを残し、進捗ログやナレッジは別ファイルへ分割して必要時のみ参照させる</p>
+<p class="desc">3. <strong>スキルとフォルダ手順の使い分け</strong>：メール送信・Slack 投稿・文章スタイル（ストーリーライティング等）のように案件横断で使うものだけをスキル化（Codex は `$`、Claude Code は `/` で呼び出し）し、請求書送付や仕訳処理など特定業務の手順・スクリプトは対象フォルダ内に閉じる</p>
+<p class="desc">4. <strong>定型ルールのコード化</strong>：経費仕訳のように毎回判断基準が同じ処理は、AI に毎回推論させるのではなく「一度ルールからプログラムを書かせ、2回目以降はそのプログラムを自動実行する」形にすると精度とコストが安定する</p>
+<p class="itemhead">・Level 4 の核心：異なるエージェント同士を CLI 経由で連携させる手順</p>
+<p class="desc">1. デスクトップアプリ（GUI）同士は直接呼び出せないが、Claude Code・Codex・Antigravity 等の <strong>CLI（ターミナル版）</strong> を同一マシンへインストールしておく</p>
+<p class="desc">2. たとえば Codex のチャット画面から「Claude Code をターミナル経由で立ち上げて、この内容を確認・レビューして結果をまとめて」と指示すると、エージェント自身が裏側の CLI を叩いて別エージェントへタスクを委任できる</p>
+<p class="desc">3. Orca などの統合管理ツールを使う場合は、各サービスのサブスクリプション残り枠（クォータ）を見ながら空き枠のあるエージェントへ同じワークスペースのまま切り替えられる</p>
+<div class="impact">
+<h3 class="sec" id="sec4">実務への影響と確認ポイント</h3>
+<p class="itemhead">・動画生成の検証は「参照画像＋別音声」を軸に試す</p>
+<p class="desc">MAGI-2 は画像一貫性とリップシンクが強みである一方、日本語の自動音声と画面内テキストは弱いため、社内説明動画やプロトタイプ検証に使う場合は「静止画素材＋用意した音声」の組み合わせで VidMuse の無料枠から評価すると実力を見極めやすい</p>
+<p class="itemhead">・AI 活用の資産は「ツールの中」ではなく「Markdown ファイルとフォルダ」に残す</p>
+<p class="desc">モデルやアプリは数か月単位で入れ替わるため、業務手順・判断基準・テンプレートをローカルフォルダの Markdown（`AGENTS.md`／`CLAUDE.md`・スキル）に蓄積しておけば、どのエージェントへ乗り換えても資産を即座に再利用できる</p>
+<p class="itemhead">・常駐・外部連携の導入前に組織ポリシーを確認する</p>
+<p class="desc">MCP／プラグイン連携や24時間常駐端末での自動実行は、業務データ・認証情報へのアクセス権限が広がるため、法人環境では許可されたツール・アカウント範囲と最小権限・秘密情報保護のルールを先に固めたうえで段階導入すること</p>
+<p class="note">※出典注記: 本記事は対象動画の字幕テキストをもとに機能概要・比較結果・実践手順を整理したものです。各ツールの最新料金・対応機能・利用規約は各提供元の公式ドキュメントであわせてご確認ください。</p>
+</div></div>
+    <div class="figures"></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.youtube.com/watch?v=74_Qd36kOMc" target="_blank" rel="noopener">Seedance・Klingを抑えて1位！最新動画生成AI「MAGI-2」徹底解説！ ～画像から動画生成で世界一、しかも価格はリーズナブル～</a></li><li><a href="https://www.youtube.com/watch?v=J0e2nsjMtII" target="_blank" rel="noopener">AIをやり込むと、どんなエージェント環境になるのか？Mac mini常駐×Claude Code・Codexの裏側を全公開。明日から少しずつ真似できる実践5ステップも</a></li></ul></div>
+    <div class="related"><h4>関連記事</h4><ul><li><a href="article-329.html">Claude Artifacts から自分専用のデスクトップアプリを自動生成――裏側 AI 組み込み・外部コネクター連携と6つの作成手順</a><span class="rdate">2026-12-02</span></li></ul></div>
+    <div class="pn"><a href="article-267.html">← 前の記事：AI エージェントを巡る攻防が本格化――Perplexity 標的の自律攻撃・SSH ボット総当たりと企業ガバナンス標準化の動き</a><a class="next" href="article-332.html">次の記事：Google Workspace 12月アップデート6選＋実務小技2選――Gemini Notebook 分析サイト生成・Apps Script 連携・シートキャンバス独立共有 →</a></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-12-03", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-03", "subcategory": "ai-related", "related": []}, {"date": "2026-12-03", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-03", "subcategory": "claude", "related": []}, {"date": "2026-12-03", "subcategory": "android", "related": []}, {"date": "2026-12-03", "subcategory": "antigravity", "related": []}, {"date": "2026-12-03", "subcategory": "gemini", "related": []}, {"date": "2026-12-03", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-03", "subcategory": "workspace", "related": []}, {"date": "2026-12-03", "subcategory": "power-platform", "related": []}, {"date": "2026-12-03", "subcategory": "m365-other", "related": []}, {"date": "2026-12-03", "subcategory": "apple", "related": []}, {"date": "2026-12-03", "subcategory": "entra", "related": []}, {"date": "2026-12-03", "subcategory": "graph", "related": []}, {"date": "2026-12-03", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-03", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-03", "subcategory": "defender", "related": []}, {"date": "2026-12-03", "subcategory": "defender", "related": []}, {"date": "2026-12-03", "subcategory": "intune", "related": []}, {"date": "2026-12-03", "subcategory": "wsus", "related": []}, {"date": "2026-12-03", "subcategory": "windows", "related": []}, {"date": "2026-12-03", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-02", "subcategory": "apple", "related": []}, {"date": "2026-12-02", "subcategory": "power-platform", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "intune", "related": []}, {"date": "2026-12-02", "subcategory": "entra", "related": []}, {"date": "2026-12-02", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "apple", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "windows", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "claude", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理", "intune": "Intune", "defender": "Defender", "entra": "Entra", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "power-platform": "Power Platform", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const GROUPS = [
+  ["仕事に直結", ["windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
+];
+const CH_LINKS = {};
+const ARCHIVES = [{"ym": "2026-12", "count": 53, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
+const PAGE_MONTH = "2026-12";
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory].filter(Boolean);
+const params = new URLSearchParams(location.search);
+const newOnlyMode = params.get("new") === "1";
+const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
+const c = {}, nt = new Set();
+base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
+SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  h += archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+  nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
+document.getElementById("newOnly").checked = newOnlyMode;
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<a class="totop" href="#" title="トップへ戻る">↑</a>
+</body>
+</html>
