@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Workspace 12月アップデート6選＋実務小技2選――Gemini Notebook 分析サイト生成・Apps Script 連携・シートキャンバス独立共有<span class="newbadge">NEW</span> | ITニュース</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; max-width: 1440px; margin: 0 auto; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 960px; }
+  .body p { margin: 0 0 12px; }
+  .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: #8a6414; color: #fff; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 14.5px; font-weight: 700; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 14px 0 8px; }
+  .body .tblwrap { overflow-x: auto; margin: 12px 0 18px; }
+  .body table.tbl { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.6; }
+  .body table.tbl th { background: #17375e; color: #fff; font-weight: 700; text-align: left; padding: 8px 10px; }
+  .body table.tbl td { border: 1px solid #d5dde6; padding: 8px 10px; vertical-align: top; }
+  .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 960px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
+  .related { margin-top: 18px; }
+  .related h4 { color: #17375e; font-size: 14px; margin: 0 0 6px; }
+  .related ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
+  .related a { color: #2f6fb2; text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+  .related .rdate { color: #777; font-size: 12px; margin-left: 6px; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; border-top: 1px solid #e1e7ee; padding-top: 14px; }
+  .pn a { color: #17375e; font-size: 13.5px; text-decoration: none; max-width: 48%; line-height: 1.5; }
+  .pn a:hover { text-decoration: underline; }
+  .pn a.next { margin-left: auto; text-align: right; }
+  @media print { header, .controls, nav, .back, .toc, .pn, .totop { display: none !important; } .wrap, main { max-width: none; } article { border: none; } body { background: #fff; } }
+  .totop { position: fixed; right: 18px; bottom: 18px; background: #17375e; color: #fff; border-radius: 999px; width: 42px; height: 42px; line-height: 42px; text-align: center; text-decoration: none; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 50; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind news">ニュース</span>Google Workspace 12月アップデート6選＋実務小技2選――Gemini Notebook 分析サイト生成・Apps Script 連携・シートキャンバス独立共有<span class="newbadge">NEW</span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年12月3日（木）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#しごでき</span></dd>
+    </dl>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">今回のハイライト</a></li><li><a href="#sec2">ニュース</a></li><li><a href="#sec3">ノウハウ</a></li><li><a href="#sec4">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">今回のハイライト</h3>
+<p class="li">・Google チャットの箇条書き・番号付きリストが Google ドキュメント同等仕様になり、インデント階層化と「Enter キー誤送信の回避」が実務で大きく効く</p>
+<p class="li">・Google フォームの回答画面内で Gemini が自由記述の傾向分析・要約を自動表示するようになり、スプレッドシート経由の手作業分析が不要に</p>
+<p class="li">・Gemini Notebook（旧 NotebookLM）にスプレッドシートを入れて「サイトを作って」と指示するだけで、期間・担当者・フリーワード検索付きのインタラクティブ分析ダッシュボードを生成・ドメイン内共有可能（ただしリアルタイム自動更新なしという注意点あり）</p>
+<p class="li">・英語版先行で「Apps Script エディタ横の Gemini 連携」と「Google スプレッドシートのシートキャンバス独立共有」が登場し、非エンジニアの自動化・現場入力 UI 構築が大きく前進</p>
+<h3 class="sec" id="sec2">ニュース</h3>
+<p class="itemhead">・日本語環境ですぐ使える4つのアップデート</p>
+<p class="desc">1. <strong>Google チャットの段落インデント・構造化対応</strong>：書式設定の番号付きリスト／箇条書きで Google ドキュメントと同一のインデント階層操作が可能に</p>
+<p class="desc">2. <strong>Google フォーム × Gemini の回答傾向自動分析</strong>：回答一覧をスクロールするだけで、設問ごとの自由記述回答の要約・傾向分析がフォーム画面内に自動生成される</p>
+<p class="desc">3. <strong>Gemini Notebook の分析ダッシュボードサイト生成＆共有</strong>：実績スプレッドシートをソースに登録し「サイトを作って」と依頼すると、フィルタ・検索機能を備えた Web 分析サイトを生成し、リンク共有できる</p>
+<p class="desc">4. <strong>画像生成機能の Nano Banana 2.1 アップグレード</strong>：Gemini の画像生成だけでなく Google ドキュメントや Google スライド内からも直接高品質な画像生成を利用可能</p>
+<p class="itemhead">・英語版アカウント先行の注目アップデート2つ</p>
+<p class="desc">5. <strong>Google Apps Script（GAS）画面横への Gemini 統合</strong>：スプレッドシートの拡張機能から開く Apps Script エディタ右上に Gemini アイコンが追加され、別画面からのコピペなしでコード新規生成・既存スクリプト修正・カスタムメニュー追加まで1画面で完結</p>
+<p class="desc">6. <strong>Google スプレッドシート「シートキャンバス」の独立共有</strong>：表形式ではないアプリ風ビュー（キャンバス）を作成し、元のスプレッドシート全体や他シートを見せずにそのページ単体だけをメンバーへ共有・タスク追加（リアルタイム反映）できる</p>
+<p class="itemhead">・あわせて押さえたい実務機能2選（番外編）</p>
+<p class="desc">7. <strong>Google Meet 画面上でのスピーカーノート表示</strong>：スライド共有中に相手へ見せずに発表者だけ台本（スピーカーノート）を確認可能</p>
+<p class="desc">8. <strong>Gmail × Gemini の自動返信下書き生成</strong>：受信メールに対して過去のやり取りや文体（テイスト）を踏まえた返信案が PC・スマホで自動用意される挙動が拡大</p>
+<h3 class="sec" id="sec3">ノウハウ</h3>
+<p class="itemhead">・1. Google チャットで長文を構造化し Enter 誤送信を防ぐ手順</p>
+<p class="desc">1. メッセージ入力欄の <strong>書式設定</strong> を開き、<strong>番号付きリスト</strong> または <strong>箇条書きモード</strong> をオンにする</p>
+<p class="desc">2. このモード中は <strong>Enter キーを押してもメッセージが送信されず改行される</strong> ため、長文や議事決定事項の誤送信を防げる</p>
+<p class="desc">3. 階層を下げたい場合は <strong>`Tab` キー</strong> または書式バーのインデントボタン（Mac では `Command + ]` 系のショートカット）で段落を移動する</p>
+<p class="desc">4. 別トピックへ移る際は `Shift + Enter` やインデント戻しで新規番号から再開できる</p>
+<p class="itemhead">・2. Google フォームのテスト自動生成＆回答傾向分析の活用手順</p>
+<p class="desc">1. フォーム作成時、Gemini 連携画面で `@` を入力してドライブ内の研修資料等を参照し「30問のテストを作って」と指示すると約10〜15秒で設問案を作成できる</p>
+<p class="desc">2. 回答が集まったらフォームの <strong>「回答」タブ</strong> を開いて下へスクロールする</p>
+<p class="desc">3. 自由記述設問ごとに <strong>「回答の要約・傾向分析」</strong> が自動表示されているため、スプレッドシート出力や別チャットへの貼り付けを省き、そのままコピーして社内チャット等へサマリー共有できる</p>
+<p class="itemhead">・3. Gemini Notebook でインタラクティブな分析ダッシュボードを作る手順と注意点</p>
+<p class="desc">1. Google 画面右上の9点メニューから <strong>Gemini Notebook</strong> を開き、新しいノートブックを作成する</p>
+<p class="desc">2. 売上・導入数・粗利・粗利率などの実績データが入った <strong>Google スプレッドシートの URL</strong> をソースとして貼り付けて登録する</p>
+<p class="desc">3. 右側メニューに専用ボタンは表示されないため、チャット欄で <strong>「データをもとに期間別・担当者別の売上が分かるサイトを作って」</strong> のように自然言語で指示する</p>
+<p class="desc">4. 生成されたダッシュボードでは、日付期間フィルタ・担当者フィルタ・高収益企業抽出・フリーワード検索（顧客名や担当者名）が動作する</p>
+<p class="desc">5. 共有ボタンからリンクをコピーすれば、同じ Google Workspace ドメイン内のメンバーへそのまま共有できる</p>
+<p class="desc">6. <strong>最大の注意点（データ更新仕様と使い分け）</strong>：</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>ツール</th><th>データのリアルタイム更新</th><th>向いている用途</th></tr></thead><tbody><tr><td><strong>Gemini Notebook 分析サイト</strong></td><td><strong>非対応</strong>（元シートを変えても自動反映されない。ノートブック上で改めて更新指示が必要）</td><td>過去実績のスポット分析、どの切り口で見るか試行錯誤しながら高品質な検索付き画面を即席で作る用途</td></tr><tr><td><strong>Looker Studio / スプレッドシート連携</strong></td><td><strong>対応</strong>（定期・リアルタイム自動更新）</td><td>日次で数値が変動する定常ダッシュボードの継続運用</td></tr></tbody></table></div>
+<p class="itemhead">・4. Apps Script × Gemini（英語版先行）で業務自動化スクリプトを作る手順</p>
+<p class="desc">1. スプレッドシート上部の <strong>`Extensions`（拡張機能） ＞ `Apps Script`</strong> を開く</p>
+<p class="desc">2. エディタ右上の <strong>Gemini マーク</strong> をクリックし、横パネルで自然言語オーダーを入力する（例：「数値実績をもとに社内報告資料を Google スライドで出力するコードを作って」「他人が作ったスクリプトの通知先を別担当者へ変更して」）</p>
+<p class="desc">3. 生成されたコード案を確認し <strong>「Accept（受け入れ）」</strong> をクリックして保存する</p>
+<p class="desc">4. パネルに表示される手順ガイドに従い、関数選択から対象関数（例：`generateReportSlides`）を選んで <strong>「実行」</strong> を押し、初回のみ権限（Permission）を承認する</p>
+<p class="desc">5. 最後に Gemini から提案される <strong>「スプレッドシートのメニューからワンクリック実行できるカスタムメニューを追加しましょうか？」</strong> を承認すれば、以後はスクリプト画面を開かずスプレッドシートのメニューから最新サマリースライドを生成できる</p>
+<p class="itemhead">・5. シートキャンバス（英語版先行）で元シートを守りながら現場入力させる手順</p>
+<p class="desc">1. タスク一覧などの Google スプレッドシートを開き、右上の <strong>Gemini マーク</strong> メニューから <strong>`Create Canvas`（シートキャンバス作成）</strong> を実行する</p>
+<p class="desc">2. 表形式ではなく見やすい専用アプリ風ページが生成されるため、そのキャンバス単体の <strong>リンクをコピー</strong> してメンバーへ共有する</p>
+<p class="desc">3. 共有されたメンバーは元のスプレッドシート全体や他シートを見ずに、キャンバス画面上だけで閲覧・`Add Task` 等の入力操作を行え、入力内容はリアルタイムに元シートへ反映される</p>
+<p class="desc">4. <strong>つまずき・運用メリット</strong>：管理者が恐れる「スプレッドシートへの直接入力による数式破壊・誤編集」を防ぎつつ、フォームや AppSheet を別途組まなくてもスマホ／PC から安全な入力画面を配れる（日本語版展開待ち）</p>
+<p class="itemhead">・6. Google Meet でスピーカーノートを自分だけ見ながら発表する手順＆Gmail 自動返信の注意点</p>
+<p class="desc">1. Google Meet で Google スライドを画面共有し、スライドショーを開始する</p>
+<p class="desc">2. スライド操作バー右側の <strong>3点メニュー（`︙`） ＞ 「スピーカーノートを表示」</strong> をクリックする</p>
+<p class="desc">3. 拡張ディスプレイを用意しなくても、<strong>相手側には非表示のまま</strong> 自分の画面上だけで発表台本を確認しながらページ送りができる</p>
+<p class="desc">4. Gmail の自動返信下書き機能は、過去の案内リンクや本人の文体まで高精度に再現してワンタップ挿入できるが、ロジックは非公開のため <strong>送信前に必ず自分の目で宛先・リンク・内容を確認する</strong> こと</p>
+<div class="impact">
+<h3 class="sec" id="sec4">実務への影響と確認ポイント</h3>
+<p class="itemhead">・日本語環境で即効性が高いのは「チャット箇条書きモード」「フォーム自動要約」「Meet スピーカーノート」の3点</p>
+<p class="desc">いずれも追加コストや管理者設定なしで今日から業務に取り入れられるため、チームの日常操作マニュアルへ追記しておくと効果が出やすい</p>
+<p class="itemhead">・Gemini Notebook 分析サイトは「静的スナップショット」と割り切って活用する</p>
+<p class="desc">元スプレッドシート更新時に自動追従しない仕様をメンバーへ明示したうえで、月次締め後の振り返りレポートや臨時分析の共有に使い、リアルタイム監視は Looker Studio と役割分担するのが安全である</p>
+<p class="itemhead">・Apps Script 横 Gemini とシートキャンバスは日本語版展開に備えて検証候補にリストアップしておく</p>
+<p class="desc">特にシートキャンバスの独立共有は、現場入力フォームや簡易業務アプリ運用の設計を大きく変える可能性があるため、テスト用アカウントや展開情報の確認を続けておきたい</p>
+<p class="note">※出典注記: 本記事は対象動画の字幕テキストをもとにアップデート概要と操作手順を整理したものです。日本語環境への提供時期・対応エディション・画面表記の最新仕様は Google Workspace 公式ヘルプおよび Google Workspace Updates であわせてご確認ください。</p>
+</div></div>
+    <div class="figures"></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.youtube.com/watch?v=yBnOyT8ffaM" target="_blank" rel="noopener">【2026年12月】Gemini Notebookで分析サイトが簡単に完成！？今年最後のGoogleアップデートを一気に紹介！</a></li></ul></div>
+    
+    <div class="pn"><a href="article-331.html">← 前の記事：動画生成 AI「MAGI-2」の無料・従量実践手順と、常駐×複数 AI エージェント体制を構築する5ステップ</a></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-12-03", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-03", "subcategory": "ai-related", "related": []}, {"date": "2026-12-03", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-03", "subcategory": "claude", "related": []}, {"date": "2026-12-03", "subcategory": "android", "related": []}, {"date": "2026-12-03", "subcategory": "antigravity", "related": []}, {"date": "2026-12-03", "subcategory": "gemini", "related": []}, {"date": "2026-12-03", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-03", "subcategory": "workspace", "related": []}, {"date": "2026-12-03", "subcategory": "power-platform", "related": []}, {"date": "2026-12-03", "subcategory": "m365-other", "related": []}, {"date": "2026-12-03", "subcategory": "apple", "related": []}, {"date": "2026-12-03", "subcategory": "entra", "related": []}, {"date": "2026-12-03", "subcategory": "graph", "related": []}, {"date": "2026-12-03", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-03", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-03", "subcategory": "defender", "related": []}, {"date": "2026-12-03", "subcategory": "defender", "related": []}, {"date": "2026-12-03", "subcategory": "intune", "related": []}, {"date": "2026-12-03", "subcategory": "wsus", "related": []}, {"date": "2026-12-03", "subcategory": "windows", "related": []}, {"date": "2026-12-03", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-02", "subcategory": "apple", "related": []}, {"date": "2026-12-02", "subcategory": "power-platform", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "intune", "related": []}, {"date": "2026-12-02", "subcategory": "entra", "related": []}, {"date": "2026-12-02", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "apple", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "windows", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "claude", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理", "intune": "Intune", "defender": "Defender", "entra": "Entra", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "power-platform": "Power Platform", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const GROUPS = [
+  ["仕事に直結", ["windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
+];
+const CH_LINKS = {};
+const ARCHIVES = [{"ym": "2026-12", "count": 53, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
+const PAGE_MONTH = "2026-12";
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory].filter(Boolean);
+const params = new URLSearchParams(location.search);
+const newOnlyMode = params.get("new") === "1";
+const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
+const c = {}, nt = new Set();
+base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
+SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  h += archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+  nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
+document.getElementById("newOnly").checked = newOnlyMode;
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<a class="totop" href="#" title="トップへ戻る">↑</a>
+</body>
+</html>
