@@ -3,148 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>インテル・ニュース ダイジェスト</title>
+<title>ニュース | インテル・ニュース</title>
 <style>
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
   "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
   line-height: 1.7; }
-header { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
-  padding: 28px 20px 22px; }
-header .inner, main { max-width: 820px; margin: 0 auto; }
-header h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: .02em; }
-header p { margin: 0; font-size: .88rem; opacity: .85; }
-main { padding: 20px 16px 48px; }
-article { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
   border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
 .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
   font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
 .cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
   font-weight: 700; }
-h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
-h2 a { color: inherit; text-decoration: none; }
-h2 a:hover { text-decoration: underline; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
 .summary { margin: 0 0 10px; font-size: .94rem; }
 .title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
 .source { font-size: .8rem; color: #5a6272; }
 .source a { color: #00509e; }
-footer { max-width: 820px; margin: 0 auto; padding: 0 16px 36px;
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
   font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
 </style>
 </head>
 <body>
-<header><div class="inner">
-<h1>インテル・ニュース ダイジェスト</h1>
-<p>イタリアのメディアが伝えるインテル（FCインテルナツィオナーレ・ミラノ）のニュースを日本語でまとめたページです。2026年12月3日更新・全15件。</p>
-</div></header>
-<main>
-<article>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<h1>ニュース</h1>
+<p class="lead">イタリアのメディアが伝えるインテルのニュースを日本語でまとめたページです。全15件、新しい順。</p>
+<article class="news">
   <div class="meta"><span class="cat">移籍</span><time>2026-12-03 20:00 JST</time></div>
   <h2><a href="https://www.tuttomercatoweb.com/serie-a/stankovic-lasciare-inter-gennaio-sondaggio-esplorativo-bologna-2299998" target="_blank" rel="noopener">スタンコヴィッチ、1月にインテルを去る可能性？ボローニャが調査</a></h2>
   <p class="summary">セルビア代表のミッドフィルダー、アレクサンダル・スタンコヴィッチは、コッパ・イタリアの試合後、1月にインテルを去る可能性について噂が立っていたが、ボローニャが彼の獲得を調査しているという報道が出た。しかし、インテルのマロッタ会長は、スタンコヴィッチは若く、成長する必要があると述べ、彼を放出するつもりはないと強調した。</p>
   <p class="title-it">Stankovic può lasciare l&#x27;Inter a gennaio: sondaggio esplorativo del Bologna</p>
   <p class="source">出典: Linterista.it（TuttoMercatoWeb） ／ 他に Il Resto del Carlino も報道（<a href="https://www.tuttomercatoweb.com/serie-a/stankovic-lasciare-inter-gennaio-sondaggio-esplorativo-bologna-2299998" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">移籍</span><time>2026-12-03 20:00 JST</time></div>
   <h2><a href="https://www.tuttomercatoweb.com/inter/?action=read&amp;idnet=bGludGVyaXN0YS5pdC0yMDUyNjM" target="_blank" rel="noopener">インテル、未来の守護神はマルティネス！彼の運命は彼の手に</a></h2>
   <p class="summary">インテルは1月にGKへの投資を行わないことを決定し、マルティネスへの信頼は今シーズンいっぱい維持される見込みだ。ただし、引き続き監視は続けられる。夏には、PSGの守護神シュヴァリエと、若手GKカプリーレの獲得を検討しており、カプリーレは約2,000万ユーロの移籍金が見込まれている。</p>
   <p class="title-it">Inter, due nomi per la porta del futuro! Martinez ha il destino nelle proprie mani</p>
   <p class="source">出典: Linterista.it（TuttoMercatoWeb）（<a href="https://www.tuttomercatoweb.com/inter/?action=read&amp;idnet=bGludGVyaXN0YS5pdC0yMDUyNjM" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">試合</span><time>2026-12-03 19:19 JST</time></div>
   <h2><a href="https://www.fcinternews.it/focus/i-il-i-peso-seconde-linee-provedel-stankovic-convincono-1024624" target="_blank" rel="noopener">コッパ・イタリア準々決勝で示した若手選手の台頭：プロヴェデルとスタンコヴィッチ</a></h2>
   <p class="summary">インテルはコッパ・イタリア準々決勝で貴重な教訓を得た。クリスティアン・キヴは、プロヴェデルとスタンコヴィッチという2人の若手選手を育成している。プロヴェデルはフロジノーネ戦で再び先発出場する予定で、スタンコヴィッチはサン・シーロでのデビュー戦で95%のパス成功率、6回のデュエルで4勝、2つのインターセプトを記録した。アーセナルもスタンコヴィッチに注目しているが、キヴは彼を継続的に起用していく方針だ。</p>
   <p class="title-it">Il peso delle seconde linee: Provedel e Stankovic convincono</p>
   <p class="source">出典: FCInterNews（Il Giorno報道）（<a href="https://www.fcinternews.it/focus/i-il-i-peso-seconde-linee-provedel-stankovic-convincono-1024624" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">移籍</span><time>2026-12-03 18:53 JST</time></div>
   <h2><a href="https://www.tuttomercatoweb.com/inter/?action=read&amp;idnet=bGludGVyaXN0YS5pdC0yMDUyODU" target="_blank" rel="noopener">エスポージト-バイエルン、オファーなし。選手はインテルで幸せ</a></h2>
   <p class="summary">バイエルン・ミュンヘンは、フランチェスコ・エスポージトにオファーを提示しておらず、攻撃の補強としてどの選手を獲得するかまだ決めていない。ファブリツィオ・ロマーノはYouTubeチャンネルで明らかにした。インテルはエスポージトの契約を更新しており、現在、具体的な移籍交渉は行われていない。エスポージトはインテルでの現状に満足している。</p>
   <p class="title-it">Esposito-Bayern, nessuna offerta. Il giocatore è felice all&#x27;Inter</p>
   <p class="source">出典: Linterista.it（TuttoMercatoWeb） ／ 他に Fabrizio Romano も報道（<a href="https://www.tuttomercatoweb.com/inter/?action=read&amp;idnet=bGludGVyaXN0YS5pdC0yMDUyODU" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">移籍</span><time>2026-12-03 18:15 JST</time></div>
   <h2><a href="https://www.tuttomercatoweb.com/serie-a/inter-spunta-donnarumma-porta-affare-possibile-condizione-2299969" target="_blank" rel="noopener">インテル、ドンナルンマ獲得も？マンCの降格が条件</a></h2>
   <p class="summary">インテルは現在、ジョゼップ・マルティネスとイヴァン・プロヴェデルがゴールキーパーを務めているが、シーズン終了後に新たなゴールキーパーを獲得する計画がある。アリソン（リヴァプール）、カルネセッキ（アタランタ）、トルビン（ベンフィカ）といった名前が挙がっているが、ジャンルイジ・ドンナルンマも候補に挙がっている。ドンナルンマ獲得には、マンCがチャンピオンシップに降格する必要がある。</p>
   <p class="title-it">Inter, spunta anche Donnarumma per la porta. Affare possibile solo a una condizione</p>
   <p class="source">出典: Linterista.it（TuttoMercatoWeb） ／ 他に Tuttosport も報道（<a href="https://www.tuttomercatoweb.com/serie-a/inter-spunta-donnarumma-porta-affare-possibile-condizione-2299969" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">チーム</span><time>2026-12-03 17:54 JST</time></div>
   <h2><a href="https://www.fcinternews.it/rassegna/i-cds-i-chivu-punta-profondita-rosa-piano-tour-de-force-dicembre-1024618" target="_blank" rel="noopener">キヴが選手層の深みに焦点を当てる：12月の強行軍のための計画</a></h2>
   <p class="summary">クリスティアン・キヴ監督は、12月の過密スケジュールに備え、選手層の全選手を起用し、疲労を回避し、新たな負傷を防ぐことを重視している。12月には、ナターレ前に5試合、スーペルコッパ・イタリアーナ決勝（ラツィオ戦）を含む試合が控えている。監督は、バストーニとチャルハノールが復帰することを期待している。クラブは、1月の移籍市場で攻撃陣を強化しないことをすでに表明している。</p>
   <p class="title-it">Chivu punta sulla profondità della rosa: il piano per il tour de force di dicembre</p>
   <p class="source">出典: FCInterNews（Corriere dello Sport報道）（<a href="https://www.fcinternews.it/rassegna/i-cds-i-chivu-punta-profondita-rosa-piano-tour-de-force-dicembre-1024618" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">チーム</span><time>2026-12-03 16:43 JST</time></div>
   <h2><a href="https://www.fcinternews.it/focus/i-gds-i-inter-bonny-obiettivo-frosinone-thuram-torna-titolare-1024613" target="_blank" rel="noopener">インテル、ボニー復帰。フロジノーネ戦へ</a></h2>
   <p class="summary">インテルはコッパ・イタリア敗退後、リーグ戦とフロジノーネ戦に集中する。アンジェ＝ヨアン・ボニーが部分的に練習に復帰し、フロジノーネ戦の招集リストに名を連ねる可能性がある。マルクス・テュラムはラウタロ・マルティネスと共に先発復帰予定。チャルハノールとバストーニは、チャルハノールは新年復帰予定、バストーニはレッチェ戦まで欠場予定。</p>
   <p class="title-it">Inter, riecco Bonny: obiettivo Frosinone. Thuram torna titolare</p>
   <p class="source">出典: FCInterNews（Gazzetta dello Sport報道） ／ 他に FC Inter 1908、TuttoMercatoWeb も報道（<a href="https://www.fcinternews.it/focus/i-gds-i-inter-bonny-obiettivo-frosinone-thuram-torna-titolare-1024613" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">クラブ</span><time>2026-12-03 16:00 JST</time></div>
   <h2><a href="https://www.fcinternews.it/in-primo-piano/i-gds-i-barella-leader-trascina-chivu-club-pensa-rinnovo-1024610" target="_blank" rel="noopener">バレッラ、かつてないほどのリーダーシップ：キヴを牽引し、クラブは契約延長を検討</a></h2>
   <p class="summary">ニコロ・バレッラは、クリスティアン・キヴ監督の下で、リーダーシップをますます発揮し、重要な存在となっている。ラウタロ・マルティネスの欠場中にキャプテンを務め、監督の信頼も厚く、出場時間も増加している。クラブは、2029年に契約が満了するバレッラとの契約延長を検討し始めている。</p>
   <p class="title-it">Barella mai così leader: trascina Chivu e il club pensa già al rinnovo</p>
   <p class="source">出典: FCInterNews（Gazzetta dello Sport報道）（<a href="https://www.fcinternews.it/in-primo-piano/i-gds-i-barella-leader-trascina-chivu-club-pensa-rinnovo-1024610" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">試合</span><time>2026-12-03 JST</time></div>
   <h2><a href="https://www.fcinter1908.it/partite/probabili-formazioni/inter-frosinone-rientri-dubbi/" target="_blank" rel="noopener">インテル、フロジノーネ戦で5分に逆転勝利を目指す。ジョーンズ、スチッチ、ジエリンスキが先発か</a></h2>
   <p class="summary">インテルはコッパ・イタリア準々決勝の後、フロジノーネとのアウェーゲームに臨む。キヴはボニーと再合流し、代表招集を目指している。ゴールキーパーはプロヴェデルが引き続きスタメン予想。アカンジ、カルロス・アウグスト、バレッラ、ディマルコ、トゥラムの復帰が期待される。中盤はスチッチとジエリンスキのどちらかが起用され、右サイドの陣形はビセック、スペンス、ディウフのいずれかが起用される可能性がある。</p>
   <p class="title-it">Inter, a Frosinone tornano in 5 dal 1&#x27;. Jones spera. Sucic o Zielinski play. Dubbio a destra</p>
   <p class="source">出典: FC Inter 1908（Corriere dello Sport報道）（<a href="https://www.fcinter1908.it/partite/probabili-formazioni/inter-frosinone-rientri-dubbi/" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">試合</span><time>2026-12-03 JST</time></div>
   <h2><a href="https://www.fcinter1908.it/news/interviste/chivu-a-itv-fatta-partita-seria-e-passato-il-turno-missione-compiuta-il-frosinone/" target="_blank" rel="noopener">クリスティアン・キヴがインテルTVでFrosinone戦を振り返る</a></h2>
   <p class="summary">クリスティアン・キヴは、コッパ・イタリアの試合後、Inter TVのインタビューで、Frosinone戦を「真剣に戦い、勝利を収めた」と振り返った。彼は、怪我人や出場停止処分を受けた選手の復帰を考慮し、チームが「試合をコントロールした」と述べた。キヴは、Frosinone戦の重要性を認識しており、リーグ戦での戦いが厳しいことを強調した。</p>
   <p class="title-it">Chivu a ITV: &quot;Fatta partita seria e passato il turno, missione compiuta. Il Frosinone...&quot;</p>
   <p class="source">出典: FC Inter 1908（Inter TV）（<a href="https://www.fcinter1908.it/news/interviste/chivu-a-itv-fatta-partita-seria-e-passato-il-turno-missione-compiuta-il-frosinone/" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">チーム</span><time>2026-12-03 JST</time></div>
   <h2><a href="https://www.sosfanta.com/news-formazioni/news-malen-modric-di-lorenzo-de-bruyne-muani-conceicao-doig-bowie-bonny-e-le-ultime-sulla-porta-inter/" target="_blank" rel="noopener">インテルの守護神はマルティネスかプロヴェデルか？キヴの思惑はフロジノーネとドルトムント</a></h2>
   <p class="summary">インテルの守護神候補はマルティネスかプロヴェデルか。指揮官キヴは、ドルトムント戦で負傷したマルティネスの復帰を待ち望んでいるが、プロヴェデルはここ4試合で4勝に貢献しており、出場機会が増えている。特にスーペルコッパではプロヴェデルが起用され、リーグ戦とカップ戦の併用が考えられる。</p>
   <p class="title-it">Porta Inter: Martinez o Provedel? Il piano di Chivu tra Frosinone e Dortmund</p>
   <p class="source">出典: Gazzetta dello Sport（SOS Fanta経由）（<a href="https://www.sosfanta.com/news-formazioni/news-malen-modric-di-lorenzo-de-bruyne-muani-conceicao-doig-bowie-bonny-e-le-ultime-sulla-porta-inter/" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">クラブ</span><time>2026-12-02 20:38 JST</time></div>
   <h2><a href="https://www.barzacom.it/news/543874780678/live-inter-tutte-le-notizie-sul-mondo-nerazzurro" target="_blank" rel="noopener">マロッタ：「契約更新については常に楽観的だ」</a></h2>
   <p class="summary">インテルのジュゼッペ・マロッタ会長は、前日の試合勝利と契約更新についてコメントした。「昨日の試合の興奮はサッカーの素晴らしさだ。契約更新については常に楽観的だ。」</p>
   <p class="title-it">Marotta: &quot;Siamo fiduciosi sui rinnovi&quot;</p>
   <p class="source">出典: Barzacom（ライブブログ）（<a href="https://www.barzacom.it/news/543874780678/live-inter-tutte-le-notizie-sul-mondo-nerazzurro" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">クラブ</span><time>2026-12-02 JST</time></div>
   <h2><a href="https://www.tuttomercatoweb.com/inter/?action=read&amp;idnet=bGludGVyaXN0YS5pdC0yMDMxMzc" target="_blank" rel="noopener">ディ・マルツィオ：ディマルコは残留希望、契約延長交渉はまだ開始されていない</a></h2>
   <p class="summary">ディ・マルツィオは、フェデリコ・ディマルコの契約延長について、インテルとディマルコ双方が長期契約を望んでいると述べた。まだ正式な交渉は始まっていないが、ディマルコの新しい代理人との面会が予定されており、契約延長と給与調整について話し合う予定である。</p>
   <p class="title-it">Di Marzio: &quot;Dimarco vuole restare, ancora nessuna trattativa per il rinnovo ma...&quot;</p>
   <p class="source">出典: Gianluca Di Marzio（Linterista.it / TMW経由）（<a href="https://www.tuttomercatoweb.com/inter/?action=read&amp;idnet=bGludGVyaXN0YS5pdC0yMDMxMzc" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">試合</span><time>2026-12-02 JST</time></div>
   <h2><a href="https://www.tuttomercatoweb.com/inter/?action=read&amp;idnet=bGludGVyaXN0YS5pdC0yMDUwOTU" target="_blank" rel="noopener">スカイスポーツが確認：長期離脱から復帰</a></h2>
   <p class="summary">インテルは、ジェノア戦で、多くの試合が続く中、キヴがスタメンを外れることになった。スカイスポーツによると、長期離脱から復帰する最初の選手はジョン・ストーンズで、パヴァールとコンビを組んで先発出場する予定だ。中盤ではジョーンズ、ムヒタリアン、そして特にスタンコヴィッチにスペースが与えられる。前線では、トゥラムが休養となり、エスポージトとラウタロ・マルティネスのコンビが起用される。</p>
   <p class="title-it">Sky Sport conferma: un giocatore torna titolare dopo tanto tempo</p>
   <p class="source">出典: Sky Sport（TuttoMercatoWeb経由）（<a href="https://www.tuttomercatoweb.com/inter/?action=read&amp;idnet=bGludGVyaXN0YS5pdC0yMDUwOTU" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-<article>
+<article class="news">
   <div class="meta"><span class="cat">試合</span><time>2026-12-02 JST</time></div>
   <h2><a href="https://www.tuttomercatoweb.com/inter/?action=read&amp;idnet=bGludGVyaXN0YS5pdC0yMDUyNjk" target="_blank" rel="noopener">インテル対フロジノーネ：第14節の審判員</a></h2>
   <p class="summary">インテルは、ボニーがチーム練習に復帰し、フロジノーネ戦の招集が期待できる。チャルハノールとバストーニは、回復にまだ時間がかかるため、少なくとも2週間は欠場する見込み。12月2日のセリエA第14節の審判員が発表され、フロジノーネ対インテル戦は12月2日18時にスタディオ・ベニート・スティルペで行われる。</p>
   <p class="title-it">Frosinone-Inter: le designazioni arbitrali della 14ª giornata di Serie A</p>
   <p class="source">出典: Linterista.it（TuttoMercatoWeb）（<a href="https://www.tuttomercatoweb.com/inter/?action=read&amp;idnet=bGludGVyaXN0YS5pdC0yMDUyNjk" target="_blank" rel="noopener">元記事</a>）</p>
 </article>
-</main>
-<footer>各記事の日本語タイトル・要約はイタリア語原文からの翻訳です。詳細は元記事をご覧ください。</footer>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-03 22:57 更新。</footer>
+</div>
+</div>
 </body>
 </html>
