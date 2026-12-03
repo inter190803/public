@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アタランタ vs Inter | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html" class="active">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<h1>アタランタ vs Inter</h1>
+<p class="lead"><span class="badge ">セリエA</span>
+ 12 ・ 2026-11-23 04:45 JST ・ 会場: New Balance Arena ・ インテルのフォーメーション: 3-5-2</p>
+<div class="score-big">4 - 4</div>
+<h2 class="sec">ゴール</h2><ul><li>16分 エスポージト</li><li>32分 エスポージト</li><li>35分 Eljif Elmas</li><li>52分 エスポージト</li><li>72分 Charles De Ketelaere</li><li>76分 スチッチ</li><li>81分 Charles De Ketelaere</li><li>90分 Franck Kessié</li></ul>
+<h2 class="sec">試合スタッツ（左: インテル / 右: アタランタ）</h2>
+<div class="stat-row">
+<div class="v">59%</div>
+<div><div class="lbl">ポゼッション</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:59%"></i></div>
+<div class="bar opp"><i style="width:41%"></i></div></div></div>
+<div class="v r">41%</div></div><div class="stat-row">
+<div class="v">3.33</div>
+<div><div class="lbl">xG（ゴール期待値）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:53%"></i></div>
+<div class="bar opp"><i style="width:47%"></i></div></div></div>
+<div class="v r">2.92</div></div><div class="stat-row">
+<div class="v">2.12</div>
+<div><div class="lbl">xG（オープンプレー）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:56%"></i></div>
+<div class="bar opp"><i style="width:44%"></i></div></div></div>
+<div class="v r">1.65</div></div><div class="stat-row">
+<div class="v">0.43</div>
+<div><div class="lbl">xG（セットプレー）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:47%"></i></div>
+<div class="bar opp"><i style="width:53%"></i></div></div></div>
+<div class="v r">0.49</div></div><div class="stat-row">
+<div class="v">2.54</div>
+<div><div class="lbl">xG（PK除く）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:54%"></i></div>
+<div class="bar opp"><i style="width:46%"></i></div></div></div>
+<div class="v r">2.13</div></div><div class="stat-row">
+<div class="v">3.72</div>
+<div><div class="lbl">xGOT（枠内シュートの質）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:50%"></i></div>
+<div class="bar opp"><i style="width:50%"></i></div></div></div>
+<div class="v r">3.74</div></div><div class="stat-row">
+<div class="v">16</div>
+<div><div class="lbl">シュート数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:52%"></i></div>
+<div class="bar opp"><i style="width:48%"></i></div></div></div>
+<div class="v r">15</div></div><div class="stat-row">
+<div class="v">6</div>
+<div><div class="lbl">枠内シュート数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:38%"></i></div>
+<div class="bar opp"><i style="width:62%"></i></div></div></div>
+<div class="v r">10</div></div><div class="stat-row">
+<div class="v">4</div>
+<div><div class="lbl">枠外シュート数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:80%"></i></div>
+<div class="bar opp"><i style="width:20%"></i></div></div></div>
+<div class="v r">1</div></div><div class="stat-row">
+<div class="v">6</div>
+<div><div class="lbl">ブロックされたシュート</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:60%"></i></div>
+<div class="bar opp"><i style="width:40%"></i></div></div></div>
+<div class="v r">4</div></div><div class="stat-row">
+<div class="v">0</div>
+<div><div class="lbl">ポスト・バー直撃</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:50%"></i></div>
+<div class="bar opp"><i style="width:50%"></i></div></div></div>
+<div class="v r">0</div></div><div class="stat-row">
+<div class="v">13</div>
+<div><div class="lbl">ボックス内シュート</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:57%"></i></div>
+<div class="bar opp"><i style="width:43%"></i></div></div></div>
+<div class="v r">10</div></div><div class="stat-row">
+<div class="v">3</div>
+<div><div class="lbl">ボックス外シュート</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:38%"></i></div>
+<div class="bar opp"><i style="width:62%"></i></div></div></div>
+<div class="v r">5</div></div><div class="stat-row">
+<div class="v">7</div>
+<div><div class="lbl">ビッグチャンス</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:64%"></i></div>
+<div class="bar opp"><i style="width:36%"></i></div></div></div>
+<div class="v r">4</div></div><div class="stat-row">
+<div class="v">36</div>
+<div><div class="lbl">相手ボックス内タッチ</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:53%"></i></div>
+<div class="bar opp"><i style="width:47%"></i></div></div></div>
+<div class="v r">32</div></div><div class="stat-row">
+<div class="v">624</div>
+<div><div class="lbl">パス数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:60%"></i></div>
+<div class="bar opp"><i style="width:40%"></i></div></div></div>
+<div class="v r">419</div></div><div class="stat-row">
+<div class="v">556 (89%)</div>
+<div><div class="lbl">パス成功</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:60%"></i></div>
+<div class="bar opp"><i style="width:40%"></i></div></div></div>
+<div class="v r">365 (87%)</div></div><div class="stat-row">
+<div class="v">8 (38%)</div>
+<div><div class="lbl">クロス成功</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:62%"></i></div>
+<div class="bar opp"><i style="width:38%"></i></div></div></div>
+<div class="v r">5 (23%)</div></div><div class="stat-row">
+<div class="v">0</div>
+<div><div class="lbl">オフサイド</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:0%"></i></div>
+<div class="bar opp"><i style="width:100%"></i></div></div></div>
+<div class="v r">4</div></div><div class="stat-row">
+<div class="v">6</div>
+<div><div class="lbl">コーナーキック</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:55%"></i></div>
+<div class="bar opp"><i style="width:45%"></i></div></div></div>
+<div class="v r">5</div></div><div class="stat-row">
+<div class="v">7</div>
+<div><div class="lbl">タックル</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:39%"></i></div>
+<div class="bar opp"><i style="width:61%"></i></div></div></div>
+<div class="v r">11</div></div><div class="stat-row">
+<div class="v">9</div>
+<div><div class="lbl">インターセプト</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:41%"></i></div>
+<div class="bar opp"><i style="width:59%"></i></div></div></div>
+<div class="v r">13</div></div><div class="stat-row">
+<div class="v">29</div>
+<div><div class="lbl">クリア</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:59%"></i></div>
+<div class="bar opp"><i style="width:41%"></i></div></div></div>
+<div class="v r">20</div></div><div class="stat-row">
+<div class="v">6</div>
+<div><div class="lbl">GKセーブ</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:75%"></i></div>
+<div class="bar opp"><i style="width:25%"></i></div></div></div>
+<div class="v r">2</div></div><div class="stat-row">
+<div class="v">33</div>
+<div><div class="lbl">デュエル勝利数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:45%"></i></div>
+<div class="bar opp"><i style="width:55%"></i></div></div></div>
+<div class="v r">40</div></div><div class="stat-row">
+<div class="v">9 (69%)</div>
+<div><div class="lbl">ドリブル成功</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:45%"></i></div>
+<div class="bar opp"><i style="width:55%"></i></div></div></div>
+<div class="v r">11 (79%)</div></div><div class="stat-row">
+<div class="v">10</div>
+<div><div class="lbl">ファウル</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:53%"></i></div>
+<div class="bar opp"><i style="width:47%"></i></div></div></div>
+<div class="v r">9</div></div><div class="stat-row">
+<div class="v">1</div>
+<div><div class="lbl">イエローカード</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:33%"></i></div>
+<div class="bar opp"><i style="width:67%"></i></div></div></div>
+<div class="v r">2</div></div><div class="stat-row">
+<div class="v">0</div>
+<div><div class="lbl">レッドカード</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:50%"></i></div>
+<div class="bar opp"><i style="width:50%"></i></div></div></div>
+<div class="v r">0</div></div>
+<h2 class="sec">選手採点（複数媒体の平均）</h2>
+<p class="lead">採点は FotMob とイタリア各媒体の pagelle の平均値です。各媒体の講評はイタリア語原文を日本語訳したもの（出典明記）。</p>
+<div class="player-block">
+<div class="phead"><span class="pname">エスポージト</span>
+<span class="rates">FotMob 9.63</span>
+<span class="rates">先発 ・ 77分 ・ 3ゴール</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">スチッチ</span>
+<span class="rates">FotMob 7.91</span>
+<span class="rates">途中出場 ・ 57分 ・ 1ゴール</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">テュラム</span>
+<span class="rates">FotMob 7.77</span>
+<span class="rates">先発 ・ 90分 ・ 1アシスト</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ディマルコ</span>
+<span class="rates">FotMob 7.77</span>
+<span class="rates">先発 ・ 64分 ・ 1アシスト</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">スペンス</span>
+<span class="rates">FotMob 7.48</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">マルティネス</span>
+<span class="rates">FotMob 6.89</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ムヒタリアン</span>
+<span class="rates">FotMob 6.69</span>
+<span class="rates">先発 ・ 77分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">バレッラ</span>
+<span class="rates">FotMob 6.58</span>
+<span class="rates">先発 ・ 64分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">アカンジ</span>
+<span class="rates">FotMob 6.47</span>
+<span class="rates">途中出場 ・ 26分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">チャルハノール</span>
+<span class="rates">FotMob 6.45</span>
+<span class="rates">先発 ・ 33分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">カルロス・アウグスト</span>
+<span class="rates">FotMob 6.2</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ジョーンズ</span>
+<span class="rates">FotMob 6.2</span>
+<span class="rates">途中出場 ・ 26分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">パヴァール</span>
+<span class="rates">FotMob 6.15</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">スタンコヴィッチ</span>
+<span class="rates">FotMob 6.02</span>
+<span class="rates">途中出場 ・ 13分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ラウタロ</span>
+<span class="rates">FotMob 5.83</span>
+<span class="rates">途中出場 ・ 13分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">バストーニ</span>
+<span class="rates">FotMob 5.42</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div>
+<h2 class="sec">各媒体の講評（イタリア語原文）</h2>
+<p class="note">※選手別の日本語訳・統合は Colab の割り当てが取れ次第、後日反映します。今夜は原文をそのまま掲載しています。</p>
+<details class="srcs"><summary>L&#x27;Interista の講評（<a href="https://www.tuttomercatoweb.com/inter/?action=read&amp;idnet=bGludGVyaXN0YS5pdC0yMDQ0NTM" target="_blank" rel="noopener">元記事</a>）</summary><div class="one">Le pagelle di Atalanta-Inter: clamoroso tracollo a centrocampo, neanche la difesa regge. Esposito inarrestabile - Inter Menu Serie A Serie B Serie C Calciomercato Calcio Estero Formazioni Calendari Scommesse Pronostici Eventi Live Calciomercato H24 Mobile Network Redazione Contatti Canali Serie A atalanta bologna cagliari como fiorentina frosinone genoa inter juventus lazio lecce milan monza napoli parma roma sassuolo torino udinese venezia Canali altre squadre ascoli avellino bari benevento casertana cesena hellas verona latina livorno monza palermo perugia pescara pordenone potenza reggina sampdoria sassuolo Altri canali calciomercato serie b serie c champions league fantacalcio podcast statistiche mondiali mondiale per club Network Eventi live TMW Radio Sportissimo TMW News Calciomercato h24 Home Serie A Serie B Serie C Calciomercato Calcio Estero Formazioni Calendari Scommesse Pronostici tuttomercatoweb.com archivio.tuttomercatoweb.com Le pagelle di Atalanta-Inter: clamoroso tracollo a centrocampo, neanche la difesa regge. Esposito inarrestabile autore Marco Lavatelli per Linterista.it lunedì 23 novembre 2026, 08:07 Primo piano autore Marco Lavatelli 23.11.2026 08:07 Primo piano Fonti preferite www.imagephotoagency.it condividi tweet condividi L&#x27;Inter butta via due punti a Bergamo. I campioni d&#x27;Italia si ritrovano per tre volte sul +2 ma non portano a casa la vittoria in casa dell&#x27;Atalanta: la Dea rimonta fino al 4-4 finale. La squadra di Chivu sale a 29 punti in classifica ed è terza dietro a Lazio e Roma. Martinez 6,5 - Due interventi decisivi nel finale, un&#x27;uscita fuori dall&#x27;area e un bellissimo riflesso tra i pali. Ma non basta a tenere il risultato. Pavard 5 - Al rientro da titolare dopo oltre un mese paga probabilmente la condizione fisica. Bastoni 5 - Sfortunato nell&#x27;episodio del rigore, ma il difensore non ha le stesse certezze messe in campo con il Como. Carlos Augusto 6 - Non riesce a incidere quando torna sulla corsia laterale con l&#x27;uscita di Dimarco. Da terzo di difesa regge. Spence 5,5 - Alla lunga vengono alla luce le difficoltà in fase difensiva, che però sono anche conseguenza della copertura inesistente del centrocampo. Barella 6 - Prestazione non buona ma nemmeno negativa, a parte qualche tiro non partito alla sua gara non manca nulla. Grandi meriti nell’1-0. Dal 64’ Jones 5 - In mezzo l&#x27;Atalanta trova praterie per ripartire, non un buon ingresso dell&#x27;inglese. Calhanoglu 6 - Va vicino al gol dal limite. Brutta tegola l’infortunio: l’Inter avrà 8 partite importantissime fino a Natale, non ci voleva. Dal 33’ Sucic 6 - Prende il posto di Calhanoglu anche dal dischetto. Ma il centrocampo non tiene dal punto di vista difensivo. Mkhitaryan 6 - Qualche imprecisione ma anche tanta applicazione. Continua ad essere un elemento importante. Dal 78’ Stankovic 5 - Travolto dall&#x27;inerzia della partita. Dimarco 6,5 - Ritrova l’assist che in campionato mancava da più di due mesi. Bellanova non prende mai le misure: buoni segnali per Chivu. Dal 64’ Akanji 5,5 - L’atteggiamento difensivo dell’Inter non aiuta il suo ingresso in campo. Fatica a trovare i riferimenti giusti. Thuram 7 - Si prende la scena anche senza segnare. L’assist per Pio è sensazionale, un’imbucata da vero numero 10. La coppia continua a funzionare non alla grande, di più. Esposito 9 - Riprende da dove aveva lasciato, dopo aver sbloccato il match come col Como trova la prima doppietta e la prima tripletta in Serie A. Serata memorabile come il momento che sta vivendo. Dal 78’ Lautaro 5,5 - Il capitano torna in campo ma non riesce ad aiutare la squadra a salire il campo. Chivu 5 - I cambi a centrocampo fanno perdere completamente le distanze alla squadra, che non assorbe più gli attacchi dell&#x27;Atalanta. Un calo davvero clamoroso. L&#x27;Inter paga la poca predisposizione alla sofferenza: sarebbero stati 3 punti importanti. per Linterista.it Altre notizie Oggi 14:16 Altre Notizie I Preferiti di Google arrivano anche su Discover. Come aggiungere TUTTOMercatoWEB 13:53 Serie A Inter, buone notizie per Chivu: Bonny si è allenato in gruppo. Out Bastoni e Calhanoglu 13:30 Primo piano L&#x27;insostituibile dell&#x27;Inter: i numeri che spazzano via le critiche a Barella 13:26 Calcio estero Fenerbahçe, idea Lookman per il dopo Lukaku. L’Anderlecht sogna il ritorno del belga 13:19 Serie C Progetto Under 23, otto anni e solo quattro club: perché nel calcio italiano non decolla? 13:00 Serie A Il Napoli blocca Thorstvedt, Inter su Donnarumma, Bologna su Stankovic: le top news delle 13 12:56 Serie A Malagò: &quot;Sorprendente debbano esserci nuove elezioni. 0 gol italiani? Anche una coincidenza&quot; 12:30 Primo piano Provedel mette in discussione Martinez. E per l&#x27;estate quattro nomi nel mirino Indietro Ultime dai canali 14:10 Le Interviste napoli Napoli su Scamacca, Sarri: &quot;Pensavo fosse adattissimo a me&quot; 14:10 Calciomercato Milan milan Pellegatti: &quot;Cardinale si è innamorato del giocatore: potrebbe arrivare a gennaio&quot; 14:00 Calciomercato juventus Juventus, retroscena Lewandowski, contatti avanzati in primavera 14:00 Primo Piano milan Athekame può essere la chiave: corre, attacca e &quot;libera&quot; Gila 13:50 News milan Caressa: &quot;Personalmente penso che abbia ragione Amorim quando dice che...&quot; 13:45 Primo Piano fiorentina Pallavicino: &quot;Fagioli è di troppo. La Fiorentina abbasserà le pretese per cederlo&quot; 13:39 News milan Infortunati Milan: arrivano buone notizie da Milanello! Le ultime su Pavlovic, Modric e Bartesaghi Primo piano Il primo no a 12 anni, l&#x27;ultimo nel 2023: stasera Berardi affronta di nuovo la Juventus Parma, idea Di Cesare. E lui aspetta l&#x27;ok dalla FIFA per candidarsi per l&#x27;Italia 120 anni Torino, Pasquale Bruno: &quot;Toro mio, sei unico e ti proteggeremo. Anche da Cairo&quot; Kvernadze, Varela e Hojbjerg si muovono a gennaio? È tutta questione di clausole Editor: TC&amp;C srl web content publisher since 1994 Testata giornalistica Aut.Trib.di Arezzo n. 13/05 del 10/11/2005 Direttore Responsabile: Niccolò Ceccarini Iscritto al Registro Operatori di Comunicazione n. 18246 Copyright &amp;copy; 2000-2026 - TUTTOmercatoWEB.com &amp;reg; Tutti i diritti riservati P.IVA 01488100510 Redazione Eventi TMW Mobile RSS Contatti Accessibility Privacy Policy Consenso Cookie 24 Ore System è la concessionaria di pubblicità del Gruppo 24 ORE e di un selezionato gruppo di editori terzi presenti sul mercato italiano e internazionale, tra cui Tuttomercatoweb.com per cui gestisce in esclusiva gli spazi pubblicitari. Per informazioni: info.system24@ilsole24ore.com</div></details>
+<details class="srcs"><summary>Sky Sport の講評（<a href="https://www.pronosticisportivi.it/notizie/notizie-calcio/atalanta/atalanta-inter-4-4-pagelle-atalanta-voti-e-doppietta-di-de-ketelaere/" target="_blank" rel="noopener">元記事</a>）</summary><div class="one">Pagelle Inter Atalanta-Inter: voti Sky Sport e giudizi.<br>Josep Martínez 6 - Alterna parate importanti a quattro gol subiti, compreso il rigore nel recupero.<br>Benjamin Pavard 5,5 - In una difesa sollecitata in continuazione, non trova sempre le distanze corrette.<br>Alessandro Bastoni 5 - Il fallo di mano in area concede il rigore decisivo.<br>Carlos Augusto 6 - Contribuisce alla circolazione e alla copertura sulla fascia nonostante la pressione dell&#x27;Atalanta.<br>Djed Spence 6,5 - Offre una soluzione dinamica sull&#x27;esterno e partecipa alla spinta nerazzurra.<br>Nicolò Barella 6 - È coinvolto nell&#x27;azione della prima rete e lavora in mezzo al campo.<br>Hakan Çalhanoğlu 6 - Imposta i primi attacchi, poi esce nel primo tempo per un problema fisico.<br>Henrikh Mkhitaryan 5,5 - Non riesce a incidere con continuità quando l&#x27;Atalanta prende ritmo.<br>Federico Dimarco 6,5 - I suoi palloni dalla fascia mettono in difficoltà l&#x27;Atalanta, incluso il corner per il secondo gol.<br>Francesco Pio Esposito 8 - Segna tre reti e trascina l&#x27;Inter, ma la tripletta non basta alla vittoria: MVP Sky Sport.<br>Marcus Thuram 6,5 - Assiste Esposito per il terzo gol e crea l&#x27;azione che produce il rigore.<br>Aleksandar Stanković s.v. - Pochi minuti in campo, senza voto.<br>Curtis Jones 5,5 - Non dà alla mediana la protezione necessaria nei minuti di maggiore pressione atalantina.<br>Lautaro Martínez s.v. - Ingresso nel finale, privo di valutazione numerica.<br>Manuel Akanji 5,5 - Dopo l&#x27;ingresso non riesce a contenere del tutto le iniziative della rimonta avversaria.<br>Petar Sučić 6 - Subentra nel primo tempo e realizza con freddezza il rigore.</div></details>
+<p class="source">試合データ: <a href="https://www.fotmob.com/match/5749751" target="_blank" rel="noopener">FotMob の試合ページ</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-03 22:57 更新。</footer>
+</div>
+</div>
+</body>
+</html>
