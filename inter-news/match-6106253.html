@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inter vs VfB Stuttgart | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html" class="active">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<h1>Inter vs VfB Stuttgart</h1>
+<p class="lead"><span class="badge ucl">チャンピオンズリーグ</span>
+ 5 ・ 2026-11-26 05:00 JST ・ 会場: Stadio Giuseppe Meazza ・ インテルのフォーメーション: 3-5-2</p>
+<div class="score-big">2 - 0</div>
+<h2 class="sec">ゴール</h2><ul><li>57分 スチッチ</li><li>74分 ラウタロ</li></ul>
+<h2 class="sec">試合スタッツ（左: インテル / 右: VfB Stuttgart）</h2>
+<div class="stat-row">
+<div class="v">51%</div>
+<div><div class="lbl">ポゼッション</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:51%"></i></div>
+<div class="bar opp"><i style="width:49%"></i></div></div></div>
+<div class="v r">49%</div></div><div class="stat-row">
+<div class="v">2.57</div>
+<div><div class="lbl">xG（ゴール期待値）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:71%"></i></div>
+<div class="bar opp"><i style="width:29%"></i></div></div></div>
+<div class="v r">1.06</div></div><div class="stat-row">
+<div class="v">1.17</div>
+<div><div class="lbl">xG（オープンプレー）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:73%"></i></div>
+<div class="bar opp"><i style="width:27%"></i></div></div></div>
+<div class="v r">0.43</div></div><div class="stat-row">
+<div class="v">0.61</div>
+<div><div class="lbl">xG（セットプレー）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:49%"></i></div>
+<div class="bar opp"><i style="width:51%"></i></div></div></div>
+<div class="v r">0.63</div></div><div class="stat-row">
+<div class="v">1.78</div>
+<div><div class="lbl">xG（PK除く）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:63%"></i></div>
+<div class="bar opp"><i style="width:37%"></i></div></div></div>
+<div class="v r">1.06</div></div><div class="stat-row">
+<div class="v">2.07</div>
+<div><div class="lbl">xGOT（枠内シュートの質）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:79%"></i></div>
+<div class="bar opp"><i style="width:21%"></i></div></div></div>
+<div class="v r">0.54</div></div><div class="stat-row">
+<div class="v">20</div>
+<div><div class="lbl">シュート数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:61%"></i></div>
+<div class="bar opp"><i style="width:39%"></i></div></div></div>
+<div class="v r">13</div></div><div class="stat-row">
+<div class="v">5</div>
+<div><div class="lbl">枠内シュート数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:71%"></i></div>
+<div class="bar opp"><i style="width:29%"></i></div></div></div>
+<div class="v r">2</div></div><div class="stat-row">
+<div class="v">8</div>
+<div><div class="lbl">枠外シュート数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:57%"></i></div>
+<div class="bar opp"><i style="width:43%"></i></div></div></div>
+<div class="v r">6</div></div><div class="stat-row">
+<div class="v">7</div>
+<div><div class="lbl">ブロックされたシュート</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:58%"></i></div>
+<div class="bar opp"><i style="width:42%"></i></div></div></div>
+<div class="v r">5</div></div><div class="stat-row">
+<div class="v">1</div>
+<div><div class="lbl">ポスト・バー直撃</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:100%"></i></div>
+<div class="bar opp"><i style="width:0%"></i></div></div></div>
+<div class="v r">0</div></div><div class="stat-row">
+<div class="v">15</div>
+<div><div class="lbl">ボックス内シュート</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:60%"></i></div>
+<div class="bar opp"><i style="width:40%"></i></div></div></div>
+<div class="v r">10</div></div><div class="stat-row">
+<div class="v">5</div>
+<div><div class="lbl">ボックス外シュート</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:62%"></i></div>
+<div class="bar opp"><i style="width:38%"></i></div></div></div>
+<div class="v r">3</div></div><div class="stat-row">
+<div class="v">3</div>
+<div><div class="lbl">ビッグチャンス</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:60%"></i></div>
+<div class="bar opp"><i style="width:40%"></i></div></div></div>
+<div class="v r">2</div></div><div class="stat-row">
+<div class="v">41</div>
+<div><div class="lbl">相手ボックス内タッチ</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:59%"></i></div>
+<div class="bar opp"><i style="width:41%"></i></div></div></div>
+<div class="v r">28</div></div><div class="stat-row">
+<div class="v">503</div>
+<div><div class="lbl">パス数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:51%"></i></div>
+<div class="bar opp"><i style="width:49%"></i></div></div></div>
+<div class="v r">486</div></div><div class="stat-row">
+<div class="v">434 (86%)</div>
+<div><div class="lbl">パス成功</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:51%"></i></div>
+<div class="bar opp"><i style="width:49%"></i></div></div></div>
+<div class="v r">413 (85%)</div></div><div class="stat-row">
+<div class="v">5 (21%)</div>
+<div><div class="lbl">クロス成功</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:45%"></i></div>
+<div class="bar opp"><i style="width:55%"></i></div></div></div>
+<div class="v r">6 (19%)</div></div><div class="stat-row">
+<div class="v">0</div>
+<div><div class="lbl">オフサイド</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:0%"></i></div>
+<div class="bar opp"><i style="width:100%"></i></div></div></div>
+<div class="v r">1</div></div><div class="stat-row">
+<div class="v">11</div>
+<div><div class="lbl">コーナーキック</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:65%"></i></div>
+<div class="bar opp"><i style="width:35%"></i></div></div></div>
+<div class="v r">6</div></div><div class="stat-row">
+<div class="v">11</div>
+<div><div class="lbl">タックル</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:39%"></i></div>
+<div class="bar opp"><i style="width:61%"></i></div></div></div>
+<div class="v r">17</div></div><div class="stat-row">
+<div class="v">9</div>
+<div><div class="lbl">インターセプト</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:43%"></i></div>
+<div class="bar opp"><i style="width:57%"></i></div></div></div>
+<div class="v r">12</div></div><div class="stat-row">
+<div class="v">33</div>
+<div><div class="lbl">クリア</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:60%"></i></div>
+<div class="bar opp"><i style="width:40%"></i></div></div></div>
+<div class="v r">22</div></div><div class="stat-row">
+<div class="v">1</div>
+<div><div class="lbl">GKセーブ</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:25%"></i></div>
+<div class="bar opp"><i style="width:75%"></i></div></div></div>
+<div class="v r">3</div></div><div class="stat-row">
+<div class="v">32</div>
+<div><div class="lbl">デュエル勝利数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:46%"></i></div>
+<div class="bar opp"><i style="width:54%"></i></div></div></div>
+<div class="v r">38</div></div><div class="stat-row">
+<div class="v">2 (22%)</div>
+<div><div class="lbl">ドリブル成功</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:22%"></i></div>
+<div class="bar opp"><i style="width:78%"></i></div></div></div>
+<div class="v r">7 (58%)</div></div><div class="stat-row">
+<div class="v">9</div>
+<div><div class="lbl">ファウル</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:47%"></i></div>
+<div class="bar opp"><i style="width:53%"></i></div></div></div>
+<div class="v r">10</div></div><div class="stat-row">
+<div class="v">2</div>
+<div><div class="lbl">イエローカード</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:67%"></i></div>
+<div class="bar opp"><i style="width:33%"></i></div></div></div>
+<div class="v r">1</div></div><div class="stat-row">
+<div class="v">0</div>
+<div><div class="lbl">レッドカード</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:50%"></i></div>
+<div class="bar opp"><i style="width:50%"></i></div></div></div>
+<div class="v r">0</div></div>
+<h2 class="sec">選手採点（複数媒体の平均）</h2>
+<p class="lead">採点は FotMob とイタリア各媒体の pagelle の平均値です。各媒体の講評はイタリア語原文を日本語訳したもの（出典明記）。</p>
+<div class="player-block">
+<div class="phead"><span class="pname">スチッチ</span>
+<span class="rates">FotMob 8.36</span>
+<span class="rates">先発 ・ 90分 ・ 1ゴール</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">バレッラ</span>
+<span class="rates">FotMob 8.17</span>
+<span class="rates">先発 ・ 86分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ディマルコ</span>
+<span class="rates">FotMob 8.09</span>
+<span class="rates">途中出場 ・ 49分 ・ 1アシスト</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">マルティネス</span>
+<span class="rates">FotMob 7.78</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">スペンス</span>
+<span class="rates">FotMob 7.66</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">カルロス・アウグスト</span>
+<span class="rates">FotMob 7.56</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ビセック</span>
+<span class="rates">FotMob 7.51</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">エスポージト</span>
+<span class="rates">FotMob 7.16</span>
+<span class="rates">先発 ・ 86分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">アカンジ</span>
+<span class="rates">FotMob 7.11</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ラウタロ</span>
+<span class="rates">FotMob 6.99</span>
+<span class="rates">途中出場 ・ 21分 ・ 1ゴール</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ムヒタリアン</span>
+<span class="rates">FotMob 6.93</span>
+<span class="rates">先発 ・ 69分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">バストーニ</span>
+<span class="rates">FotMob 6.7</span>
+<span class="rates">先発 ・ 41分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ジョーンズ</span>
+<span class="rates">FotMob 6.36</span>
+<span class="rates">途中出場 ・ 21分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">テュラム</span>
+<span class="rates">FotMob 5.79</span>
+<span class="rates">先発 ・ 69分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ディウフ</span>
+<span class="rates"></span>
+<span class="rates">途中出場 ・ 4分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">スタンコヴィッチ</span>
+<span class="rates"></span>
+<span class="rates">途中出場 ・ 4分</span></div>
+</div>
+<h2 class="sec">各媒体の講評（イタリア語原文）</h2>
+<p class="note">※選手別の日本語訳・統合は Colab の割り当てが取れ次第、後日反映します。今夜は原文をそのまま掲載しています。</p>
+<details class="srcs"><summary>TuttoMercatoWeb の講評（<a href="https://www.tuttomercatoweb.com/serie-a/inter-stoccarda-2-0-pagelle-sucic-glaciale-lautaro-tornato-chivu-reagisce-2297624" target="_blank" rel="noopener">元記事</a>）</summary><div class="one">le pagelle: Sucic glaciale, Lautaro è tornato. Chivu reagisce ancora Menu Serie A Serie B Serie C Calciomercato Calcio Estero Formazioni Calendari Scommesse Pronostici Eventi Live Calciomercato H24 Mobile Network Redazione Contatti Canali Serie A atalanta bologna cagliari como fiorentina frosinone genoa inter juventus lazio lecce milan monza napoli parma roma sassuolo torino udinese venezia Canali altre squadre ascoli avellino bari benevento casertana cesena hellas verona latina livorno monza palermo perugia pescara pordenone potenza reggina sampdoria sassuolo Altri canali calciomercato serie b serie c champions league fantacalcio podcast statistiche mondiali mondiale per club Network Eventi live TMW Radio Sportissimo TMW News Calciomercato h24 Home Serie A Serie B Serie C Calciomercato Calcio Estero Formazioni Calendari Scommesse Pronostici tuttomercatoweb.com archivio.tuttomercatoweb.com Inter-Stoccarda 2-0, le pagelle: Sucic glaciale, Lautaro è tornato. Chivu reagisce ancora autore Alessio Del Lungo mercoledì 25 novembre 2026, 23:04 Serie A autore Alessio Del Lungo 25.11.2026 23:04 Serie A vedi letture condividi tweet condividi Fonti preferite Benissimo anche il solito Carlos Augusto, che salva il risultato su Demirovic. Spiccano anche le prove di Dimarco, Thuram ed Esposito. &amp;copy; foto di www.imagephotoagency.it L’Inter batte 2-0 lo Stoccarda a San Siro nella 5ª giornata della League Phase di Champions League. Decisivi i gol di Sucic, al secondo centro in due partite su calcio di rigore, e Lautaro Martinez, che è tornato a San Siro per la prima volta dopo il lungo infortunio che lo ha tenuto ai box. LE PAGELLE DELL&#x27;INTER (di Alessio Del Lungo) Martinez 6,5 - Non riesce a trasmettere quella sicurezza che ci si aspetterebbe dal portiere dei nerazzurri, ma ancora una volta è in crescita e lo dimostra con la parata su Fuhrich, sulla cui conclusione si fa trovare pronto. È l&#x27;unica volta in cui viene impegnato. Bisseck 5,5 - Torna titolare, ma è ancora un po&#x27; arrugginito dal periodo in panchina. Non devastante come spesso ci ha abituato in progressione, disattento dietro, dove concede qualche chance con errori banali. Akanji 6 - Meglio di altre volte, ma le imprecisioni non mancano. Non è ancora quello dello scorso anno, anche se l&#x27;intervento su El Khannouss nel finale è prodigioso ed evita che lo Stoccarda riapra il match. Bastoni 6 - Finché è in campo il suo lo fa, mostrando la proverbiale personalità con la palla ai piedi. Poi il ko che tiene in ansia l&#x27;Inter. Dal 41&#x27; Dimarco 6,5 - Secondo assist consecutivo dopo quello di Bergamo, questa volta per Lautaro Martinez. Contributo preziosissimo alla manovra, se non gioca è per meriti di Carlos Augusto, non per demeriti suoi. Spence 6 - Gioca bene, si propone e a livello tecnico è anche abbastanza pulito. Un calciatore pagato più di 30 milioni di euro però non può sbagliare in quel modo in gol del genere, calciando senza fame e senza voglia addosso a Saimen. Per il resto conferma i progressi fatti vedere con l&#x27;Atalanta fino al 70&#x27;, stupendo anche per la tenuta difensiva. Barella 6 - Va vicino al gol colpendo un palo, ma spicca per corsa e generosità, come gli capita del resto sempre. In un momento in cui l&#x27;Inter non è brillantissima, lui è sempre pronto a sacrificarsi per il compagno. Per questo Chivu non ci rinuncia quasi mai. Dall&#x27;86&#x27; Stankovic sv Sucic 6,5 - Chivu gli dà fiducia, proponendolo come regista in assenza di Calhanoglu e Zielinski, ma lui non lo ripaga come dovrebbe. Troppo lento con la palla ai piedi, macchinoso e spesso anche impreciso. Poi però al 57&#x27; si prende la responsabilità di calciare il rigore ed è glaciale, proprio come a Bergamo. È la rete più importante da quando è a Milano. Mkhitaryan 6 - In tanti si chiedevano se fosse giusto rinnovargli il contratto pure per questa stagione. La risposta la sta dando lui sul campo, con la consueta tranquillità, l&#x27;intelligenza tattica e le corse in copertura e in profondità. È sempre un fattore. Dal 69&#x27; Jones 6 - Entra e fa il suo, mettendo minuti nelle gambe utili dopo l&#x27;infortunio. Carlos Augusto 6,5 - Non c&#x27;è niente da fare, quest&#x27;anno non sbaglia una partita. Inizia da esterno, poi con l&#x27;infortunio di Bastoni passa centrale di sinistra e compie un salvataggio che vale da solo il prezzo del biglietto, togliendo dalla testa di Demirovic una palla che avrebbe spinto in rete. È in una forma strepitosa. Esposito 6,5 - Jeltsch e Chabot si arrampicano su di lui, cercando invano di anticiparlo. Lavora spalle alla porta come un veterano, gestisce il pallone sempre con il pensiero di favorire un compagno e ha il merito di favorire il raddoppio di Lautaro con una sorta di velo. È sempre più indispensabile. Dall&#x27;86&#x27; Diouf sv Thuram 6,5 - Gioca con sicurezza, come se sapesse di essere superiore agli altri. Lo strapotere fisico è ormai cosa nota, ora però gestisce meglio i momenti della partita, capendo quando accelerare e quando invece è meglio rallentare la manovra. Se è questo è un calciatore totale e averlo è un privilegio. Dal 69&#x27; Lautaro Martinez 7 - Dopo la manciata di minuti a Bergamo, oggi Chivu lo butta nella mischia a 21 dalla fine. Il risultato è sotto gli occhi di tutti ed è la dimostrazione dell&#x27;importanza che riveste per questa squadra. Il Toro, ancora visibilmente lontano dalla miglior forma, segna un gol da attaccante vero e va vicino alla doppietta con una giocata sontuosa. He&#x27;s back. Allenatore: Chivu 7 - Sotto pressione questo allenatore risponde presente. Spalle al muro, dopo un avvio in Champions deludente e con un 4-4 che aveva scatenato le ennesime critiche alla fase difensiva, ottiene il massimo: 3 punti e clean sheet. E pazienza se l&#x27;Inter non regala spettacolo, ci vogliono anche successi così. LE PAGELLE DELLO STOCCARDA (di Marco Pieracci) Seimen 6 - Preferito al più esperto Bredlow, rimpicciolisce la porta a Spence con la classica uscita in stile Neuer. Bravo e fortunato sul palo colpito da Barella, è reattivo nella risposta. Jeltsch 5,5 - Strutturato per reggere l’urto dell’attacco nerazzurro, ma un po’ troppo timoroso nell’affrontare Thuram. Per poco non la combina grossa, con un retropassaggio illogico. Dal 72&#x27; Jacquez 6 - Fa subito conoscenza con Lautaro, si immola nel finale. Chabot 6 - Duello molto fisico con Pio Esposito, non si fa mettere sotto: rispetto al periodo italiano è un difensore molto più formato e sicuro dei propri mezzi. Hendriks 5,5 - Rompe coraggiosamente la linea per andare a prendere Spence alto, sprezzante del pericolo negli interventi. Non riesce a chiudere sul 2-0. Vagnoman 5 - Condotta prudente giustificata dal tipo di partita, facilità di corsa utile nei recuperi difensivi. Protagonista in negativo nell’episodio che indirizza la gara sui binari sbagliati. Dal 64&#x27; Leweling 6 - Entra col piglio giusto, alza il livello. Nartey 6 - Intercetta tanti palloni, alza la pressione con ferocia: è ovunque per impedire il fraseggio. Rapido nel ripartire, assicura quel filtro necessario per limitare gli inserimenti centrali. Dal 72&#x27; Stiller 6 - Deve ritrovare la condizione ottimale, intanto mette minuti nelle gambe: non è al top, però la qualità del tocco è notevole. Spalt 6 - Diciannove anni, tanta personalità: bypassato dai lanci lunghi in alcune fasi della partita, ma quando viene coinvolto nella gestione del possesso dimostra di avere le idee chiare. Mittelstadt 6,5 - Regista aggiunto sotto mentite spoglie, perché non si limita al lavoro da onesto uomo di fascia: ispira anche la manovra dalla fascia riempiendo l’area di cross taglienti. El Khannouss 5,5 - Istintivo nelle giocate, non particolarmente brillante nelle sue iniziative: controllato a dovere da Bastoni e Carlos Augusto, si muove bene ma gli manca sempre il colpo finale. Dall&#x27;84&#x27; Tiago Tomas sv Demirovic 5,5 - Attaccante vecchia maniera, fastidioso da affrontare perché sa come farsi rispettare: dalle corsie esterne piovono traversoni, arriva quasi sempre in ritardo. Fuhrich 6 - Parte largo a sinistra per creare pericoli tagliando verso il centro, va a cercarsi la posizione migliore: la difesa dell’Inter ci mette un po’ per decodificarne il movimento tra le linee. Dal 64&#x27; Undav 6 - Il grande escluso, una volta dentro fa vedere di che pasta è fatto: cuce il gioco, dà sempre l&#x27;impressione di poter far male. Allenatore: Hoeness 5,5 - La scelta di tenere fuori dalla formazione iniziale alcuni big è abbastanza sorprendente, col senno di poi non si rivela azzeccata. Articoli correlati I Preferiti di Google arrivano anche su Discover. Come aggiungere TUTTOMercatoWEB Inter, buone notizie per Chivu: Bonny si è allenato in gruppo. Out Bastoni e Calhanoglu Fenerbahçe, idea Lookman per il dopo Lukaku. L’Anderlecht sogna il ritorno del belga Il Napoli blocca Thorstvedt, Inter su Donnarumma, Bologna su Stankovic: le top news delle 13 Altre notizie Serie A Oggi 14:45 Serie A Retroscena Juventus: in primavera ha provato a ingaggiare Lewandowski 14:38 Serie A Napoli, David Neres può partire già a gennaio: San Paolo e Ajax sulle sue tracce 14:30 Serie A De Siervo nuovo presidente WLA: &quot;Il calcio non può essere governato senza le leghe&quot; 14:22 Serie A Gasperini: &quot;Ho fatto la storia a Genova e Bergamo. Ora qualche record, anche a Roma, lo stiamo battendo&quot; 14:15 Serie A TMW TMW Pavlovic, Modric e Bartesaghi: arrivano buone notizie per Amorim dall&#x27;infermeria Milan 14:12 Serie A Ex arbitro francese rivive l&#x27;episodio con Diego Carlos: &quot;Non accetto di averlo fatto, mi vergogno&quot; 14:07 Serie A TMW TMW Il primo no a 12 anni, l&#x27;ultimo nel 2023: stasera Berardi affronta di nuovo la Juventus 14:00 Serie A Galli: &quot;Krosche metta da parte le plusvalenze. Endrick ha qualità, ma poi chi sta fuori?&quot; Indietro Ci avete rotto il calcio: trasferte vietate, abbiamo smesso di distinguere i delinquenti dai tifosi. L’ipocrisia sugli italiani: tutti ne vogliono di più, purché li paghino altri Primo piano Il primo no a 12 anni, l&#x27;ultimo nel 2023: stasera Berardi affronta di nuovo la Juventus Parma, idea Di Cesare. E lui aspetta l&#x27;ok dalla FIFA per candidarsi per l&#x27;Italia 120 anni Torino, Pasquale Bruno: &quot;Toro mio, sei unico e ti proteggeremo. Anche da Cairo&quot; Kvernadze, Varela e Hojbjerg si muovono a gennaio? È tutta questione di clausole Cardinale prepara l&#x27;affondo, Friedkin alla finestra: Milan-Roma, la sfida per Endrick continua L&#x27;Atalanta cerca un difensore: pazza idea Sergio Ramos, l&#x27;alternativa è Tomori Si muove il mercato intorno ad Acerbi: la Fiorentina temporeggia, ci prova il Parma Con Cairo o senza Cairo il Toro deve tornare protagonista nel calcio italiano TMW Podcast Quali sono i piani del Como per il calciomercato di gennaio Il Milan ha un nuovo CEO of Football ma Cardinale resta al centro del mercato Perché la Roma ha già deciso di rinnovare il contratto di Gasperini Gennaio tra mercato e gioielli da blindare: così il Lecce prepara la corsa salvezza Rinnovi, addii pesantissimi e tanti obiettivi: un gennaio tutto nuovo per il Napoli Lo Monaco: &quot;Il tecnico bravo è chi trasforma il legno in statua. Come fa Tabbiani del Tren</div></details>
+<details class="srcs"><summary>Corriere della Sera の講評（<a href="https://www.fcinternews.it/rassegna/i-corsera-i-inter-stoccarda-pagelle-nerazzurre-super-dimarco-1024080" target="_blank" rel="noopener">元記事</a>）</summary><div class="one">le pagelle nerazzurre: super Dimarco tutte le notizie nerazzurre, aggiornate 24H Gio 03 dicembre 2026 Home In Primo Piano Focus News Copertina Esclusive Vento di Tramontana Web Tv Mercato Inter Femminile Corsera - Inter-Stoccarda, le pagelle nerazzurre: super Dimarco Tanti voti alti secondo la testata, unica insufficienza per Mkhitaryan, Sucic metronomo del centrocampo &amp;copy; foto di www.imagephotoagency.it Segui Mi Piace Segui Iscriviti Segui Sondaggio Pallone d&#x27;Oro Nerazzurro - Inter-Genoa, chi è stato il migliore? Provedel Pavard Stones Bisseck Spence Mkhitaryan Stankovic Zielinski Diouf Lautaro Esposito Thuram Jones Luis Henrique Sucic Invio richiesta in corso [ Risultati ] Prossima partita 05 dic 2026 18:00 Serie A Enilive 2026-2027 in onda su DAZN VS Frosinone Inter [ Precedenti ] Meteo MILANO Classifica Lazio 35 Roma 33 Inter 32 Milan 30 Como 29 Frosinone 23 Juventus 21 Napoli 19 Bologna 19 Atalanta 18 Genoa 16 Cagliari 16 Torino 14 Monza 10 Lecce 10 Fiorentina 9 Udinese 9 Sassuolo 9 Parma 8 Venezia 7 Tanti voti alti, media ben oltre la sufficienza. Così il Corriere della Sera valuta la prestazione dell&amp;#39;Inter ieri sera contro lo Stoccarda, quinta partita della league Phase di Champions League. Ecco di seguito i voti dei nerazzurri: Martinez 6 &amp;ndash; Risponde presente sulla potente conclusione di F&amp;uuml;hrich dalla sinistra. Bisseck 7 &amp;ndash; Efficace in fase difensiva, decisivo nella chiusura su Nartey. Si fa valere anche di testa nell&#x27;area avversaria. Akanji 7 &amp;ndash; Fa da guardia del corpo a Demirovic, chiudendo ogni spazio all&#x27;attaccante tedesco. Bastoni 6 &amp;ndash; Lascia il campo al 40&#x27; toccandosi la coscia. Un indolenzimento al quadricipite da valutare nei prossimi giorni. Spence 6,5 &amp;ndash; Si divora metà campo in contropiede, ma vanifica tutto calciando addosso a Mittelst&amp;auml;dt. Regala poi un pallone delizioso a Mkhitaryan, che non ne approfitta. Ruba palla a Jeltsch, ma davanti alla porta perde la precisione. Di seguito i principali giudizi. Dimarco 7,5 &amp;ndash; Torna a essere il vecchio Dimash. Il suo cross, intercettato con il braccio da Vagnoman, provoca il rigore che sblocca la partita. Poi confeziona un assist perfetto per il raddoppio di Lautaro. Lautaro 7 &amp;ndash; Bentornato capitano. Pochi minuti per chiudere la partita e archiviare la pratica Stoccarda. Ritrova il gol e dà subito il suo contributo. Barella 7 &amp;ndash; Generoso come sempre, sfiora il vantaggio con una splendida conclusione di esterno destro che si stampa sul palo. Sucic 6,5 &amp;ndash; Metronomo del centrocampo, svolge il proprio compito senza sbavature. Dal dischetto dimostra freddezza e sblocca il risultato. Mkhitaryan 5,5 &amp;ndash; Ha l&#x27;occasione di portare avanti l&#x27;Inter già nel primo tempo, ma arriva in ritardo sull&#x27;invito di Thuram e non riesce a sfruttarlo. Carlos Augusto 7 &amp;ndash; Più sentinella a protezione del fortino che incursore nella metà campo avversaria. Da applausi la chiusura su Demirovic. Pio Esposito 7 &amp;ndash; Dopo la tripletta di Bergamo, veste i panni del suggeritore. Lancia Spence nello spazio e serve Barella. Splendido il movimento che apre la strada al raddoppio nerazzurro. Thuram 6,5 &amp;ndash; Ammonito, lavora per la squadra e contribuisce alla manovra offensiva. Lascia il campo nella ripresa per fare spazio a Lautaro. Chivu 7 &amp;ndash; Terza vittoria consecutiva in Europa, classifica che sorride e porta inviolata. La squadra reagisce dopo Bergamo e porta a casa il risultato senza rischiare. Missione compiuta. Sezione: Rassegna / Data: Gio 26 novembre 2026 alle 11:02 Fabio Costantino / Twitter: @F79rc vedi letture Aggiungi FcInterNews alle tue Fonti Preferite di Google: clicca qui autore Fabio Costantino Fabio Costantino è giornalista pubblicista dal 2009, direttore responsabile e co-fondatore di FcInterNews.it da dicembre 2008, ha collaborato con numerose testate sportive in passato e oggi si occupa della gestione della redazione e di tutto ciò che la riguarda. F79rc Condividi Tweet Altre notizie - Rassegna Capello: &quot;Gattuso sta facendo un miracolo, ma Lazio non al livello dell&#x27;Inter&quot; Corsera - Portieri: Chivu diplomatico, ma deve decidere Bordon: &quot;Portiere? Chivu chiarisca subito le gerarchie&quot;. Poi fa un nome per il futuro CdS - Cinque rientri dal 1&#x27; a Frosinone: ballottaggio Zielinski-Sucic, Jones spera CdS - Bisseck e la mano galeotta: già quattro rigori provocati in tre stagioni CdS - Chivu punta sulla profondità della rosa: il piano per il tour de force di dicembre CdS - Provedel, il 94 nel destino: sogno Inter, in estate decisiva la compagna CdS - Provedel in corsia di sorpasso: Chivu al bivio sulle gerarchie in porta GdS - Frosinone-Inter, Esposito ritrova il tecnico che lo lanciò tra i professionisti GdS - Barella convive con un&#x27;infiammazione al ginocchio: così Chivu lo sta gestendo Altre notizie Giovedì 03 dic 14:39 Mkhitaryan eterno, a 37 anni corre più di tutti: 13,24 km contro il Genoa 14:26 Il Giorno - Calhanoglu ai box, c&#x27;è ottimismo per la Supercoppa: le ultime 14:12 Raphino show contro Panama: tripletta per l&#x27;attaccante 14:06 Bonny recuperato: seduta totale in gruppo. Per Frosinone pronta la ThuLa 13:59 Reel, video, approfondimenti e curiosità sul mondo Inter: segui FcInterNews anche su Tik Tok 13:46 Bari atteso dall&#x27;Inter U23 con due obiettivi da centrare 13:32 Borussia Dortmund-Inter, dove vedere il match in diretta tv e streaming 13:18 Rastelli: &quot;L’Inter U23 è una squadra di talenti giovani&quot; 13:04 Inter U23-Bari, info biglietti e dove vederla in tv e streaming 12:52 Presentato &#x27;Inter The Opus&#x27;, raccolta fotografica che celebra l&#x27;identità nerazzurra 12:38 Hernanes: &quot;La Lazio può restare lì. Ma in Supercoppa...&quot; 12:25 Un bambino a Castro: &quot;Forza Inter!&quot;. La replica dell&#x27;argentino 12:13 TS - Acerbi vuole tornare in campo: si è offerto al Parma 12:00 video Verso FROSINONE-INTER: CHIVU recupera quasi tutti, in porta ancora PROVEDEL 11:55 Brocchi: &quot;Thuram diverso da Vieri, ma è un leader&quot; 11:44 Capello: &quot;Gattuso sta facendo un miracolo, ma Lazio non al livello dell&#x27;Inter&quot; 11:32 Corsera - Portieri: Chivu diplomatico, ma deve decidere 11:19 Il Giorno - Il peso delle seconde linee: Provedel e Stankovic convincono 11:05 Bordon: &quot;Portiere? Chivu chiarisca subito le gerarchie&quot;. Poi fa un nome per il futuro 10:51 Il Resto del Carlino - Bologna, sondaggio per Stankovic in prestito 10:38 TS - Porta, nuovo tormentone. L&#x27;Inter vuole un big, occhio a Donnarumma 10:23 Esposito-Bayern, non c&#x27;è nulla. I tedeschi stanno valutando 10:23 CdS - Cinque rientri dal 1&#x27; a Frosinone: ballottaggio Zielinski-Sucic, Jones spera 10:09 CdS - Bisseck e la mano galeotta: già quattro rigori provocati in tre stagioni 09:54 CdS - Chivu punta sulla profondità della rosa: il piano per il tour de force di dicembre 09:40 CdS - Provedel, il 94 nel destino: sogno Inter, in estate decisiva la compagna 09:26 CdS - Provedel in corsia di sorpasso: Chivu al bivio sulle gerarchie in porta 09:12 GdS - Frosinone-Inter, Esposito ritrova il tecnico che lo lanciò tra i professionisti 08:58 GdS - Pali roventi: Provedel titolare a Frosinone, ma Pepo resta davanti 08:43 GdS - Inter, riecco Bonny: obiettivo Frosinone. Thuram torna titolare 08:28 Bergomi: &quot;Barella insostituibile, a volte criticato ingiustamente. All&#x27;Inter a vita&quot; 08:14 GdS - Barella convive con un&#x27;infiammazione al ginocchio: così Chivu lo sta gestendo 08:00 GdS - Barella mai così leader: trascina Chivu e il club pensa già al rinnovo 00:00 Provedel o Pepo? Il dubbio nasce da lontano, non dopo Inter-Genoa Mercoledì 02 dic 23:52 Lo Monaco: &quot;Esposito non può valere meno di Ramos&quot; 23:38 Hakimi icona del calcio africano: secondo Pallone d&#x27;Oro consecutivo 23:24 DFB Pokal, E. Francoforte-Borussia Dortmund 5-2: gialloneri eliminati 23:10 L&#x27;ex arbitro Chiesa: &quot;Thuram è esperto quanto un difensore&quot; 22:56 Coppa Italia, Como-Cremonese 0-2: colpaccio grigiorosso e lariani eliminati 22:42 Mangone: &quot;Vendere Pio Esposito sarebbe deleterio&quot; 22:28 Futuro San Siro, il Municipio 7 di Milano illustra le sue condizioni 22:14 Calzona: &quot;Raimondo mi ha impressionato. Stessa cosa Esposito&quot; 22:00 GdS - U23, la Roma è pronta ad aggiungersi al club: i dettagli 21:46 Ludi (DS Como): &quot;Varela? Ecco qual è la nostra posizione&quot; 21:32 Primavera 1, cambia l&#x27;orario della partita tra Inter e Hellas Verona 21:17 Nainggolan preannuncia il ritiro: &quot;Mi sono un po&#x27; rotto del calcio&quot; 21:03 Marinelli arbitra Frosinone-Inter, con lui non ci sono mezze misure 20:49 Pavoletti e Nainggolan in coro: &quot;Pio Esposito giocatore incredibile&quot; 20:35 Claudio Bigica: &quot;L&#x27;Inter punta molto sulla crescita dei giovani&quot; 20:20 Santi festeggia la prima in Nazionale: &quot;Il lavoro non è ancora finito&quot; 20:06 Pancaro: &quot;Non escludo il Milan dalla lotta Scudetto. Ma le altre...&quot; 19:51 De Pieri all&#x27;Ascoli, Patti: &quot;Abbiamo scelto con attenzione ogni giocatore&quot; 19:36 Pino Ruggieri, ex pres. Spezia: &quot;Fu Ghelfi a chiedermi di rilevare il club&quot; 19:22 Campione d&#x27;inverno, in quota davanti l&#x27;Inter. Che impennata la Lazio 19:07 Turci: &quot;Provedel sta facendo benissimo. Però è giusto che Chivu...&quot; 18:53 Legends 80 , oltre a Marotta premi per altri protagonisti dello sport 18:39 Lotito: &quot;Abbiamo vinto trofei contro Inter e Juve, è motivo di orgoglio&quot; 18:25 Bufera sul CT dell&#x27;Algeria U17: tra le accuse, l&#x27;aver emarginato Maghlout 18:11 Scudetto, le romane non convincono il supercomputer Opta: Inter favorita 17:58 El Flaco Lopez: &quot;Cerco sempre di imparare da Julian e Lautaro&quot; 17:31 Juventus, Spalletti: &quot;Una gara come Inter-Genoa lascia delle scorie&quot; 17:16 Frosinone-Inter, sold out in novanta minuti: sarà pienone allo Stirpe 17:03 Acerbi, novità per il futuro: il difensore proposto al Parma che riflette 16:50 Napoli e Fiorentina, stop alle trasferte. Tifosi Torino fermi fino a marzo 16:40 Serie A Women, Haley Bugeja miglior Under 23 del mese di novembre 16:30 Giù le MANI (da) BISSECK! È l&#x27;emblema dell&#x27;INTER che stacca la SPINA ma è INGIUSTO scaricarlo 16:25 fcin Pepo Martinez migliora: possibile la convocazione per il Frosinone 16:19 Garlando: &quot;San Siro cuore di Milano. Due stadi? Sarebbe stato il massimo&quot; 16:04 Frattesi-Lazio, Ambrosini approva: &quot;All&#x27;Inter non poteva incidere in 20 minuti&quot; 15:50 Dal &#x27;provino&#x27; negli USA a simbolo dell&#x27;Inter. Pio e il mercato, rette parallele Editoriale di Mattia Zangari Provedel o Pepo? Il dubbio nasce da lontano, non dopo Inter-Genoa Copertina di Ludovica Ferrante GdS - Pali roventi: Provedel titolare a Frosinone, ma Pepo resta davanti Fotogallery Serie A 2026-2027 Inter-Genoa 4-0 Le più lette Oggi Ieri Reel, video, approfondimenti e curiosità sul mondo Inter: segui FcInterNews anche su Tik Tok Provedel o Pepo? Il dubbio nasce da lontano, non dopo Inter-Genoa GdS - Barella mai così leader: trascina Chivu e il club pensa già al rinnovo GdS - Pali roventi: Provedel titolare a Frosinone, ma Pepo resta davanti GdS - Inter, riecco Bonny: obiettivo Frosinone. Thuram torna titolare TS - Porta, nuovo tormentone. L&#x27;Inter vuole un big, occhio a Donnarumma Il Resto del Carlino - Bologna, sondaggio per Stankovic in prestito </div></details>
+<p class="source">試合データ: <a href="https://www.fotmob.com/match/6106253" target="_blank" rel="noopener">FotMob の試合ページ</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-03 22:57 更新。</footer>
+</div>
+</div>
+</body>
+</html>
