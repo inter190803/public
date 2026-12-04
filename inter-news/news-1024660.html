@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クリッパ：「インテルは私の唯一のチームだ。バレッラを私と一緒に走らせたい」 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<h1>クリッパ：「インテルは私の唯一のチームだ。バレッラを私と一緒に走らせたい」</h1>
+<div class="meta"><span class="cat">クラブ</span><time>2026-12-04 02:07 JST</time></div>
+<div class="article-body">
+<p>ゲストは、インテルTVの「Off the Pitch」という番組に出演し、サッカー界の人物と交流する番組で、ネラッズーリとつながりのあるマラソンランナー、イエマン・クリッパです。</p>
+<p>イエマン、ようこそ、インテルへ。スタジアムの熱狂的なファンでいっぱいのスタジアムとは全く違うこの場所にいるのはどうですか？「インテルの本拠地にいるのは素晴らしい気分です。すでにスタジアムに行ったことがありますが、すべてが計画され、すべてが始まるこの場所にいるのは、さらに素晴らしいです。</p>
+<p>2時間、6分14秒。期待していましたか？「そのようなタイムを期待していませんでした。ニューヨークでは勝利のために走り、主に順位や上位に入ることを考えます。コースは非常に厳しく、多くの坂道と下り坂があるので、タイムを気にしすぎることはありません。今年は、条件が完璧で、2時間6分14秒というタイムが出ました。これは、そのコースの歴史上3番目か4番目に良いタイムだと思います。私は、特に難しいコースで速く走れたことに二重に喜びを感じています。でも、何よりも2位になったことに喜びを感じています。」</p>
+<p>マラソンには戦略が必要です。時間よりもポジションを考える必要があります。このようなレースの準備はどうすればよいのでしょうか？「準備はレースの4か月から5か月前から始まります。まずは体力作りから始め、4か月間、トレーニング、標高トレーニング、管理された食事、メンタル準備、そして多くの距離を走ります。時には、レースをシミュレートするような長いトレーニングを行い、38～40キロメートルも走ることもあります。毎週マラソンを走るわけにはいきません。そうすると、レースで疲れ果ててしまいます。長距離のトレーニングは徐々に増やしていきます。まず30キロメートル、次に35キロメートル、38キロメートル、そして最後に40キロメートルです。すべてを正しく計画する必要があります。短いトレーニングを繰り返すこと、理学療法、メンタルトレーニングも忘れてはいけません。」</p>
+<p>あなたはパリでも勝利しました。マラソンランナーと言えるでしょうか？「言えるかもしれませんが、まだ数回のマラソンと、パリやニューヨークのような結果を待つ必要があります。これまで、うまくいかなかったマラソンも2～3回走っています。少なくともロサンゼルス2028年まで待ちたいと思います。その時には、フルマラソンに適応し、距離に対する経験を積むことができるでしょう。目標は、より完成度の高いマラソンランナーになること、そして2年後には可能な限り最高の状態でいることです」。</p>
+<p>マラソン前に、あなたは様々な距離で多くのイタリア記録を樹立しました。中距離、3キロ、5キロ、10キロ、そしてハーフマラソンです。準備はどのように変わりましたか？「私はトラック、ロードレース、クロスカントリーで素晴らしい時間を過ごしました。しかし、新しい挑戦を求めていました。」 私は100メートル走やマラソンなど、誰もが知っている距離を試してみたかったんです。100メートル走には体格が足りないので、マラソンを選びました。トレーニングを完全に変えなければなりませんでした。長時間のセッション、繰り返し練習、そして週間走行距離を増やしました。以前は質よりも量を重視していました。 彼はまた、精神的な作業も変えました。最初は、5000メートル、10000メートル、ハーフマラソンに適応しようとしましたが、それらは全く異なる距離です。マラソンは非常に過酷で、体と心は、このような長時間の努力を受け入れるのに苦労することがよくあります。 そのため、以前はやらなかったメンタル面の準備を取り入れる必要がありました。</p>
+<p>昨年はその代償を払いました。30キロ地点で、精神的にその苦しみに耐える準備ができていなかったため、2つのマラソンから撤退しました。</p>
+<p>サッカーで、全く異なるポジションに転向するのはどうですか？「はい、長距離走はまるで別の競技のようです。全く異なるスポーツです。」</p>
+<p>私のインテルへの情熱はどこから生まれたのでしょうか？「2003年に養子縁組されたときに生まれました。父はミラネーゼで、苗字のクリッパはこの地域出身です。彼はトレンティーノに引っ越しましたが、いつもサッカーをしていて、ずっとインテルのファンでした。私を養子縁組したときにこう言いました。『見て、これはイタリアで世界で最も強いチームだ。お前は応援しなさい』。子供の頃は、みんなサッカーに夢中でした。私はテレビでインテルを応援し、プレーするようになりました。それが私の最初のチームであり、応援した唯一のチームになりました。」</p>
+<p>あなたにはネラッズーリとの特別な思い出がありますか？ 「もちろん、モウリーニョ時代のことです。マンチーニ時代にも多くのスクデットを獲得したことを覚えています。しかし、モウリーニョ時代、特にチャンピオンズリーグは、ファンとして最も素晴らしい時代だったと思います」。</p>
+<p>試合を見ていると、選手の走り方にも目が行きますか？「はい、もちろん。選手はたくさん走り回って、ボールに一番に到達しようとします。彼らは走りの技術をあまり考えずに、ただボールにできるだけ早く到達しようとします。そのため、多くの場合、自然な動きではありません。中にはうまく走れる選手もいれば、単に動きとスピードに集中する選手もいます。しかし、試合を見ていると、走り方に注目します」。</p>
+<p>試合を見ていると、選手の走り方にも目が行きますか？「はい、もちろん。選手はたくさんの動きをして、ボールに一番に到達しようとします。彼らは走りの技術をあまり考えず、ただできるだけ早くボールに到達しようとします。そのため、よく不自然な動きをします。中には上手く走れる選手もいれば、単に動きとスピードに集中する選手もいます。しかし、試合を見ていると、選手の走り方には注目します」。</p>
+<p>サッカーをやっていたのですか？「はい、15歳までサッカーをしていました。ほとんどのポジションを経験しました。10歳から10年間、サッカーと陸上競技の両方をしていました。その後、陸上競技を選びました。サッカーが大好きで、サッカー選手になりたいという夢があったからです。でも、心残りはありました」。</p>
+<p>あなたは優秀でしたか？「まあまあかな、特に、走れることを知っていたからね。みんなが30分後に疲れ果てたときでも、私はまだ前後に走り回ることができた。確かに体力的に有利だったけど、技術的にはまだまだだった。最初の試合で勝ち始めたとき、陸上競技でプロとしての未来を築けるかもしれないと思ったんだ。でも、最初の数年は大変だった。なぜなら、サッカー、たとえ遊びでやったとしても、経験が足りなかったからね」。</p>
+<p>あなたは、しかし、別のレベルで走っています：アマチュアはそれを終わらせたいと思っていますが、あなたは勝つために走っています。「まさに、全く違います」。</p>
+<p>あなたは、しかし、別のレベルで走っています：アマチュアはそれを終わらせたいと思っていますが、あなたは勝つために走っています。「まさに、全く違います」。</p>
+<p>あなたはまた、いくつかのネガティブな経験もしています。リタイアやうまくいかなかったマラソンなどです。どのように向き合ってきましたか？「マラソンには適切な準備が必要です。なぜなら、アマチュアでも準備不足だと楽しめず、怪我をするリスクがあるからです。トレーニング、時間、そして忍耐が必要です。最初のマラソンはうまくいきませんでしたが、私の体は長距離に適していることを知っていました。それは時間と忍耐の問題でした。コーチとスタッフと一緒に、私たちは常に大きな成果を上げられると信じていました。以前の経験で何がうまくいかなかったのかを理解し、改善方法を見つけることを目指しました。そして、パリでの結果、そして最近ではニューヨークでの結果が得られました。」</p>
+<p>どんなアドバイスを、速く走りたいと思っているアマチュアにしますか？「まず、楽しんでマラソンを走るようにアドバイスします。42キロメートルは楽しい経験でなければなりません。ゴールに到達したときに、楽しんで目標を達成できたと思えるようにする必要があります。それを実現するには、目指すタイムに合わせてトレーニングすることが重要です。準備ができていない目標を目指すべきではありません。走るだけでは不十分です。筋力強化、繰り返し練習、そしてあなたを導いてくれる誰かのサポートも必要です。同じペースで走り続けるだけでは、改善できません。」</p>
+<p>マラソンを走るのは好きですか？「今年ははい、去年は少し少なかったです。物事がうまくいっているときは楽しいですが、うまくいかないときは少しフラストレーションを感じます。しかし、常に新しい目標を探し、次のレースに向けて再出発する必要があります。」</p>
+<p>その2時間、何を考えているのですか？データを確認していますか？「自分のペース、残りの距離、心拍数を見て、スマートウォッチのデータと整合性があるかどうかを確認しています。その後、次々と多くの考えが頭に浮かびます。レース終了後に誰かに何を考えていたか尋ねられたら、おそらく答えられないでしょう。素晴らしい瞬間と難しい瞬間があります。練習の思い出や、レースの行方についての疑問が浮かびます。常にポジティブな感情とネガティブな感情が入り混じっています。</p>
+<p>マラソン中は、個人競技とはいえ、他のランナーと話すことはありますか？「絶対にない。ほとんどの場合、それぞれが自分のレースに集中している。トレーニング仲間と一緒に走っている場合は、数単語交わすことはあるかもしれないが、99％の場合、みんな自分のパフォーマンスに集中している。」</p>
+<p>あなたの物語を見ていると、出発点と到達点を考えると、人生はあなたから多くのものを奪ったかもしれませんが、多くのものを返してくれたと思いますか？「そう思います。両親に感謝しています。イタリアに来る機会を与えてくれて、素晴らしい未来をプレゼントしてくれました。人生で成功する方法や、自分のものを手に入れる方法など、人生の重要な価値観を教えてくれました。彼らの指導と、彼らが私にこの人生を生き、自分の選択をする機会を与えてくれたことに感謝しています。」</p>
+<p>ロサンゼルス2028への道はまだ長い。何千キロメートルも走らなければならないのか？「たくさんある。数えようとも思わない。ニューヨークの後、私はすでに資格を得ている。小さな満足感だ。2027年を通して、そして2028年の一部においても、いくつかの結果を達成しなければならないため、ロサンゼルスに参加できるかどうかはまだ確定ではない。しかし、すでに資格を得ていることを知っていることは、小さな安心感を与えてくれる。それは正しい道に進んでいることを意味し、自信を与えてくれる。」</p>
+<p>イエマン・クリッパは、インテルが唯一のクラブであると述べ、バレッラを「私と一緒に走らせてくれる」と語った。</p>
+<p>音楽を聴きながら練習しますか？「いいえ」です。</p>
+<p>パンタロンは短いのですか、長いのですか？「短いよ、冬でも練習のときはね。長いのはウォーミングアップや穏やかなランニングのときに使うんだ。」</p>
+<p>好きな道は？「道」ですか？いいえ、「小道」です。</p>
+<p>一人で走るのか、それとも仲間と走るのか？「仲間と走ります。トレーニング仲間と3人、4人、時には10人で走ります。」</p>
+<p>練習に行くとき、決して忘れないでください。「スパイク」です。</p>
+<p>走っているときに一番邪魔なのは「疲れているときに話しかけられること」です。</p>
+<p>トレーニングするのに最適な場所は？「ケニア」です。</p>
+<p>食事の後、我慢できないものは何ですか？「飲み物：ビール！特別な食べ物はありません。何でも少し食べます。魚は好きではありませんが、それ以外は好みはありません。」</p>
+<p>試合前の夜のルーティンは？「必要なものをすべて準備します：試合の道具、靴、明日のためにバッグに入れるサプリメント。次にメラトニンを服用して寝ます。」</p>
+<p>モットーは？「決して諦めない。」</p>
+<p>金メダルか記録？「金メダル。」</p>
+<p>インテルの試合を一人で見ますか、それとも誰かと一緒ですか？「ガールフレンドと一緒に。」</p>
+<p>最後の最後に逆転勝利か、圧倒的な勝利か？「圧倒的な勝利。」</p>
+<p>もしサッカー選手だったら、どのポジションでプレーしますか？「ミッドフィルダー。」</p>
+<p>インテルのどの選手を連れて走りますか？「バレッラ。でも、困ったら、彼に黙れと言います！」</p>
+</div>
+<p class="title-it">Crippa: &quot;L&#x27;Inter è la mia unica squadra. Porterei Barella a correre con me&quot;</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/news/yeman-crippa-l-inter-unica-squadra-porterei-barella-correre-me-1024660" target="_blank" rel="noopener">元記事</a>）</p>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-04 13:27 更新。</footer>
+</div>
+</div>
+</body>
+</html>
