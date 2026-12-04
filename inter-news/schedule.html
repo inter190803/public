@@ -44,6 +44,15 @@ article.news h2 a:hover { text-decoration: underline; }
 .article-body p { margin: 0 0 1em; font-size: .96rem; }
 .readmore { font-size: .88rem; margin: 0 0 8px; }
 .readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
 .title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
 .source { font-size: .8rem; color: #5a6272; }
 .source a { color: #00509e; }
