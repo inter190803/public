@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プロヴェデルかペポか？疑問はインテル・ジェノア戦前から生まれているわけではない | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<h1>プロヴェデルかペポか？疑問はインテル・ジェノア戦前から生まれているわけではない</h1>
+<div class="meta"><span class="cat">チーム</span><time>2026-12-03 08:00 JST</time></div>
+<div class="article-body">
+<p>誰がインテルの正GKなのか？ インテルとジェノアのチャンピオンシップチームとのコッパ・イタリア戦後、多くのサポーターと観察者がその質問を投げかけています。この試合でイヴァン・プロヴェデルはペポ・マルティネスを素晴らしい形で交代し、ネラッズーリファンからの支持率を高めました。11メートルからのデュエルでジュニオール・メッシアを魅了し、ペナルティキックの危機を回避しました。これにより、ラウタロ・マルティネスとチームが昨日火曜日に優勝トロフィーを獲得した後、コンテストからの早期敗退のリスクを回避しました。</p>
+<p>クリスティアン・キヴは、単一の出来事が序列を覆すことができるのかどうかを疑問視していないようだ。少なくとも言葉ではそう言っている。ローマ出身の指揮官は、スペイン人選手の出場停止時に、元ラツィオの選手が代わりに起用されるという、通常の交代を意味するものだと示唆している。スタッフと事前に協議の上で決まった可能性もある。現状では、ペポの青いミスがいくつかあったにもかかわらず、この選択は成功している。ペポは、毎日インテルのナンバーワンであるというプレッシャーを負わなければならないという点で、ある程度の寛容が認められるべきだろう。なぜなら、5月までは、元ラス・パルマスの選手が、今日のプロヴェデルと同じ立場にいたからだ。そして、多くの人が、ヤン・ゾマーの代わりにプロヴェデルを昇格させてほしいと願っていた。まるで同じ映画を見ているようだが、今回は役割が逆転している。人々の支持を得ているように見えるのは、32歳のプロヴェデルが、28歳のマルティネスよりも優れているということだ。マルティネスは、5月28日に28歳になったばかりだ。</p>
+<p>クリスティアン・キヴの発言は、インテルがあらゆる面で競争力を持ち、歴史的にこのポジションでトップクラスの選手を輩出してきたチームであることを考えると、理想的には両選手とも優秀な選手であるべきだという考えに基づいている。キヴは、昨日のインテル対ジェノア戦の後半戦の際に、プロヴェデルについて「両選手を選ぶ。彼らは良いプレーをしていると思うし、私はテレビで判断を下すつもりはない。プロヴェデルはあなたたちが思うようにプレーしたのか？彼は4回のセーブをした。彼はベンチから出てきてプレーしたのではない。練習でもペポやディ・ジェンナーロのように重要な仕事をしている。なぜ特定のことを探そうとするのか。私は決断を下す。後は議論してくれ」と述べた。</p>
+<p>クリスティアン・キヴの最後の発言は、サイドバックだけでなく、チーム全体に当てはまります。 この考え方は、他の部門にも簡単に適用できます。 例えば、ジョン・ストーンズは、フィールドよりも病院にいることが多いですし、ヤン・ゾマーはペナルティエリア内で不安定な時があります。 ハカン・チャルハノールがいない場合、誰が中盤でプレーするのでしょうか？ カルロス・アウグストと、昨シーズンのMVPであるフェデリコ・ディマルコの左サイドを誰が駆け抜けるのでしょうか？ テュラムとラウタロ・マルティネスのレベルは、他の選手と比べて高すぎるため、単に質問を投げかけるだけでも十分です。 しかし、キャプテンが負傷で強制的に欠場した月に、ピオ・エスポージトとアンジェ＝ヨアン・ボニーが貢献しなかったらどうなっていたでしょうか？</p>
+<p>要するに、2026年のサッカーでは、誰が先発かを尋ねるのはあまり意味がない。なぜなら、過密スケジュール、負傷、コンディションによって、毎回先発メンバーが変わるからだ。ゴールキーパーは、過去とは異なり、より頻繁に交代する傾向にある。キヴは、単にチームを緊張させているだけかもしれないし、あるいは、事前に、ペポがチームメイトよりも多くの試合に出場するに値すると判断したのかもしれない。残りは、いつも通り、パフォーマンスによって決まる。2試合の好調な試合の波に乗って判決を下すのは単純すぎる。</p>
+<p>セリエAの最近のインテルのホームゲームを見てみると、明確な決断は下されていないことがわかります。シモーネ・インザーギは、ボローニャでのあの有名な夜に、イオヌート・ラドゥを起用しなかったことで損失を被りました。ラドゥは、長いベンチ生活の末に混戦に投入され、ミスを犯しました。同じように、インザーギは2022-23シーズンに、サミール・ハンダノヴィッチを、安定したレギュラーとしてアンドレ・オナナを起用するために降格させました。オナナは、ヨーロッパでの失敗を隠蔽したとして、救世主として称賛されましたが、その後、次の夏に市場価値を上回る金額で移籍しました。その後、ヤン・ゾマーが、インテル・バルセロナでの最高潮を迎えた3年間の活躍の後、昨シーズンにオナナに代わってゴールキーパーとして起用されました。今日、ラウタロ・マルティネスの起用については、批判と彼のファンから疑問の声が上がっています。おそらく、インテルは近年、正真正銘の正GKを見つけることができていません。だから、ジェノア戦の後ではなく、以前から疑問が生じているのです。</p>
+</div>
+<p class="title-it">Provedel o Pepo? Il dubbio nasce da lontano, non dopo Inter-Genoa</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/editoriale/provedel-pepo-dubbio-nasce-lontano-inter-genoa-1024569" target="_blank" rel="noopener">元記事</a>）</p>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-04 13:27 更新。</footer>
+</div>
+</div>
+</body>
+</html>
