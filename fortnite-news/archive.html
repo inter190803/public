@@ -20,7 +20,10 @@
                      border-radius: 10px; }
   .searchbox button { font-size: 1em; padding: 10px 18px; border: none; border-radius: 10px;
                       background: #2b6cb0; color: #fff; cursor: pointer; }
-  .searchbox button.sub { background: #718096; }
+  .searchbox a.navbtn { font-size: 1em; padding: 10px 18px; border-radius: 10px;
+                        background: #2b6cb0; color: #fff; text-decoration: none; }
+  .searchbox a.navbtn.gray { background: #718096; }
+  .searchbox a.navbtn:hover { opacity: 0.85; }
   .result { background: #fff; border-radius: 12px; padding: 14px 18px; margin: 10px 0;
             box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
   .result .meta { font-size: 0.85em; color: #4a5568; }
@@ -63,7 +66,7 @@
 <div class="searchbox">
   <input id="q" type="search" placeholder="キーワードで過去の記事も含めて検索（例: 宝箱、クエスト）" aria-label="記事検索">
   <button id="search-btn" type="button">検索</button>
-  <button id="clear-btn" type="button" class="sub">クリア</button>
+  <a class="navbtn gray" href="index.html">🏠 トップ（直近1週間）</a>
 </div>
 <div id="search-results" style="display:none"></div>
 <div id="main-content"><div class="archivelist"><ul>
@@ -134,7 +137,6 @@
     if (main) main.style.display = 'block';
   }
   document.getElementById('search-btn').addEventListener('click', run);
-  document.getElementById('clear-btn').addEventListener('click', clear);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(); } });
 })();
 </script>
