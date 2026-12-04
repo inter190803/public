@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>フォートナイト ファミリーニュース | 2026年12月3日号</title>
+<title>フォートナイト ファミリーニュース</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
@@ -14,53 +14,155 @@
   header .date { font-size: 0.95em; opacity: 0.9; }
   header h1 { margin: 6px 0 10px; font-size: 1.7em; line-height: 1.4; }
   header p { margin: 0; }
-  section { margin: 26px 0; }
-  section > h2 { font-size: 1.35em; padding: 10px 16px; border-radius: 10px; color: #fff; }
+  .searchbox { background: #fff; border-radius: 12px; padding: 14px 16px; margin: 16px 0;
+               box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; gap: 8px; flex-wrap: wrap; }
+  .searchbox input { flex: 1 1 220px; font-size: 1em; padding: 10px 12px; border: 2px solid #cbd5e0;
+                     border-radius: 10px; }
+  .searchbox button { font-size: 1em; padding: 10px 18px; border: none; border-radius: 10px;
+                      background: #2b6cb0; color: #fff; cursor: pointer; }
+  .searchbox button.sub { background: #718096; }
+  .result { background: #fff; border-radius: 12px; padding: 14px 18px; margin: 10px 0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .result .meta { font-size: 0.85em; color: #4a5568; }
+  .result h3 { margin: 4px 0 6px; font-size: 1.1em; }
+  .result h3 a { color: #2b6cb0; text-decoration: none; }
+  .result p { margin: 0; font-size: 0.95em; }
+  .dayhead { margin: 34px 0 4px; padding: 12px 18px; border-radius: 12px; color: #fff;
+             background: linear-gradient(135deg, #2c5282, #553c9a); }
+  .dayhead .dlabel { font-size: 1.3em; font-weight: bold; }
+  .dayhead h2 { margin: 2px 0 4px; font-size: 1.25em; line-height: 1.4; }
+  .dayhead p { margin: 0; font-size: 0.95em; opacity: 0.95; }
+  section { margin: 18px 0; }
+  section > h2 { font-size: 1.3em; padding: 10px 16px; border-radius: 10px; color: #fff; }
   .news > h2 { background: #2b6cb0; }
   .strategy > h2 { background: #2f855a; }
   .topic { background: #fff; border-radius: 12px; padding: 16px 18px; margin: 12px 0;
            box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
   .topic h3 { margin: 0 0 8px; font-size: 1.15em; }
   .topic p { margin: 0 0 8px; }
-  .srcs { font-size: 0.85em; }
-  a.src { display: inline-block; background: #ebf4ff; color: #2a4365; border-radius: 999px;
-          padding: 2px 10px; margin: 2px 4px 2px 0; text-decoration: none; }
-  a.src:hover { background: #bee3f8; }
-  .closing { background: #fff; border-radius: 12px; padding: 16px 18px; }
+  .closing { background: #fff; border-radius: 12px; padding: 16px 18px; margin: 12px 0; }
+  .navbtns { display: flex; gap: 10px; flex-wrap: wrap; margin: 28px 0 8px; }
+  a.btn { display: inline-block; background: #2b6cb0; color: #fff; border-radius: 999px;
+          padding: 12px 26px; text-decoration: none; font-weight: bold; }
+  a.btn.gray { background: #718096; }
+  a.btn:hover { opacity: 0.85; }
+  .archivelist { background: #fff; border-radius: 12px; padding: 8px 18px; margin: 12px 0;
+                 box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .archivelist li { margin: 8px 0; }
+  .archivelist a { color: #2b6cb0; text-decoration: none; }
   footer { font-size: 0.85em; color: #4a5568; margin: 24px 0 40px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="date">2026年12月3日号</div>
-  <h1>フォートナイト インフィニティ：未来へ続く冒険が始まる！</h1>
-  <p>フォートナイトの未来が大きく変わる！チャプター8ではなく、チャプターインフィニティが発表されました。広大なマップ、ゼロポイントのエネルギー、新たなストーリーが待ち受けています！今回は、チャプターインフィニティの最新情報、チャプター7のワンタイムイベント、アイテムショップの再販アイテムなど、注目情報をまとめました！</p>
+  <div class="date">フォートナイト ファミリーニュース（直近1週間分）</div>
+  <h1>🎮 フォートナイト ファミリーニュース</h1>
+  <p>新しい順に、直近1週間のニュースと攻略をまとめています。下にスクロールすると過去の日付の記事まで読めます。</p>
 </header>
-<section class="news">
-  <h2>📰 ニュース</h2>
-  <article class="topic"><h3>チャプターインフィニティがついに発表！</h3><p>チャプター8ではなく、チャプターインフィニティが正式名称となりました。広大なマップ、ゼロポイントのエネルギー、新たなストーリーが待ち受けています。</p></article>
-<article class="topic"><h3>チャプター7のワンタイムイベントが開催！</h3><p>チャプター7のワンタイムイベントのトレーラーが公開されました。キャプテンXの正体やメガチェストの中身は謎に包まれています。セブンに何かが起こる様子も映し出されています。</p></article>
-<article class="topic"><h3>アイテムショップに懐かしのアイテムが再販！</h3><p>レッドレッドエモート、オプティミスティックラップが再販されます。スイちゃんノスキン、セットも再販されます。</p></article>
-<article class="topic"><h3>パイレーツトークンが全員に配布！？ [未確定]</h3><p>パイレーツトークンが全員に配布されるという噂が流れています。パイレーツトークンの詳細は不明ですが、ショップのアイテムを解体放題にする可能性や、ゼロポイントの欠片以外のアイテムが入っている可能性があります。</p></article>
-<article class="topic"><h3>[未確定] ホロライブの白上吹雪と兎田ぺこら、フォートナイトコラボの噂！？</h3><p>ホロライブの白上吹雪と兎田ぺこらが、フォートナイトとコラボするという噂が流れています。まだ公式には決まっていない情報です（リーク・予想）。</p></article>
-<article class="topic"><h3>フォートナイトのサービス終了はデマ！</h3><p>フォートナイトのサービス終了はデマです。フォートナイト2は来ない、チャプター8は来ないものの、インフィニティシーズン1はチャプター8である可能性があります。チャプター制が廃止されたかは不明です。バトルの舞台が島がなくなるかは不明です。</p></article>
-<article class="topic"><h3>フォートナイトクルーの変更内容</h3><p>クルー限定スキンが12月で終了します。クルー継続期間に応じてVバックス増加します。クルー加入者は獲得経験値とパーティーメンバー経験値増加します。</p></article>
+<div class="searchbox">
+  <input id="q" type="search" placeholder="キーワードで過去の記事も含めて検索（例: 宝箱、クエスト）" aria-label="記事検索">
+  <button id="search-btn" type="button">検索</button>
+  <button id="clear-btn" type="button" class="sub">クリア</button>
+</div>
+<div id="search-results" style="display:none"></div>
+<div id="main-content">
+<div class="dayhead">
+  <div class="dlabel">2026年12月3日（木）</div>
+  <h2>フォートナイト インフィニティ：未来へ続く冒険が始まる！</h2>
+  <p>フォートナイトの未来が大きく変わる！チャプター8ではなく、チャプターインフィニティが発表されました。広大なマップ、ゼロポイントのエネルギー、新たなストーリーが待ち受けています！今回は、チャプターインフィニティの最新情報、チャプター7のワンタイムイベント、アイテムショップの再販アイテムなど、注目情報をまとめました！</p>
+</div>
+<section class="news"><h2>📰 ニュース</h2>
+<article class="topic" id="topic-1"><h3>チャプターインフィニティがついに発表！</h3><p>チャプター8ではなく、チャプターインフィニティが正式名称となりました。広大なマップ、ゼロポイントのエネルギー、新たなストーリーが待ち受けています。</p></article>
+<article class="topic" id="topic-2"><h3>チャプター7のワンタイムイベントが開催！</h3><p>チャプター7のワンタイムイベントのトレーラーが公開されました。キャプテンXの正体やメガチェストの中身は謎に包まれています。セブンに何かが起こる様子も映し出されています。</p></article>
+<article class="topic" id="topic-3"><h3>アイテムショップに懐かしのアイテムが再販！</h3><p>レッドレッドエモート、オプティミスティックラップが再販されます。スイちゃんノスキン、セットも再販されます。</p></article>
+<article class="topic" id="topic-4"><h3>パイレーツトークンが全員に配布！？ [未確定]</h3><p>パイレーツトークンが全員に配布されるという噂が流れています。パイレーツトークンの詳細は不明ですが、ショップのアイテムを解体放題にする可能性や、ゼロポイントの欠片以外のアイテムが入っている可能性があります。</p></article>
+<article class="topic" id="topic-5"><h3>[未確定] ホロライブの白上吹雪と兎田ぺこら、フォートナイトコラボの噂！？</h3><p>ホロライブの白上吹雪と兎田ぺこらが、フォートナイトとコラボするという噂が流れています。まだ公式には決まっていない情報です（リーク・予想）。</p></article>
+<article class="topic" id="topic-6"><h3>フォートナイトのサービス終了はデマ！</h3><p>フォートナイトのサービス終了はデマです。フォートナイト2は来ない、チャプター8は来ないものの、インフィニティシーズン1はチャプター8である可能性があります。チャプター制が廃止されたかは不明です。バトルの舞台が島がなくなるかは不明です。</p></article>
+<article class="topic" id="topic-7"><h3>フォートナイトクルーの変更内容</h3><p>クルー限定スキンが12月で終了します。クルー継続期間に応じてVバックス増加します。クルー加入者は獲得経験値とパーティーメンバー経験値増加します。</p></article>
 </section>
-<section class="strategy">
-  <h2>🎯 攻略・上達</h2>
-  <article class="topic"><h3>ウィーク5クエストを攻略！</h3><p>ウィーク5のクエストを効率的にクリアするための攻略情報をお届けします！<br><br>・ジョーンズの手配書を3枚剥がす<br>    - プランダーポートの北にある建物、停泊している船2隻の下に貼ってある<br>・宝箱を15個開ける<br>    - 壊すと数えられないので、手で開ける<br>    - 1マッチで全部開けることもできる<br>・アークライトニングガンでプレイヤーにダメージを与える<br>    - アークライトニングガンは宝箱などから手に入る<br>    - エピックとレジェンドのレアリティ<br>・レア以上の武器で敵を5人撃破する<br>    - リスポーンランブルでやるのがおすすめ<br>    - 補給物資からはアイテムが出てこない<br>・アークライトニングガンで倒せば、ダメージのクエストと撃破のクエストが同時に進む<br>・スローンフォンでスローンに連絡する<br>    - カースドキャバン付近にある<br>    - 地図の断片のクエストと行き先が近いので一緒にやると効率的<br>・セブンスライダーで移動する<br>    - 保管庫やレア宝箱から手に入る<br>    - レアリティは最低でもエピック<br>    - 持っている状態で、移動しながらしゃがみボタンを押すと滑って進み、その移動でクエストが進む</p></article>
-<article class="topic"><h3>地図の断片を集めてロード画面をゲット！</h3><p>地図の断片を集めてロード画面をゲットしましょう。<br>パート5（カースドキャバン北西、白いひし形のびっくりマークが目印）<br>パート6（ヤシの木の根元、人が多いときは宝箱がストームに入ってから行くと確実）</p></article>
-<article class="topic"><h3>競技モードの新ルールをチェック！</h3><p>競技モードの新ルールが発表されました。<br>資材の最大値が500から400に<br>ストームのダメージ強化<br>ストームの移動距離の変更<br>サージの最低人数（トリオ20人）</p></article>
-<article class="topic"><h3>スペシャルトレジャーアワーでレアアイテムを狙え！</h3><p>12月6日午前1時から午前3時20分まで、スペシャルトレジャーアワーが開催されます。<br>・トークンのドロップ確率が10倍に<br>・金スキンのドロップ確率が100倍に<br>・乗り物のドロップ確率が1/16<br>・傘やバックアクセサリーのドロップ確率が1/11<br>・ジャムトラックのドロップ確率が約1/78<br>・ロード画面のドロップ確率が約1/4</p></article>
-<article class="topic"><h3>ラッキー探知機で精霊を確定入手！</h3><p>ラッキー探知機は、まだ持っていない精霊を確定で入手できるアイテムです。<br>隠し精霊の発見にも使う<br>12月6日午前3時20分から通常のバトルロイヤルが遊べなくなるので最低1個は残しておく</p></article>
-<article class="topic"><h3>シーズン最後のイベント日程まとめ</h3><p>シーズン最後のイベント日程をまとめました。<br>12月5日23時〜12月6日5時のログイン報酬（黄金の傘、ラップ、リュックサック）<br>12月6日1時〜3時20分の最後のトレジャーアワード<br>3時20分入場・4時開始のワンタイムイベント（参加するとレアスキン5種類のうち1つとロード画面がもらえる）<br>Twitchドロップ（アカウント連携をして対象の配信を見ると金ジョンジー、12月7日23時まで）<br>金のホープ（累計800Vバックス購入で通常、2400で黄金）と金のシャーロット（バトルパスを持っている人）</p></article>
-<article class="topic"><h3>宝箱の開け方のコツ</h3><p>宝箱は下にある物を壊しても開けたことになる。ただしウィーク5の「宝箱を開ける」クエストでは数えられないので注意</p></article>
+<section class="strategy"><h2>🎯 攻略・上達</h2>
+<article class="topic" id="topic-8"><h3>ウィーク5クエストを攻略！</h3><p>ウィーク5のクエストを効率的にクリアするための攻略情報をお届けします！<br><br>・ジョーンズの手配書を3枚剥がす<br>    - プランダーポートの北にある建物、停泊している船2隻の下に貼ってある<br>・宝箱を15個開ける<br>    - 壊すと数えられないので、手で開ける<br>    - 1マッチで全部開けることもできる<br>・アークライトニングガンでプレイヤーにダメージを与える<br>    - アークライトニングガンは宝箱などから手に入る<br>    - エピックとレジェンドのレアリティ<br>・レア以上の武器で敵を5人撃破する<br>    - リスポーンランブルでやるのがおすすめ<br>    - 補給物資からはアイテムが出てこない<br>・アークライトニングガンで倒せば、ダメージのクエストと撃破のクエストが同時に進む<br>・スローンフォンでスローンに連絡する<br>    - カースドキャバン付近にある<br>    - 地図の断片のクエストと行き先が近いので一緒にやると効率的<br>・セブンスライダーで移動する<br>    - 保管庫やレア宝箱から手に入る<br>    - レアリティは最低でもエピック<br>    - 持っている状態で、移動しながらしゃがみボタンを押すと滑って進み、その移動でクエストが進む</p></article>
+<article class="topic" id="topic-9"><h3>地図の断片を集めてロード画面をゲット！</h3><p>地図の断片を集めてロード画面をゲットしましょう。<br>パート5（カースドキャバン北西、白いひし形のびっくりマークが目印）<br>パート6（ヤシの木の根元、人が多いときは宝箱がストームに入ってから行くと確実）</p></article>
+<article class="topic" id="topic-10"><h3>競技モードの新ルールをチェック！</h3><p>競技モードの新ルールが発表されました。<br>資材の最大値が500から400に<br>ストームのダメージ強化<br>ストームの移動距離の変更<br>サージの最低人数（トリオ20人）</p></article>
+<article class="topic" id="topic-11"><h3>スペシャルトレジャーアワーでレアアイテムを狙え！</h3><p>12月6日午前1時から午前3時20分まで、スペシャルトレジャーアワーが開催されます。<br>・トークンのドロップ確率が10倍に<br>・金スキンのドロップ確率が100倍に<br>・乗り物のドロップ確率が1/16<br>・傘やバックアクセサリーのドロップ確率が1/11<br>・ジャムトラックのドロップ確率が約1/78<br>・ロード画面のドロップ確率が約1/4</p></article>
+<article class="topic" id="topic-12"><h3>ラッキー探知機で精霊を確定入手！</h3><p>ラッキー探知機は、まだ持っていない精霊を確定で入手できるアイテムです。<br>隠し精霊の発見にも使う<br>12月6日午前3時20分から通常のバトルロイヤルが遊べなくなるので最低1個は残しておく</p></article>
+<article class="topic" id="topic-13"><h3>シーズン最後のイベント日程まとめ</h3><p>シーズン最後のイベント日程をまとめました。<br>12月5日23時〜12月6日5時のログイン報酬（黄金の傘、ラップ、リュックサック）<br>12月6日1時〜3時20分の最後のトレジャーアワード<br>3時20分入場・4時開始のワンタイムイベント（参加するとレアスキン5種類のうち1つとロード画面がもらえる）<br>Twitchドロップ（アカウント連携をして対象の配信を見ると金ジョンジー、12月7日23時まで）<br>金のホープ（累計800Vバックス購入で通常、2400で黄金）と金のシャーロット（バトルパスを持っている人）</p></article>
+<article class="topic" id="topic-14"><h3>宝箱の開け方のコツ</h3><p>宝箱は下にある物を壊しても開けたことになる。ただしウィーク5の「宝箱を開ける」クエストでは数えられないので注意</p></article>
 </section>
 <div class="closing"><p>フォートナイト インフィニティで新たな冒険を始めよう！</p></div>
+</div>
+<nav class="navbtns">
+<a class="btn" href="archive.html">⬅ 前の記事</a>
+<a class="btn gray" href="archive.html">📚 過去の記事一覧</a>
+</nav>
 <footer>
   <p>このページは、フォートナイトの最新情報を AI がまとめて作った家族向けニュースです。「まだ決まっていない情報」と書かれたものは、リークや予想をもとにした未確定の話です。</p>
 </footer>
 </div>
+
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var box = document.getElementById('search-results');
+  var main = document.getElementById('main-content');
+  var indexData = null;
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+    });
+  }
+  function loadIndex(cb) {
+    if (indexData) { cb(indexData); return; }
+    fetch('search-index.json').then(function (r) { return r.json(); }).then(function (d) {
+      indexData = d; cb(d);
+    }).catch(function () { box.innerHTML = '<p>検索データを読み込めませんでした。</p>'; box.style.display = 'block'; });
+  }
+  function snippet(body, words) {
+    var flat = body.replace(/\s+/g, ' ');
+    var pos = -1;
+    for (var i = 0; i < words.length; i++) {
+      var p = flat.toLowerCase().indexOf(words[i]);
+      if (p >= 0 && (pos < 0 || p < pos)) pos = p;
+    }
+    if (pos < 0) pos = 0;
+    var start = Math.max(0, pos - 40);
+    var s = flat.slice(start, start + 160);
+    return (start > 0 ? '…' : '') + s + (start + 160 < flat.length ? '…' : '');
+  }
+  function run() {
+    var q = input.value.trim();
+    if (!q) { clear(); return; }
+    var words = q.toLowerCase().split(/[\s　]+/).filter(Boolean);
+    loadIndex(function (data) {
+      var hits = data.filter(function (item) {
+        var text = (item.heading + ' ' + item.body).toLowerCase();
+        return words.every(function (w) { return text.indexOf(w) >= 0; });
+      });
+      var h = '<p><strong>「' + esc(q) + '」の検索結果: ' + hits.length + '件</strong></p>';
+      if (!hits.length) h += '<p>見つかりませんでした。別の言葉で試してみてください。</p>';
+      hits.forEach(function (item) {
+        h += '<div class="result"><div class="meta">' + esc(item.date_label) + ' ・ ' + esc(item.category_label) + '</div>'
+           + '<h3><a href="' + esc(item.url) + '">' + esc(item.heading) + '</a></h3>'
+           + '<p>' + esc(snippet(item.body, words)) + '</p></div>';
+      });
+      box.innerHTML = h;
+      box.style.display = 'block';
+      if (main) main.style.display = 'none';
+    });
+  }
+  function clear() {
+    input.value = '';
+    box.innerHTML = '';
+    box.style.display = 'none';
+    if (main) main.style.display = 'block';
+  }
+  document.getElementById('search-btn').addEventListener('click', run);
+  document.getElementById('clear-btn').addEventListener('click', clear);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(); } });
+})();
+</script>
+
 </body>
 </html>
