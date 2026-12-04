@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>複数人から集まるExcel集計の手作業転記を廃止する2つの実践手順――Power Query自動取込・SharePoint共同編集とCopilot連携<span class="newbadge">NEW</span> | ITニュース</title>
+<title>Google、「Android 18」（API レベル 38）初回ベータ版を公開――バックグラウンドサービスのソフトメモリ制限と隔週ベータサイクル開始<span class="newbadge">NEW</span> | ITニュース</title>
 <style>
   html { scroll-behavior: smooth; }
   body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
-  header { background: #17375e; color: #fff; padding: 14px 24px; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
   header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
   header a { color: #fff; text-decoration: none; }
   .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
   .controls label { cursor: pointer; }
@@ -21,6 +22,12 @@
   nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
   nav button:hover { background: #eef2f7; }
   nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
   .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
   .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
   @media (max-width: 699px) {
@@ -91,6 +98,7 @@
 <header><h1><a href="index.html">ITニュース</a></h1></header>
 <div class="controls">
   <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
   <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
 </div>
 <div class="layout">
@@ -98,95 +106,61 @@
   <div class="wrap">
   <a class="back" href="index.html">← 一覧に戻る</a>
   <article>
-    <h2><span class="kind news">ニュース</span>複数人から集まるExcel集計の手作業転記を廃止する2つの実践手順――Power Query自動取込・SharePoint共同編集とCopilot連携<span class="newbadge">NEW</span></h2>
+    <h2><span class="kind official">公式発表</span>Google、「Android 18」（API レベル 38）初回ベータ版を公開――バックグラウンドサービスのソフトメモリ制限と隔週ベータサイクル開始<span class="newbadge">NEW</span></h2>
     
     <dl>
-      <dt>作成日</dt><dd>2026年11月30日（月）</dd>
-      <dt>カテゴリ</dt><dd><span class="tag">#実務関連</span></dd>
+      <dt>作成日</dt><dd>2026年12月5日（土）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Android</span></dd>
     </dl>
-    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">今回のハイライト</a></li><li><a href="#sec2">ノウハウ</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
-    <div class="body"><h3 class="sec" id="sec1">今回のハイライト</h3>
-<p class="li">・複数人への Excel 個別配布・メール回収・手作業転記を解消する2つの実践手順（Power Query 自動取込／SharePoint 共同編集）を段階ごとに整理</p>
-<p class="li">・基幹システム等から売上 CSV を出力できる現場では、Power Query「フォルダーから」で専用フォルダを接続すれば翌月以降は CSV を入れて「すべて更新」1クリックで集計・ピボットテーブルまで自動反映</p>
-<p class="li">・担当者自身による入力（見込み金額等）が必須な現場では、SharePoint 上の1ブックで同時編集し、誤上書き時は「バージョン履歴」から指定時点へ即復元する運用で転記作業を廃止</p>
-<p class="li">・SharePoint 上の Copilot が使える環境なら、変更セルの差分特定と閲覧権限付き共有メール送信もチャット指示で省力化可能</p>
-<h3 class="sec" id="sec2">ノウハウ</h3>
-<h4 class="sub">【アプローチ選択】脱却すべき非効率パターンと2つの解決手段の比較</h4>
-<p>月末などに複数人の担当者へ個別 Excel ファイルをメール配布し、各自が実績や見込み金額を入力して Outlook 添付で返信、取りまとめ担当者が1ファイルずつ開いて手作業で転記する運用は、人数に比例して作業負荷と転記ミスが増大する。現場ルールに応じて次の2アプローチを使い分ける</p>
-<div class="tblwrap"><table class="tbl"><thead><tr><th>項目</th><th>パターン1：Power Query フォルダ自動集計</th><th>パターン2：SharePoint 共同編集＋バージョン履歴</th></tr></thead><tbody><tr><td>向いている現場</td><td>実績データ（担当者・日付・商品・金額等）をシステムから CSV 出力できる場合（最優先推奨）</td><td>業務ルール上、各担当者が自分で数字（見込み等）を入力する必要がある場合</td></tr><tr><td>必要な環境</td><td>Excel デスクトップ版（Power Query 標準搭載）</td><td>Microsoft 365（SharePoint Online）＋任意で Copilot</td></tr><tr><td>削減できる手間</td><td>担当者ごとの確認・入力・メール送受信・転記を丸ごとゼロ化。翌月は「すべて更新」1クリック</td><td>個別配布・回収・転記を廃止し、1ファイルで同時入力。誤編集は履歴から即復元</td></tr></tbody></table></div>
-<h4 class="sub">【手順1】Power Query「フォルダーから」で月次CSVを自動集計する手順</h4>
-<p class="itemhead">・前提条件</p>
-<p class="desc">基幹システムや販売管理システム等から「担当者・売上日・商品名・金額」などの一覧 CSV データを月次でダウンロードできること</p>
-<p class="itemhead">・Step 1：格納フォルダと提出用ブックを分けて準備する</p>
-<p class="desc">1. エクスプローラー上の任意のドライブに親フォルダ（例：`売上自動更新`）を作成し、その中に月次 CSV ファイルを格納する専用フォルダ（例：`売上`）を作る</p>
-<p class="desc">2. まずは初月分（例：4月売上 CSV）を `売上` フォルダへ保存する</p>
-<p class="desc">3. それとは別に、社内提出・集計用の Excel ブック（例：`まとめ提出.xlsx`）を準備する</p>
-<p class="itemhead">・Step 2：Power Query でフォルダごと接続する</p>
-<p class="desc">1. `まとめ提出.xlsx` を開き、上部リボンの `データ` タブ ＞ `データの取得` ＞ `ファイルから` ＞ `フォルダーから` をクリックする</p>
-<p class="desc">2. フォルダ選択画面で、先ほど作成した `売上` フォルダを選択し、`開く` をクリックする</p>
-<p class="itemhead">・Step 3：データを展開して Excel シートへ読み込む</p>
-<p class="desc">1. 接続プレビュー画面で `データの変換` をクリックし、フォルダ内のファイル（4月データ）が接続された状態を確認する</p>
-<p class="desc">2. ファイル中身のデータ列を展開し、必要に応じて整形したうえで `閉じて読み込む` をクリックする</p>
-<p class="desc">3. `まとめ提出.xlsx` 内に外部フォルダの4月データがテーブルとして取り込まれる</p>
-<p class="itemhead">・Step 4：ピボットテーブルで月別・担当者別・商品別の集計表を作る</p>
-<p class="desc">取り込んだテーブルをもとにピボットテーブルを作成し、行に「月」「担当者」「商品」、値に「売上金額」を配置すれば、月ごとの担当者別・商品別売上が一覧化される</p>
-<p class="itemhead">・Step 5：翌月以降は CSV を入れて「すべて更新」を押すだけ</p>
-<p class="desc">1. 翌月（例：5月）の売上 CSV ができたら、同じ `売上` フォルダへそのまま放り込む</p>
-<p class="desc">2. `まとめ提出.xlsx` を開き、`データ` タブ ＞ `すべて更新` をクリックする</p>
-<p class="desc">3. 接続先の `売上` フォルダが再読込され、5月分データが自動で追記される。ピボットテーブルにも4月・5月の月別比較が即座に反映される</p>
-<p class="itemhead">・つまずきポイントと運用のコツ</p>
-<p class="desc">フォルダ単位で全ファイルを読み込む仕組みのため、`売上` フォルダには集計対象の CSV 以外のファイル（メモや別フォーマットのブック等）を混在させないこと。また、毎月の CSV の列名・列順を統一しておくと更新エラーを防げる</p>
-<p class="desc">【手順2】SharePoint 共同編集＋バージョン履歴復元で複数人入力を安全化する手順</p>
-<p class="itemhead">・前提条件</p>
-<p class="desc">Microsoft 365 の SharePoint が利用可能であり、「営業担当者が自分の数字を自ら入力する」という組織ルールを維持する必要がある場合</p>
-<p class="itemhead">・Step 1：クラウド上の1ファイルで同時入力する</p>
-<p class="desc">1. SharePoint 上に集計用の Excel ブックを1つ配置する（担当者別の入力シート［同一フォーマット］とまとめ集計シートを設ける構成など）</p>
-<p class="desc">2. 各担当者はメール添付ではなく SharePoint 上の同一ブックを開き、複数人で同時に自分の担当分を入力する</p>
-<p class="note">※作業する人数が増えるほど入力ミス自体は発生しやすくなるため、可能な限りパターン1（システム出力データの自動集計）を優先し、手入力が避けられない項目（見込み金額等）に絞って共同編集を使うのが望ましい</p>
-<p class="itemhead">・Step 2：誤操作・データ消去に備える「バージョン履歴」の確認と復元</p>
-<p class="desc">共同編集で最も多い懸念は「誰かが誤って他人のデータを消す・上書きする」ことだが、SharePoint は上書きのたびに自動履歴を保持している</p>
-<p class="desc">1. 異常に気づいたら、SharePoint 上で対象ファイルのメニューから `バージョン履歴` を開く</p>
-<p class="desc">2. 「10月30日 15:13 アップロード（バージョン1）」「15:18 〇〇が変更」のように、日時と変更者ごとの履歴が一覧表示される</p>
-<p class="desc">3. 戻したい時点（例：5分前や前日）のバージョンを選び、`バージョンを復元` をクリックするだけで、即座に元の状態へ切り戻せる</p>
-<p class="desc">【発展】SharePoint 上の Copilot で変更差分確認・共有メール送信を省力化する手順</p>
-<p class="itemhead">・前提条件</p>
-<p class="desc">Microsoft 365 Copilot のライセンスが付与されており、管理者の設定で SharePoint 上の Copilot 機能が有効になっていること</p>
-<p class="itemhead">・手順1：誰がどこを変更したかを Copilot で特定する</p>
-<p class="desc">1. SharePoint 上で対象の Excel ファイルを選択し、Copilot パネルを開く</p>
-<p class="desc">2. 「この Excel の内容、誰かがどこか変更した箇所を教えて」と相談する</p>
-<p class="desc">3. 変更前・変更後の差分内容と変更セル数（例：「テスト」という内容が24個のセルに入力された等）を自動で抽出・提示してくれる</p>
-<p class="itemhead">・手順2：集計完了後の共有メール送信を Copilot から実行する</p>
-<p class="desc">1. 集計完了後、SharePoint 上の Copilot に「この Excel ファイルを添付して〇〇さんにメールを送ってください。閲覧権限で OK です」と指示する</p>
-<p class="desc">2. Copilot からの確認質問に回答すると、指定した宛先へ「ファイルが共有されました」というメールとワンクリックで開けるリンクが送信される</p>
-<p class="itemhead">・つまずきポイントと注意点</p>
-<p class="desc">Copilot が送る共有通知メールは簡潔な定型形式のため、「〇〇様 お疲れ様です」といった厳格な挨拶文が求められる社内文化・上司宛てではそのまま使いにくい場合がある。また、利用できる Copilot 機能は契約ライセンスや管理者のテナント設定によって画面・権限が異なるため、まず自環境でどこまで動作するか試したうえで業務フローに組み込むこと</p>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">要点：年次メジャー SDK（API 38）の検証フェーズが開幕、2027年2月の Platform Stability へ隔週更新</a></li><li><a href="#sec2">Android 18（Beta 1）の技術ポイントとスケジュール</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">要点：年次メジャー SDK（API 38）の検証フェーズが開幕、2027年2月の Platform Stability へ隔週更新</h3>
+<p>Google は2026年12月5日（JST）、Android Developers Blog にて <strong>「Android 18」初回ベータ版（Beta 1）</strong> の公開を発表した。Android 17 QPR3 ベータプログラムの終了と並行してスタートし、今後は <strong>約2週間ごとの隔週サイクル</strong> でベータ更新を継続提供する。</p>
+<h3 class="sec" id="sec2">Android 18（Beta 1）の技術ポイントとスケジュール</h3>
+<p>① <strong>年次メジャー SDK／NDK リリース（API レベル 38）</strong>：四半期ごとの小規模 SDK 更新とは異なり、Android 18 はアプリへの影響（破壊的挙動変更）を伴う年次メジャー SDK リリースであり、NDK 更新を含む唯一のリリースと位置づけられている。</p>
+<p>② <strong>バックグラウンドサービスのプロセス単位ソフトメモリ制限</strong>：Android 17 で構築したメモリ管理基盤を拡張し、Beta 1 ではバックグラウンドサービスに対して <strong>プロセス単位のソフトメモリ制限（per-process soft memory limits）</strong> を導入した。プライバシー、セキュリティ、メモリ効率、パフォーマンスの強化が主眼となる。</p>
+<p>③ <strong>リリーススケジュール</strong>：最終 SDK／NDK API およびアプリ向け挙動がほぼ確定する <strong>Platform Stability マイルストーンは 2027年2月</strong> を目標としており、その後数か月の検証期間を経て正式版がリリースされる計画である。</p>
+<p><strong>なぜ重要か：</strong></p>
+<p>バックグラウンドサービスへのメモリ制限強化は、常駐型の業務アプリ、MDM エージェント（Intune Company Portal 等）、VPN・セキュリティエージェント、位置情報・スキャン系業務アプリの動作に影響を及ぼす可能性がある。2027年2月の Platform Stability 前後から互換性検証を計画的に組む必要がある。</p>
 <div class="impact">
 <h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
-<p class="itemhead">・「実績の収集」と「見込みの入力」を切り分けて仕組み化する</p>
-<p class="desc">すでに基幹システム等に存在する実績データまで人に手入力・メール添付させている業務は、Power Query「フォルダーから」へ置き換えるだけで関係全員の工数を大幅に削減できる</p>
-<p class="itemhead">・共同編集の導入時は「バージョン履歴の復元手順」をチームで共有する</p>
-<p class="desc">「誰かが壊したらどうしよう」という心理的障壁を下げるため、SharePoint 共同編集を始める際は、バージョン履歴の確認・復元方法を全員で一度実演しておくと定着しやすい</p>
-<p class="itemhead">・Copilot はライセンス・権限範囲を確認したうえで補助機能として活用する</p>
-<p class="desc">変更差分の把握や閲覧権限付き共有など、定型チェック・連絡の手間を減らす用途から小さく試用するのが現実的</p>
-<p class="note">※出典注記: 現時点で確認できた主要出典は単一です。Power Query・SharePoint・Microsoft 365 Copilot の最新メニュー名称やライセンス要件は Microsoft 公式ドキュメントであわせてご確認ください。</p>
+<p class="li">・業務 Android 端末を管理している運用担当者は、2027年2月の Platform Stability 公開を目安に、業務専用アプリや常駐セキュリティエージェントの Android 18 互換性検証スケジュールを年間計画へ組み込んでおきたい。</p>
+<p class="note">※出典注記: 現時点で確認できた主要出典は単一（Android Developers Blog）です。</p>
 </div></div>
     <div class="figures"></div>
-    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.youtube.com/watch?v=rNEFlpMbMRU" target="_blank" rel="noopener">【Excel】複数人から集まるExcelファイルをまとめて集計する方法</a></li></ul></div>
-    
-    <div class="pn"><a href="article-302.html">← 新しい記事：Claude Duet日本上陸・3大常駐AI実測比較・Antigravity 11月新機能と安全運用・再現ノウハウ――AI動画5本総まとめ</a></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://developer.android.com/blog/posts/the-first-beta-of-android-18" target="_blank" rel="noopener">Android Developers Blog — The first beta of Android 18</a></li></ul></div>
+    <div class="related"><h4>関連記事</h4><ul><li><a href="article-265.html">Android 17 QPR2 でゼロクリック RCE 3件含む85件を修正――無音画面配信マルウェア「TZRat」と詐欺対策強化も</a><span class="rdate">2026-12-03</span></li><li><a href="article-244.html">Android 向け高度マルウェア2件に警戒――Chrome 偽装の画面盗撮型と、AI で資産評価し182銀行を狙う「Godfather Tech」</a><span class="rdate">2026-12-02</span></li><li><a href="article-243.html">Google、Android 17 12月リリースと「December Android Drop」を発表――Quick Share タップ共有の他社機拡大や ASL 手話テキスト化</a><span class="rdate">2026-12-02</span></li></ul></div>
+    <div class="pn"><a href="article-303.html">← 前の記事：Google Cloud、Neo4j Agent で Gemini にナレッジグラフ／コンテキスト層を追加する企業向けマルチエージェント連携設計を解説</a><a class="next" href="article-305.html">次の記事：Google Chrome、2027年3月15日より ECDSA P-256（secp256r1）CA 証明書の信頼を停止――耐量子暗号移行を加速 →</a></div>
   </article>
   </div>
 </div>
 <script>
-const SLIM = [{"date": "2026-11-23", "subcategory": "entra", "related": []}, {"date": "2026-11-23", "subcategory": "intune", "related": []}, {"date": "2026-11-24", "subcategory": "windows11", "related": []}, {"date": "2026-11-25", "subcategory": "sharepoint", "related": []}, {"date": "2026-11-25", "subcategory": "powerbi", "related": []}, {"date": "2026-11-23", "subcategory": "gemini", "related": []}, {"date": "2026-11-26", "subcategory": "ai-other", "related": []}, {"date": "2026-11-29", "subcategory": "powerautomate", "related": []}, {"date": "2026-11-29", "subcategory": "m365-other", "related": []}, {"date": "2026-11-29", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-11-29", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-11-29", "subcategory": "mac", "related": []}, {"date": "2026-11-29", "subcategory": "ai-industry", "related": []}, {"date": "2026-11-29", "subcategory": "claude", "related": []}, {"date": "2026-11-30", "subcategory": "windows11", "related": []}, {"date": "2026-11-30", "subcategory": "m365-copilot", "related": []}, {"date": "2026-11-30", "subcategory": "windows11", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-11-30", "subcategory": "apple-other", "related": []}, {"date": "2026-11-30", "subcategory": "iphone", "related": []}, {"date": "2026-11-30", "subcategory": "apple-other", "related": []}, {"date": "2026-11-30", "subcategory": "gemini", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt", "related": []}, {"date": "2026-11-30", "subcategory": "chatgpt", "related": []}, {"date": "2026-11-30", "subcategory": "claude", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-industry", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "ai-other", "related": []}, {"date": "2026-11-30", "subcategory": "nvidia", "related": []}, {"date": "2026-11-30", "subcategory": "video-news", "related": []}, {"date": "2026-11-30", "subcategory": "ai-related", "related": []}, {"date": "2026-11-30", "subcategory": "jitsumu-related", "related": []}];
-const TAG_LABELS = {"windows": "Windows", "windows11": "Windows 11", "wsus": "更新管理（WSUS / Autopatch / MCC / DO）", "intune": "Intune", "defender": "Defender", "entra": "Entra", "sharepoint": "SharePoint", "teams": "Teams", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "powerbi": "Power BI", "powerautomate": "Power Automate", "powerapps": "Power Apps", "lists": "Microsoft Lists", "copilot-studio": "Copilot Studio", "power-other": "Power Platform その他", "apple-other": "Apple", "mac": "Mac", "iphone": "iPhone", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "grok": "Grok", "nvidia": "NVIDIA", "ai-industry": "AI業界・政策", "ai-other": "その他AI", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const SLIM = [{"date": "2026-12-05", "subcategory": "claude-code", "related": []}, {"date": "2026-12-05", "subcategory": "claude", "related": []}, {"date": "2026-12-05", "subcategory": "google-other", "related": []}, {"date": "2026-12-05", "subcategory": "android", "related": []}, {"date": "2026-12-05", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-05", "subcategory": "workspace", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "apple", "related": []}, {"date": "2026-12-05", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-04", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-04", "subcategory": "claude-code", "related": []}, {"date": "2026-12-04", "subcategory": "gemini", "related": []}, {"date": "2026-12-04", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-04", "subcategory": "workspace", "related": []}, {"date": "2026-12-04", "subcategory": "power-platform", "related": []}, {"date": "2026-12-04", "subcategory": "m365-other", "related": []}, {"date": "2026-12-04", "subcategory": "m365-other", "related": []}, {"date": "2026-12-04", "subcategory": "m365-other", "related": []}, {"date": "2026-12-04", "subcategory": "apple", "related": []}, {"date": "2026-12-04", "subcategory": "entra", "related": []}, {"date": "2026-12-04", "subcategory": "entra", "related": []}, {"date": "2026-12-04", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "windows", "related": []}, {"date": "2026-12-04", "subcategory": "windows", "related": []}, {"date": "2026-12-04", "subcategory": "windows", "related": []}, {"date": "2026-12-03", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-03", "subcategory": "ai-related", "related": []}, {"date": "2026-12-03", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-03", "subcategory": "claude", "related": []}, {"date": "2026-12-03", "subcategory": "android", "related": []}, {"date": "2026-12-03", "subcategory": "antigravity", "related": []}, {"date": "2026-12-03", "subcategory": "gemini", "related": []}, {"date": "2026-12-03", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-03", "subcategory": "workspace", "related": []}, {"date": "2026-12-03", "subcategory": "power-platform", "related": []}, {"date": "2026-12-03", "subcategory": "m365-other", "related": []}, {"date": "2026-12-03", "subcategory": "apple", "related": []}, {"date": "2026-12-03", "subcategory": "entra", "related": []}, {"date": "2026-12-03", "subcategory": "graph", "related": []}, {"date": "2026-12-03", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-03", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-03", "subcategory": "defender", "related": []}, {"date": "2026-12-03", "subcategory": "defender", "related": []}, {"date": "2026-12-03", "subcategory": "intune", "related": []}, {"date": "2026-12-03", "subcategory": "wsus", "related": []}, {"date": "2026-12-03", "subcategory": "windows", "related": []}, {"date": "2026-12-03", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-02", "subcategory": "apple", "related": []}, {"date": "2026-12-02", "subcategory": "power-platform", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "intune", "related": []}, {"date": "2026-12-02", "subcategory": "entra", "related": []}, {"date": "2026-12-02", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "apple", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "windows", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "claude", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理", "intune": "Intune", "defender": "Defender", "entra": "Entra", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "power-platform": "Power Platform", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
 const GROUPS = [
-  ["仕事に直結", ["windows","windows11","wsus","intune","defender","entra","sharepoint","teams","m365-copilot","graph","m365-other","powerbi","powerautomate","powerapps","lists","copilot-studio","power-other","apple-other","mac","iphone","gemini-enterprise","chatgpt-enterprise"]],
-  ["AI・その他", ["gemini","antigravity","workspace","android","google-other","claude","claude-code","chatgpt","codex","meta","grok","nvidia","ai-industry","ai-other"]],
-  ["バズ・トレンド", ["buzz"]],
-  ["動画ニュース", ["ai-related", "antigravity", "muse", "shigodeki", "jitsumu-related"]]
+  ["仕事に直結", ["windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
 ];
 const CH_LINKS = {};
+const ARCHIVES = [{"ym": "2026-12", "count": 93, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
+const PAGE_MONTH = "2026-12";
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
 const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 const tagsOf = a => [a.subcategory].filter(Boolean);
 const params = new URLSearchParams(location.search);
@@ -195,19 +169,25 @@ const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
 const c = {}, nt = new Set();
 base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
 SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
-let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
-GROUPS.forEach(([g, tags]) => {
-  const present = tags.filter(tg => c[tg]);
-  if (!present.length && !CH_LINKS[g]) return;
-  h += "<h2>" + g + "</h2><ul>";
-  present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
-  if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
-  h += "</ul>";
-});
-const nav = document.getElementById("nav");
-nav.innerHTML = h;
-nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  h += archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
   nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
