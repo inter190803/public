@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インテルU23-バーリ、4-4の激闘！プレシアがアディショナルタイムに同点弾を決める | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1024798.html">← 前の記事<span class="pn-title">ジョン・ストーンズがインテルの先発に！</span></a></div><div class="pn right"><a href="news-1024795.html">次の記事 →<span class="pn-title">ダヴィデ・アンセルッティ: 「イタリアサッカー、全てを諦める必要はない。コモ、ローマ、インテル…」</span></a></div></nav>
+<h1>インテルU23-バーリ、4-4の激闘！プレシアがアディショナルタイムに同点弾を決める</h1>
+<div class="meta"><span class="cat">チーム</span><time>2026-12-06 00:30 JST</time></div>
+<div class="article-body">
+<p>試合はブレーダで行われ、インテルU23とバーリの間で、セリエC第17節の試合は、息をのむような4-4の引き分けに終わりました。バーリは、ゴメスのコーナーキックで先制しますが、その後、モスコニのヘディングシュートとチャーリスの左足のシュートで追いつかれます。プーリアは、モゴスのコーナーキックで2-2に追いつきますが、チャーリスのこの試合2点目のゴールで再び追いつかれます。2ndレグでは、フィオルディリーノの幸運なオフサイドでプリスコが同点ゴールを決めますが、真のドラマは後半に起こります。ブルジオが先制ゴールを決め、バーリの勝利を決定づけたように見えましたが、プレスティアの同点ゴールでその喜びは打ち砕かれました。</p>
+<p>インテル (3-4-2-1): 1 メルグラティ; 80 ガロネットティ、19 プレスティア、86 ジャキロヴィッチ; 27 アイードー (77 アメリーギ 89&#x27;), 14 ボヴォ (29 マンコーゾ 64&#x27;), 8 フィオルディリーノ、3 マレッロ (78 マリャーニ 78&#x27;); 30 モスコーニ (10 アグボニフォ 78&#x27;), 6 シャールズ; 45 ラヴェッリ (99 フマガッリ 64&#x27;). 控え: 22 タホ、95 ライモンディ、2 アヴィタービレ、4 セルペッレッティ、5 トスト、15 スタンテ、16 ヴェントゥリーニ、24 レ・チェッコーニ。監督: ステファノ・ヴェッキ</p>
+<p>バリ (4-3-3): 31 セロフォリーニ; 6 モゴス、72 コチェッタ、79 エリア、14 アンゾリン (27 ブルジオ 71&#x27;); 5 ダルボエ、95 プリスコ (11 トリブッツィ 71&#x27;), 44 メンディチーノ; 21 デッラ・モルテ (77 エスポージト 78&#x27;), 9 ゴメス、7 ブティッチ (24 ビアンキ 46&#x27;). 控え: 12 メッザペーザ、48 アンドラーデ、3 マントヴァーニ、10 マンザーリ、19 マネ、23 ヴィカーリ、32 コランジュリ、33 セッリ。監督: マッシモ・ラステッリ。</p>
+<p>得点者: 8&#x27; Gomez (B), 10&#x27; Mosconi (I), 20&#x27; e 44&#x27; Charlys (I), 34&#x27; Mogos (B), 60&#x27; Prisco (B), 94&#x27; Burgio (B), 97&#x27; Prestia (I)</p>
+<p>審判: ジャンルカ・レンツィ (ペーザロ出身). アシスタント: アッリエヴィ - ガリエーニ. IVオフィシャル: チェーラ. FVSオペレーター: カッサーノ.</p>
+<p>警告: 62分 ラヴェッリ（インテル）、83分 ビアンキ（バーリ）。</p>
+<p>19.29 - ここで試合終了！セスト・サン・ジョヴァンニで壮絶な試合！</p>
+<p>90+6&#x27; - GOLLLLLLL! ネラッズーリは、ペナルティエリア内のダイレクトパスで同点に追いつく。プレステイアが攻撃に飛び出し、ブルジオを小さなエリアでかわし、交差点でボールをゴールに転がす。4-4!</p>
+<p>90+3&#x27; - バリのゴール！アグボニフォがエスポージトからパスを受け、エリア内でボールをコントロールし、ブルジオが近距離からシュートを放つ。3-4!</p>
+<p>90+1&#x27; - バリは、ガロネットとダルボエの間のインテルのペナルティエリア内での接触を審議するために、FVSを要求する。直接ボールに介入し、処分は下されなかった。</p>
+<p>90&#x27; - 5分間の追加時間が始まる。</p>
+<p>88&#x27; - インテルU23の最後の交代：アィドゥーが退場し、アメリギが入る。</p>
+<p>82&#x27; - ビアンキは、接触を受けずにエリア内に倒れ込み、シミュレーションで警告を受ける。</p>
+<p>77&#x27; - ネラッズーリは2人、ホームチームは1人の交代：インテルの若手選手はモスコーニとマレッロが退場し、ミラーニとアグボニフォが入る。プーリアのチームはデッラ・モルテが退場し、エスポージトが入る。</p>
+<p>71&#x27; - ネラッズーリは、ホームチームの同点ゴールの後、ボールを奪い返そうとする。</p>
+<p>70&#x27; - ホームチームは2人の交代：プリスコとアンゾリンが退場し、ブルジオとトリブッツィが入る。</p>
+<p>63&#x27; - ネラッズーリの選手交代：ラヴェッリとボーヴォがベンチに下がり、マンチューゾとフマガッリが入る。</p>
+<p>62&#x27; - 試合最初のイエローカード：ラヴェッリがアンゾリンへのファウルで警告を受ける。</p>
+<p>59&#x27; - バリのゴール！ペナルティエリア付近でボールが浮き上がり、プリスコがフィオルディリーノの決定的なディフレクションを利用して、メルグラティにシュートを決め、3-3の同点に追いつく。</p>
+<p>56&#x27; - デッラ・モルテが危険なクロスを放つが、メルグラティは角に追い込まれて少し不器用な対応を見せる。バリはここから積極的に攻める。</p>
+<p>54&#x27; - メンディチーノが右サイドから強烈なシュートを放つが、メルグラティはキャッチ。</p>
+<p>15.34 - 後半開始！</p>
+<p>15.30 - 両チームが後半に復帰。ハーフタイム中にバリはブティッチをビアンキに交代させた。</p>
+<p>15.19 - 前半終了！ブレーダで花火が打ち上げられる！</p>
+<p>45&#x27; - 1分間のロスタイム！</p>
+<p>43&#x27; - GOLLLLLLLL! Charlysのハットトリック！Lavelliが左サイドを突破し、バーリの守備陣を突破して、ペナルティエリア外からブラジル人選手が強烈なカウンターを決めた。3-2！</p>
+<p>40&#x27; - Bredaでは、前半終了間際にリズムが安定してきた。残り5分。</p>
+<p>34&#x27; - バーリのゴール！バーリが、Mogosの頭脳的なヘディングシュートで、動きのないインテルの守備陣を突破し、2-2と追いついた。</p>
+<p>30&#x27; - マレロがボールを失い、後ろに下がりながらラインオブザゴールに近づき、バーリがボールを奪い、Buticがペナルティエリアに侵入してシュートを放ったが、インテルのDFがブロックした。</p>
+<p>28&#x27; - Darboeは、Fiordilinoの素早い戻りによってバランスを崩し、ペナルティエリア外からシュートを放ったが、枠を捉えられなかった。</p>
+<p>19分 - ゴール！インテルが追いついた！ホームチームの左サイドで長い時間をかけて攻撃を組み立て、シャルリスがメレーロのサポートを受けてペナルティエリア外から左足でシュートを決めた。2-1！</p>
+<p>10分 - ゴール！モスコーニが素早く同点ゴールを決めた。頭で、ペナルティエリア外から、エイドゥーの正確なクロスに合わせた。1-1！</p>
+<p>8分 - ゴールはバリ！デッラ・モルテのコーナーキックがゴメスによってゴールに決まり、ガロネットの頭上を越えてネットを揺らす。0-1！</p>
+<p>5分 - エイドゥが仕掛けて、弱く正確ではないシュートをセロフォリーニのゴールに向けて放つが、セロフォリーニはボールを外側に弾き出す。</p>
+<p>14.32 - ブレーダで試合開始！</p>
+<p>14.25 - チームはキックオフのホイッスルを待つ。</p>
+<p>ロッカールームは、連続した2試合目のビッグマッチに備えて、ブレーダ競技場に熱気を帯びている。セリエCの第17節で、インテルU23は、シーズン最後の3試合で対戦するプーリアの3番目のチーム、バリをホームに迎える。マッシモ・レステッリ監督率いるチームは、グループC内で最も強豪チームの一つであり、10月8日から続く8連勝（3勝5分け）で、順位表2位を維持している。一方、インテルは、バルレッタとオーダチェリノラで無得点に終わった試合の後、「殺し屋」の名を冠するチームとして、カタニア、ポテンツァ、サレルニターナ、フォッジャを破り、インテルとのホームゲームでの勝利を最後に勝利を収めようとしている。以下は、公式のスターティングメンバーである。</p>
+<p>インテル (3-4-2-1): 1 メルグラティ; 80 ガロネッティ、19 プレスティア、86 ヤキロヴィッチ; 27 アイード、14 ボヴォ、8 フィオルディリーノ、3 マレッロ; 30 モスコーニ、6 シャルルズ; 45 ラヴェッリ。控え: 22 タホ、95 ライモンディ、2 アヴィタービレ、4 セルペッレッティ、5 トスト、10 アグボニフォ、15 スタンテ、16 ヴェントゥリーニ、24 レ・チェッコーニ、29 マンコーゾ、77 アメリーギ、78 ミラーニ、99 フマガッリ。監督: ステファノ・ヴェッキ。</p>
+<p>バーリ (4-3-3): 31 セロフォリーニ; 6 モゴス、72 コチェッタ、79 エリア、14 アンゾリン; 5 ダルボエ、95 プリスコ、44 メンディチーノ; 21 デッラ・モルテ、9 ゴメス、7 ブティッチ。控え: 12 メッザペーザ、48 アンドラーデ、3 マントヴァーニ、10 マンザーリ、11 トリブッツィ、19 マネ、23 ヴィカーリ、24 ビアンキ、27 ブルジオ、32 コランジュリ、33 セッリ、77 エスポージト。監督: マッシモ・ラステッリ。</p>
+<p>主審: ジャンルカ・レンツィ (ペーザロ出身)。アシスタント: アッリエヴィ - ガリエーニ。第4審: チェーラ。FVSオペレーター: カッサーノ。</p>
+</div>
+<p class="title-it">Inter U23-Bari, 4-4 da montagne russe al Breda: Prestia acciuffa il pari al 96&#x27;</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/copertina/inter-u23-bari-4-4-montagne-russe-breda-prestia-acciuffa-pari-96-1024755" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1024798.html">← 前の記事<span class="pn-title">ジョン・ストーンズがインテルの先発に！</span></a></div><div class="pn right"><a href="news-1024795.html">次の記事 →<span class="pn-title">ダヴィデ・アンセルッティ: 「イタリアサッカー、全てを諦める必要はない。コモ、ローマ、インテル…」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-06 08:37 更新。</footer>
+</div>
+</div>
+</body>
+</html>
