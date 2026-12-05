@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インテルU20が敗北、トリノが3-0で勝利 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1024791.html">← 前の記事<span class="pn-title">キヴ、プロヴェデル、ペポ、インテル先発確定</span></a></div><div class="pn right"><a href="news-1024790.html">次の記事 →<span class="pn-title">ルイス・エンリケ：「また調子が戻ってきた、もっとスペースを見つけたい」</span></a></div></nav>
+<h1>インテルU20が敗北、トリノが3-0で勝利</h1>
+<div class="meta"><span class="cat">試合</span><time>2026-12-05 22:59 JST</time></div>
+<div class="article-body">
+<p>エミリアーノ・ビギカ監督率いるインテルU-20にとって、ムーリー・デイの試合は大きな誤算となった。ローマとの対戦で逆転勝利を狙っていたインテルだが、フランチェスコ・バルディーニ監督率いるトリノで完全に崩れ、3-0で完敗を喫した。これにより、インテルはホームで2敗目を喫した。試合はトーロが2度出現するような展開だった。前半はチームとしてほぼ支配していた。コンザート、ボナチーナ、バンセのゴールで得点を重ねた。後半は、ドリゴの驚異的なセーブで守備が固まった。ドリゴは自身のゴールを2度防ぎ、ロッカとファサーナの2人のゴールキーパーが蹴ったペナルティキックを止めた。インテルにとって黒い午後だった。彼らは首位奪還のチャンスを逃した。</p>
+<p>試合記録 TORINO-インテル 3-0 得点者: 10&#x27; Conzato, 30&#x27; Bonacina, 41&#x27; Banse</p>
+<p>トリノ：23 ドリゴ；4 トニカ、5 カラッソーザ、33 トミッチ；14 バッランティ、75 リエマ・オリンガ、19 クギエラ、18 ベファニ（72分77ザギーニに交代）；27 バンセ（79分77マリドルに交代）、11 コンツァート（89分30パリアーノに交代）、7 ボナチーナ（79分9ファラスカに交代）。</p>
+<p>ベンチ：12 サラローリオ；2 ガット、3 アレクサンドレ、16 リバス・コルレア、66 チェウカ、6 チャムダ、28 ラモンデッティ。</p>
+<p>監督：フランチェスコ・バルディーニ。</p>
+<p>インテル：1 ファロナート；27 リッシ（86分24モランドゥッツォに交代）、4 パヴァン、36 プリチェッリ、3 ソリーノ（56分30ロッカに交代）、8 ダゴスティーノ、6 ラ・トーレ（70分39ネセに交代）、22 ヴィルトゥアーニ（70分26マターレーゼに交代）、7 グリゾーニ・ファサーナ、11 ククーリス（56分15ストランドに交代）、17 モレッサ。</p>
+<p>ベンチ：32 レシ；37 エヴァンジェリスタ、45 ルカレッリ、18 プツェン、19 カルテロ、29 フランチ。</p>
+<p>監督：エミリアーノ・ビギカ。</p>
+<p>主審：ヴィンチェンツィ。副審：ラウリ - トダーロ。</p>
+<p>コーナーキック：6-5 リカバリー：1stT 0分、2ndT 4分。</p>
+<p>ライブ再生</p>
+<p>90+4分 - ヴィンチェンツィのホイッスル、試合終了！ロバルドはもう何もできない！インテルU-20は、トリノのホームで3-0で敗れ、ローマとの首位争いから脱落した。</p>
+<p>90&#x27;+2 - プリチェッリの強烈なシュートがファラスカに直撃するも、ヴィンチェンツィは反応しない。しかし、攻撃者が痛みで倒れているため、試合は中断する。</p>
+<p>90&#x27;+1 - 3分の追加時間、ドリゴはマターレーゼのシュートを簡単に止める。</p>
+<p>89&#x27; - トリノの最後の交代選手はパリアーノとラモンデッティ。</p>
+<p>88&#x27; - マターレーゼの危険なシュート、ドリゴはマークされていても足を伸ばしてコーナーキックに逃れる。</p>
+<p>87&#x27; - バッランティがマターレーゼを倒し、インターミラノに有利な位置からのフリーキックを与える。</p>
+<p>86&#x27; - ビギカの最後の交代選手はリッシ、モランドゥッツォが入る。</p>
+<p>84&#x27; - ダゴスティーノがグリゾーニ・ファサーナにパス、距離のあるシュートは枠を外れる。</p>
+<p>82&#x27; - グリゾーニ・ファサーナが呪文を解こうと試みる...信じられない！もう一つのペナルティキックがセーブされた！今回は中央のシュートで、最前線の守備者が称賛を浴びる。</p>
+<p>81&#x27; - インターミラノにまたペナルティキック！ファラスカがモレッサを倒す。</p>
+<p>81&#x27; - ロッカが外から強烈なシュートを放つも、中央に飛んでドリゴがセーブする。</p>
+<p>79&#x27; - ボナチーナが交代、試合の主人公の一人。ファラスカが入る。マリドルも交代、バンセがピッチを去る。</p>
+<p>78&#x27; - ネセの不可能なシュートはマターレーゼが処理し、サイドチェンジでトリノが攻撃を継続する。ボナチーナは地面に倒れている。</p>
+<p>75&#x27; - ロッカがペナルティスポットからシュートを放つ... ドリゴがまたしても阻止！角度のあるシュートはGKに弾かれた。</p>
+<p>74&#x27; - インテルにペナルティキック。カラッソーザがダゴスティーノにファウル。</p>
+<p>74&#x27; - ドリゴが飛び上がり、強烈なキックでストランドのゴールを阻止。</p>
+<p>72&#x27; - トリノに最初の交代。ベファーニが退き、ザギーニが入る。</p>
+<p>70&#x27; - インテルにマターレーゼとネセが投入。ヴィルトゥアーニとラ・トーレが交代。</p>
+<p>69&#x27; - ファロナートが冷や汗をかく。ヘディングシュートを阻止し、コーナーキックを蹴り返す。</p>
+<p>67&#x27; - ドリゴが素晴らしいセーブを見せ、リッシのシュートを足元に止める。</p>
+<p>66&#x27; - コンツァートがヴィルトゥアーニの対応を誤り、インテルにペナルティキックが与えられる。</p>
+<p>64&#x27; - トニカがロッカにタックルするが、ファウルにはならない。</p>
+<p>63&#x27; - ストランドが美しいパスを供給し、ダゴスティーノがシュートを放つが、ボールは外側のポストに当たる。</p>
+<p>59&#x27; - インテルは再びチャンスを作るが、ドリゴはラ・トルレにノーを突きつける。</p>
+<p>57&#x27; - ドリゴはリッシを封じ込めるために再び早めに動く。</p>
+<p>56&#x27; - ビギカはベンチに手をかける: ククーリスを外し、ストランドとロッカを投入。</p>
+<p>55&#x27; - バランティの強力な奪取から、ヴィンチェンツィは走り、ククーリスは距離を置いてシュートを放つ。</p>
+<p>54&#x27; - リッシは右サイドでオーバーラップし、真ん中にボールを供給するが、誰も届かない。</p>
+<p>53&#x27; - トリノが前線へ: クギエラがエリア内で集中し、シュートを放つが、プルイチェッリが体でブロックする。</p>
+<p>51&#x27; - ドリゴがソリーノを救う。ククーリスのパスを受けたベル・インサーシメントは、ゴールキーパーに体でシュートをブロックされる。</p>
+<p>49&#x27; - ククーリスがトニカと対峙するが、接触の中でボールをゴールラインまで運んでしまう。</p>
+<p>48&#x27; - プルイチェッリがソリーノへの処理でファウルを犯すが、コンザートがファウルを取る。</p>
+<p>48&#x27; - インテルがより攻撃的なスタート: モレッサが右サイドを突破し、シュートはディフェンスに弾かれる。</p>
+<p>46&#x27; - ククーリスはモレッサのクロスに頭でシュートを狙うが、ボールはうまく当たらず、遠くに飛んでいく。</p>
+<p>14.02 - トリノが後半キックオフ。</p>
+<p>14.00 - チームがピッチに戻り、後半開始。</p>
+<p>HALFTIME REPORT - インテルは今シーズン最高のトリノに遭遇し、ハイテンポで巧みなプレーを見せた前半で苦戦を強いられている。バルディーニ監督のチームは、攻撃陣全体が活躍し、守備陣の軽率なミスもあり、3ゴールを決めた。ネラッズーリは、明らかに今シーズンワーストの姿を見せた。</p>
+<p>45&#x27; - ヴィンチェンツィは、トリノが3-0でインテルを下し、ハーフタイム終了の笛を吹く。</p>
+<p>44&#x27; - またしても危険な場面、クギエラが中央にボールを入れるが、ベファーニはボールをコントロールできない。</p>
+<p>44&#x27; - リッシはドリゴにボールを送り込もうと試みるが、直接シュートを放った。</p>
+<p>41&#x27; - トリノの3点目！バンセ！ペナルティキックからの流れで、外側のグラナータが2歩の距離からカラスコーザのシュートを直接ゴールに決め、ファロナートが準備不足で捕まえられなかった。</p>
+<p>40&#x27; - クギエラがリッシとダゴスティーノと共にジャンプするが、外側のグラナータがエリア手前で彼をブロックする。</p>
+<p>39&#x27; - エリア内でパヴァンがボナチーナを先に飛び出してブロックする危険で効果的なクリアランス。</p>
+<p>38&#x27; - ヴィルトゥアーニの対戦相手との激しいマークを続ける姿勢は称賛に値する。</p>
+<p>35&#x27; - モレッサがベファーニにファウルを受ける、良いチャンスをインテルに与える。展開からプルイチェッリが頭でシュートを放つが、得点にはならない。</p>
+<p>34&#x27; - ボナチーナがネラッズーリのエリア内でダンスを試みるが、ヴィルトゥアーニが火を消すようにボールをインターセプトする。</p>
+<p>33&#x27; - インテルがコーナーキックを獲得するが、トリノがさらに押し込み、コーナーキックを獲得する。</p>
+<p>32&#x27; - トリノが興奮の波に乗る：バンゼを左サイドに投入し、ファロナートにパスを送り、コーナーキックを獲得する。</p>
+<p>30&#x27; - トリノのオウンゴール！ボナチーニ！自陣でのミスで、ファラノートがヘディングパスをミスし、コンザートに先に抜かれた。ボールはボナチーニの足元に転がり、ポジションを取って無人のゴールにシュートを決めた。</p>
+<p>29&#x27; - モレッサがまたもボール奪取！今回は自身でシュートを放つも、ゴール枠を外れた。</p>
+<p>27&#x27; - グリゾーニ・ファサーナが、ここまで最も良い選手だったインテルの選手。守備陣から奪ったボールを高く蹴り上げた。</p>
+<p>26&#x27; - モレッサがトニカからボールを奪い、グリゾーニ・ファサーナにパス。ファサーナは平行にシュートを放つも、ドリゴがブロックし、カラッソーサがコーナーキックに逃げる。</p>
+<p>25&#x27; - コンザートのシュートは、ピュリチェッリに阻まれた。</p>
+<p>24&#x27; - 今度はクギエラが自らシュート！ハンガリー代表はエリアライン付近から高くシュートを放った。</p>
+<p>21&#x27; - リッシがバンセのクロスを阻み、さらに後方からのスローインを得た。</p>
+<p>20&#x27; - また、グリゾーニ・ファサーナがネラッズーリのディフェンスに混乱を招こうと試みる。ダゴスティーノが中盤にボールを供給するが、トリノのディフェンスはコントロールに苦労する。</p>
+<p>19&#x27; - グリゾーニ・ファサーナの攻撃から、インテルが猛攻を仕掛ける。ククリスがモレッサをサポートしようとボールをパスするが、ボールはネラッズーリのディフェンスに阻まれる。</p>
+<p>18&#x27; - コンツァートが良いボールを受けるが、ミスを犯し、ピュリチェッリにボールを奪われる。</p>
+<p>16&#x27; - クギエラのクロス、ファロナートが軌道上にいて、問題なくブロックする。</p>
+<p>14&#x27; - トミックの出場ボールをインターセプトしたククリスが攻撃を開始し、ビルトゥアーニがわずかに外れたシュートでフィニッシュする。</p>
+<p>10&#x27; - トリノがリード！コンザート！ネラッズーリの攻撃者が、バンセのパスからボールを受け、ソリーノをかわしてゴールを決め、シーズン10ゴール目を記録。</p>
+<p>10&#x27; - インテルが包囲網を敷き、ラ・トルレが外からシュートを放つが、ボールは枠外に外れる。</p>
+<p>9&#x27; - クギエラのクロス、ボナチーナがわずかに届かず、ファロナートがボールを回収する。</p>
+<p>7&#x27; - モレッサが左サイドで素晴らしいプレーを見せたが、ベファーニにファウルを受けた。フリーキックでは、ディオルゴがヘディングでボールを落下させた。</p>
+<p>5&#x27; - バンセのプレッシャーがファロナートをミスに追い込み、ボールをインターセプトしたリエマ・オリンガが、比較的簡単にネラッズーリのゴールキーパーを突破した。</p>
+<p>3&#x27; - インテルは素早いリスタートを試みた。ディオルゴは危険を察知し、ゴールから遠く離れてクリアした。</p>
+<p>1&#x27; - グリゾーニ・ファサーナが前線に飛び出し、リッシにパスを送った。リッシは距離を置いてシュートを放ったが、ディオルゴは冷静に対処した。</p>
+<p>-----</p>
+<p>13.01 - この試合の開始をインテルに任せる！</p>
+<p>13.00 - ヴィンチェンツィ主審の下で、トニカとククリスがくじ引きを行う。</p>
+<p>12.58 - トリノとインテルがウォーミングアップのためにピッチに入る。</p>
+<p>12.55 - 数分後に、ロバルド体育館で両チームがウォーミングアップを行う。</p>
+</div>
+<p class="title-it">Prima il Torino, poi Dorigo: l&#x27;Inter U20 cade male, i granata vincono 3-0</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/torino-dorigo-inter-u20-cade-male-granata-vincono-3-0-1024780" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1024791.html">← 前の記事<span class="pn-title">キヴ、プロヴェデル、ペポ、インテル先発確定</span></a></div><div class="pn right"><a href="news-1024790.html">次の記事 →<span class="pn-title">ルイス・エンリケ：「また調子が戻ってきた、もっとスペースを見つけたい」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-06 08:37 更新。</footer>
+</div>
+</div>
+</body>
+</html>
