@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インテルのキヴ、フロジノーネに4-4の衝撃的な引き分けを許す | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1024717.html">← 前の記事<span class="pn-title">フロジノーネ-インテル、採点：スチッチがマラソンランナー、悪夢のアカンジ</span></a></div><div class="pn right"><a href="news-1024806.html">次の記事 →<span class="pn-title">フロジノーネ-インテル、引き分け - サン・シーロの教訓と (ほぼ) 不可能な復活: 4-4</span></a></div></nav>
+<h1>インテルのキヴ、フロジノーネに4-4の衝撃的な引き分けを許す</h1>
+<div class="meta"><span class="cat">試合</span><time>2026-12-06 04:04 JST</time></div>
+<div class="article-body">
+<p>トロッポ・ドマンデ・エ・ペルプレッシタ・マ・アンカ・ウナ・グランデ・チェレッティザ・ディ・ノーミ・ピオ・エスポージト。クリスティアン・キヴのインテルは、ベニート・スティルペの夜に多くの試合を戦っている。45分間続く試合で、ネラッズーリは、多くのミス、時には恥ずべきミスを犯したチャンピオンのディフェンスを突いて、フロジノーネに圧倒され、信じられない4-1のスコアで敗北した。次に、ネラッズーリは、オフサイドで5点目が取り消された後、反撃を開始するが、それは論理よりも本能的なものだった。真の衝撃は、ピオ・エスポージトの交代出場だった。彼はディフェンスラインを混乱させ、黄色と青のチームのゴールを崩した。彼の2ゴールと、もう一人の交代選手ルイス・エンリケのゴールにより、ネラッズーリは、すでに失われていた試合を取り戻すことができた。ラツィオは明日逃げ出すことができるが、インテルはフロジノーネと複雑な感情を抱きながら別れを告げる。この時期のチームの状況は、多くの疑問を投げかけている。</p>
+<p>フロジノーネ対インテル 4-4 得点者: 2分 ゲジェミス（フロジノーネ）、9分 テュラム（インテル）、22分 オヨノ（フロジノーネ）、30分 ボブチェク（フロジノーネ）、45分 + 2 ゼルビン（フロジノーネ）、72分、90分 + 1 エスポージト（インテル）、90分 ルイス・エンリケ（インテル）</p>
+<p>フロジノーネ: 22 パルミザーニ; 20 オヨノ、2 シッタディーニ、30 モンテリージ（69分 3 カルヴァーニ）、79 ブラッカリア（78分 71 テルジッチ）; 73 マシーニ（89分 16 チチェッラ）、14 カロ; 7 ゲジェミス、10 シュミット（78分 70 ハサ）、24 ゼルビン; 89 ボブチェク（69分 9 ライモンド）</p>
+<p>ベンチ: 12 ピッセリ、91 デスプランチェス、5 アメイ、25 アクポグマ、27 グリリッチュ、40 フィニ、74 ファイェド、90 チャト</p>
+<p>監督: マッシミリアーノ・アルヴィニ</p>
+<p>インテル: 49 プロヴェデル; 25 アカンジ、6 ストーンズ、30 カルロス・アウグスト; 99 スペンス、23 バレッラ（76分 17 ディオウフ）、8 スチッチ、7 ゼルスキ（56分 21 ジョーンズ）、32 ディマルコ（56分 94 エスポージト）; 9 テュラム（76分 14 ボニー）、10 ラウタロ・マルティネス（83分 11 ルイス・エンリケ）</p>
+<p>ベンチ: 1 J. マルティネス、12 ディ・ジェンナーロ、5 スタンコヴィッチ、22 ムヒタリアン、28 パヴァール、46 ボヴィオ</p>
+<p>監督: クリスティアン・キヴ</p>
+<p>主審: マリネッリ。副審: チェッコーニ - ベルチリ。第4審: マリアーニ。VAR: カンプローネ。VARアシスタント: パテルナ。</p>
+<p>注意: モンテリージ（F）、マシーニ（F）、スチッチ（I）警告。ボール支配率: 31%-69%。シュート数: 9-10。総シュート数: 19-29。コーナーキック: 5-7。リカバリー: 1&#x27;2、2&#x27;5。</p>
+<p>ライブレビュー</p>
+<p>90&#x27;+6 - マリネッリが退場！もう試合は終わりだ！試合終盤の奇妙な試合で、インテルが4-4を91分にエスポージトのゴールで奪い取った！</p>
+<p>90&#x27;+5 - スペンスがパルミサーニにシュートを放つが、コーナーキックに終わる。</p>
+<p>90&#x27;+4 - フロジノーネがボールを奪い、試合を続ける。</p>
+<p>90&#x27;+2 - スペンスが4-5のゴールを決められそうになるが、弱々しいシュートを放つ。</p>
+<p>エスポージトのゴール: エスポージトが頭でシュートを決め、シッタディーニをかわしてパルミサーニに届かない場所にボールを送る。信じられない逆転劇が完成。</p>
+<p>90&#x27;+1 - インテルゴール！インテル！インテル！インテル！インテル！ルイス・エンリケのゴール！ジョーンズがパスを供給し、ブラジル人はゴールを目指してシュートを放つ。パルミサーニは注意を払っていなかった。</p>
+<p>90&#x27; - ゴール！ゴール！ゴール！インテル！ルイス・エンリケ！</p>
+<p>89&#x27; - マシーニが外れ、チチェッラがフロジノーネに入る。</p>
+<p>88&#x27; - ボニーがシュートを外し、インテルのコーナーキック。</p>
+<p>87&#x27; - ディウフがテリッチを突破しようとするが、テリッチは防ぎ、ボールを奪う。</p>
+<p>85&#x27; - コシカラ地区で激しく攻め込む、オヨノはコーナーに逃げる。</p>
+<p>84&#x27; - ゲッジェミスのシュートをプロヴェデルがブロック。プロヴェデルがシュートをブロックし、スチッチがハサを倒してプロヴェデルを助ける。</p>
+<p>83&#x27; - スチッチにイエローカード。ルイス・エンリケがラウタロのために交代。</p>
+<p>82&#x27; - ボニーが1対1を狙うが、パルミサニがブロック。</p>
+<p>81&#x27; - ジョーンズも3点目を逃す。ディウフのクロスに、元リヴァプールの選手が一人でエリアに侵入するが、うまくシュートを打てない。</p>
+<p>80&#x27; - スペンシーのファウルをマリネッリが警告。イングランド人は多くのことを言うべきであり、元ナポリの選手にも正当な理由があるため、ファウルは元ナポリの選手のものだった。</p>
+<p>79&#x27; - マシーニにイエローカード。スチッチを完全に倒す。</p>
+<p>78&#x27; - フロジノーネでは、ブラカリアとシュミットが外れ、テリッチとハサが入る。</p>
+<p>77&#x27; - ラウタロがゴミ箱からボールを奪い返し、ディウフにパスを送る。フランス人は3回ミスをする。コントロール、エスポージトへのパス、パルミサーニへの顔面へのシュート。</p>
+<p>76&#x27; - テュラムが負傷し、ボニーとバレッラがディウフに交代。</p>
+<p>75&#x27; - ボニーとディウフが交代の準備をする。</p>
+<p>エスポージトのゴール: ラウタロのクラスが光るゴール。ディフェンダーを2回かわして、パルミサーニを抜くシュート。</p>
+<p>73&#x27; - インテルがゴール！エスポージト！</p>
+<p>71&#x27; - ライモンドがプロヴェデルに直面するが、オフサイド。</p>
+<p>69&#x27; - フロジノーネにカルヴァーニとライモンドがモンティーシとボブチェクに代わる。</p>
+<p>68&#x27; - スチックが左サイドを駆け上がり、クロアチア人がボールをインターセプトする。</p>
+<p>66&#x27; - ジョーンズの素晴らしいパス、パルミサーニが足でブロック。</p>
+<p>64&#x27; - ストーンズがボブチェクを中盤で止め、観客はイエローカードを要求。</p>
+<p>62&#x27; - テュラムがシッタディーニを上回るが、ヘディングシュートは外れる。</p>
+<p>61&#x27; - ラウタロはスペンスのパスを受け取り、その後、パルミサーニのディフレクトでコーナーキックになった。</p>
+<p>58&#x27; - プロヴェデルがゼルビンを止めた素晴らしいセーブ。ゼルビンは一人で突破しようとし、ゴールキーパーにボールを当てた。</p>
+<p>56&#x27; - 交代選手が登場: エスポージトがディマルコに、ジョーンズがジエリンスキに。4-3-3のフォーメーションでインテルが攻める。</p>
+<p>55&#x27; - ディマルコのクロスにテュラムが頭で合わせ、パルミサーニがコーナーキックに蹴り込んだ。</p>
+<p>54&#x27; - スペンスが真ん中にパスを送り、ラウタロがコントロールして右足でシュートを放った。ボールは高く上がり、エスポージトがジョーンズと共に準備万端だった。</p>
+<p>52&#x27; - インテルがスチックを中心に攻撃。スチックはディフェンダーをかわしたが、シュートを放つ際に滑り、外してしまった。</p>
+<p>51&#x27; - カルロス・アウグストが抗議。ディフェンダーがペナルティエリア内で腕を引っ張ったと主張したが、ファウルはなかった。</p>
+<p>49&#x27; - フロジノーネがゴールに迫る。ボブチェクのクリアからカウンター攻撃。ゼルビンがゴデミスにパスを送ったが、プロヴェデルがブロックした。</p>
+<p>48&#x27; - オヨノがディマルコをマークし、オフサイドトラップに引っかかった。</p>
+<p>47&#x27; - ボブチェクが5-1としたが、マリネッリがオフサイドを判定した。</p>
+<p>19.06 - フロジノーネの最初のセカンドハーフのボール。</p>
+<p>19.05 - セカンドハーフ開始のため、両チームがピッチに戻る。</p>
+<p>HALFTIME REPORT - これは厄介な試合になるだろうと予想されていた。しかし、インテルにとって悪夢のような前半になったことは、誰も予想していなかった。クリスティアン・キヴのチームはほとんど前半戦に出場せず、フロジノーネは、批判されるべき守備のミスのおかげで、楽々と4ゴールを決め、ここまで見たこともないような素晴らしいパフォーマンスを披露した。インテルにとっては、不安で不気味な長い時間だった。</p>
+<p>-----</p>
+<p>45&#x27; + 2 - フロジノーネにとって最高の夢のような前半終了: インテルは4-1でリードされている。</p>
+<p>45&#x27; + 2 - フロジノーネの4点目！ゼルビン！ナポリ出身の巨漢は、コーナーキックの後、2アシストの後、個人技でゴールを決めた。アカンジは空振り。</p>
+<p>45&#x27; + 1 - カロは距離を置いて狙ったシュートを試みるが、プロヴェデルはコーナーキックを蹴った。</p>
+<p>45&#x27; - ラウタロはディマルコのオフサイドを突いて一人でシュートを放つが、キャプテンのシュートは枠を外れた。</p>
+<p>45&#x27; - 2分間のアディショナルタイム。</p>
+<p>42&#x27; - スチッチはラウタロのパスに飛び込むが、代わりにネットの外側を蹴る。</p>
+<p>41&#x27; - バレッラは左サイドからのクロスをディマルコに送るが、ラウタロは遠すぎた。</p>
+<p>39&#x27; - カルロス・アウグストがバレッラのフリーキックの際にヘディングシュートを放つが、ボールは枠を外れた。</p>
+<p>37&#x27; - ラウタロはスペンスのパスに飛び込むが、完全にシュートをミスする。カルロス・アウグストがジェデミスを1対1でかわして素晴らしいシュートを放つ。</p>
+<p>34&#x27; - ディマルコへの激しい接触でモンテリージはイエローカードをもらう。</p>
+<p>34&#x27; - アカンジがヘディングシュートを放つが、ボールは遅くて枠を外れた。</p>
+<p>33&#x27; - バレッラのフリーキックはモンテリージに当たってコーナーキックになる。</p>
+<p>32&#x27; - ラウタロの素早いパスはモンテリージのファウルでフリーキックを得る。</p>
+<p>30&#x27; - 信じられない、フロジノーネの3点目！ボブチェク！アカンジがアシストし、スロバキアの選手は感謝し、イングランド人選手を突いて、プロヴェデルと強烈な一撃を食らわせた。</p>
+<p>29&#x27; - ゼルビンがアカンジに挑発。</p>
+<p>28&#x27; - モンテリージとラウタロの激しい空中戦、黄色と青のディフェンダーのファウル。</p>
+<p>26&#x27; - ディマルコが左サイドに侵入し、サン・テュラムがペナルティエリア内でボールをクリアした。</p>
+<p>25&#x27; - インテルがすぐに反撃！スチックがフィールドに立ち、シュートを放つが、ゴールには入らない。</p>
+<p>23&#x27; - フロジノーネの2点目！オヨノ！ゼルビンの不注意なタッチの後、ストーンズのタッチの後、プロヴェデルはボールを掴むことができず、クロスバーを越えてラインを超えた。カルロス・アウグストとオヨノの接触から生まれたプレー。</p>
+<p>18&#x27; - ブラッキアが外からシュートを放つが、短いクリア、悪い連携、忘れられたシュート。</p>
+<p>16&#x27; - ジェリンスキがスぺンスにパスを試みるが、イングランド人のパスはパルミサニの手に渡る。</p>
+<p>15分 - チュラムは、明らかなファウルを犯したシッティアディに対する介入がなかったことに抗議して、大きな抗議をした。</p>
+<p>13分 - アカンジはゼルビンを封じ、ボールをクリアした。</p>
+<p>12分 - フロジノーネがすぐに反撃: プロヴェデルがジェドミスのシュートをコーナーキックに押し上げた。</p>
+<p>チュラムのゴール: カルロス・アウグストがカパルビオでボールを奪い、ディマルコにパスを送った。サイドからのクロス、ラウタロがモンテリシに壁を作り、ティクスがボールに正確に到達し、パルミサニの足元にボールが当たった。</p>
+<p>9分 - インテルゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マルコス・チュラムがゴール！マ</p>
+<p>2&#x27; - フロジノーネが先制！サイドチェンジを高速で蹴り込んだフロジノーネ（予想よりも前線に位置していた）、ゼルビンはアルジェリア人選手の前に立ちふさがり、短く容赦ないシュートでプロヴェデルを打ち破った。</p>
+<p>1&#x27; - カルロス・アウグストの危険なロングパスにディマルコが反応。パルミザーニはシュートをブロックし、モンテリージはバレッラのシュートをコーナーキックに押し込んだ。</p>
+<p>-----</p>
+<p>18.02 - インテルが試合開始のキックオフを行う：試合開始！</p>
+<p>18.00 - モンテリージとラウタロがマリネッリと対峙してコイントスを行う。</p>
+<p>17.57 - フロジノーネとインテルがピッチに入場する。</p>
+<p>17.55 - 両チームがピッチに入場の準備をしている。</p>
+<p>17.44 - 両チームが更衣室に戻る。まもなく、ストルペで試合開始となる。</p>
+</div>
+<p class="title-it">Cento gare in una: il Frosinone sogna, Esposito trova un pazzesco 4-4</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/gare-una-frosinone-sogna-esposito-trova-pazzesco-4-4-1024730" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1024717.html">← 前の記事<span class="pn-title">フロジノーネ-インテル、採点：スチッチがマラソンランナー、悪夢のアカンジ</span></a></div><div class="pn right"><a href="news-1024806.html">次の記事 →<span class="pn-title">フロジノーネ-インテル、引き分け - サン・シーロの教訓と (ほぼ) 不可能な復活: 4-4</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-06 08:37 更新。</footer>
+</div>
+</div>
+</body>
+</html>
