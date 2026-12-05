@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フロジノーネ vs Inter | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html" class="active">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<h1>フロジノーネ vs Inter</h1>
+<p class="lead"><span class="badge ">セリエA</span>
+ 14 ・ 2026-12-06 02:00 JST ・ 会場: Stadio Benito Stirpe ・ インテルのフォーメーション: 3-5-2</p>
+<div class="score-big">4 - 4</div>
+<h2 class="sec">ゴール</h2><ul><li>2分 Farès Ghedjemis</li><li>9分 テュラム</li><li>23分 Anthony Oyono</li><li>30分 Tomás Bobček</li><li>45分 Alessio Zerbin</li><li>73分 エスポージト</li><li>90分 ルイス・エンリケ</li><li>90分 エスポージト</li></ul>
+<h2 class="sec">試合スタッツ（左: インテル / 右: フロジノーネ）</h2>
+<div class="stat-row">
+<div class="v">70%</div>
+<div><div class="lbl">ポゼッション</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:70%"></i></div>
+<div class="bar opp"><i style="width:30%"></i></div></div></div>
+<div class="v r">30%</div></div><div class="stat-row">
+<div class="v">2.48</div>
+<div><div class="lbl">xG（ゴール期待値）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:52%"></i></div>
+<div class="bar opp"><i style="width:48%"></i></div></div></div>
+<div class="v r">2.32</div></div><div class="stat-row">
+<div class="v">2.30</div>
+<div><div class="lbl">xG（オープンプレー）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:69%"></i></div>
+<div class="bar opp"><i style="width:31%"></i></div></div></div>
+<div class="v r">1.04</div></div><div class="stat-row">
+<div class="v">0.18</div>
+<div><div class="lbl">xG（セットプレー）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:12%"></i></div>
+<div class="bar opp"><i style="width:88%"></i></div></div></div>
+<div class="v r">1.28</div></div><div class="stat-row">
+<div class="v">2.48</div>
+<div><div class="lbl">xG（PK除く）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:52%"></i></div>
+<div class="bar opp"><i style="width:48%"></i></div></div></div>
+<div class="v r">2.32</div></div><div class="stat-row">
+<div class="v">4.18</div>
+<div><div class="lbl">xGOT（枠内シュートの質）</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:50%"></i></div>
+<div class="bar opp"><i style="width:50%"></i></div></div></div>
+<div class="v r">4.23</div></div><div class="stat-row">
+<div class="v">30</div>
+<div><div class="lbl">シュート数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:61%"></i></div>
+<div class="bar opp"><i style="width:39%"></i></div></div></div>
+<div class="v r">19</div></div><div class="stat-row">
+<div class="v">11</div>
+<div><div class="lbl">枠内シュート数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:55%"></i></div>
+<div class="bar opp"><i style="width:45%"></i></div></div></div>
+<div class="v r">9</div></div><div class="stat-row">
+<div class="v">13</div>
+<div><div class="lbl">枠外シュート数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:65%"></i></div>
+<div class="bar opp"><i style="width:35%"></i></div></div></div>
+<div class="v r">7</div></div><div class="stat-row">
+<div class="v">6</div>
+<div><div class="lbl">ブロックされたシュート</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:67%"></i></div>
+<div class="bar opp"><i style="width:33%"></i></div></div></div>
+<div class="v r">3</div></div><div class="stat-row">
+<div class="v">0</div>
+<div><div class="lbl">ポスト・バー直撃</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:50%"></i></div>
+<div class="bar opp"><i style="width:50%"></i></div></div></div>
+<div class="v r">0</div></div><div class="stat-row">
+<div class="v">22</div>
+<div><div class="lbl">ボックス内シュート</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:69%"></i></div>
+<div class="bar opp"><i style="width:31%"></i></div></div></div>
+<div class="v r">10</div></div><div class="stat-row">
+<div class="v">8</div>
+<div><div class="lbl">ボックス外シュート</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:47%"></i></div>
+<div class="bar opp"><i style="width:53%"></i></div></div></div>
+<div class="v r">9</div></div><div class="stat-row">
+<div class="v">5</div>
+<div><div class="lbl">ビッグチャンス</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:71%"></i></div>
+<div class="bar opp"><i style="width:29%"></i></div></div></div>
+<div class="v r">2</div></div><div class="stat-row">
+<div class="v">54</div>
+<div><div class="lbl">相手ボックス内タッチ</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:71%"></i></div>
+<div class="bar opp"><i style="width:29%"></i></div></div></div>
+<div class="v r">22</div></div><div class="stat-row">
+<div class="v">556</div>
+<div><div class="lbl">パス数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:69%"></i></div>
+<div class="bar opp"><i style="width:31%"></i></div></div></div>
+<div class="v r">246</div></div><div class="stat-row">
+<div class="v">473 (85%)</div>
+<div><div class="lbl">パス成功</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:74%"></i></div>
+<div class="bar opp"><i style="width:26%"></i></div></div></div>
+<div class="v r">165 (67%)</div></div><div class="stat-row">
+<div class="v">9 (38%)</div>
+<div><div class="lbl">クロス成功</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:82%"></i></div>
+<div class="bar opp"><i style="width:18%"></i></div></div></div>
+<div class="v r">2 (29%)</div></div><div class="stat-row">
+<div class="v">1</div>
+<div><div class="lbl">オフサイド</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:20%"></i></div>
+<div class="bar opp"><i style="width:80%"></i></div></div></div>
+<div class="v r">4</div></div><div class="stat-row">
+<div class="v">7</div>
+<div><div class="lbl">コーナーキック</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:58%"></i></div>
+<div class="bar opp"><i style="width:42%"></i></div></div></div>
+<div class="v r">5</div></div><div class="stat-row">
+<div class="v">18</div>
+<div><div class="lbl">タックル</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:49%"></i></div>
+<div class="bar opp"><i style="width:51%"></i></div></div></div>
+<div class="v r">19</div></div><div class="stat-row">
+<div class="v">11</div>
+<div><div class="lbl">インターセプト</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:41%"></i></div>
+<div class="bar opp"><i style="width:59%"></i></div></div></div>
+<div class="v r">16</div></div><div class="stat-row">
+<div class="v">24</div>
+<div><div class="lbl">クリア</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:41%"></i></div>
+<div class="bar opp"><i style="width:59%"></i></div></div></div>
+<div class="v r">34</div></div><div class="stat-row">
+<div class="v">5</div>
+<div><div class="lbl">GKセーブ</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:42%"></i></div>
+<div class="bar opp"><i style="width:58%"></i></div></div></div>
+<div class="v r">7</div></div><div class="stat-row">
+<div class="v">71</div>
+<div><div class="lbl">デュエル勝利数</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:65%"></i></div>
+<div class="bar opp"><i style="width:35%"></i></div></div></div>
+<div class="v r">39</div></div><div class="stat-row">
+<div class="v">12 (63%)</div>
+<div><div class="lbl">ドリブル成功</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:80%"></i></div>
+<div class="bar opp"><i style="width:20%"></i></div></div></div>
+<div class="v r">3 (27%)</div></div><div class="stat-row">
+<div class="v">11</div>
+<div><div class="lbl">ファウル</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:35%"></i></div>
+<div class="bar opp"><i style="width:65%"></i></div></div></div>
+<div class="v r">20</div></div><div class="stat-row">
+<div class="v">1</div>
+<div><div class="lbl">イエローカード</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:33%"></i></div>
+<div class="bar opp"><i style="width:67%"></i></div></div></div>
+<div class="v r">2</div></div><div class="stat-row">
+<div class="v">0</div>
+<div><div class="lbl">レッドカード</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="bar home"><i style="width:50%"></i></div>
+<div class="bar opp"><i style="width:50%"></i></div></div></div>
+<div class="v r">0</div></div>
+<h2 class="sec">選手採点（複数媒体の平均）</h2>
+<p class="lead">採点は FotMob とイタリア各媒体の pagelle の平均値です。各媒体の講評はイタリア語原文を日本語訳したもの（出典明記）。</p>
+<div class="player-block">
+<div class="phead"><span class="pname">エスポージト</span>
+<span class="rates">FotMob 8.65</span>
+<span class="rates">途中出場 ・ 34分 ・ 2ゴール</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ラウタロ</span>
+<span class="rates">FotMob 8.53</span>
+<span class="rates">先発 ・ 83分 ・ 1アシスト</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">テュラム</span>
+<span class="rates">FotMob 7.84</span>
+<span class="rates">先発 ・ 76分 ・ 1ゴール</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">バレッラ</span>
+<span class="rates">FotMob 7.83</span>
+<span class="rates">先発 ・ 76分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">スチッチ</span>
+<span class="rates">FotMob 7.76</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ディウフ</span>
+<span class="rates">FotMob 7.73</span>
+<span class="rates">途中出場 ・ 14分 ・ 1アシスト</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ディマルコ</span>
+<span class="rates">FotMob 7.44</span>
+<span class="rates">先発 ・ 56分 ・ 1アシスト</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ジョーンズ</span>
+<span class="rates">FotMob 7.42</span>
+<span class="rates">途中出場 ・ 34分 ・ 1アシスト</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">スペンス</span>
+<span class="rates">FotMob 7.15</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">プロヴェデル</span>
+<span class="rates">FotMob 7</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">カルロス・アウグスト</span>
+<span class="rates">FotMob 6.69</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ボニー</span>
+<span class="rates">FotMob 6.37</span>
+<span class="rates">途中出場 ・ 14分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">アカンジ</span>
+<span class="rates">FotMob 6.09</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ストーンズ</span>
+<span class="rates">FotMob 5.99</span>
+<span class="rates">先発 ・ 90分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ジエリンスキ</span>
+<span class="rates">FotMob 5.53</span>
+<span class="rates">先発 ・ 56分</span></div>
+</div><div class="player-block">
+<div class="phead"><span class="pname">ルイス・エンリケ</span>
+<span class="rates"></span>
+<span class="rates">途中出場 ・ 7分 ・ 1ゴール</span></div>
+</div>
+
+<p class="source">試合データ: <a href="https://www.fotmob.com/match/5749773" target="_blank" rel="noopener">FotMob の試合ページ</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-06 05:07 更新。</footer>
+</div>
+</div>
+</body>
+</html>
