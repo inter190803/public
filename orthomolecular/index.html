@@ -17,7 +17,7 @@
     color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;-webkit-text-size-adjust:100%}
   .wrap{max-width:820px;margin:0 auto;padding:0 18px 64px}
   header.hero{background:linear-gradient(160deg,#2e7d5b,#1f5c40);color:#fff;padding:44px 18px 36px}
-  .hero-in{max-width:820px;margin:0 auto}
+  .hero-in{max-width:1180px;margin:0 auto}
   .hero h1{font-size:1.72rem;line-height:1.45;margin:0 0 10px}
   .hero p{margin:0;color:#dcefe4;font-size:.98rem}
   .hero .kicker{font-size:.82rem;letter-spacing:.12em;color:#bfe3cf;margin-bottom:10px}
@@ -64,6 +64,31 @@
   footer .disc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
   #topbtn{position:fixed;right:16px;bottom:16px;background:var(--accent);color:#fff;border:none;border-radius:999px;
     padding:10px 16px;font-size:.85rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);display:none}
+  .layout{max-width:1180px;margin:0 auto;padding:0 18px;display:flex;gap:30px;align-items:flex-start}
+  .layout .wrap{flex:1 1 auto;min-width:0;max-width:820px;margin:0;padding:0 0 64px}
+  aside.snav{flex:0 0 220px;position:sticky;top:18px;margin-top:26px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:16px}
+  aside.snav .t{font-weight:700;font-size:.88rem;color:var(--sub);letter-spacing:.05em;margin-bottom:10px}
+  aside.snav ol{list-style:none;margin:0;padding:0}
+  aside.snav li{margin:0 0 8px}
+  aside.snav li:last-child{margin-bottom:0}
+  aside.snav a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;
+    border:1px solid var(--line);background:#fff;font-size:.92rem;line-height:1.55}
+  aside.snav a:hover{border-color:var(--accent)}
+  aside.snav a .no{display:block;font-size:.72rem;color:var(--accent);font-weight:700;letter-spacing:.07em}
+  aside.snav a.current{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+  .nextnav{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:16px 20px;margin:46px 0 0}
+  .nextnav .t{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.07em;margin-bottom:4px}
+  .nextnav a{color:var(--ink);font-weight:700;font-size:1.06rem;text-decoration:none}
+  .nextnav a:hover{text-decoration:underline}
+  .nextnav p{margin:6px 0 0;font-size:.92rem}
+  @media (max-width:900px){
+    .layout{flex-direction:column}
+    .layout .wrap{width:100%;margin:0 auto}
+    aside.snav{position:static;flex:none;width:100%;margin-top:18px}
+    aside.snav ol{display:flex;flex-wrap:wrap;gap:8px}
+    aside.snav li{margin:0;flex:1 1 160px}
+  }
   @media (max-width:560px){
     .hero h1{font-size:1.42rem}
     h2{font-size:1.16rem}
@@ -80,6 +105,17 @@
     <p>聞いたことはあるけれど、よく分からない。そんな人のために、「なぜ栄養なのか」「何を、どれくらい、どういう順番で摂るのか」を、基礎から順に整理したページです。</p>
   </div>
 </header>
+
+<div class="layout">
+<aside class="snav" aria-label="読む順番">
+  <div class="t">読む順番</div>
+  <ol>
+    <li><a href="index.html" class="current" aria-current="page"><span class="no">STEP 1</span>基礎編｜オーソモレキュラー入門</a></li>
+    <li><a href="lifehack.html"><span class="no">STEP 2</span>応用編｜カスケードと症例</a></li>
+    <li><a href="case-guide.html"><span class="no">STEP 3</span>ケースガイド｜貧血タイプの進め方</a></li>
+  </ol>
+  <p class="small" style="margin:10px 2px 0">3ページを順番に読み進める構成です。</p>
+</aside>
 
 <div class="wrap">
 
@@ -107,13 +143,13 @@
 <div class="note">
   <span class="t">ケースガイド（別ページ）：</span>
   考え方を具体的なケースに当てはめるとどうなるか ― 赤血球・血色素量が低めで貧血気味な30代女性のケースを題材に、栄養素の選び方と朝・昼・晩のスケジュール、確認しながら続けるための目安を整理したページもあります。
-  → <a href="colleague-a.html"><strong>ケースガイド｜30代女性・貧血タイプ ― 鉄とタンパク質を中心に整える1日プラン</strong></a>
+  → <a href="case-guide.html"><strong>ケースガイド｜30代女性・貧血タイプ ― 鉄とタンパク質を中心に整える1日プラン</strong></a>
 </div>
 
 <div class="note">
-  <span class="t">応用編（別ページ）：</span>
-  日常の場面ごとに「何が起きていて、どの栄養素を意識するとよいか」を具体例で整理した応用編もあります。眠り・コラーゲン・ストレス・飲酒・風邪のひき始めといった場面別ライフハック、カスケード（連鎖）理論の図解、藤川氏の公表症例から代表例と、貧血タイプに近い症例の経過の紹介です。
-  → <a href="lifehack.html"><strong>応用編｜場面別ライフハックと症例 ― カスケードで読む栄養の使い方</strong></a>
+  <span class="t">カスケードと症例（別ページ）：</span>
+  基礎編の次に読む応用編です。まずカスケード（連鎖）理論を図で掘り下げ、次に眠り・コラーゲン・ストレス・飲酒・風邪のひき始めといった場面別ライフハックを、最後に藤川氏の公表症例から代表例を紹介します。
+  → <a href="lifehack.html"><strong>カスケードと症例｜連鎖で読む栄養の使い方と公表症例</strong></a>
 </div>
 
 <h2 id="about">1. オーソモレキュラーとは何か ― なぜ主流になっていないのか</h2>
@@ -486,6 +522,12 @@
   <li>複数の製品を組み合わせる場合は、セレンやビタミンAなど、成分が重複していないか必ず確認してください。</li>
 </ul>
 
+<div class="nextnav">
+  <div class="t">次へ進む ― STEP 2／3</div>
+  <p style="margin-top:2px"><a href="lifehack.html">カスケードと症例｜連鎖で読む栄養の使い方と公表症例 →</a></p>
+  <p>基礎が分かったら、次は連鎖（カスケード）の考え方を図で掘り下げ、場面別の使い方と藤川氏の公表症例を見ていきます。</p>
+</div>
+
 <footer>
   <div class="disc">
     <p style="margin-top:0"><strong>注意書き（免責）</strong></p>
@@ -495,6 +537,7 @@
   </div>
 </footer>
 
+</div>
 </div>
 
 <button id="topbtn" type="button">▲ トップへ</button>
