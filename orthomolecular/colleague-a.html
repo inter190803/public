@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ケースガイド｜30代女性・貧血タイプ ― 鉄とタンパク質を中心に整える1日プラン</title>
+<meta name="description" content="オーソモレキュラー（分子栄養学）の考え方で組み立てたケースガイド。赤血球・血色素量が低めで貧血気味な30代女性のケースを題材に、症状から拾う栄養素、朝・昼・晩の摂取スケジュール、期待される効果、確認しながら続けるための停止・減量の目安を整理しました。">
+<style>
+  :root{
+    --ink:#24322b; --sub:#5a6b60; --line:#d8e2da; --bg:#f7faf7; --card:#ffffff;
+    --accent:#2e7d5b; --accent-soft:#e5f2ea; --warn:#a3541d; --warn-bg:#fdf1e5;
+    --danger:#9c3030; --danger-bg:#fbeeec; --info-bg:#eef4fb;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px 64px}
+  header.hero{background:linear-gradient(160deg,#2e7d5b,#1f5c40);color:#fff;padding:44px 18px 36px}
+  .hero-in{max-width:820px;margin:0 auto}
+  .hero h1{font-size:1.72rem;line-height:1.45;margin:0 0 10px}
+  .hero p{margin:0;color:#dcefe4;font-size:.98rem}
+  .hero .kicker{font-size:.82rem;letter-spacing:.12em;color:#bfe3cf;margin-bottom:10px}
+  .hero a{color:#bfe3cf}
+  h2{font-size:1.32rem;margin:52px 0 14px;padding:10px 14px;background:var(--accent-soft);
+    border-left:6px solid var(--accent);border-radius:0 8px 8px 0;line-height:1.5}
+  h3{font-size:1.08rem;margin:28px 0 8px;color:var(--accent)}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:1.4em}
+  li{margin:5px 0}
+  .small{font-size:.86rem;color:var(--sub)}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:26px}
+  nav.toc .t{font-weight:700;margin-bottom:6px}
+  nav.toc ol{margin:4px 0;padding-left:1.5em}
+  nav.toc a{color:var(--accent);text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  .note{background:var(--info-bg);border:1px solid #cfdff2;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.94rem}
+  .warnbox{background:var(--warn-bg);border:1px solid #eecfae;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.94rem}
+  .dangerbox{background:var(--danger-bg);border:1px solid #efc4c0;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.94rem}
+  .warnbox .t,.dangerbox .t,.note .t{font-weight:700}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem;line-height:1.6}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--accent-soft);white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .ncard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;
+    box-shadow:0 1px 3px rgba(30,60,45,.05)}
+  .ncard h3{margin-top:2px;font-size:1.15rem}
+  .ncard h3 .en{font-size:.8rem;color:var(--sub);font-weight:400;margin-left:6px}
+  .ncard dl{margin:8px 0}
+  .ncard dt{font-weight:700;color:var(--accent);margin-top:12px;font-size:.92rem}
+  .ncard dd{margin:2px 0 0 0}
+  .ncard dt.risk{color:var(--danger)}
+  .ncard dt.cond{color:var(--warn)}
+  .dose{display:inline-block;background:var(--accent-soft);border-radius:6px;padding:1px 8px;font-weight:700}
+  .over{color:var(--danger);font-weight:700}
+  .steps{counter-reset:step;margin:18px 0}
+  .step{display:flex;gap:14px;margin:14px 0;align-items:flex-start}
+  .step .num{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;margin-top:2px}
+  .step .body{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  .step .body .t{font-weight:700}
+  .metaphor{background:#fff;border:1px dashed var(--accent);border-radius:12px;padding:14px 18px;margin:16px 0}
+  footer{margin-top:60px;border-top:2px solid var(--line);padding-top:18px;font-size:.86rem;color:var(--sub)}
+  footer .disc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+  #topbtn{position:fixed;right:16px;bottom:16px;background:var(--accent);color:#fff;border:none;border-radius:999px;
+    padding:10px 16px;font-size:.85rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);display:none}
+  @media (max-width:560px){
+    .hero h1{font-size:1.42rem}
+    h2{font-size:1.16rem}
+    body{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">ORTHOMOLECULAR MEDICINE — ケースガイド</div>
+    <h1>ケースガイド｜30代女性・貧血タイプ<br>― 鉄とタンパク質を中心に整える1日プラン</h1>
+    <p>「入門編で考え方は分かった。では、具体的なケースではどう組み立てるのか」― 赤血球・血色素量が低めで貧血気味な30代女性のケースを題材に、栄養素の選び方と朝・昼・晩のスケジュール、確認しながら続けるための目安を整理したページです。</p>
+    <p style="margin-top:10px;font-size:.88rem">基礎編：<a href="index.html">オーソモレキュラー（分子栄養学）入門</a></p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <div class="t">目次</div>
+  <ol>
+    <li><a href="#case">このケースについて ― 状態と見立て</a></li>
+    <li><a href="#pickup">ピックアップ栄養素 ― 期待される点と気をつけること</a></li>
+    <li><a href="#schedule">1日のスケジュール ― 朝・昼・晩の目安</a></li>
+    <li><a href="#monitor">確認しながら続ける ― 観察ポイントと停止・減量の目安</a></li>
+  </ol>
+</nav>
+
+<div class="note">
+  <span class="t">このページについて：</span>
+  本ページは、精神科医・藤川徳美氏の著書とブログで公表されている分子栄養学の考え方をもとに、ひとつのケースを題材として組み立てた、<strong>学習・情報整理のための一般情報</strong>です。特定の個人に対する診断・治療・処方の推奨ではありません。目安量には日本の公的な基準（食事摂取基準）とは異なる、藤川式の実践上の目安が含まれます。持病がある方、服薬中の方、妊娠中・授乳中の方は、始める前に必ず医療機関に相談してください（詳しくは末尾の注意書きを参照）。
+</div>
+
+<h2 id="case">1. このケースについて ― 状態と見立て</h2>
+
+<h3>題材とするケース</h3>
+<ul>
+  <li>30代女性。血液検査で<strong>赤血球数と血色素量（ヘモグロビン）が低め</strong>で、貧血気味とされるタイプ。</li>
+  <li><strong>生理の負担が大きく</strong>（経血量が多めで消耗が大きい）、鉄の損失が大きい前提がある。</li>
+  <li>出やすい症状の例：疲れやすさ、階段や坂での息切れ・動悸、めまい・立ちくらみ、頭痛、集中力の低下、イライラや気分の落ち込み、冷え、抜け毛、爪が割れやすい、など。</li>
+</ul>
+
+<h3>藤川式の見立て ― 「鉄タンパク不足」</h3>
+<div class="metaphor">
+  <p style="margin-top:0"><strong>ヘモグロビン ＝ 鉄 ＋ タンパク質</strong> の複合体です。だから貧血は「鉄だけの問題」ではなく、<strong>鉄欠乏とタンパク質不足（質的栄養失調）の複合</strong>として見ます。</p>
+  <p style="margin-bottom:0">対応の順序にも特徴があり、<strong>まずタンパク質を満たし、次に鉄を補う</strong>。「鉄剤を飲んでもフェリチン（貯蔵鉄）が上がらない人はタンパク不足」というのが藤川氏の指摘で、その場合は鉄を増やす前にタンパク質に戻ります。また、鉄・タンパク質が不足すると、気分や集中力に関わる神経伝達物質（セロトニンなど）の材料と補酵素も同時に不足し、疲労や気分の落ち込みとして現れやすい、と整理されます。</p>
+</div>
+
+<h3>現在地を測る物差し</h3>
+<ul>
+  <li><strong>フェリチン（貯蔵鉄）</strong>：ヘモグロビンが正常でもフェリチンが低ければ「隠れ鉄不足」。藤川式では<strong>目標はフェリチン100 ng/mL</strong>、30以下なら補給開始が目安とされます（一般の医療で鉄欠乏とされる目安はフェリチン15未満程度で、公的基準とは異なります）。</li>
+  <li><strong>BUN（尿素窒素）</strong>：タンパク質が足りているかの物差し。目標は15〜20（20以上が理想という整理）。</li>
+  <li><strong>25(OH)D</strong>：ビタミンDの充足度。貧血対応の主役ではありませんが、土台として測っておく位置づけです。</li>
+</ul>
+<div class="warnbox">
+  <span class="t">読み方の注意 ― 炎症とフェリチン：</span>
+  体に炎症があると、鉄を閉じ込めるホルモン（ヘプシジン）が上がり、鉄があっても造血に回りにくくなります。また炎症下では<strong>フェリチンが実際より高く出る</strong>ため、「フェリチンが正常範囲＝鉄は足りている」とは読めません。発熱や体調不良が続く時期の数値は、その前提で見る必要があります。
+</div>
+<div class="dangerbox">
+  <span class="t">栄養より先に立つもの：</span>
+  30代女性で赤血球・ヘモグロビンが実際に低い場合、月経過多の背景（子宮筋腫・子宮内膜症など）や消化管からの出血など、<strong>「鉄が失われる原因」の医療的な確認が先</strong>です。失われ続ける状態では、栄養で入れ続けても追いつきません。長引く発熱など気になる症状が続く場合も、サプリメントの調整より受診を優先してください。栄養はあくまで土台づくりで、これらの確認の代わりにはなりません。
+</div>
+
+<h2 id="pickup">2. ピックアップ栄養素 ― 期待される点と気をつけること</h2>
+<p>このケースで拾う栄養素は、①造血の材料（タンパク質・鉄）、②造血の補酵素（B群・C・E）、③土台（マグネシウム・亜鉛・ビタミンD）の3層です。量はいずれも藤川式の公表情報に基づく目安で、体重は50kgを例にしています。</p>
+
+<div class="ncard">
+  <h3>タンパク質<span class="en">Protein ― 順序の最初に来る土台</span></h3>
+  <dl>
+    <dt>なぜこのケースで</dt>
+    <dd>ヘモグロビンの半分はタンパク質です。鉄を入れても材料のタンパク質が不足していれば血液は作れません。だから鉄より先にタンパク質を満たすのが、このケースの順序の核心です。</dd>
+    <dt>目安量</dt>
+    <dd><span class="dose">体重×1.5〜2g／日</span>（50kgなら75〜100g）。食事だけでは届きにくい前提で、<span class="dose">ホエイプロテイン20g×2回／日</span>を足します。食事は高タンパク・低糖質寄りが基本形です。</dd>
+    <dt>気をつけること</dt>
+    <dd>現在地は BUN で確認します（目標15〜20）。糖質に偏った食事だと、摂ったタンパク質が材料ではなくエネルギーとして消費されやすくなります。</dd>
+  </dl>
+</div>
+
+<div class="ncard">
+  <h3>鉄（キレート鉄）<span class="en">Iron ― 造血の主役</span></h3>
+  <dl>
+    <dt>なぜこのケースで</dt>
+    <dd>ヘモグロビンの材料そのもの。生理で失う量が大きいタイプでは、食事だけでは損失に追いつかないことが多く、補給の中心になります。</dd>
+    <dt>目安量</dt>
+    <dd><span class="dose">キレート鉄 36mg／日（夕〜夜）</span>。形態はキレート鉄（フェロケル／ビスグリシン酸鉄）が推奨されます（ヘム鉄は高価な割にフェリチンの上昇が遅い、というのが著書の立場）。二次ガイドでは25〜50mg/日と整理されています。目標はフェリチン100 ng/mL。</dd>
+    <dt class="risk">気をつけること</dt>
+    <dd>鉄は過剰摂取への注意が必要な栄養素です（詳しくは第4節の停止・減量の目安）。胃腸症状（胃の不快感・便秘など）が出ることもあります。</dd>
+    <dt>相性とタイミング</dt>
+    <dd>お茶・コーヒー・カルシウムと同時だと吸収が落ちるため、時間をずらします。ビタミンCと一緒だと吸収が上がります。ビタミンEとは8時間空けるのが藤川式の整理です（朝にE、夕〜夜に鉄、と置くと自然に空きます）。</dd>
+  </dl>
+</div>
+
+<div class="ncard">
+  <h3>ビタミンC<span class="en">Vitamin C ― 鉄の吸収補助と消費の補充</span></h3>
+  <dl>
+    <dt>なぜこのケースで</dt>
+    <dd>非ヘム鉄の吸収を助けるほか、造血の補酵素のひとつです。炎症がある時期は消費も増えるため、このケースでは多めに置かれています。</dd>
+    <dt>目安量</dt>
+    <dd><span class="dose">1,000mg×3回／日（計3,000mg）</span>。藤川式ガイドでは2,000〜5,000mgとされます。水溶性で一度に吸収しきれないため、分割して摂るのが前提です。</dd>
+    <dt class="risk">気をつけること</dt>
+    <dd>量が多いと下痢や胃の不快感が出ることがあります（その人の腸が耐えられる量＝腸耐性が上限の目安）。出たら1回の量を減らして調整します。</dd>
+  </dl>
+</div>
+
+<div class="ncard">
+  <h3>ビタミンB群（B50コンプレックス）<span class="en">Vitamin B Complex ― 造血の補酵素群</span></h3>
+  <dl>
+    <dt>なぜこのケースで</dt>
+    <dd>赤血球を作る過程には B6・葉酸・B12 が補酵素として必要です。藤川ブログの貧血回のまとめでは「B50、C1000、E400」という目安が示されています。</dd>
+    <dt>目安量</dt>
+    <dd><span class="dose">B50コンプレックスを1〜2回／日</span>。葉酸・B12・B6を含むコンプレックスでまとめて摂る形です。</dd>
+    <dt>気をつけること</dt>
+    <dd>夜遅い服用は不眠になることがあるため、2回目を入れる場合は夕方早めまでにします。</dd>
+  </dl>
+</div>
+
+<div class="ncard">
+  <h3>ビタミンE<span class="en">Vitamin E ― 補酵素のひとつ</span></h3>
+  <dl>
+    <dt>なぜこのケースで</dt>
+    <dd>藤川式の貧血対応（ATPセット）の中で、造血を支える補酵素のひとつとして置かれます。ビタミンCには、使われたビタミンEを再生する働きもあります。</dd>
+    <dt>目安量</dt>
+    <dd><span class="dose">400 IU／日</span>（指導例では800 IUの例も）。朝に置くと、夕〜夜の鉄と8時間空けられます。</dd>
+    <dt class="risk">気をつけること</dt>
+    <dd>血液をサラサラにする薬（抗凝固薬など）を飲んでいる場合は、始める前に医師へ相談してください。</dd>
+  </dl>
+</div>
+
+<div class="ncard">
+  <h3>マグネシウム<span class="en">Magnesium ― 土台と生理まわり</span></h3>
+  <dl>
+    <dt>なぜこのケースで</dt>
+    <dd>エネルギー産生（Mg-ATP）の要であると同時に、生理痛・PMSの文脈でも語られる栄養素です。このケースでは就寝前に置きます。</dd>
+    <dt>目安量</dt>
+    <dd><span class="dose">300〜400mg／日（就寝前）</span></dd>
+    <dt class="risk">気をつけること</dt>
+    <dd>量が多いとお腹がゆるくなることがあります。その場合は量を減らして調整します。腎機能が低下している方は、始める前に医師へ相談してください。</dd>
+  </dl>
+</div>
+
+<div class="ncard">
+  <h3>亜鉛<span class="en">Zinc ― 炎症・粘膜・免疫の土台</span></h3>
+  <dl>
+    <dt>なぜこのケースで</dt>
+    <dd>炎症がある時期に消費が増える栄養素のひとつで、粘膜や免疫の土台として置かれます。</dd>
+    <dt>目安量</dt>
+    <dd><span class="dose">15〜30mg／日</span></dd>
+    <dt>気をつけること</dt>
+    <dd>空腹時に摂ると胃が荒れることがあるため、その場合は食後にします。多量を長期間続けると銅の欠乏を招くことがあるため、目安の範囲で。</dd>
+  </dl>
+</div>
+
+<div class="ncard">
+  <h3>ビタミンD3<span class="en">Vitamin D ― 土台として測って補う</span></h3>
+  <dl>
+    <dt>なぜこのケースで</dt>
+    <dd>造血の材料・補酵素ではないため中核には入りませんが、「不要」でもありません。一般の研究では、ビタミンDが鉄の利用を妨げるヘプシジンを抑える方向の報告もあります。30代女性はD不足が多い層とされ、土台として位置づけます。</dd>
+    <dt>目安量</dt>
+    <dd><span class="dose">1,000〜5,000 IU／日</span>。ただし本筋は、25(OH)Dを測って不足の程度に合わせて調整することです。脂溶性ビタミンなので、食事と一緒に摂るのが一般的な摂り方です。</dd>
+    <dt class="risk">気をつけること</dt>
+    <dd>脂溶性で体に蓄積します。多すぎる状態が続くと高カルシウム血症の心配があるため、測らずに大きな量を長く続ける形は避けます。</dd>
+  </dl>
+</div>
+
+<p class="small">なお、抗酸化や甲状腺・免疫の文脈で名前が挙がるセレンは、貧血の造血には直接関わらず、日本の食生活（魚介類）では不足しにくいこと、必要量と過剰の幅が狭いことから、このケースでは優先度が低く、目安には含めていません。</p>
+
+<h2 id="schedule">3. 1日のスケジュール ― 朝・昼・晩の目安</h2>
+<p>第2節の栄養素を、吸収の相性と生活リズムに合わせて1日に配置すると、次のような形になります（体重50kgの例）。「全部を完璧に」ではなく、まず<strong>タンパク質と鉄を軸に、続けられる形</strong>に落とすことが先です。</p>
+
+<div class="tblwrap">
+<table>
+  <tr><th>時間帯</th><th>摂るもの</th><th>目安量</th><th>ポイント</th></tr>
+  <tr>
+    <td><strong>朝</strong><br>（朝食時）</td>
+    <td>ホエイプロテイン（1回目）<br>ビタミンB50（1回目）<br>ビタミンC（1回目）<br>ビタミンE<br>ビタミンD3</td>
+    <td>20g<br>1回分<br>1,000mg<br>400 IU<br>1,000〜5,000 IU</td>
+    <td>Eは朝に置くことで、夕〜夜の鉄と8時間空く。D3は脂溶性のため食事と一緒に。</td>
+  </tr>
+  <tr>
+    <td><strong>昼</strong><br>（昼食前後）</td>
+    <td>ホエイプロテイン（2回目）<br>ビタミンC（2回目）<br>亜鉛</td>
+    <td>20g<br>1,000mg<br>15〜30mg</td>
+    <td>亜鉛は食後に（空腹だと胃が荒れることがある）。プロテイン2回目で1日のタンパク質量を底上げする。</td>
+  </tr>
+  <tr>
+    <td><strong>夕〜夜</strong></td>
+    <td>キレート鉄<br>ビタミンC（3回目）<br>ビタミンB50（2回目・任意）</td>
+    <td>36mg<br>1,000mg<br>1回分</td>
+    <td>鉄はCと一緒に摂ると吸収が上がる。お茶・コーヒーとは時間をずらす（目安として前後1時間以上）。B50の2回目は夕方早めまでに（夜遅いと不眠になることがある）。</td>
+  </tr>
+  <tr>
+    <td><strong>就寝前</strong></td>
+    <td>マグネシウム</td>
+    <td>300〜400mg</td>
+    <td>生理痛・PMSの文脈でも語られる置き方。お腹がゆるくなる場合は量を減らす。</td>
+  </tr>
+</table>
+</div>
+
+<p><strong>1日の合計の目安</strong>：タンパク質 体重×1.5〜2g（食事＋プロテイン20g×2回）／ キレート鉄 36mg ／ ビタミンC 3,000mg ／ ビタミンB50 1〜2回 ／ ビタミンE 400 IU ／ ビタミンD3 1,000〜5,000 IU ／ マグネシウム 300〜400mg ／ 亜鉛 15〜30mg。</p>
+
+<div class="note">
+  <span class="t">始める順番：</span>
+  いきなり全部をそろえる必要はありません。藤川式の順序どおり、<strong>まずタンパク質（プロテイン×2回）を安定させ、次に鉄＋Cを足し、その後にB群・E、土台（Mg・亜鉛・D）</strong>と広げていく組み立てが基本です。鉄を入れてもフェリチンが上がらないときは、鉄を増やす前にタンパク質が足りているか（BUN）に戻って確認します。
+</div>
+
+<h2 id="monitor">4. 確認しながら続ける ― 観察ポイントと停止・減量の目安</h2>
+<p>この手の取り組みは「飲みっぱなし」にしないことが前提です。体感と検査値を定期的に見ながら、続ける・減らす・止めるを判断します。</p>
+
+<h3>確認するポイント</h3>
+<ul>
+  <li><strong>体感のメモ</strong>：疲れやすさ、めまい・立ちくらみ、息切れ・動悸、冷え、生理の状態（量・痛み・周期前後のだるさ）の変化を、ざっくりでよいので記録しておく。</li>
+  <li><strong>胃腸の調子</strong>：鉄や亜鉛の胃の不快感、ビタミンCやマグネシウムでのお腹のゆるさは、量の調整サインとして早めに拾う。</li>
+  <li><strong>検査値</strong>：開始前と、数か月単位で、フェリチン・ヘモグロビン・赤血球数、BUN（タンパク質の物差し）、25(OH)D を確認する。血液は作り替わりに時間がかかるため、変化は数か月単位で見るのが基本です。</li>
+  <li><strong>数値の読み方</strong>：発熱や炎症が続く時期のフェリチンは高めに出て、鉄不足が見えにくくなります（第1節の注意を参照）。</li>
+</ul>
+
+<h3>一旦やめる・減らす目安</h3>
+<div class="tblwrap">
+<table>
+  <tr><th>栄養素</th><th>こういう時は</th><th>対応の目安</th></tr>
+  <tr><td>鉄</td><td>フェリチンが目標（100 ng/mL前後）に達した</td><td>増やす方向は止め、減量・維持への移行を検討する。鉄は入れ続ければよいものではない。</td></tr>
+  <tr><td>鉄</td><td>胃の不快感・便秘・吐き気などの胃腸症状が強い</td><td>一旦中止し、形態（キレート鉄か）やタイミング（食後にする等）を見直す。続く場合は自己判断で再開せず受診する。</td></tr>
+  <tr><td>鉄</td><td>飲んでもフェリチンが上がらない</td><td>鉄を増量する前に、タンパク質不足（BUN）に戻って確認する。それでも上がらない場合は、失われる原因（出血）の医療的な確認が先。</td></tr>
+  <tr><td>ビタミンC</td><td>下痢・胃の不快感が出る</td><td>1回の量を減らす／回数を調整する（腸耐性がその人の上限の目安）。</td></tr>
+  <tr><td>マグネシウム</td><td>お腹がゆるくなる</td><td>量を減らして調整する。</td></tr>
+  <tr><td>亜鉛</td><td>胃のむかつきが出る</td><td>空腹時を避けて食後に変更する。それでも合わない場合は中止する。</td></tr>
+  <tr><td>ビタミンD3</td><td>25(OH)Dを測らずに大きな量を続けている</td><td>まず測る。蓄積する脂溶性ビタミンのため、測定値に合わせて量を決める。</td></tr>
+  <tr><td>全般</td><td>発熱が続く、体調の異変がある、出血量が多い状態が続く</td><td>サプリメントの調整より、<span class="over">医療機関での原因確認を優先</span>する。異変時は使用を中止して受診する。</td></tr>
+</table>
+</div>
+
+<p class="small">戻る：<a href="index.html">オーソモレキュラー（分子栄養学）入門</a>（考え方・栄養素ガイドの基礎編）</p>
+
+<footer>
+  <div class="disc">
+    <p style="margin-top:0"><strong>注意書き（免責）</strong></p>
+    <p>本ページは、分子栄養学（オーソモレキュラー）に関する<strong>学習・情報整理のための一般情報</strong>であり、特定の個人に対する診断・治療・処方を目的とするものではありません。記載の目安量は、藤川徳美氏の著書・ブログで公表されている実践上の目安を、ひとつのケースを題材に整理したもので、<strong>厚生労働省「日本人の食事摂取基準」とは別物</strong>です。項目によっては公的な耐容上限量を超える量が含まれており、その場合は検査値の確認や体調の観察が前提となります。</p>
+    <p>持続的な体調不良がある方、既往症のある方、服薬中・通院中の方、妊娠中・授乳中の方、お子さんへの導入を考える方は、自己判断で高用量のサプリメントを始めず、<strong>必ず医療機関に相談してください</strong>。体調に異変を感じたら使用を中止し、医療機関を受診してください。貧血の背景にある出血などの原因の確認は、栄養による土台づくりに先立つものです。</p>
+    <p style="margin-bottom:0">情報源：藤川徳美氏の著書（『うつ・パニックは「鉄」不足が原因だった』『医師や薬に頼らない！すべての不調は自分で治せる』ほか、方丈社）およびブログの公表情報に基づく知識ベースの整理／厚生労働省「日本人の食事摂取基準（2025年版）」。最終更新：2026年12月。</p>
+  </div>
+</footer>
+
+</div>
+
+<button id="topbtn" type="button">▲ トップへ</button>
+<script>
+  var btn = document.getElementById('topbtn');
+  window.addEventListener('scroll', function(){
+    btn.style.display = (window.scrollY > 600) ? 'block' : 'none';
+  });
+  btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+</script>
+</body>
+</html>
