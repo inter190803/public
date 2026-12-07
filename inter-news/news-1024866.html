@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>言葉、言葉、言葉。日程がアシストしてくれる。 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1024890.html">← 前の記事<span class="pn-title">ベルゴミ：「ストーンズは4バックの方がずっとしっくりきている。インテルは検討してもいいだろう」</span></a></div><div class="pn right"><a href="news-1024889.html">次の記事 →<span class="pn-title">アダニ：「ストーンズはデ・フライやアチェルビより上だ。待つべきだ」</span></a></div></nav>
+<h1>言葉、言葉、言葉。日程がアシストしてくれる。</h1>
+<div class="meta"><span class="cat">チーム</span><time>2026-12-07 08:00 JST</time></div>
+<div class="article-body">
+<p>インテルは問題を抱えている。そして、言い訳を探すのをやめ、試合を重ねるごとに繰り返される現実に甘んじるべき時が来たのかもしれない。アタランタ戦とクラブ・ブルッヘ戦で4失点を喫した後、フロジノーネ戦でもさらに4失点を喫した。相手が変わり、試合が変わっても、筋書きは同じだ。</p>
+<p>4-1でリードして折り返した前半を経て見せた、意外ながらも期待外れだった終盤の巻き返しは、度重なる不甲斐ないパフォーマンスへの怒りを消し去ることはできないし、消し去るべきでもない。バランスを欠いた状態でピッチに立ち、チャンスを与え、理解しがたい不注意から失点を献上することは、到底容認できない。</p>
+<p>インテルの問題はもはや明白だ。このチームは失点が多すぎ、一度失点し始めると、試合の主導権を完全に失いかねない。不測の事態に対処できず、立て直すための冷静さも見いだせず、結局は自らのアイデンティティを見失ってしまう。背後にスペースを残したまま攻め、距離を広げ、突き放され、相手に得点機会を与え、それがあまりにも頻繁にゴールへとつながってしまう。そこに、経験と個性、そして安定感をもたらすべき選手たちによる、目に余る個人のミスも加わる。インテルは非常に強力であるため、それでもフロジノーネ戦のような試合で敗れることは避けられる。</p>
+<p>言葉はもう十分だ。宣言も、アッピアーノ・ジェンティーレへの比喩も、2、3週間おきに繰り返される声明も、もうたくさんだ。チームが理解したとか、取り組む必要があるとか、特定のミスは二度と繰り返さないといった話を、当事者から毎回聞かされる必要などない。なぜなら、明らかにそれらは繰り返され続けているからだ。真実を語る勇気を持つべきだ。インテルは教訓を学んでいない。そしておそらく、これこそが、長所も短所もすべて備えた、今のインテルなのだろう。</p>
+<p>チームとして機能し、結束力、距離感、そして組織力を維持できているとき、間違いなくリーグ最強である。インテル対コモ戦がその証明となった。しかし、バランスを崩せば、個々の能力だけではもう通用しない。それどころか、時には最も経験豊富な選手こそが期待を裏切り、結果として全員の努力を台無しにするようなミスを犯すことさえある。</p>
+<p>受け入れがたい矛盾だが、認めざるを得ない。残念ながら、今のところキヴはこの傾向を変えることができていない。監督は並外れた選手層を擁しているが、質の高い選手がたくさんいるだけでは、勝てるチームは構築できない。特に困難な局面において、強固なアイデンティティが必要だ。そして、まさにそここそが、インテルが脆さを露呈し続けている点である。</p>
+<p>それでも、あらゆる状況を踏まえれば、リーグ戦におけるネラッズーリにはまだ希望があるかもしれない。少なくとも表向きには、日程的にインテルには立て直しを図り、直接的なライバルたちのつまずきに乗じる絶好の機会が巡ってきている。</p>
+<p>ミランは今後の試合でナポリとコモと対戦し、前半戦の終了前にはローマともぶつかることになる。そのローマにとっても、ラツィオ、ユヴェントス、フロジノーネ、そしてミランと、決して容易ではない道のりが待ち受けている。ラツィオもまた、ローマ、フロジノーネ、フィオレンティーナ、インテル（スーペルコッパでの2連戦も予定されている）、そしてコモと、乗り越えるべき多くの壁に直面することになる。</p>
+<p>一方、インテルは残り3節でトリノ、レッチェ、サッスオーロと対戦する。これら3試合における目標はただ一つ。3戦全勝して勝ち点を取り切り、ラツィオやユヴェントスとの直接対決に最高の状態で臨むことだ（12月22日にサン・シーロで行われる、同じくラツィオとのスーペルコッパも忘れてはならない）。</p>
+<p>こうした状況の中、水曜日にはもう一つの重要な一戦が控えている。UEFAチャンピオンズリーグのベスト8への直接進出権をかけたボルシア・ドルトムント戦だ。だが、ここでもこれまでとは異なるインテルが求められる。欧州の舞台では、ある種の油断が手痛い代償となり、終盤の巻き返しだけで崩れかけた試合を立て直せるとは限らないからだ。</p>
+<p>このインテルは、何だってやり得る。圧倒し、相手を納得させ、無敵に見えることもあれば、突然崩れ落ち、すべてを献上して、一見コントロールできていた試合を悪夢に変えてしまうこともある。それこそが最大の強みであり、同時に最も懸念される限界でもある。</p>
+<p>実のところ、今のインテルはここ数年で最も強力で、完成度が高く、層の厚いチームの一つだ。質、選択肢、経験、そして試合を決定づけられる選手たちが揃っている。これらすべてを結果と安定感に結びつけられないとしたら、それはあまりにも惜しいことだ。しかし、そのためには手を打つ必要がある。守備面、戦術面、そして構造面で何らかの改善が必要だ。バランスと距離感を取り戻し、そして何より、これほどの野心を持つチームが、何かが狂ったたびに失ってはならないあの堅実さを取り戻す必要がある。</p>
+<p>キヴには大きな責任がある。単にこのグループの長所を称賛し、つまずくたびに再起を促すだけでは不十分だ。解決策を見出し、ミスを修正し、特定の状況が常態化するのを防がなければならない。なぜなら、大言壮語を吐く時代は終わったからだ。ポテンシャルもあり、選手層も十分だ。今欠けているのは安定感である。そして、このインテルに、このような好機を逃す余裕はない。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Parole, parole, parole. Il calendario offre un assist</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/editoriale/editoriale-inter-1024866" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1024890.html">← 前の記事<span class="pn-title">ベルゴミ：「ストーンズは4バックの方がずっとしっくりきている。インテルは検討してもいいだろう」</span></a></div><div class="pn right"><a href="news-1024889.html">次の記事 →<span class="pn-title">アダニ：「ストーンズはデ・フライやアチェルビより上だ。待つべきだ」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-07 19:34 更新。</footer>
+</div>
+</div>
+</body>
+</html>
