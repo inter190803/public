@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows 11 更新プログラム配信のネットワーク効率化 調査レポート</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.85;margin:0;padding:24px 16px 64px;background:#fdfdfb;color:#1c2733}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.55rem;line-height:1.4;border-bottom:3px solid #0F5499;padding-bottom:.4em}
+h2{font-size:1.25rem;margin-top:2.2em;border-left:5px solid #0F5499;padding-left:.5em}
+h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid #b9c4ce;padding:.45em .6em;text-align:left;vertical-align:top}
+th{background:#eaf1f8}
+code{background:#eef1f4;padding:.1em .35em;border-radius:4px;font-size:.9em}
+pre{background:#14202c;color:#e8f0f7;padding:14px;border-radius:8px;overflow-x:auto}
+pre code{background:none;color:inherit}
+a{color:#0F5499}
+blockquote{border-left:4px solid #c8d4e0;margin:1em 0;padding:.2em 1em;color:#40536a}
+@media (prefers-color-scheme:dark){body{background:#13181f;color:#dbe4ec}th{background:#22303f}th,td{border-color:#3a4a5a}code{background:#22303f}a{color:#7db3e8}blockquote{color:#a9bccd}}
+</style></head><body><main><h1 id="windows-11">Windows 11 更新プログラム配信のネットワーク効率化 調査レポート</h1>
+<p>― 配信の最適化（ピア）／ LBO＋SD-WAN 帯域制御 ／ Microsoft Connected Cache の徹底比較 ―</p>
+<ul>
+<li>調査日: 2026-12-09</li>
+<li>一次情報: Microsoft Learn（Delivery Optimization、Microsoft Connected Cache、Windows Autopatch の各公式ドキュメント）を中心に調査。公式ドキュメントで確認できない点は「未確認」と明記し、推測で断定していない。</li>
+<li>前提: 企業の Windows 11 端末が Windows Update（Windows Update クライアントポリシー／Windows Autopatch）経由でインターネットから更新プログラムを取得する構成。WSUS／Configuration Manager のソフトウェア更新ポイントから配る構成は対象外（ただし MCC と Configuration Manager の関係は §5.4 で触れる）。</li>
+</ul>
+<hr />
+<h2 id="1">1. 結論（要点）</h2>
+<ol>
+<li><strong>3方式は「代替」ではなく「層」が違う。</strong> 配信の最適化（Delivery Optimization、以下 DO）は全方式の土台になるダウンロード機構そのものであり、MCC も DO の取得先の1つとして動作する。LBO＋SD-WAN 帯域制御は「インターネットに出る経路」の制御、DO ピアと MCC は「インターネットに出る量そのもの」の削減である。したがって実務上の問いは「どれか1つ」ではなく「拠点ごとに DO ピアを使うか、MCC を置くか、その上で回線側の帯域制御をどう重ねるか」になる。</li>
+<li><strong>DO ピアは追加機器ゼロで始められるが、「ネットワークが綺麗な拠点」でしか本領を発揮しない。</strong> サブネット設計が素直で、有線中心、端末の電源状態が揃う拠点では機器コストなしでインターネット帯域を大きく削れる。逆に、無線の集中スイッチング、巨大サブネット、建屋間をまたぐ LAN、極端に遅い端末の混在がある拠点では、ピア通信の迂回・拡散・律速と、障害時の切り分け困難が顕在化する。</li>
+<li><strong>MCC は「お金（機器＋運用）で確実性を買う」方式。</strong> 拠点のインターネット回線を実質1本分のダウンロードで済ませ（最初の1台分だけがインターネットから取得し、残りは LAN 内のキャッシュから取る）、適用時間の見通しも立つ。対価として、物理サーバーまたは VM の常設・運用、Azure サブスクリプション、対象デバイス側のライセンス要件が発生する。Autopilot のプロビジョニングセンターや大規模拠点では、Microsoft 自身が MCC を「永続的なローカルコンテンツ源」として位置づけており、DO ピア単独より推奨される場面が明確にある。</li>
+<li><strong>LBO＋SD-WAN 帯域制御は単独では「削減」にならない。</strong> 帯域制御は回線の奪い合いを整えるだけで、ダウンロード総量は減らない。制御枠を使い切ればパッチ適用はその分遅れる。ただし DO 側にも帯域制限ポリシー（絶対値／割合／営業時間帯）が揃っており、SD-WAN 側の QoS と二重に絞ると過剰に遅くなる。どちらか一方を主制御にする設計が要る。</li>
+<li><strong>推奨はハイブリッド。</strong> 「ネットワークが綺麗な拠点＝DO ピア（グループモード＋サブネット制限）」「問題が出やすい／台数が多い／Autopilot を回す拠点＝MCC」「全拠点共通で LBO は有効化し、帯域制御は DO ポリシー側を主、SD-WAN 側は保護目的の上限のみ」という使い分けが、コストと確実性のバランスが最も良い（§9 に推奨パターンを提示）。</li>
+</ol>
+<hr />
+<h2 id="2-do">2. 前提の整理：DO が全方式の土台である</h2>
+<p>Windows 11 の更新プログラム、Microsoft 365 Apps、Store アプリ、Defender 定義ファイルなどのダウンロードは、DO（サービス名 DoSvc）が担う。DO は HTTP ダウンローダーにピアツーピア（P2P）共有とキャッシュサーバー取得を組み合わせた仕組みで、取得先は次の3つである。</p>
+<ul>
+<li>HTTP ソース（Microsoft の CDN／Windows Update）</li>
+<li>ピア（同一ネットワーク内の他端末）</li>
+<li>Microsoft Connected Cache（MCC）サーバー</li>
+</ul>
+<p>ピアと MCC が両方構成されている場合、DO クライアントは<strong>両方に並行接続</strong>し、どちらからも取得できなければ HTTP ソースへフォールバックする。フォールバックのタイミングは「遅延ポリシー」で調整できる（§3.5）。</p>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-setup">Configure Delivery Optimization for Windows</a></p>
+<h3 id="21-windows-autopatch">2.1 Windows Autopatch との関係</h3>
+<ul>
+<li>Windows Autopatch は更新の承認・展開スケジュール・保護（問題検出時のロールアウト制御）を自動化するクラウドサービスであり、<strong>バイトの配送そのものは DO が担う</strong>。Autopatch のネットワーク構成ドキュメントには「Delivery Optimization」の節があり、登録（エンロール）時の推奨事項として <strong>DO の構成と検証</strong>が挙げられている。</li>
+<li>Autopatch 利用時も DO／MCC の設定は Intune の構成プロファイル（設定カタログ）で組織側が管理する。Autopatch が DO ポリシーを自動で最適値に書き換える、という公式記述は確認できなかった（未確認事項 #6）。</li>
+<li>Autopatch の前提として、対象デバイスは Intune 登録済みで、Autopatch サービスのエンドポイント（<code>mmdcustomer.microsoft.com</code>、<code>mmdls.microsoft.com</code>、<code>device.autopatch.microsoft.com</code> 等）への到達性が必要。ネットワーク最適化として「信頼済み Microsoft 365 トラフィックをファイアウォール／プロキシ経由で直接出す（認証やパケット検査をバイパスする）」ことが公式に案内されており、これは LBO の考え方と一致する。</li>
+</ul>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/prepare/windows-autopatch-configure-network">Configure your network（Windows Autopatch）</a></p>
+<hr />
+<h2 id="3-1do">3. 方式1：配信の最適化（DO）のピアツーピア共有</h2>
+<h3 id="31">3.1 仕組みとダウンロードモード</h3>
+<p>DO の中核ポリシーは <strong>Download Mode（DODownloadMode）</strong> で、取得先の範囲を決める。</p>
+<table>
+<thead>
+<tr>
+<th>モード</th>
+<th>名称</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>HTTP Only</td>
+<td>P2P を無効化。HTTP ソースまたは MCC からのみ取得。DO クラウドサービスのメタデータを使うため、ピアなしでも効率的なダウンロードになる</td>
+</tr>
+<tr>
+<td>1</td>
+<td>LAN（既定）</td>
+<td>同一 NAT の背後（同じパブリック IP）にある端末同士でピア共有</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Group</td>
+<td>グループ ID が同じ端末同士でピア共有。内部サブネットをまたぎ、リモート拠点の端末ともピアになり得る。<strong>Microsoft は「帯域最適化を最大化したい多くの組織に推奨」と明記</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Internet</td>
+<td>インターネット上のピアからも取得。企業環境では通常使わない</td>
+</tr>
+<tr>
+<td>99</td>
+<td>Simple</td>
+<td>DO クラウドサービスを使わない完全オフライン向け。ピアなし</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Bypass</td>
+<td><strong>Windows 11 では非推奨</strong>。設定すると一部コンテンツがダウンロード失敗（0x80d03002 等）になり得る。P2P を切りたい場合は 0 を使う</td>
+</tr>
+</tbody>
+</table>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a></p>
+<h3 id="32-id-ad-dhcp">3.2 ピアグループの境界設計（グループ ID と AD サイト／DHCP の関係）</h3>
+<p>モード 2 のグループ境界は、次のいずれかで決まる。</p>
+<ul>
+<li><strong>DOGroupID</strong>: 管理者が GUID を直接指定（建屋単位・フロア単位など任意の切り方が可能）</li>
+<li><strong>DOGroupIDSource</strong>: 1=AD サイト、2=認証ドメイン SID、3=DHCP オプション 234（GUID を返す）、4=DNS サフィックス、5=Microsoft Entra テナント ID</li>
+<li>どちらも未構成の場合の既定の決定順は <strong>AD サイト → ドメイン SID → Entra テナント ID</strong></li>
+</ul>
+<p>つまり、<strong>何も設計しないと「AD サイト全体」が1つのピアグループになる</strong>。AD サイトが複数建屋・複数拠点をまとめた設計になっている環境では、ピア通信が建屋間リンクや WAN をまたぐ危険がある。逆に言えば、Group ID を建屋／サブネット単位に切れば、モード 2 のままピア範囲を意図した範囲に閉じられる。</p>
+<p>さらに <strong>DORestrictPeerSelectionBy</strong> でピア選択を追加で絞れる。</p>
+<ul>
+<li>0 = 追加制限なし</li>
+<li>1 = <strong>Subnet mask</strong>（同一サブネット内に制限）</li>
+<li>2 = Local Peer Discovery（DNS-SD／mDNS によるローカル探索。Windows 11 で MDM／GP から設定可能。ただし mDNS の構成次第ではサブネット外まで探索が広がり得る点に注意）</li>
+</ul>
+<p>Windows 11 では、LAN モード（1）の既定動作自体が「ピアをローカルサブネットに制限する」方向になっている。</p>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-setup">Configure Delivery Optimization for Windows</a></p>
+<h3 id="33-do">3.3 DO を使うために整えるべき環境・前提</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+<th>出典</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ポート</td>
+<td>TCP 7680（ピア間共有。DO サービスが自動で登録・開放。塞ぐと P2P が無効化され HTTP 取得のみになる）、UDP 3544（Teredo。モード 2／3 で NAT をまたぐピア発見に必要）、HTTPS 443（DO クラウドサービス）、UDP 67/68（DHCP ベースのグループ／キャッシュ発見）</td>
+<td>Configure</td>
+</tr>
+<tr>
+<td>ファイアウォール許可先</td>
+<td><code>*.do.dsp.mp.microsoft.com</code>（DO クラウドサービス）、<code>*.dl.delivery.mp.microsoft.com</code>、<code>*.windowsupdate.com</code>（メタデータ）、<code>win1910.ipv6.microsoft.com</code>（Teredo）</td>
+<td>Configure</td>
+</tr>
+<tr>
+<td>プロキシ</td>
+<td>DO はプロキシ構成をサポートするが、P2P を効かせるには DO サービス宛て通信（<code>*.prod.do.dsp.mp.microsoft.com</code>）の<strong>バイパス</strong>が推奨される。HTTP ソースからのダウンロードは WinHTTP の自動プロキシ検出を使える</td>
+<td>Configure</td>
+</tr>
+<tr>
+<td>ポリシー配布</td>
+<td>グループポリシー（コンピューターの構成＞管理用テンプレート＞Windows コンポーネント＞配信の最適化）または Intune（設定カタログ／Delivery Optimization テンプレート。2025-04-24 に旧テンプレートは廃止され設定カタログ形式へ移行）</td>
+<td>Reference／Intune 設定一覧</td>
+</tr>
+<tr>
+<td>端末側の参加条件</td>
+<td>ピアキャッシュ参加の最小要件ポリシー: RAM 既定 4 GB 以上（DOMinRAMAllowedToPeer）、ディスク既定 32 GB 以上（DOMinDiskSizeAllowedToPeer）。バッテリー駆動中は既定でアップロードしない（DOMinBatteryPercentageAllowedToUpload、推奨値 40%）</td>
+<td>Reference</td>
+</tr>
+<tr>
+<td>キャッシュ</td>
+<td>最大キャッシュサイズ既定 20%（DOMaxCacheSize）または GB 絶対指定（DOAbsoluteMaxCacheSize）。保持期間既定 3 日（DOMaxCacheAge）。ピア対象ファイルの最小サイズ既定 50 MB（DOMinFileSizeToCache）</td>
+<td>Reference</td>
+</tr>
+<tr>
+<td>VPN</td>
+<td>VPN 接続が検出されると既定でピアリングしない（DOAllowVPNPeerCaching）。VPN 判定はアダプターの Description／FriendlyName のキーワード（"VPN"、"Secure"、"Virtual Private Network" が既定）で行われ、DOVpnKeywords で追加できる</td>
+<td>Reference</td>
+</tr>
+</tbody>
+</table>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-setup">Configure Delivery Optimization for Windows</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a>、<a href="https://learn.microsoft.com/en-us/intune/device-configuration/templates/ref-delivery-optimization-settings-windows">Windows Delivery Optimization settings for Intune</a></p>
+<h3 id="34-lan-ledbat">3.4 LAN 帯域への配慮（LEDBAT）</h3>
+<p>DO はピア通信で LAN を溢れさせないための輻輳制御を内蔵している。Windows 11 22H2 以降、DO は <strong>LEDBAT（サーバー側）と rLEDBAT（受信側）</strong> を使い、P2P 接続には LEDBAT、HTTP／MCC 接続（特にバックグラウンド）には rLEDBAT を適用して輻輳を緩和する。LEDBAT は「他の通信が来たら譲る」低優先の輻輳制御であり、業務通信と競合しにくい設計である。</p>
+<p>ただし注意点として、<strong>DO の帯域制限ポリシー（割合／絶対値）は LAN ピアからのダウンロードには適用されない</strong>（制限対象は HTTP ソース、MCC、非ローカルピアからの取得）。LAN 内のピア通信量そのものをポリシーで直接絞る手段はなく、効くのは LEDBAT の自動調整と、ピア範囲の設計（§3.2）のみである。</p>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-faq">Delivery Optimization FAQ</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a></p>
+<h3 id="35">3.5 ピア率を上げる設定と、その副作用（遅延ポリシー）</h3>
+<p>ピア／MCC からの取得率を上げるためのポリシーが「遅延（Delay）」系である。HTTP ソースへのフォールバックを遅らせ、その間にピアを探す。</p>
+<table>
+<thead>
+<tr>
+<th>ポリシー</th>
+<th>対象</th>
+<th>公式の目安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DODelayBackgroundDownloadFromHttp</td>
+<td>バックグラウンド（通常の更新）</td>
+<td>開始点として <strong>60 秒</strong>（Configure ガイド）。Intune 設定一覧の推奨も 60 秒</td>
+</tr>
+<tr>
+<td>DODelayForegroundDownloadFromHttp</td>
+<td>フォアグラウンド（対話的）</td>
+<td>開始点として <strong>30 秒</strong>（Configure ガイド）。Intune 設定一覧の推奨は 60 秒</td>
+</tr>
+<tr>
+<td>DODelayCacheServerFallbackBackground／Foreground</td>
+<td>MCC から HTTP へのフォールバック</td>
+<td>HTTP 遅延と<strong>加算されず、両タイマーはダウンロード開始から同時に進む</strong>。併用する場合はキャッシュ側の遅延を HTTP 遅延より大きく設定する</td>
+</tr>
+</tbody>
+</table>
+<p>副作用は公式ドキュメントにも明記されている。<strong>「ピアソースを待っている間のダウンロードは、エンドユーザーには止まっているように見える」</strong>（Intune 設定一覧の説明文）。依頼者が指摘する次の現象は、この仕様から直接説明できる。</p>
+<ul>
+<li>「更新ボタンを押してからなかなか始まらない」→ フォアグラウンド遅延が効いている間、HTTP 取得が始まらないため進捗が動かない。</li>
+<li>「ピア端末がスリープしていると切り替わりが遅い」→ ピア探索と接続試行を遅延時間いっぱい繰り返した後に HTTP へ落ちるため、体感の待ち時間は遅延設定値に近づく。スリープ／ウェイク時の DO の再評価（DHCP 再問い合わせ等）に関する記述は MCC 発見の文脈では公式にあるが、<strong>スリープ中ピアへの接続試行のタイムアウト値そのものの公式値は未確認</strong>（未確認事項 #4）。</li>
+<li>さらにピアの実効速度が遅い場合の保険として <strong>DOMinBackgroundQoS</strong>（既定 20 MB/s）がある。ピア間の実測速度がこの閾値を下回ると HTTP ソースからも並行取得し、閾値に達したら HTTP を閉じてピアのみに切り替える。公式ガイドは「ネットワークの平均ダウンロード速度より低い値（例: 平均 1000 KB/s なら 500 KB/s）に設定するのが良い」としている。<strong>極端に遅い端末がピアに混ざる環境では、この値を下げることが律速の緩和策になる</strong>（ただし遅いピアを「除外」するポリシーは存在しない）。</li>
+</ul>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-setup">Configure Delivery Optimization for Windows</a>、<a href="https://learn.microsoft.com/en-us/intune/device-configuration/templates/ref-delivery-optimization-settings-windows">Windows Delivery Optimization settings for Intune</a></p>
+<h3 id="36-do">3.6 DO のコスト構造</h3>
+<ul>
+<li>追加機器: <strong>不要</strong>。Windows 11 標準機能であり、ポリシー配布は既存の GP／Intune で完結する。</li>
+<li>ライセンス: DO 自体に追加ライセンスの公式要件はない（Intune で管理する場合は Intune のライセンスが前提）。</li>
+<li>実コストは「設計と運用の工数」である。ピアグループ設計（§3.2）、遅延・帯域ポリシーのチューニング（§3.5、§4.2）、そして障害時の切り分け（§7）がそれにあたる。</li>
+</ul>
+<hr />
+<h2 id="4-2lbosd-wan">4. 方式2：LBO＋SD-WAN 帯域制御で回線側を調整する</h2>
+<h3 id="41">4.1 位置づけ</h3>
+<p>LBO（ローカルブレイクアウト）は、拠点のトラフィックを本社のデータセンターへ集約せず、拠点から直接インターネットへ出す経路設計である。Windows Autopatch の公式ネットワーク構成でも「信頼済み Microsoft 365 トラフィックを直接出すことで遅延と境界（ペリメーター）容量の要求を下げられる」と案内されており、Microsoft 側の推奨方向と一致する。</p>
+<p>SD-WAN の帯域制御（QoS）は、その直接回線の中で「更新トラフィックにどれだけの帯域を割り当てるか／他の業務トラフィックをどう守るか」を決める仕組みである。</p>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/prepare/windows-autopatch-configure-network">Configure your network（Windows Autopatch）</a></p>
+<h3 id="42">4.2 トレードオフ：制御が効く＝総量は減らない</h3>
+<p>帯域制御の本質は<strong>優先順位付けと上限設定</strong>であり、ダウンロードの総量（更新プログラムのバイト数×台数）は1バイトも減らない。したがって:</p>
+<ul>
+<li>制御枠に余裕がある時間帯は、業務トラフィックを圧迫せずにパッチが流れる。</li>
+<li>月例更新の集中日などに制御枠を使い切ると、<strong>残りの端末のパッチ適用はその分だけ後ろ倒しになる</strong>。これは依頼者の指摘どおりであり、帯域制御単独の方式の構造的な限界である。</li>
+<li>枠を広げれば適用は速くなるが、今度は業務トラフィック（Web 会議、基幹システムのクラウド接続など）と競合する。</li>
+</ul>
+<p>このため、回線側だけで解く場合は「更新の締め切り（例: リリース後○日以内に適用率○%）」から逆算して必要帯域を見積もり、SD-WAN のポリシーに反映する運用が要る。SD-WAN 製品側の QoS 設計値（DO トラフィックに割り当てるべき DSCP 値や帯域比率）について、<strong>Microsoft Learn に SD-WAN 向けの公式設計値の記載は確認できなかった</strong>（未確認事項 #1）。DO の宛先は CDN で IP が固定されないため、SD-WAN 側では FQDN／アプリケーション識別ベースのクラス分けが前提になる点も、製品依存の設計事項である。</p>
+<h3 id="43-do-sd-wan">4.3 DO 側の帯域制限ポリシー（SD-WAN と二重に絞らない）</h3>
+<p>回線側の QoS とは別に、DO 自身にも帯域制限ポリシーが揃っている。設計値を以下に整理する。</p>
+<table>
+<thead>
+<tr>
+<th>ポリシー</th>
+<th>方式</th>
+<th>既定</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOPercentageMaxBackgroundBandwidth</td>
+<td>割合（バックグラウンド）</td>
+<td>0＝動的調整</td>
+<td>未構成時の実動作は「利用可能帯域の最大 45% を目標」（FAQ）</td>
+</tr>
+<tr>
+<td>DOPercentageMaxForegroundBandwidth</td>
+<td>割合（フォアグラウンド）</td>
+<td>0＝動的調整</td>
+<td>同上、フォアグラウンドは最大 90% が目標</td>
+</tr>
+<tr>
+<td>DOMaxBackgroundDownloadBandwidth</td>
+<td>絶対値 KB/s（バックグラウンド）</td>
+<td>0＝動的調整</td>
+<td><strong>低帯域環境では割合より絶対値が推奨</strong>（公式明記）</td>
+</tr>
+<tr>
+<td>DOMaxForegroundDownloadBandwidth</td>
+<td>絶対値 KB/s（フォアグラウンド）</td>
+<td>0＝動的調整</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>DOSetHoursToLimitBackgroundDownloadBandwidth</td>
+<td>営業時間帯で割合を切替（バックグラウンド）</td>
+<td>未構成</td>
+<td>構成すると単独の割合ポリシーより優先される</td>
+</tr>
+<tr>
+<td>DOSetHoursToLimitForegroundDownloadBandwidth</td>
+<td>営業時間帯で割合を切替（フォアグラウンド）</td>
+<td>未構成</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>DOMonthlyUploadDataCap</td>
+<td>月間アップロード上限（インターネットピア向け）</td>
+<td>20 GB</td>
+<td>LAN ピアへのアップロード総量の上限ではない</td>
+</tr>
+</tbody>
+</table>
+<p>重要な設計上の注意:</p>
+<ol>
+<li>これらの制限は <strong>HTTP ソース／MCC／非ローカルピアからのダウンロード</strong>に適用され、<strong>同一 LAN のピアからのダウンロードには適用されない</strong>（§3.4）。つまり DO ポリシーで絞れるのは「インターネットから入ってくる量」であって、LAN 内の流れではない。</li>
+<li>SD-WAN の QoS と DO ポリシーの両方で絞ると、実効帯域は小さい方に引っ張られ、適用遅延が読みにくくなる。<strong>主制御はどちらか一方</strong>に決め、もう一方は「業務保護のための緩い上限」にとどめるのが無難である。</li>
+<li>割合指定は「DO が測定した利用可能帯域」に対する割合であり、回線契約帯域に対する割合ではない。回線が混んでいる時間帯は実効値がさらに下がる。契約帯域ベースで厳密に管理したい回線では絶対値（KB/s）が読みやすい。</li>
+</ol>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-faq">Delivery Optimization FAQ</a>、<a href="https://learn.microsoft.com/en-us/intune/device-configuration/templates/ref-delivery-optimization-settings-windows">Windows Delivery Optimization settings for Intune</a></p>
+<h3 id="44-lbo">4.4 LBO＋帯域制御方式のコスト構造</h3>
+<ul>
+<li>機器: SD-WAN 装置／サービスと拠点回線は（この方式を取るか否かによらず）拠点ネットワークの基盤として存在するのが通常で、更新対策だけのために新規導入する性質のものではない。ただし拠点回線が細い場合、帯域枠の確保は回線増速＝月額コストに直結する。</li>
+<li>運用: QoS ポリシーの設計・見直し、更新集中日の監視が継続的に発生する。</li>
+<li>削減効果: <strong>ゼロ</strong>（総量は減らない）。効果は「業務への影響の平準化」に限定される。</li>
+</ul>
+<hr />
+<h2 id="5-3microsoft-connected-cachemcc">5. 方式3：Microsoft Connected Cache（MCC）をオンプレに置く</h2>
+<h3 id="51">5.1 仕組み</h3>
+<p>MCC は Microsoft コンテンツ専用の<strong>ソフトウェアのみのキャッシュソリューション</strong>である。拠点内にキャッシュノードを置くと、DO クライアントは CDN の代わりに（あるいはピアと並行して）そのノードから取得する。キャッシュはクライアント要求駆動（コールドキャッシュ）で、事前プリフェッチはしない。最初の要求でノードがインターネットから取得して蓄え、以降の端末は LAN 内から取る。結果として、<strong>同一コンテンツについて拠点のインターネット回線を通るのは実質ノードの取得分だけ</strong>になり、適用時間も LAN 速度で読めるようになる。</p>
+<p>対象コンテンツは DO で流れる Microsoft コンテンツ全般で、Windows 更新（機能・品質）、Microsoft 365 Apps、Intune／Store アプリ、Defender 定義ファイルなどが含まれる。</p>
+<p>クライアント側の設定は DO ポリシーで行う。</p>
+<ul>
+<li><strong>DOCacheHost</strong>: キャッシュサーバーの FQDN／IP をカンマ区切りで静的指定。複数指定時はラウンドロビンで複数ノードから同時取得も行う</li>
+<li><strong>DOCacheHostSource</strong>: DHCP オプション 235 による動的発見（1=DHCP、2=DHCP Force）。拠点を移動する端末には静的指定と併用が公式に推奨される（DHCP が取れない環境では HTTP ソースにフォールバック）</li>
+<li><strong>DODisallowCacheServerDownloadsOnVPN</strong>: VPN 接続時の MCC 利用を禁止するポリシー（Windows 11 22H2＋2023年9月以降の更新）</li>
+</ul>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/mcc-ent-edu-overview">Microsoft Connected Cache for Enterprise and Education Overview</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-setup">Configure Delivery Optimization for Windows</a></p>
+<h3 id="52">5.2 要件（公式プリレクイジット）</h3>
+<table>
+<thead>
+<tr>
+<th>区分</th>
+<th>要件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>管理基盤</td>
+<td>有効な <strong>Azure サブスクリプション</strong>（キャッシュノードの作成・管理は Azure ポータル／Azure CLI。<strong>Connected Cache の Azure リソース自体に Azure コストは発生しない</strong>と公式明記）。ノード実体は Azure IoT Edge ベースで管理される</td>
+</tr>
+<tr>
+<td>ライセンス（取得する側）</td>
+<td>MCC ノードからダウンロードする <strong>Windows デスクトップ各デバイス</strong>に、Windows Enterprise E3/E5（Microsoft 365 F3/E3/E5 に含まれる）、Windows Education A3/A5、または Windows Enterprise per device のいずれかが必要。同時接続台数の上限はなし。Windows Server が取得側になる場合は Server Standard／Datacenter 等</td>
+</tr>
+<tr>
+<td>ホスト OS（Windows）</td>
+<td>Windows 11（Build 22631.3296 以降）または Windows Server 2022 以降（Build 20348.2227 以降）、最新の累積更新適用済み。<strong>入れ子仮想化（nested virtualization）対応が必須</strong>、WSL 2 必須、展開には PowerShell 5.1（7.x 不可）、Hyper-V 管理ツール、IP Helper サービス有効化が必要</td>
+</tr>
+<tr>
+<td>ホスト OS（Linux）</td>
+<td>Ubuntu Server 24.04、または RHEL 8.x／9.x（RHEL はコンテナーエンジンを Moby に置換）</td>
+</tr>
+<tr>
+<td>ホスト共通</td>
+<td>空きメモリ 4 GB 以上、空きディスク 100 GB 以上、ポート 80 を他サービスが使っていないこと（Configuration Manager 配布点との同居不可）、ポート 80／443 の入出力許可、IoT Edge モジュールが既に入っていないこと。プロキシは前方プロキシ配下では動作しない設計（リバースプロキシ型）で、TLS 検査を行うプロキシは証明書チェーンを壊し展開・運用に失敗し得る</td>
+</tr>
+<tr>
+<td>実行アカウント</td>
+<td>Windows ホストでは WSL がユーザーコンテキストで動くため、gMSA（推奨）／ローカルユーザー／ドメインユーザーのいずれかで MCC を実行する</td>
+</tr>
+</tbody>
+</table>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/mcc-ent-prerequisites">Microsoft Connected Cache for Enterprise and Education prerequisites</a></p>
+<h3 id="53">5.3 推奨ハードウェアとサイジング</h3>
+<p>公式の推奨スペック（拠点規模別）:</p>
+<table>
+<thead>
+<tr>
+<th>コンポーネント</th>
+<th>小規模拠点（Branch）</th>
+<th>中小規模</th>
+<th>大規模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>4 コア</td>
+<td>8 コア</td>
+<td>16 コア</td>
+</tr>
+<tr>
+<td>メモリ</td>
+<td>8 GB（空き 4 GB）</td>
+<td>16 GB（空き 4 GB）</td>
+<td>32 GB（空き 4 GB）</td>
+</tr>
+<tr>
+<td>ディスク</td>
+<td>空き 100 GB</td>
+<td>空き 500 GB</td>
+<td>空き 200〜500 GB×2</td>
+</tr>
+<tr>
+<td>NIC</td>
+<td>1 Gbps</td>
+<td>5 Gbps</td>
+<td>10 Gbps</td>
+</tr>
+</tbody>
+</table>
+<p>NIC は単一構成のみサポート（複数 NIC は未サポート）、最低推奨 1 Gbps、SR-IOV 対応が望ましい。ノード作成ドキュメントでは、推奨構成の目安として「約 35,000 台の管理デバイスが 24 時間に 2 GB のペイロードを取得する規模を 6.5 Gbps 持続で捌く」構成が示されている。規模別の配送能力の目安（8時間あたり）として、拠点（ピーク 1 Gbps 未満）から、Autopilot プロビジョニングセンター 50〜500 台（1〜5 Gbps）、同 500〜5,000 台（5〜10 Gbps ピーク）までの表が公式概要に掲載されている。</p>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/mcc-ent-prerequisites">Microsoft Connected Cache for Enterprise and Education prerequisites</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/mcc-ent-edu-overview">Microsoft Connected Cache for Enterprise and Education Overview</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/mcc-ent-create-resource-and-cache">Create and configure Microsoft Connected Cache nodes</a></p>
+<h3 id="54-configuration-manager">5.4 Configuration Manager 環境の場合</h3>
+<p>Configuration Manager の配布点に MCC を有効化する形態もある（Configuration Manager 2111 以降 GA）。この形態の要件は Enterprise 版とは別で、配布点はサポート中の Windows Server、.NET Framework 4.8 以降、ポート 80 の既定 Web サイト有効、IIS ARR を事前に入れないこと等が求められる。提供対象は Intune へワークロードを移した共同管理クライアントとクラウド管理デバイスに限られ、<strong>Configuration Manager 起点の展開（SUP 経由のソフトウェア更新など）は MCC の対象外</strong>である。ライセンスは取得デバイスごとに Windows Enterprise E3/E5（M365 F3/E3/E5 含む）、Education A3/A5、VDA E3/E5 のいずれか。</p>
+<p>出典: <a href="https://learn.microsoft.com/en-us/mem/configmgr/core/plan-design/hierarchy/microsoft-connected-cache">Microsoft Connected Cache - Configuration Manager</a></p>
+<h3 id="55-mcc">5.5 MCC のコスト構造と運用負荷</h3>
+<ul>
+<li>機器: 物理サーバーまたは VM を拠点ごとに常設する。既存の仮想基盤に相乗りできれば追加ハードウェアは小さいが、入れ子仮想化必須・ポート 80 占有・単一 NIC などの制約から、<strong>専用 VM として切り出すのが無難</strong>である。</li>
+<li>ソフトウェア費用: Azure リソース自体は無償（公式明記）。ただし取得側デバイスのライセンス要件（Windows Enterprise E3/E5 等）は実質的な前提コストであり、Microsoft 365 E3 以上の環境では追加負担なしに満たすことが多い一方、Pro エディション中心の環境では満たせない点に注意。</li>
+<li>運用: ノードの死活・キャッシュヒット状況の監視（Azure ポータル）、ホスト OS の更新、WSL／IoT Edge まわりの保守が発生する。DO ピアの「設計したら終わり」ではなく、<strong>サーバー1台分の運用が恒常的に付く</strong>。これが依頼者の言う「物理機機能運用が必要になる」コストの正体である。</li>
+<li>効果: 拠点のインターネット帯域消費は「ノードが初回取得する分」まで圧縮され、2台目以降は LAN 速度で取得できる。適用時間のばらつき要因（ピアの電源状態、遅延ポリシー）を持ち込まないため、<strong>締め切り管理が最も読みやすい方式</strong>である。</li>
+</ul>
+<hr />
+<h2 id="6-do">6. DO の問題が起きやすい構成（指定論点の検証）</h2>
+<h3 id="61-ap">6.1 無線 AP がコントローラー経由の折り返し（集中スイッチング）になっている構成</h3>
+<p>DO のピア通信は端末間の TCP 7680 の直接通信が前提である。無線 LAN が WLAN コントローラー集中スイッチング（トンネルモード）の構成だと、同一 AP 配下・同一 SSID の端末同士の通信であってもパケットはコントローラーまで往復する経路になり、ピア通信が「近くの端末から取る」利点を失い、コントローラーの処理能力と AP―コントローラー間のリンク帯域を消費する迂回になる。ローカルスイッチング（分散スイッチング／FlexConnect 的構成）であれば端末間通信は AP／近傍スイッチで完結する。</p>
+<p>この点について、<strong>Microsoft Learn の DO ドキュメントに無線 AP のスイッチング方式に言及した公式記述は確認できなかった</strong>（未確認事項 #2）。DO 側の公式情報として言えるのは、ピア通信が端末間 TCP 7680 の直接接続であること、およびピア範囲をサブネットに制限するポリシーがあることまでであり、集中スイッチング環境での実効性能は AP／コントローラーベンダー側の設計（クライアント間通信の許可設定、トンネル帯域）と合わせて検証する必要がある。一般論として、集中スイッチング拠点では DO ピアの効率が落ちやすく、MCC（有線接続のノードから無線端末へ配信する形）の方が経路が素直になる。</p>
+<h3 id="62-lan">6.2 複数建屋をまたぐ LAN・大きなサブネットマスク</h3>
+<ul>
+<li>モード 1（LAN）は「同じ NAT の背後」がグループ境界であり、NAT の内側が複数建屋にまたがる設計では建屋間リンクをピア通信が流れる。公式ガイドも、ハブ＆スポーク型トポロジーではグループモードの利用やピア選択のサブネット制限を検討するよう案内している。</li>
+<li>モード 2 でも、Group ID の既定決定（AD サイト）が粗いと範囲は広がる（§3.2）。大きなサブネットマスク（例: /16 を1セグメントにする設計）では、DORestrictPeerSelectionBy=1（同一サブネット制限）を入れても制限範囲そのものが広く、ピア候補が過大になる。</li>
+<li>対策は「モード 2＋Group ID を建屋／セグメント単位に切る」か「モード 2＋RestrictPeerSelectionBy=1 の併用」。DHCP オプション 234 で Group ID を配る方法は、DHCP スコープ＝サブネット単位でグループを切りたい設計と相性が良い。</li>
+</ul>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-setup">Configure Delivery Optimization for Windows</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a></p>
+<h3 id="63">6.3 極端に遅い端末の混在</h3>
+<p>DO には「遅いピアを除外する」ポリシーはない。緩和策は DOMinBackgroundQoS（§3.5）で、ピア速度が閾値を下回れば HTTP を並行利用する設計にできる。ただしこれはバックグラウンドダウンロードの話であり、また閾値の既定 20 MB/s は高速な LAN 前提の値なので、低速端末・低速無線が混在する環境では実態に合わせて下げる調整が要る。公式ガイドも「平均速度より低く」を推奨している。定量的な律速条件（遅いピアが何台混ざると全体が何%遅くなるか）の公式値は未確認（未確認事項 #3）。</p>
+<h3 id="64-autopilot-do">6.4 Autopilot プロビジョニング時の DO／帯域制御の引っかかり</h3>
+<ul>
+<li>Autopilot の ESP（Enrollment Status Page）中のコンテンツダウンロードは、コンテンツ種別によりフォアグラウンド／バックグラウンドの両方の優先度を取り得る。バックグラウンド扱いのダウンロードに遅延ポリシーや厳しい帯域制限が効いていると、<strong>プロビジョニング全体の所要時間がそのまま延びる</strong>構造である。</li>
+<li>Microsoft 自身、MCC の概要で Autopilot について「プロビジョニング中の端末も DO P2P を使えるが、それらは一時的なピアであり、十分な時間オンラインに残らないことがある」として、<strong>MCC を「永続的なローカルコンテンツ源」として使う計画</strong>を明示している。つまり Autopilot を大量に回す拠点では、公式の推奨方向はピア頼みではなく MCC である。</li>
+<li>また MCC 発見に DHCP オプション 235 を使う場合、セキュリティベースライン等の LocalPolicyMerge 設定が DHCP オプション取得に影響し、<strong>特に Autopilot シナリオで問題になり得る</strong>ことが公式リファレンスに注記されている。プロビジョニング専用セグメントでは DOCacheHost の静的指定の方が確実である。</li>
+<li>DO の遅延／帯域ポリシーを Autopilot 対象だけ緩める、という運用は、プロビジョニング用の一時的なポリシー割り当て（ESP 前後でのグループ切り替え）で実現できるが、手順の公式定型は未確認（未確認事項 #5）。</li>
+</ul>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/mcc-ent-edu-overview">Microsoft Connected Cache for Enterprise and Education Overview</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a></p>
+<hr />
+<h2 id="7">7. トラブル時の切り分けと可視性</h2>
+<p>DO はピア経路が動的に決まるため、単一サーバーから配る方式に比べて原因特定の手順が増える。公式に用意されている手段は次のとおりである。</p>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>設定＞Windows Update＞詳細オプション＞配信の最適化＞<strong>アクティビティモニター</strong></td>
+<td>端末単位で、インターネット／ネットワーク内 PC／キャッシュサーバーそれぞれからの取得割合を表示。ピアが全く効いていないかを1台で即断できる</td>
+</tr>
+<tr>
+<td><code>Get-DOConfig -Verbose</code></td>
+<td>適用中の DO 構成と各設定の出所（MDM／GP）を表示。Intune プロファイルが当たっているかの確認</td>
+</tr>
+<tr>
+<td><code>Get-DeliveryOptimizationStatus</code>（<code>-PeerInfo</code> 付き）</td>
+<td>進行中ジョブのスナップショット。ファイルごとに接続中ピアと送受信バイト数を表示（2004 以降）</td>
+</tr>
+<tr>
+<td><code>Get-DeliveryOptimizationPerfSnap</code>／<code>...ThisMonth</code></td>
+<td>取得バイト数、ピア数、速度などの性能データ</td>
+</tr>
+<tr>
+<td><code>Get-DeliveryOptimizationLog</code>／<code>Get-DeliveryOptimizationLogAnalysis</code>、詳細ログ有効化コマンドレット</td>
+<td>DoSvc の ETL ログ取得・解析（2020 以降のコマンドレット群）</td>
+</tr>
+<tr>
+<td><strong>Windows Update for Business レポートの Delivery Optimization レポート</strong></td>
+<td>フリート全体について、過去 28 日間のピア／MCC／CDN 別の帯域削減実績と構成状況を集約表示</td>
+</tr>
+<tr>
+<td>DO トラブルシューター（aka.ms/do-fix、-HealthCheck）</td>
+<td>端末側の健全性チェック</td>
+</tr>
+</tbody>
+</table>
+<p>それでも、MCC 方式に比べると切り分けは一段複雑になる。理由は、①取得元が「ピア（不定）／MCC／CDN」の3系統で動的に切り替わる、②遅延ポリシーと MinBackgroundQoS の相互作用で「待っているだけ」なのか「詰まっている」のかが外形上区別しにくい（公式にも「待機中は止まって見える」と明記）、③ピア側端末の電源・スリープ状態という管理外の変数が絡む、の3点である。MCC の場合は取得元が固定のノードであり、ノード側の死活とヒット率を見れば大半の切り分けが付く。</p>
+<p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-monitor">Monitor Delivery Optimization</a></p>
+<hr />
+<h2 id="8">8. 方式比較表</h2>
+<table>
+<thead>
+<tr>
+<th>比較軸</th>
+<th>① DO ピア</th>
+<th>② LBO＋SD-WAN 帯域制御</th>
+<th>③ MCC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仕組み</td>
+<td>端末同士が TCP 7680 でコンテンツを共有</td>
+<td>拠点から直接インターネットへ出し、QoS で帯域を配分</td>
+<td>拠点内キャッシュノードが初回だけ取得し、残りは LAN 配信</td>
+</tr>
+<tr>
+<td>インターネット帯域の削減</td>
+<td><strong>大</strong>（ピア率に依存）</td>
+<td><strong>なし</strong>（総量不変、平準化のみ）</td>
+<td><strong>大</strong>（コンテンツごとに実質1回分）</td>
+</tr>
+<tr>
+<td>LAN 帯域への負荷</td>
+<td><strong>あり</strong>（ピア通信。LEDBAT で自動調整されるがポリシーで直接は絞れない）</td>
+<td>なし（LAN 内は通常転送のみ）</td>
+<td>あり（ノード→端末の配信。ただし経路は固定的で読みやすい）</td>
+</tr>
+<tr>
+<td>適用時間の見通し</td>
+<td>立ちにくい（ピアの電源・遅延設定・MinBackgroundQoS に依存）</td>
+<td>帯域枠から逆算可能。ただし枠を使い切ると後ろ倒し</td>
+<td><strong>最も読みやすい</strong>（LAN 速度ベース）</td>
+</tr>
+<tr>
+<td>機器コスト</td>
+<td><strong>なし</strong></td>
+<td>SD-WAN／回線は基盤として別途（更新対策単独の追加は通常なし）</td>
+<td><strong>あり</strong>（拠点ごとにサーバー／VM 常設）</td>
+</tr>
+<tr>
+<td>ライセンス</td>
+<td>DO 自体は追加なし</td>
+<td>SD-WAN サービス契約に依存</td>
+<td>Azure サブスクリプション（リソース自体は無償）＋取得デバイスに Win Enterprise E3/E5 等</td>
+</tr>
+<tr>
+<td>運用負荷</td>
+<td>ポリシー設計・チューニングと切り分け工数</td>
+<td>QoS 設計と集中日の監視</td>
+<td>ノードの死活・更新・監視（サーバー運用が恒常的に付く）</td>
+</tr>
+<tr>
+<td>制御の難しさ</td>
+<td>中〜高（グループ境界、遅延、QoS 閾値の相互作用）</td>
+<td>中（設計は単純だが締め切り逆算が必要）</td>
+<td>低〜中（置けば動く。制約条件の確認が主）</td>
+</tr>
+<tr>
+<td>トラブル切り分け</td>
+<td><strong>最も複雑</strong>（取得元が動的、待機と詰まりの区別が困難）</td>
+<td>容易（回線と QoS の話に閉じる）</td>
+<td>容易〜中（ノード起点で追える）</td>
+</tr>
+<tr>
+<td>Autopilot 適性</td>
+<td>一時的ピア問題があり単独では弱い</td>
+<td>ESP 中のダウンロードも帯域枠に縛られる</td>
+<td><strong>公式に推奨される方向</strong>（永続的ローカル源）</td>
+</tr>
+<tr>
+<td>向く拠点</td>
+<td>有線中心・サブネットが素直・端末が常時稼働</td>
+<td>全拠点の基盤として併用</td>
+<td>台数が多い、回線が細い、無線が複雑、Autopilot を回す</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9">9. ネットワーク構成別の向き不向き</h2>
+<table>
+<thead>
+<tr>
+<th>構成・条件</th>
+<th>DO ピア</th>
+<th>MCC</th>
+<th>判定の理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小〜中規模の単一拠点、有線中心、サブネットが /24 程度に素直に切れている</td>
+<td>◎</td>
+<td>○</td>
+<td>ピア範囲が自然に閉じ、遅い端末も混ざりにくい。MCC を置くまでもないことが多い</td>
+</tr>
+<tr>
+<td>工場ネットワーク：24時間稼働の固定端末が多い、セグメントが設備単位に分かれている</td>
+<td>◎（セグメント単位でグループを切る前提）</td>
+<td>○</td>
+<td>常時電源 ON の端末は良いピアになる。ただし生産設備系セグメントとは分離し、ピア範囲を事務・管理系セグメントに閉じること。制御系トラフィックと同一セグメントでピアを回すのは避ける</td>
+</tr>
+<tr>
+<td>工場ネットワーク：無線端末（ハンディ等）が多く AP が集中スイッチング</td>
+<td>△</td>
+<td>◎</td>
+<td>ピア通信がコントローラー迂回になりやすく効率が落ちる（§6.1）。有線の MCC ノードから配信する形が素直</td>
+</tr>
+<tr>
+<td>複数建屋を 1 つの大きなサブネット／AD サイトで運用</td>
+<td>△（Group ID の切り直しが必須）</td>
+<td>◎</td>
+<td>既定のグループ境界ではピアが建屋間をまたぐ。設計し直せば DO も可だが、手間と引き換えになる</td>
+</tr>
+<tr>
+<td>拠点回線が細い（衛星・低速回線・従量制）</td>
+<td>○</td>
+<td>◎</td>
+<td>DO でも削減はできるが、絶対値帯域制限の併用が前提。MCC は回線消費が最小で確実</td>
+</tr>
+<tr>
+<td>ノート PC 中心で、電源 OFF／スリープ／在宅が混在</td>
+<td>△</td>
+<td>○</td>
+<td>ピアの供給が不安定で遅延ポリシーの副作用が出やすい。DO は「効けば儲けもの」の位置づけにし、締め切りは回線側で担保する</td>
+</tr>
+<tr>
+<td>Autopilot プロビジョニングセンター（数十台〜を一斉展開）</td>
+<td>△</td>
+<td>◎</td>
+<td>公式が MCC を永続的ローカル源として推奨。プロビジョニング用セグメントは DOCacheHost 静的指定が確実（§6.4）</td>
+</tr>
+<tr>
+<td>大規模拠点（500台超）</td>
+<td>○</td>
+<td>◎</td>
+<td>DO だけでも効果は出るが、適用時間の見通しと切り分けの容易さで MCC 併用が有利</td>
+</tr>
+<tr>
+<td>Configuration Manager 併用（共同管理）環境</td>
+<td>○</td>
+<td>◎（配布点に MCC 有効化）</td>
+<td>既存配布点に MCC を相乗りさせる形態が公式に用意されている（§5.4）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10">10. 推奨構成パターン（ハイブリッド設計指針）</h2>
+<h3 id="a-do">パターン A：標準拠点（ネットワークが綺麗な拠点）＝ DO 中心</h3>
+<ul>
+<li>Download Mode = 2（Group）、Group ID は拠点／建屋単位（AD サイトが拠点と一致するなら GroupIDSource=1、一致しないなら GUID 直接指定か DHCP オプション 234）</li>
+<li>DORestrictPeerSelectionBy = 1（同一サブネットに制限）</li>
+<li>遅延: 背景 60 秒、前景 30 秒（公式の開始点）。「更新が始まらない」という問い合わせが出る拠点では前景を短くする</li>
+<li>DOMinFileSizeToCache: 30 台超の拠点では 10 MB、100 台超では 1 MB へ（公式ガイドの目安）</li>
+<li>DOMaxCacheAge: 常時電源 ON の端末が多い拠点では 7〜30 日へ延長し、アップロード源として活用</li>
+<li>帯域: DO ポリシーは既定（動的調整、背景 45%／前景 90% 目標）に任せ、SD-WAN 側は業務保護の上限のみ</li>
+</ul>
+<h3 id="bautopilot-mcc">パターン B：問題拠点・大規模拠点・Autopilot 拠点 ＝ MCC 中心</h3>
+<ul>
+<li>MCC ノードを有線セグメントに配置（規模別の推奨スペックは §5.3）</li>
+<li>DOCacheHost は静的指定を基本とし、移動端末が多い場合は DOCacheHostSource（DHCP 235）と併用</li>
+<li>DO ピアは併用可（MCC とピアは並行取得される）。ただし無線が集中スイッチングの拠点ではピアを切る（Download Mode 0＋MCC）選択もあり、その場合も DO のメタデータ経由で MCC から効率的に取得できる</li>
+<li>キャッシュフォールバック遅延を使う場合は、HTTP 遅延より大きい値にする（§3.5 の非加算ルール）</li>
+</ul>
+<h3 id="c-mcc-or-do">パターン C：回線が細い小規模拠点 ＝ MCC 小型ノード or DO＋絶対値制限</h3>
+<ul>
+<li>Windows 11 端末に MCC を載せる小規模構成（公式の拠点向け位置づけ）か、DO＋DOMaxBackgroundDownloadBandwidth の絶対値制限（公式が低帯域環境に推奨）</li>
+<li>SD-WAN 側では更新トラフィックのクラスを業務より低優先にしつつ、最低帯域を保証して「永遠に終わらない」を防ぐ</li>
+</ul>
+<h3 id="_1">共通の設計原則</h3>
+<ol>
+<li><strong>帯域の主制御は1か所に寄せる</strong>（DO ポリシーか SD-WAN QoS のどちらか。§4.3）</li>
+<li><strong>ピア範囲は「設計して初めて」閉じる</strong>。既定（AD サイト）のまま全社一律にモード 2 を配らない</li>
+<li><strong>遅延ポリシーは拠点の性質で分ける</strong>。締め切り厳しめの拠点ほど短く、帯域が細い拠点ほど長く</li>
+<li><strong>効果測定は WUfB レポートの DO レポートで月次確認</strong>（ピア率・MCC 率・CDN 率の28日実績）。ピア率が上がらない拠点は、ポリシーをいじる前に §6 の構成要因を疑う</li>
+<li>Autopatch 利用時も DO ポリシーは組織管理のままであるため、上記パターンはそのまま適用できる</li>
+</ol>
+<hr />
+<h2 id="11">11. 未確認事項</h2>
+<p>公式ドキュメント（Microsoft Learn）を一次情報として調査した範囲で、確認できなかった事項は次の 9 件である。いずれも推測で断定していない。</p>
+<ol>
+<li><strong>SD-WAN 向けの公式設計値</strong>: DO／Windows Update トラフィックに対する SD-WAN QoS の推奨帯域比率・DSCP 値などの公式ガイド値は Microsoft Learn に確認できなかった。製品ベンダー側の設計事項となる。</li>
+<li><strong>無線 AP のスイッチング方式と DO の関係</strong>: 集中スイッチング（コントローラー折り返し）環境で DO ピア効率がどう変わるかについて、Microsoft Learn に公式記述は確認できなかった。本レポート §6.1 の記述は、DO が端末間直接通信であるという公式仕様からの帰結と一般的なネットワーク設計論に基づく。</li>
+<li><strong>遅いピアによる律速の定量化</strong>: 極端に遅い端末がピアに混在した場合の全体への影響度（台数・速度と遅延の関係）の公式値は確認できなかった。緩和策として DOMinBackgroundQoS の公式ガイダンスのみ確認済み。</li>
+<li><strong>スリープ中ピアの扱いの詳細</strong>: スリープ／電源 OFF のピアへの接続試行のタイムアウトや再試行間隔の公式値は確認できなかった。</li>
+<li><strong>Autopilot 専用の DO ポリシー定型</strong>: プロビジョニング中だけ遅延・帯域ポリシーを緩和する公式の手順書（ポリシー割り替えの定型）は確認できなかった。ESP 中のダウンロードが前景／背景の両優先度を取り得ること、MCC が公式に推奨される方向であることは確認済み。</li>
+<li><strong>Autopatch が DO 設定へ与える影響の詳細</strong>: Autopatch 登録時に DO の構成・検証が推奨されることは確認できたが、Autopatch が DO ポリシーの値を自動設定・変更するか否かの公式記述は確認できなかった。</li>
+<li><strong>MCC の将来の料金</strong>: Enterprise and Education 版の Azure リソース自体に Azure コストが発生しないことは公式明記を確認したが、将来の有償化の有無・条件は未確認。</li>
+<li><strong>拠点規模別のピア率の公式ベンチマーク</strong>: 「何台規模ならピア率○%が見込める」という公式の目安値は確認できなかった（Microsoft 社内展開で 76% 超をピアから取得したという紹介事例はあるが、自組織の見込み値としては使えない）。</li>
+<li><strong>DO ポリシーの割合指定と SD-WAN QoS の相互作用</strong>: 両方を設定した場合の実効帯域の公式な説明は確認できなかった（本レポートでは「小さい方に引っ張られる」という一般的な制御の帰結として記述）。</li>
+</ol>
+<hr />
+<h2 id="12">12. 出典一覧（一次情報）</h2>
+<ul>
+<li>Delivery Optimization reference（ポリシー全般、ダウンロードモード、遅延ポリシー、帯域ポリシー、MCC ポリシー）: https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference</li>
+<li>Configure Delivery Optimization for Windows（前提条件、ポート、プロキシ、トポロジー別設計、P2P 効率化の推奨値）: https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-setup</li>
+<li>Delivery Optimization FAQ（既定の帯域目標 45%／90%、LEDBAT／rLEDBAT）: https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-faq</li>
+<li>Monitor Delivery Optimization（アクティビティモニター、PowerShell コマンドレット、WUfB レポート）: https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-monitor</li>
+<li>Windows Delivery Optimization settings for Intune（Intune 設定一覧、遅延ポリシーの推奨 60 秒と「止まって見える」注記）: https://learn.microsoft.com/en-us/intune/device-configuration/templates/ref-delivery-optimization-settings-windows</li>
+<li>Microsoft Connected Cache for Enterprise and Education Overview（概要、規模別配送能力、Autopilot 計画）: https://learn.microsoft.com/en-us/windows/deployment/do/mcc-ent-edu-overview</li>
+<li>Microsoft Connected Cache for Enterprise and Education prerequisites（ライセンス、ホスト要件、推奨ハードウェア）: https://learn.microsoft.com/en-us/windows/deployment/do/mcc-ent-prerequisites</li>
+<li>Create and configure Microsoft Connected Cache nodes（ノード作成、推奨構成の目安）: https://learn.microsoft.com/en-us/windows/deployment/do/mcc-ent-create-resource-and-cache</li>
+<li>Microsoft Connected Cache - Configuration Manager（配布点形態の要件）: https://learn.microsoft.com/en-us/mem/configmgr/core/plan-design/hierarchy/microsoft-connected-cache</li>
+<li>Configure your network - Windows Autopatch（Autopatch のネットワーク最適化と DO）: https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/prepare/windows-autopatch-configure-network</li>
+<li>参考（Microsoft 公式ブログ／Tech Community）: Configure Delivery Optimization for Windows to save bandwidth and speed up deployments: https://techcommunity.microsoft.com/blog/IntuneCustomerSuccess/configure-delivery-optimization-for-windows-to-save-bandwidth-and-speed-up-deplo/4547592</li>
+</ul>
+<p>※ 本レポートの数値・仕様は 2026-12-09 時点の公式ドキュメントに基づく。DO／MCC は更新頻度が高いため、導入判断の前に最新の公式ドキュメントで再確認すること。</p></main></body></html>
