@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M365環境でコンピュータ操作・ブラウザ操作はどこまでできるか — Copilot Cowork / Computer Use 調査</title>
+<style>
+:root{--ink:#1a2332;--mut:#5b6b82;--acc:#0F5288;--line:#d7dee8;--bg:#f4f6f9;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:26px;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:12px}
+h2{font-size:21px;margin-top:44px;border-left:5px solid var(--acc);padding-left:10px}
+h3{font-size:17px;margin-top:30px;color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+th{background:#e8eef5;text-align:left}
+a{color:var(--acc)}li{margin:4px 0}code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13px}
+hr{border:none;border-top:1px solid var(--line);margin:32px 0}
+blockquote{border-left:4px solid var(--line);margin:16px 0;padding:4px 14px;color:var(--mut)}
+@media(max-width:640px){body{font-size:15px}h1{font-size:22px}table{font-size:12.5px}}
+</style></head><body><main>
+<h1 id="microsoft-365">Microsoft 365 環境で「コンピュータ操作・ブラウザ操作」はどこまでできるか</h1>
+<h2 id="copilot-cowork-copilot-studio-computer-use">Copilot Cowork / Copilot Studio Computer Use / 周辺機能の調査レポート</h2>
+<ul>
+<li>調査日: 2026年12月8日</li>
+<li>方針: 一次情報（Microsoft Learn、Microsoft 公式ブログ、Microsoft サポート）を優先。発表ブログと Learn の仕様が食い違う場合は両方を記し、Learn を正とした。確認できなかった項目は「未確認」と明記する。</li>
+<li>注意: 本レポートの対象は <strong>顧客環境側の技術（Microsoft 365 Copilot / Copilot Cowork / Gemini Enterprise 等）</strong> の公開情報調査である。</li>
+</ul>
+<hr />
+<h2 id="1">1. 概要（結論先出し）</h2>
+<p>Microsoft 365 環境で「AI が画面を見て操作する」能力は、2026年後半時点で次の4系統に分かれる。<strong>「ユーザーの実 PC のデスクトップアプリを自由に操作する」機能は、法人向け Microsoft 365 の正式機能としては存在しない</strong>、というのが全体を通じた最も重要な結論である。</p>
+<ol>
+<li><strong>Copilot Cowork</strong>（Microsoft 365 Copilot のエージェント実行系）</li>
+<li>主戦場は Microsoft 365 のクラウド側（メール送信、会議設定、文書作成、Teams 投稿、ファイル管理）。タスクはクラウドで計画・実行され、数分〜数時間の長時間・多段タスクを扱う。</li>
+<li>コンピュータ操作に相当するのは <strong>「ローカルブラウザー使用（Browser Use）」のみ</strong>。ユーザーの実機の Microsoft Edge の隠しタブを使い、ユーザーの既存サインインで Web サイトをクリック・入力・スクロールする。<strong>デスクトップアプリの GUI 操作はできない。</strong></li>
+<li>2026年6月16日に一般提供（GA）。利用には Microsoft 365 Copilot ライセンスに加え、従量課金（Copilot Credits）の有効化が必須。</li>
+<li><strong>Copilot Studio の Computer Use</strong>（組織が作るカスタムエージェント用ツール）</li>
+<li>本命の「画面認識で操作する」機能。Web サイトと Windows デスクトップアプリの両方を、仮想マウス／キーボードで操作できる。2026年5月に GA。</li>
+<li>ただし実行場所は <strong>専用に用意した Windows マシン</strong>（自社マシン／Cloud PC プール／ホスト型ブラウザー）であり、一般ユーザーの日常 PC をそのまま操作するものではない。</li>
+<li>成功率は Microsoft 自身の公表で <strong>Web 約80%、デスクトップアプリ約35%</strong>。本番の無人大量処理に使える水準ではなく、API がない業務の「最後の手段」という位置づけ。</li>
+<li><strong>Researcher with Computer Use</strong>（Microsoft 365 Copilot の Researcher エージェント拡張）</li>
+<li>調査タスク専用に、Windows 365 for Agents 上の一時的なサンドボックス VM を起動し、その中のブラウザーやターミナルを操作する。ユーザーの実機・社内ネットワークからは隔離。Frontier プログラム提供（GA ではない）。</li>
+<li><strong>Power Automate デスクトップフロー（RPA）</strong></li>
+<li>決定的な手順をセレクタ／UI 要素指定で再現する従来型 RPA。実機・専用機の両方で動く。自律判断はしないが、安定した UI の定型処理では今もこちらが本命。</li>
+</ol>
+<p>周辺では、Windows 11 の <strong>Copilot Actions</strong>（コンシューマー向け、Insider／Copilot Labs の実験機能）が実 PC 上の「Agent Workspace」でファイルやアプリを操作するが、法人向け Microsoft 365 の正式機能ではない。<strong>設定エージェント</strong>（Copilot+ PC の設定アプリ内）は一部の設定変更を代行できるが、範囲は設定アプリ内に限られる。</p>
+<hr />
+<h2 id="2-copilot-cowork">2. Copilot Cowork 詳細</h2>
+<h3 id="21">2.1 位置づけと提供状況</h3>
+<ul>
+<li>Cowork は Microsoft 365 Copilot の「答える」ではなく「実行する」側のエージェントシステム。自然言語で成果を指示すると、計画を立て、スキル（ツール）を組み合わせて多段タスクを実行し、機密性の高いアクションの前にはユーザーの承認を求める。</li>
+<li>出典: <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/cowork/">Copilot Cowork overview | Microsoft Learn</a></li>
+<li>Anthropic と共同開発され、Claude Cowork の技術が Microsoft 365 Copilot に統合されたものと説明されている（二次情報）。</li>
+<li>出典: <a href="https://www.m365.fm/community/u/mirko-p/blog/what-is-microsoft-copilot-cowork-explained/">What Is Copilot Cowork? Microsoft 365 Delegation Explained（m365.fm）</a></li>
+<li>提供経緯:</li>
+<li>2026年3月30日〜: Frontier プログラムで提供開始（GA ブログがプレビュー期間を 2026年3月30日〜6月16日と記載）。</li>
+<li><strong>2026年6月16日: 一般提供（GA）</strong>。職場／学校アカウント向けに全世界で GA。個人用アカウント向けはプレビューのまま。</li>
+<li>出典: <a href="https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/">Copilot Cowork is now generally available | Microsoft Copilot Blog（2026-06-16）</a></li>
+<li>出典: <a href="https://support.microsoft.com/ja-jp/microsoft-365-copilot/get-started-with-cowork">個人用アカウントの Microsoft Copilot Cowork の概要（プレビュー）| Microsoft サポート</a></li>
+<li>GA 時点のモデルは Anthropic 系（Opus 4.8、Sonnet 4.6）。Frontier では GPT-5.5 も選択可能になり、Azure ホストにより政府系テナントや EU データ境界、中国／香港など従来制限のあった地域でも提供可能になったとされる。</li>
+<li>出典: <a href="https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/">Copilot Cowork is now generally available</a></li>
+<li>出典: <a href="https://www.microsoft.com/en-ie/copilot/resources/frontier-features">Frontier Program Features | Microsoft</a></li>
+</ul>
+<h3 id="22-microsoft-365">2.2 できること（Microsoft 365 内の実行）</h3>
+<p>Learn の概要および Responsible AI FAQ に列挙された能力:</p>
+<ul>
+<li>Outlook: メールの下書き・返信・添付付き転送・送信</li>
+<li>予定表: 会議の作成・スケジュール調整・カレンダー管理</li>
+<li>Teams: チャネル／チャットへの投稿</li>
+<li>文書作成: Word、Excel、PowerPoint、PDF の作成と、OneDrive／SharePoint 上の既存ファイルの編集</li>
+<li>ファイル管理: OneDrive／SharePoint の閲覧・管理</li>
+<li>組織内検索（Enterprise Search）、データ処理・レポート生成、デイリーブリーフィング、Deep Research（複数ソースの調査・分析）</li>
+<li>スケジュール実行（定期プロンプト）や、メール／Teams メッセージ到着をトリガーにする自動タスク</li>
+<li>プラグイン（Microsoft 365 App Store の検証済みプラグイン）によるスキルとコネクタの追加</li>
+<li>カスタムスキル: ユーザー／組織が作成し OneDrive 経由で自動発見される（最大50個）</li>
+<li>組み込みスキル一覧: Word、Excel、PowerPoint、PDF、Email、Scheduling、Calendar Management、Meetings、Daily Briefing、Enterprise Search、Communications、Deep Research、Adaptive Cards、App</li>
+</ul>
+<p>出典:
+- <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/cowork/">Copilot Cowork overview | Microsoft Learn</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/responsible-ai/cowork-responsible-ai-faq">Responsible AI FAQ for Cowork | Microsoft Learn</a></p>
+<p><strong>App スキルについての食い違い</strong>: 概要ページは組み込みスキルに「App」を含めるが、FAQ 等では「App（Frontier）」と表記され、軽量アプリ作成は Frontier 前提と読める。公開時は Learn 概要の表記と FAQ の表記が併存している点に注意（本レポートでは「アプリ作成は Frontier 前提」と慎重に扱う）。</p>
+<h3 id="23">2.3 実行環境</h3>
+<ul>
+<li>Cowork の本体は <strong>Microsoft 365 のクラウド側</strong>で動作するエージェントシステムであり、ユーザーの PC 上でデスクトップアプリを操作する仕組みではない。利用面（サーフェス）は Web（copilot.cloud.microsoft / m365.cloud.microsoft）、Outlook、Teams、Microsoft 365 Copilot のデスクトップ／モバイルアプリ。</li>
+<li>ユーザーの実機に触れるのは次節のブラウザー使用だけで、その場合も操作対象は Edge のタブ内に限られる。</li>
+<li>根拠づけは Work IQ（組織のファイル・メール・会議・チャット等の仕事コンテキスト）であり、Cowork は Work IQ を基盤に文脈を引いて動作する。Work IQ API も 2026年6月16日に GA している。</li>
+<li>出典: <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/cowork/">Copilot Cowork overview | Microsoft Learn</a></li>
+<li>出典: <a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot--june-2026/4529572">What's New in Microsoft 365 Copilot | June 2026（Tech Community）</a></li>
+</ul>
+<h3 id="24">2.4 ブラウザー操作（ローカルブラウザー使用）</h3>
+<p>Cowork の「コンピュータ操作」に最も近い機能。仕組みと制約は Learn に明記されている。</p>
+<ul>
+<li>仕組み: Web サイトが必要なタスクでは、<strong>ユーザーのデバイス上の Microsoft Edge に隠しタブ</strong>を開いて作業する。ユーザーは Cowork の会話画面に残り、進捗チップやサイドパネルで進行を見る。</li>
+<li>権限: そのタブはユーザー自身の Edge プロファイルで動くため、<strong>SSO、Cookie、セッションはユーザーのもの</strong>を使い、アクセス範囲は「ユーザーが手作業で閲覧する場合とまったく同じ（それ以上でも以下でもない）」。資格情報・Cookie・セッショントークンはデバイス外に出ない。</li>
+<li>人への引き継ぎ: CAPTCHA、パスワード／MFA 入力、ロックされたアカウント等ではタブが前面に出てユーザーに操作を引き継ぎ、完了後に再開する。モデルがパスワードや MFA コードを見ることはない。住所や確認コード等の「情報」が必要な場合はチャットで質問する。</li>
+<li>提供状況:</li>
+<li>Frontier で先行提供 → <strong>2026年8月に GA</strong>（Edge 152 のポリシーでユーザーグループへの割り当てが可能。Learn は最小 Edge バージョンを 152.0.4191.53 以上と記載）。</li>
+<li>2026年11月17日（Ignite 2026）: Edge for Business への統合として「エージェント型ブラウジング」が GA と発表。Edge のサイドバーから指示し、サイトへのアクセス許可を与えて複数ページにまたがるタスクを実行する形になった。</li>
+<li>要件・制限:</li>
+<li>テナント管理者が <strong>Cowork Browsing を有効化</strong>していること（既定は無効）。</li>
+<li>使えるのは <strong>Web 版 Cowork のみ</strong>。デスクトップアプリやモバイルではブラウザータスクは実行できない。</li>
+<li>Edge がインストールされていること（既定ブラウザーでなくてよい）。Edge に Cowork と同じ職場／学校アカウントでサインインしていること。</li>
+<li>初回は同意通知（I understand）の承認が必要。</li>
+<li>他ブラウザー（Chrome 等）から Cowork を開いた場合、ブラウザータスクは動かない。</li>
+<li>付随機能（Ignite 2026 発表）:</li>
+<li><strong>Skills Recorder</strong>: ユーザーのブラウザー操作を記録し、Cowork のスキルに変換して再利用する。2026年末までにプレビュー予定。</li>
+<li><strong>Remix</strong>: 自然言語で Web ページの見た目をローカルにカスタマイズ（GA 済みと報道）。元のサイトには影響しない。</li>
+<li><strong>管理型エージェントブラウジング</strong>: 管理者が Microsoft 製・他社製 AI エージェントに Edge for Business の専用ウィンドウ（個別の Entra エージェント ID 付き）を使わせる仕組み。プレビュー。Microsoft 365 E5 が必要とされる（報道ベース）。</li>
+</ul>
+<p>出典:
+- <a href="https://learn.microsoft.com/en-gb/microsoft-365/copilot/cowork/cowork-local-browser">Use the local browser with Copilot Cowork | Microsoft Learn</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/responsible-ai/cowork-responsible-ai-faq">Responsible AI FAQ for Cowork | Microsoft Learn</a>（「No new access」: SSO、条件付きアクセス、DLP 等のポリシーをバイパスしない）
+- <a href="https://news.mynavi.jp/techplus/article/20261126-5360623/">Microsoft Edge に AI エージェントの新機能（TECH+、2026-11-26）</a></p>
+<blockquote>
+<p>注: 一部の解説記事は最小 Edge バージョンを「150」と記載するが、Learn は 152 系を記載する。本レポートは Learn を正とする。</p>
+</blockquote>
+<h3 id="25">2.5 ライセンス・課金・管理</h3>
+<ul>
+<li>前提: <strong>Microsoft 365 Copilot ライセンス（USL）</strong> が必要。それだけでは使えず、<strong>従量課金（usage-based billing）の有効化が必須</strong>。</li>
+<li>課金: Copilot Credits による消費課金。従量課金レートは <strong>1クレジット = $0.01</strong>（二次情報含む複数ソースで一致）。ブラウザータスクも消費対象。</li>
+<li>アクセス制御（GA 後）: 旧来の「All Agents &gt; Cowork」エントリによる許可制は廃止され、<strong>支出ポリシー（spending policy）がアクセス制御そのもの</strong>になった。Microsoft 365 管理センター &gt; Copilot &gt; Cost Management で、Entra ID セキュリティグループをスコープにポリシーを作り、サービスとして Cowork を選択したユーザーのみが使える。クレジット上限はアクセスの門ではなく予算の安全弁（上限到達後もタスクが開始され得る非同期執行と Learn は注意喚起）。</li>
+<li>ブラウザー使用の制御: Cowork 設定で「ブラウザーアクセスを許可」を全員／なし／指定ユーザー・グループで切り替え（既定オフ）。</li>
+<li>監査・コンプライアンス（GA 時点で提供）: 統合監査ログ（ブラウザータスクの開始も記録）、DSPM、eDiscovery、Insider Risk Management、Data Lifecycle Management、Communication Compliance。Purview の DLP 等のポリシーが Cowork にも適用される。</li>
+<li>Frontier 利用テナントへの経過措置: 2026年7月1日まで課金猶予（GA ブログ）。</li>
+</ul>
+<p>出典:
+- <a href="https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance">Manage Copilot Cowork for your organization | Microsoft Learn</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/copilot-credits-overview">Usage-Based Billing and Cost Management for Copilot Credits | Microsoft Learn</a>（対象サービス一覧に「Cowork (Copilot license required)」）
+- <a href="https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/">Copilot Cowork is now generally available | Microsoft Copilot Blog</a></p>
+<h3 id="26-cowork">2.6 Cowork で「できないこと」</h3>
+<ul>
+<li>ユーザーの実 PC の <strong>デスクトップアプリ（Excel デスクトップ版、社内クライアントアプリ等）の GUI 操作はできない</strong>。文書操作はクラウド上のファイルに対するサービス側処理である。</li>
+<li>ローカルファイルシステムの直接操作（PC 上のフォルダ整理等）は対象外（対象は OneDrive／SharePoint）。</li>
+<li>ブラウザー操作は Edge のみ、Web 版 Cowork のみ、管理者有効化が前提。</li>
+<li>資格情報の入力そのものは代行しない（CAPTCHA／MFA／パスワードは必ず人へ引き継ぎ）。</li>
+</ul>
+<hr />
+<h2 id="3-copilot-studio-computer-use">3. Copilot Studio Computer Use 詳細</h2>
+<h3 id="31">3.1 概要と仕組み</h3>
+<ul>
+<li>Copilot Studio のエージェントに追加する「ツール」の一つ。自然言語の指示に基づき、<strong>画面のピクセルを認識（スクリーンショット）→ 状態を評価 → 仮想マウス／キーボードで操作（クリック、メニュー選択、テキスト入力、スクロール）</strong> のループを回す Computer-Using Agent（CUA）モデルで動作する。</li>
+<li>API がないシステムでも「人が操作できるアプリ／サイトなら操作できる」ことが売り。用途例として自動データ入力、請求書処理、データ抽出が挙げられている。</li>
+<li>セレクタ方式の RPA と違い、ボタンや画面が変わっても AI が見直して適応する反面、<strong>非決定的</strong>で、同じタスクでも実行ごとに結果が変わり得る。</li>
+<li>前提: エージェントで <strong>生成オーケストレーション（generative orchestration）を有効化</strong> していること。</li>
+<li>提供状況: 2025年4月にプレビューとして登場し、<strong>2026年5月に GA</strong>（Copilot Studio の What's new に「(General availability) Computer use is now generally available」と明記）。ただし後述のホスト形態の一部と、スタンドアロン版 computer use ツールは引き続きプレビュー。</li>
+</ul>
+<p>出典:
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use">Automate web and desktop apps with computer use | Microsoft Learn</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new">What's new in Copilot Studio | Microsoft Learn</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/faqs-computer-use">FAQ for the computer use tool | Microsoft Learn</a></p>
+<h3 id="32">3.2 実行環境（ホスト形態）</h3>
+<p>実行マシンは3形態から選ぶ。いずれも「一般ユーザーの日常 PC」ではなく、自動化専用に用意する環境である。</p>
+<table>
+<thead>
+<tr>
+<th>形態</th>
+<th>状態</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hosted browser（ホスト型ブラウザー）</td>
+<td>プレビュー</td>
+<td>Windows 365 for Agents 上の Microsoft 管理 Edge。セットアップ不要で試行向き。テナントに Entra 参加しておらず Intune ポリシーも効かない。セッション上限あり（二次情報では3時間）。<strong>Microsoft 自身が本番利用を非推奨</strong>とし、需要によりスロットリングされ得る</td>
+</tr>
+<tr>
+<td>Cloud PC pool</td>
+<td>プレビュー</td>
+<td>Windows 365 for Agents の Cloud PC プール。Entra 参加・Intune 登録され、自動スケール。別途 Windows 365 for Agents のメーター課金</td>
+</tr>
+<tr>
+<td>Bring-your-own-machine（自社マシン）</td>
+<td>利用可能</td>
+<td>Power Automate に登録した自社 Windows マシン。Power Automate for desktop <strong>2.61.132.25266 以降</strong>＋ブラウザー操作には Power Automate Web 拡張が必要。マシン設定で「Enable for computer use」をオンにする</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>同一マシンに対する実行は <strong>キューに入り1件ずつ順次実行</strong>（並行実行はできない）。</li>
+<li>環境側で Computer Use 自体の有効化を Power Platform 管理センターで制御できる（Manage &gt; Environments &gt; Settings &gt; Product &gt; Features &gt; Computer use）。</li>
+</ul>
+<p>出典:
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-where-computer-use-runs">Configure where computer use runs | Microsoft Learn</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use">Automate web and desktop apps with computer use | Microsoft Learn</a></p>
+<h3 id="33">3.3 利用可能モデルと課金</h3>
+<p>課金は「Agent action」として <strong>ステップ単位</strong>。1ステップはクリック・入力・遷移等の一つ以上の低レベル操作からなる。</p>
+<table>
+<thead>
+<tr>
+<th>プロバイダー</th>
+<th>モデル</th>
+<th>ティア</th>
+<th>状態</th>
+<th>クレジット/ステップ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI</td>
+<td>Computer-Using Agent (CUA)</td>
+<td>Standard</td>
+<td>GA</td>
+<td>5</td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td>GPT-6 Sol</td>
+<td>Standard</td>
+<td>GA</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>Claude Sonnet 4.5</td>
+<td>Standard</td>
+<td>GA</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>Claude Sonnet 4.6</td>
+<td>Standard</td>
+<td>Experimental</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>Claude Opus 4.6</td>
+<td>Premium</td>
+<td>Experimental</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>例: Web フォーム入力が4ステップなら標準モデルで 20クレジット、プレミアムで 60クレジット。</li>
+<li>Copilot Credits は従量課金 $0.01/クレジット、または Copilot Studio のプリペイドパック等でまかなう（Copilot Studio ライセンス体系に従う）。</li>
+<li>Experimental モデルは本番非推奨で、データが組織の地理的境界外で処理される場合がある点に注意（二次情報）。</li>
+</ul>
+<p>出典: <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use">Automate web and desktop apps with computer use | Microsoft Learn</a>（Licensing 節）</p>
+<h3 id="34">3.4 資格情報の扱い</h3>
+<ul>
+<li><strong>Maker-provided credentials（既定）</strong>: 作成者の資格情報で実行。自律エージェント向きだが、<strong>この設定のエージェントを共有すると、利用者が作成者の権限で対象マシン上の操作を行える</strong>と Learn が警告。</li>
+<li><strong>End user credentials</strong>: 利用者本人の資格情報。各ユーザーが対象マシンへのアクセス資格を持つ必要がある。</li>
+<li><strong>Stored credentials</strong>: サイト／アプリごとの ID・パスワードを事前登録し、サインイン画面が出たら自動使用する。保管先は Power Platform 内部ストレージ（暗号化）または顧客の Azure Key Vault。</li>
+<li>パスワード入力が可能なのは Web サイトと多くの Windows アプリ（WinForms、WPF、UWP、WinUI、Win32）。Electron、Java、Unity、CLI、Citrix 等の仮想化環境は未対応の場合がある。</li>
+</ul>
+<p>出典: <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use">Automate web and desktop apps with computer use | Microsoft Learn</a></p>
+<h3 id="35-microsoft">3.5 制限事項（Microsoft 公表）</h3>
+<ul>
+<li><strong>成功率: Web タスク約80%、デスクトップアプリ約35%</strong>（FAQ および学習コンテンツに明記。測定方法の詳細は非公開）。</li>
+<li>非決定的: レイアウト変更、読み込み遅延、想定外ダイアログで同じタスクでも結果が変わる。</li>
+<li>ドロップダウン、日付ピッカー、カスタムウィジェット等の非標準・動的コントロールが苦手。</li>
+<li>画面状態が想定と違うと、同じ操作の繰り返し（ループ）や停止が起こり得る。</li>
+<li>複雑なグラフィカル UI や細かいテキスト操作は信頼性が下がる。</li>
+<li>金銭取引や、人事・医療・金融における評価的判断には使うべきでないとされる（FAQ 系ドキュメントの趣旨）。</li>
+<li><strong>プロンプトインジェクション</strong>: 画面に表示される Web ページや文書内の隠し指示にエージェントが誘導されるリスクを Microsoft 自身が警告。人による承認（Human supervision）もモデル駆動のトリガーであり「安全網ではない」と明記されている。</li>
+<li>公開先の制限: Microsoft Copilot（Teams 内 Copilot 含む）に公開したエージェントでは Computer Use は使えない。</li>
+<li>Computer Use の接続は共同編集（coauthoring）不可、他の作成者と共有できない。</li>
+</ul>
+<p>出典:
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/faqs-computer-use">FAQ for the computer use tool | Microsoft Learn</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use">Automate web and desktop apps with computer use | Microsoft Learn</a></p>
+<h3 id="36">3.6 ガードレール</h3>
+<ul>
+<li><strong>Access control</strong>: 既定では「あらゆる Web サイト／アプリ」を操作可能。有効化すると許可リスト（URL、デスクトップアプリ名）に対象を限定できる。ただしこれは「許可外への操作」を防ぐもので、許可外サイトを「開くこと自体」は防がない（開いた後の操作が失敗する）。</li>
+<li><strong>Enforce HTTPS</strong>: HTTPS サイトのみに限定する設定。</li>
+<li><strong>Human supervision</strong>: 有害な指示を検出した場合に、指定したレビュー担当者へ Outlook メールで連絡し、応答期限内に返答がなければ実行を停止する仕組み。</li>
+<li>セッションリプレイ／活動ログによる事後確認（スタンドアロン版ツールでは高精細リプレイと集中ガバナンスが売り。プレビュー）。</li>
+<li>Microsoft の推奨: 専用マシンの分離、実行アカウントの最小権限、Intune ポリシーでの Web アクセス許可リスト化、アプリ制御による実行可能アプリの限定。</li>
+</ul>
+<p>出典: <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use">Automate web and desktop apps with computer use | Microsoft Learn</a></p>
+<hr />
+<h2 id="4">4. 周辺機能</h2>
+<h3 id="41-researcher-with-computer-usemicrosoft-365-copilot">4.1 Researcher with Computer Use（Microsoft 365 Copilot）</h3>
+<ul>
+<li>Researcher エージェントのプロンプトで「Computer Use」を選ぶと、会話専用の <strong>一時的なサンドボックス環境</strong> が作られる。基盤は Windows 365 for Agents（FAQ によれば VM 上で Linux コンテナが動作）。</li>
+<li>サンドボックス内のツール: 視覚ブラウザー（画面操作）、テキストブラウザー（抽出）、ターミナル（短いコード実行・データ加工）。</li>
+<li>セキュリティ設計:</li>
+<li>ユーザーのデバイスと社内ネットワーク（イントラネット）から <strong>隔離</strong>。サンドボックスは一時的（ephemeral）で長期保存されない。</li>
+<li><strong>ユーザー資格情報はサンドボックスに保存・転送されない</strong>。ログインや CAPTCHA 等の重要操作では、ユーザーが画面共有で引き継いで操作する（その間スクリーンショットは撮られない）。</li>
+<li>すべてのネットワーク操作はプロキシ側の安全分類器で検査（ドメイン安全性、関連性、XPIA／脱獄対策）。</li>
+<li>管理者は Microsoft 365 管理センターで有効／無効、対象ユーザー・グループ、許可／ブロックドメインを設定可能。</li>
+<li>提供状況: <strong>Frontier プログラム</strong>（管理者が有効化した Microsoft 365 Copilot ライセンス顧客向け）。GA ではない。</li>
+<li>用途はあくまで調査（ゲート付きサイトへのアクセス、データ取得、資料作成）であり、業務システムの定型操作の自動化ではない。</li>
+</ul>
+<p>出典: <a href="https://learn.microsoft.com/en-gb/copilot/microsoft-365/researcher-agent-computer-use-faq">Researcher with Computer Use frequently asked questions | Microsoft Learn</a></p>
+<h3 id="42-copilot-in-edgeedge">4.2 Copilot in Edge（Edge 単体のエージェント機能）</h3>
+<ul>
+<li><strong>Copilot Mode / Actions（コンシューマー向け）</strong>: 2025年10月23日の Copilot Fall リリースで Edge の Copilot Mode が正式化。Actions（ページをクリック・入力・遷移して複数ステップを実行）と Journeys（閲覧履歴の整理・再開）が限定プレビューとして米国から提供された。パスワードやクレジットカード等の機密入力では一時停止してユーザーの入力を待つ。</li>
+<li><strong>Browse with Copilot / エージェント型ブラウジング（法人向け）</strong>: Edge for Business では、管理者が承認したサイトの範囲で Copilot が遷移・入力・複数ステップのワークフローを実行する形が段階的に提供され、2026年5月に限定プレビューとして発表。その後、実装の主軸は <strong>Cowork のブラウザー使用（2.4節）へ統合</strong>され、Ignite 2026 で GA となった。</li>
+<li>通常の Copilot in Edge（ページ要約、複数タブの推論、文章作成支援）は「読む・まとめる」支援であり、操作代行ではない。操作代行は上記の Actions／Cowork ブラウザー使用の範囲に限られる。</li>
+<li>管理面: Edge for Business にはエージェント動作のオン／オフ、ページコンテキスト、サイト単位の制御等のポリシーが用意され、Purview の監査（CopilotInteraction レコード）と組み合わせられる（詳細なポリシー名は変動が速いため、本レポートでは個別ポリシー名の断定を避ける）。</li>
+</ul>
+<p>出典:
+- <a href="https://news.mynavi.jp/techplus/article/20261126-5360623/">Microsoft EdgeにAIエージェントの新機能（TECH+、2026-11-26）</a>
+- <a href="https://learn.microsoft.com/en-gb/microsoft-365/copilot/cowork/cowork-local-browser">Use the local browser with Copilot Cowork | Microsoft Learn</a></p>
+<h3 id="43-copilot-actionswindows">4.3 Copilot Actions（Windows、コンシューマー向け実験機能）</h3>
+<ul>
+<li>Windows の Copilot アプリにおける実験機能（Copilot Labs）。2025年11月17日発表、Copilot アプリ 1.25112.74 以降で Windows Insider 向けに段階提供（当初 EEA 除外）。</li>
+<li>できること: デスクトップ／Web アプリの操作（クリック・入力・スクロール）、既知フォルダー（ドキュメント、ピクチャ、デスクトップ、ダウンロード等）内のファイル整理、ファイル変換、PDF からの情報抽出、文書更新など。</li>
+<li>実行形態: 本人のセッションとは別の <strong>Agent Workspace</strong>（分離された作業領域）で、権限を絞った専用のエージェントアカウントとして動作。設定 &gt; システム &gt; AI コンポーネント &gt; Agent tools の「Experimental agentic features」トグルで明示的に有効化する（既定オフ）。ユーザーは随時、一時停止・停止・引き継ぎができる。</li>
+<li>位置づけ: <strong>コンシューマー向け実験機能であり、Microsoft 365 の法人向け正式機能ではない</strong>。Intune／Entra による法人統制下の利用を前提にしたものではない点に注意。</li>
+</ul>
+<p>出典（二次情報。公式の Windows Blog 発表に基づく報道）:
+- <a href="https://www.itechguides.com/microsofts-ai-agents-idea-for-windows-11-could-change-how-you-use-pcs-but-it-isnt-ready-to-run-your-computer-unsupervised/">Microsoft Windows 11 AI Agents: What They Can Really Do（iTechGuides）</a></p>
+<h3 id="44-windows-copilot-pc">4.4 Windows の設定エージェント（Copilot+ PC）</h3>
+<ul>
+<li>Windows 11 の設定アプリ内蔵のエージェント。オンデバイスの小規模モデル（Settings Mu）で、自然言語の要望から該当設定を提示し、<strong>ユーザーの許可を得て一部の設定変更を代行（Apply）</strong> できる。変更は取り消し可能。</li>
+<li>要件: Copilot+ PC、Windows 11 バージョン 24H2（KB5062660 以降）。当初は英語環境から段階提供。</li>
+<li>範囲は「設定アプリ内の設定探索と一部変更」に限られ、一般のアプリ操作や業務自動化の基盤ではない。グループポリシー（Windows AI 配下）で無効化できる。</li>
+</ul>
+<p>出典（二次情報）:
+- <a href="https://www.windowscentral.com/software-apps/windows-11/windows-11-settings-ai-agent-announcement-2025">Microsoft announces "AI agent" for Windows 11 Settings app（Windows Central、2025-05）</a></p>
+<h3 id="45-power-automate-rpa">4.5 Power Automate デスクトップフロー（RPA）との分担</h3>
+<ul>
+<li>デスクトップフローは、人が記録／設計した <strong>決定的な手順</strong> を UI 要素指定で再現する RPA。対象はデスクトップアプリと Web の両方。有人（attended: サインイン中セッションで実行）と無人（unattended: マシンに自動サインインして実行、完了後サインアウト）がある。</li>
+<li>ライセンス:</li>
+<li>Power Automate Premium（ユーザーライセンス）: マシン登録、デスクトップフローの作成・共有、有人実行（attended bot 1つを含む）、クラウドフローからの起動。</li>
+<li>Power Automate Process（容量ライセンス、ボット単位）: 無人実行。マシンごとに割り当て。</li>
+<li>Power Automate Hosted Process: Microsoft ホストのマシンごと使える形態。</li>
+<li>Windows ライセンス／Free の範囲では、ローカルでの有人実行のみ（オーケストレーションなし）。</li>
+<li>Computer Use との違い:</li>
+<li>RPA は手順が固定で決定的＝同じ入力なら同じ結果。UI が変わると壊れるが、壊れ方が予測可能で監査しやすい。</li>
+<li>Computer Use は自然言語指示＋画面理解で UI 変更に適応するが、非決定的で成功率に限界があり、ステップ課金。</li>
+<li>実務の分担: <strong>API がある処理はコネクタ／API、安定 UI の定型処理は RPA、API がなく UI も変わりやすい／件数が少ない処理の試行に Computer Use</strong>、という順序が Microsoft のドキュメントの趣旨とも一致する。</li>
+<li>なお Copilot Studio Computer Use の自社マシンは Power Automate のマシン登録基盤をそのまま使うため、RPA 資産（マシン管理、資格情報管理）の運用知見は流用できる。</li>
+</ul>
+<p>出典:
+- <a href="https://learn.microsoft.com/en-ca/power-platform/admin/power-automate-licensing/types">Types of Power Automate licenses | Microsoft Learn</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-where-computer-use-runs">Configure where computer use runs | Microsoft Learn</a></p>
+<hr />
+<h2 id="5">5. 比較表</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>Copilot Cowork</th>
+<th>Copilot Studio Computer Use</th>
+<th>Power Automate デスクトップフロー</th>
+<th>Copilot in Edge（Actions / Browse with Copilot）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>操作対象</td>
+<td>M365 クラウド（メール・文書・Teams 等）＋ 実機 Edge の Web 操作のみ</td>
+<td>Web サイト＋ Windows デスクトップアプリ</td>
+<td>Web サイト＋ Windows デスクトップアプリ</td>
+<td>Web サイトのみ</td>
+</tr>
+<tr>
+<td>実行場所</td>
+<td>Microsoft クラウド（ブラウザー使用時のみ実機 Edge の隠しタブ）</td>
+<td>専用マシン（自社マシン／Cloud PC プール／ホスト型ブラウザー）</td>
+<td>実機または専用マシン（有人／無人）</td>
+<td>ユーザーの実機 Edge</td>
+</tr>
+<tr>
+<td>実ユーザーの日常 PC を操作するか</td>
+<td>ブラウザーのみ（デスクトップアプリ不可）</td>
+<td>しない（専用マシン前提）</td>
+<td>有人実行ではする</td>
+<td>する（ブラウザー内のみ）</td>
+</tr>
+<tr>
+<td>操作方式</td>
+<td>API／サービス連携が中心。ブラウザーは画面操作</td>
+<td>画面認識（スクリーンショット）＋仮想マウス／キーボード</td>
+<td>UI 要素指定の決定的手順</td>
+<td>画面／ページ理解による操作</td>
+</tr>
+<tr>
+<td>自律度</td>
+<td>高い（多段・長時間タスク、機密操作は承認制、定期・トリガー実行可）</td>
+<td>高い（自律エージェント向き、非決定的）</td>
+<td>低い（設計した手順の再現のみ）</td>
+<td>中（ユーザーの目の前で実行、機密入力は引き継ぎ）</td>
+</tr>
+<tr>
+<td>信頼性の公表値</td>
+<td>公表値なし</td>
+<td>Web 約80%／デスクトップ約35%（Microsoft 公表）</td>
+<td>決定的（UI 変更時は失敗）</td>
+<td>公表値なし</td>
+</tr>
+<tr>
+<td>前提ライセンス</td>
+<td>M365 Copilot ライセンス ＋ 従量課金（Copilot Credits、$0.01/クレジット）の有効化必須</td>
+<td>Copilot Studio（Copilot Credits でステップ課金: 標準5／プレミアム15クレジット）＋実行マシン</td>
+<td>Power Automate Premium（有人）／Process（無人）等</td>
+<td>M365 Copilot ライセンス等（機能・時期により異なる。管理型エージェントブラウジングは M365 E5 と報道）</td>
+</tr>
+<tr>
+<td>提供状況（2026-12-08 時点）</td>
+<td>GA（2026-06-16）。個人向けはプレビュー。App スキル等一部は Frontier</td>
+<td>本体 GA（2026-05）。ホスト型ブラウザー／Cloud PC プール／スタンドアロンツールはプレビュー</td>
+<td>GA（従来機能）</td>
+<td>Cowork 統合のエージェント型ブラウジングは GA（2026-11）。コンシューマー Actions は限定プレビュー</td>
+</tr>
+<tr>
+<td>主な用途</td>
+<td>M365 横断の委任業務全般＋ Web 完結タスク</td>
+<td>API のない業務システムの操作自動化（試行・少量・変動の大きい UI）</td>
+<td>安定した定型 UI 操作の本番自動化</td>
+<td>個人のブラウジング作業の代行</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6">6. 制限とセキュリティ</h2>
+<h3 id="61-pc">6.1 「実 PC の直接操作」の可否まとめ</h3>
+<ul>
+<li><strong>Cowork</strong>: 実 PC の操作は Edge のブラウザータスクのみ。デスクトップアプリ・ローカルファイルの直接操作は不可。</li>
+<li><strong>Copilot Studio Computer Use</strong>: 実 PC ではなく専用マシンを操作する設計。一般社員の PC をそのまま遠隔操作させる用途には設計されていない（対象マシンには Power Automate 登録と専用運用が必要）。</li>
+<li><strong>Researcher with Computer Use</strong>: 実 PC には一切触れない（クラウド上の隔離 VM）。</li>
+<li><strong>Windows Copilot Actions</strong>: 実 PC を操作するが、コンシューマー向け実験機能で、法人統制の前提がない。</li>
+<li>結論として、<strong>「法人テナントで、社員の実 PC のデスクトップアプリを AI が自由に操作する」正式な仕組みは 2026年12月時点で存在しない</strong>。</li>
+</ul>
+<h3 id="62">6.2 セキュリティ境界</h3>
+<ul>
+<li><strong>Cowork ブラウザー使用</strong>: 「No new access」が原則。ユーザーの既存の権限・SSO・条件付きアクセス・DLP をバイパスしない。資格情報はデバイス上に留まる。管理者は Cowork Browsing の有効範囲、支出ポリシー、モデル許可リスト等を制御でき、ブラウザータスクは統合監査ログに残る。Purview 系（DSPM、eDiscovery、IRM、DLM、Communication Compliance）が GA 時点で対応。</li>
+<li><strong>Copilot Studio Computer Use</strong>:</li>
+<li>既定では任意のサイト／アプリを操作可能なため、<strong>Access control の許可リストと Enforce HTTPS は実質必須</strong>の設定。</li>
+<li>Maker-provided credentials の共有リスク（利用者が作成者の権限で操作できてしまう）は Learn が明示的に警告。</li>
+<li>資格情報は Power Platform 内部ストレージ（暗号化）または Azure Key Vault に保管。</li>
+<li><strong>プロンプトインジェクション</strong>（画面上の隠し指示）は Microsoft 自身が主要リスクとして明記。人による監督（Human supervision）は確率的トリガーで、安全網として過信できない。</li>
+<li>Microsoft の推奨は「専用マシンの分離、最小権限アカウント、Intune による Web 許可リスト、アプリ制御」。</li>
+<li><strong>Researcher with Computer Use</strong>: ネットワーク隔離、資格情報を持ち込まない設計、プロキシでの全ネットワーク操作検査、重要操作時のみユーザー引き継ぎ（その間はスクリーンショットなし）、管理者による対象範囲とドメイン制御。</li>
+<li><strong>監査</strong>: Cowork は統合監査ログ＋Purview。Copilot Studio Computer Use は実行ログとセッションリプレイ（形態により差異）。いずれも「事後確認」が中心で、実行前の完全な統制は許可リストと承認ポイントの設計に依存する。</li>
+</ul>
+<h3 id="63">6.3 日本語・日本テナントでの提供状況</h3>
+<ul>
+<li>Microsoft サポートに Cowork の日本語ドキュメントが存在し、職場／学校アカウント向け GA は「全世界」と発表されている。</li>
+<li>ただし、<strong>日本語 UI／日本語指示での動作保証や、日本テナント特有の提供条件（データ所在地、EU データ境界に相当する扱い等）について、公式ドキュメントで明示を確認できなかったため「未確認」</strong> とする。導入判断の際は対象テナントでの実機検証と、Microsoft のサービス条件の確認が必要。</li>
+</ul>
+<hr />
+<h2 id="7">7. 未確認事項</h2>
+<ol>
+<li>Cowork の日本語環境での正式なサポート範囲（UI 言語、指示言語、モデル側の日本語性能に関する公式記述）。</li>
+<li>Cowork ブラウザー使用の同時実行数・セッション時間などの定量制限（Learn に定量値の明記を確認できず）。</li>
+<li>Copilot Studio Computer Use の日本リージョン環境での提供可否・データ処理地域の詳細（Experimental モデルの境界外処理の注記のみ確認）。</li>
+<li>Windows 365 for Agents（Cloud PC プール／Researcher 基盤）の単体価格と、日本での提供条件。</li>
+<li>Edge の管理型エージェントブラウジングにおける M365 E5 要件の公式 Learn での裏付け（本レポートでは報道ベース）。</li>
+<li>Copilot Actions（Windows）の法人向け展開計画（現時点ではコンシューマー実験機能としての情報のみ）。</li>
+</ol>
+<hr />
+<h2 id="8">8. 出典一覧</h2>
+<h3 id="microsoft-learn">Microsoft Learn（一次情報）</h3>
+<ol>
+<li>Copilot Cowork overview — https://learn.microsoft.com/en-us/copilot/microsoft-365/cowork/</li>
+<li>Use the local browser with Copilot Cowork — https://learn.microsoft.com/en-gb/microsoft-365/copilot/cowork/cowork-local-browser</li>
+<li>Responsible AI FAQ for Cowork — https://learn.microsoft.com/en-us/microsoft-365/copilot/responsible-ai/cowork-responsible-ai-faq</li>
+<li>Manage Copilot Cowork for your organization — https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance</li>
+<li>Usage-Based Billing and Cost Management for Copilot Credits — https://learn.microsoft.com/en-us/microsoft-copilot-studio/copilot-credits-overview</li>
+<li>Automate web and desktop apps with computer use — https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use</li>
+<li>Configure where computer use runs — https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-where-computer-use-runs</li>
+<li>FAQ for the computer use tool — https://learn.microsoft.com/en-us/microsoft-copilot-studio/faqs-computer-use</li>
+<li>What's new in Copilot Studio — https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new</li>
+<li>Researcher with Computer Use frequently asked questions — https://learn.microsoft.com/en-gb/copilot/microsoft-365/researcher-agent-computer-use-faq</li>
+<li>Types of Power Automate licenses — https://learn.microsoft.com/en-ca/power-platform/admin/power-automate-licensing/types</li>
+</ol>
+<h3 id="microsoft">Microsoft 公式ブログ／製品ページ／サポート</h3>
+<ol>
+<li>Copilot Cowork is now generally available（Microsoft Copilot Blog、2026-06-16） — https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/</li>
+<li>What's New in Microsoft 365 Copilot | June 2026（Tech Community） — https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot--june-2026/4529572</li>
+<li>Frontier Program Features（Microsoft） — https://www.microsoft.com/en-ie/copilot/resources/frontier-features</li>
+<li>個人用アカウントの Microsoft Copilot Cowork の概要（プレビュー）（Microsoft サポート） — https://support.microsoft.com/ja-jp/microsoft-365-copilot/get-started-with-cowork</li>
+</ol>
+<h3 id="_1">二次情報（報道・解説）</h3>
+<ol>
+<li>Microsoft EdgeにAIエージェントの新機能、複数サイトにまたがる作業を自動化（TECH+、2026-11-26） — https://news.mynavi.jp/techplus/article/20261126-5360623/</li>
+<li>What Is Copilot Cowork? Microsoft 365 Delegation Explained（m365.fm） — https://www.m365.fm/community/u/mirko-p/blog/what-is-microsoft-copilot-cowork-explained/</li>
+<li>Microsoft Windows 11 AI Agents: What They Can Really Do（iTechGuides） — https://www.itechguides.com/microsofts-ai-agents-idea-for-windows-11-could-change-how-you-use-pcs-but-it-isnt-ready-to-run-your-computer-unsupervised/</li>
+<li>Microsoft announces "AI agent" for Windows 11 Settings app（Windows Central、2025-05） — https://www.windowscentral.com/software-apps/windows-11/windows-11-settings-ai-agent-announcement-2025</li>
+</ol>
+<hr />
+<p><em>本レポートは 2026年12月8日時点の公開情報に基づく。Cowork／Computer Use とも更新頻度が高いため、導入判断の際は各 Learn ページの最新版で再確認すること。</em></p>
+</main></body></html>
