@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SharePoint Premium 詳細解説 — 機能・課金・Copilotとの違い・大企業の導入ステップ</title>
+<style>
+:root{--ink:#1a2332;--mut:#5b6b82;--acc:#0F5288;--line:#d7dee8;--bg:#f4f6f9;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:16px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:26px;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:12px}
+h2{font-size:21px;margin-top:44px;border-left:5px solid var(--acc);padding-left:10px}
+h3{font-size:17px;margin-top:30px;color:var(--acc)}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+th{background:#e8eef5;text-align:left}
+a{color:var(--acc)}li{margin:4px 0}code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13px}
+hr{border:none;border-top:1px solid var(--line);margin:32px 0}
+blockquote{border-left:4px solid var(--line);margin:16px 0;padding:4px 14px;color:var(--mut)}
+@media(max-width:640px){body{font-size:15px}h1{font-size:22px}table{font-size:12.5px}}
+</style></head><body><main>
+<h1 id="sharepoint-premium">SharePoint Premium 解説と大企業導入ガイド</h1>
+<h2 id="ai-syntexsharepoint-advanced-managementmicrosoft-365-copilot">― コンテンツ AI（旧 Syntex）・SharePoint Advanced Management・Microsoft 365 Copilot との違い ―</h2>
+<ul>
+<li>調査日: 2026年12月8日（価格の確認日も同日）</li>
+<li>方針: 一次情報（Microsoft Learn、Microsoft 公式ブログ、Microsoft 公式価格ページ）を優先。各主張に出典 URL を付け、確認できなかった項目は「未確認」と明記した。</li>
+<li>注意: 価格はすべて米ドル定価（税別）。日本円価格は契約チャネル（EA / CSP / MCA）と為替で変わるため、本レポートでは米ドルで示し、稟議時は見積もりで確認すること。価格・提供形態は変更され得る。</li>
+</ul>
+<hr />
+<h2 id="1">1. 概要（結論先出し）</h2>
+<h3 id="11-sharepoint-premium">1.1 最重要の結論:「SharePoint Premium」は今や単一製品として買うものではない</h3>
+<p>「SharePoint Premium」は、2023年11月の Microsoft Ignite で発表された、Microsoft Syntex の後継ブランドである。しかし <strong>2026年12月現在、Microsoft Learn 上では「SharePoint Premium」は現行の製品名としては使われておらず、構成要素が別々の提供形態に分かれている</strong>。導入検討では、以下の「現在の姿」で捉え直す必要がある。</p>
+<table>
+<thead>
+<tr>
+<th>旧 SharePoint Premium の構成要素</th>
+<th>現在の名称・提供形態</th>
+<th>課金</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コンテンツ AI（ドキュメント処理、Autofill 列、OCR、翻訳、コンテンツアセンブリ、画像・タクソノミータグ付け、eSignature）</td>
+<td><strong>Document processing for Microsoft 365</strong>（ドキュメント処理サービス）</td>
+<td>Azure サブスクリプション経由の従量課金（pay-as-you-go）</td>
+</tr>
+<tr>
+<td>コンテンツガバナンス（過剰共有の是正、サイトライフサイクル、アクセス制御）</td>
+<td><strong>SharePoint Advanced Management（SAM）</strong></td>
+<td>Microsoft 365 Copilot ライセンスを組織内の誰か1名以上が持つと、Copilot 展開を支援する範囲の機能が管理者に解放される。単体では <strong>SharePoint Advanced Management Plan 1</strong> アドオン（ユーザーライセンス）を購入</td>
+</tr>
+<tr>
+<td>非アクティブサイトの長期保管</td>
+<td><strong>Microsoft 365 Archive</strong></td>
+<td>従量課金（GB/月）※Premium の一部ではなく別サービス</td>
+</tr>
+<tr>
+<td>バックアップ・ポイントインタイム復元</td>
+<td><strong>Microsoft 365 Backup</strong></td>
+<td>従量課金（GiB/月）※Premium の一部ではなく別サービス</td>
+</tr>
+</tbody>
+</table>
+<p>出典: Microsoft Learn「Pay-as-you-go pricing for document processing for Microsoft 365」（旧 Syntex の従量課金サービスは現在「document processing services」と呼ばれ、機能は不変である旨が同ページ群で案内されている） https://learn.microsoft.com/ro-ro/microsoft-365/syntex/syntex-pay-as-you-go-services ／ Microsoft Learn「Prerequisites for SharePoint Advanced Management」 https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites</p>
+<h3 id="12">1.2 一言で言うと何か</h3>
+<ul>
+<li><strong>ドキュメント処理（コンテンツ AI）</strong>は、SharePoint に蓄積された文書を AI で「読んで、分類し、項目を抜き出し、メタデータを付ける」基盤側の処理サービス。人と対話するのではなく、ライブラリにファイルが入った瞬間に裏側で動く。</li>
+<li><strong>SAM</strong> は、そのコンテンツが「誰に見えてよいか」を管理者が統制するためのガバナンス機能群。過剰共有（oversharing）の発見と是正、サイトのライフサイクル管理が中心。</li>
+<li><strong>Microsoft 365 Copilot</strong> は、この2つの上に乗る「人が使う生成 AI」。Premium 系は Copilot の代替ではなく、<strong>Copilot が参照するコンテンツの質（メタデータ）と安全性（権限）を整える土台</strong>という位置づけが公式にも明言されている（「SharePoint Premium is the best way to prepare and ground your content for Copilot」― Microsoft 公式ブログ）。
+  出典: https://techcommunity.microsoft.com/blog/spblog/sharepoint-premium-and-content-management-2023-in-review-and-what%E2%80%99s-next-in-2024/4024391</li>
+</ul>
+<h3 id="13">1.3 経緯（名称の変遷）</h3>
+<table>
+<thead>
+<tr>
+<th>時期</th>
+<th>出来事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020年</td>
+<td>SharePoint Syntex として提供開始（Project Cortex の流れ）</td>
+</tr>
+<tr>
+<td>2022年10月</td>
+<td>Microsoft Syntex として GA。コンテンツ AI のサービス群に拡大</td>
+</tr>
+<tr>
+<td>2023年3月</td>
+<td>ドキュメント処理の従量課金（pay-as-you-go）が GA（2023年3月7日）</td>
+</tr>
+<tr>
+<td>2023年11月15日</td>
+<td>Ignite で <strong>SharePoint Premium</strong> を発表。Syntex ブランドを置き換え、SAM もその傘下に入る。Microsoft 365 Backup / Archive も同時期に発表され、混同の原因になった</td>
+</tr>
+<tr>
+<td>2024年 上半期</td>
+<td>SharePoint Premium として広範に提供。eSignature が米国から順次展開</td>
+</tr>
+<tr>
+<td>2025年2月22日</td>
+<td>Premium と組み合わせて語られることの多かった Viva Topics が廃止</td>
+</tr>
+<tr>
+<td>2025年8月</td>
+<td>eSignature が全世界提供（後述の除外地域を除く）</td>
+</tr>
+<tr>
+<td>2025年10月</td>
+<td>AI Builder クレジットの段階的終了が発表（構造化・フリーフォーム処理の課金に影響）</td>
+</tr>
+<tr>
+<td>2026年（現在）</td>
+<td>Learn 上の名称は「document processing for Microsoft 365」に再編。従来のユーザーライセンス（旧 Syntex / SharePoint Premium の per-user ライセンス）は新規購入不可となり、従量課金への移行が案内されている</td>
+</tr>
+</tbody>
+</table>
+<p>出典: 発表ブログ https://techcommunity.microsoft.com/blog/spblog/introducing-sharepoint-premium-%E2%80%93-the-future-of-ai-powered-content-management-and/3981076 ／ 従量課金 GA ブログ https://techcommunity.microsoft.com/blog/spblog/microsoft-syntex-pay-as-you-go-will-be-generally-available-on-march-7-2023/3749868 ／ ユーザーライセンス新規購入不可の点は Microsoft Learn のライセンス案内を引用する二次情報（CIOPages ECM ガイド、Centric 実装ガイド）による。要最終確認は第8章参照。</p>
+<hr />
+<h2 id="2">2. 機能詳細</h2>
+<h3 id="21-ai">2.1 コンテンツ AI:ドキュメント処理サービス（従量課金）</h3>
+<p>いずれも SharePoint ライブラリに対して有効化し、アップロード／更新をトリガーに自動処理するのが基本形である。</p>
+<h4 id="1-syntex">(1) ドキュメント処理モデル（旧 Syntex の中核）</h4>
+<p>文書を分類し、指定した項目（エンティティ）を抽出してライブラリの列に格納する。モデルは4種類。</p>
+<table>
+<thead>
+<tr>
+<th>モデル種別</th>
+<th>対象</th>
+<th>特徴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>事前構築済みモデル（Prebuilt）</strong></td>
+<td>契約書、請求書、領収書、本人確認書類など定型文書</td>
+<td>Microsoft が学習済み。自社での学習不要ですぐ使える。契約書モデルでは当事者・期間・更新日などを抽出</td>
+</tr>
+<tr>
+<td><strong>非構造化モデル（Unstructured）</strong></td>
+<td>レイアウトが一定でない文書全般</td>
+<td>少数のサンプル文書で「自社文書の分類と抽出」を学習させる方式（旧来のドキュメント理解モデル）。分類精度のコントロールがしやすい</td>
+</tr>
+<tr>
+<td><strong>構造化モデル（Structured）</strong></td>
+<td>フォームなどレイアウト固定の文書</td>
+<td>AI Builder の基盤を利用。AI Builder クレジットが割り当てられている場合はそちらが先に消費される</td>
+</tr>
+<tr>
+<td><strong>フリーフォームモデル（Freeform）</strong></td>
+<td>手紙・契約書などレイアウトが自由な文書</td>
+<td>同上（AI Builder 基盤）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>モデルの学習自体には課金されない。課金は「処理したページ数 × 適用モデル数」。分類に失敗しても、エンティティが取れなくても課金される点に注意（第3章の価格表参照）。</li>
+<li>処理はアップロード時と更新時に走る。既存の大量文書に一括適用する場合は、その分がそのまま従量課金になる。</li>
+</ul>
+<p>出典: Microsoft Learn 価格ページ（各メーターの数え方） https://learn.microsoft.com/ro-ro/microsoft-365/syntex/syntex-pay-as-you-go-services</p>
+<h4 id="2-autofill">(2) Autofill 列（自動入力列）</h4>
+<ul>
+<li>ライブラリの列に対して自然言語のプロンプト（例:「この契約書の相手方と更新日を抜き出して」）を設定すると、LLM がファイル内容を読んで列を自動入力する。</li>
+<li>1ページあたりのプロンプト数にかかわらず単価は同じ。暗号化されたファイルは処理対象外などの制約がある。</li>
+<li>近年は <strong>Copilot in SharePoint</strong> の機能としても提供されており、Copilot ライセンスを持つユーザーが Autofill 列を作成すると、その列はアップロード者のライセンス有無にかかわらず新規ファイルへ適用される、という形態が案内されている（二次情報。リアルタイム処理では Copilot Credits を消費する形態についても言及があり、自社テナントでの適用形態は要確認。第8章参照）。</li>
+</ul>
+<p>出典: Microsoft Learn 価格ページ（Autofill 列のメーター定義）／ 解説: https://www.m365.fm/learn/course/m365-administration-professional/sharepoint-premium-document-processing/</p>
+<h4 id="3-content-assembly">(3) コンテンツアセンブリ（Content assembly）</h4>
+<ul>
+<li>Word テンプレートとリスト等のデータを組み合わせ、契約書・通知文などの定型文書を自動生成する。手動生成と、Power Automate による自動生成の両方に対応。</li>
+</ul>
+<h4 id="4-ocr">(4) 画像処理・OCR・タグ付け</h4>
+<ul>
+<li><strong>OCR</strong>: 画像（JPEG/PNG/BMP 等）や PDF/TIFF 内の文字をテキスト化し、検索可能にする。ファイルが編集されるたびに再処理され、その都度課金される。</li>
+<li><strong>画像タグ付け（Image tagging）</strong>: 画像の内容を表すタグを自動付与。</li>
+<li><strong>タクソノミータグ付け（Taxonomy tagging）</strong>: 管理されたメタデータ（用語セット）の用語を文書内容から自動で割り当てる。用語ストアと連動するため、統制語彙での分類に使える。</li>
+</ul>
+<h4 id="5-document-translation">(5) ドキュメント翻訳（Document translation）</h4>
+<ul>
+<li>書式を保ったまま文書の翻訳コピーを作成する。文字数単位の課金。</li>
+</ul>
+<h4 id="6-esignature">(6) eSignature（電子署名）</h4>
+<ul>
+<li>SharePoint 上の PDF / Word 文書に対して、Microsoft 純正の電子署名を依頼できる。署名済み文書は SharePoint に戻って保存される。</li>
+<li>外部の署名者は Microsoft Entra ID のゲストアクセスで署名する。</li>
+<li>PDF については Adobe Acrobat Sign / Docusign との連携も同じ導線から利用できる（各社サービスの契約・課金は別途。各社との契約形態は要確認）。</li>
+<li>法的位置づけ: Microsoft は eIDAS 規則等の「simple electronic signatures（簡易電子署名）」に位置づけるサービスとして説明している。日本の電子署名法における認定認証業務の電子署名とは仕組みが異なるため、契約類型ごとに法務確認が必要（第6章の勘所参照）。</li>
+<li>提供地域: 2025年8月に全世界提供となり、日本も対象（Microsoft 365 パブリッククラウド。Learn ではインドネシアを除く全世界、公式ブログではインドネシア・トルコ等を除くと案内）。</li>
+</ul>
+<p>出典: Microsoft Learn「Overview of eSignature」 https://learn.microsoft.com/ka-ge/microsoft-365/documentprocessing/esignature-overview ／ 公式ブログ https://techcommunity.microsoft.com/blog/spblog/esignature-now-available-worldwide/4456007</p>
+<h3 id="22-sharepoint-advanced-managementsam">2.2 SharePoint Advanced Management（SAM）:ガバナンス機能群</h3>
+<p>SharePoint 管理センターで使う、管理者向けの機能群。大きく「過剰共有の是正」「サイトライフサイクル」「アクセス制御」の3系統。</p>
+<h4 id="1_1">(1) 過剰共有の発見と是正</h4>
+<table>
+<thead>
+<tr>
+<th>機能</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コンテンツ管理アセスメント（Content management assessment）</td>
+<td>主要レポートを一括実行し、次に取るべきアクションを提示する起点画面</td>
+</tr>
+<tr>
+<td>データアクセスガバナンス（DAG）レポート</td>
+<td>共有リンク、「全員（外部ユーザーを除く）」への公開、サイト・ファイルの権限状態、秘密度ラベルの付与状況などを棚卸しするレポート群 ※秘密度ラベルレポートには E5 / G5 が必要とされる</td>
+</tr>
+<tr>
+<td>サイトアクセスレビュー（Site access review）</td>
+<td>過剰共有が検出されたサイトのレビューをサイト所有者へ委任し、是正を進める</td>
+</tr>
+<tr>
+<td>制限付きコンテンツ検出（Restricted Content Discovery, RCD）</td>
+<td>指定サイトを組織全体の検索と Copilot の検出対象から外す。是正が終わるまでの「隔離」に使う。<strong>権限そのものは変えない</strong>点に注意</td>
+</tr>
+<tr>
+<td>制限付きアクセス制御（Restricted Access Control, RAC）</td>
+<td>サイト（OneDrive 含む）へのアクセスを指定したセキュリティグループに限定する。古い共有リンクを持っていても対象外のユーザーは開けない、実効的な境界</td>
+</tr>
+</tbody>
+</table>
+<h4 id="2_1">(2) サイトライフサイクル管理</h4>
+<table>
+<thead>
+<tr>
+<th>機能</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>非アクティブサイトポリシー</td>
+<td>一定期間使われていないサイトを検出し、所有者へ通知。読み取り専用化や Microsoft 365 Archive への移行と組み合わせる</td>
+</tr>
+<tr>
+<td>サイト所有権ポリシー</td>
+<td>サイトあたりの最小所有者数などを定め、未達のサイトを通知（オーナーレスサイト対策）</td>
+</tr>
+<tr>
+<td>サイトアテステーション（証明）ポリシー</td>
+<td>所有者にサイトの所有者・権限・共有設定の定期確認を求める</td>
+</tr>
+<tr>
+<td>サイトポリシーの比較</td>
+<td>類似コンテンツを持つサイト間でセキュリティポリシーの差異を検出</td>
+</tr>
+</tbody>
+</table>
+<h4 id="3">(3) その他の制御</h4>
+<ul>
+<li>ダウンロードブロックポリシー（サイト / OneDrive 単位でダウンロードを禁止し、ブラウザ表示のみ許可）</li>
+<li>SharePoint サイト・OneDrive に対する条件付きアクセスポリシー連携</li>
+<li>管理アクション履歴・サイト変更履歴レポート（誰がいつ権限や設定を変えたか）</li>
+<li>アプリによるサイト作成の制限（Restricted site creation）※後述のとおり Plan 1 アドオンが必要な機能の代表例</li>
+<li>2026年には、SharePoint サイトにアクセスする AI エージェントの可視化（エージェントアクセスレポート等）も SAM 側の守備範囲として拡張されている</li>
+</ul>
+<p>なお、従来使われてきた「制限付き SharePoint 検索（Restricted SharePoint Search）」は廃止方向で、2026年7月31日以降は新規有効化がブロックされ、代替として RCD が案内されている（二次情報）。</p>
+<p>出典: Microsoft Learn「Prerequisites for SharePoint Advanced Management」 https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites ／ SAM GA ブログ https://techcommunity.microsoft.com/blog/spblog/microsoft-syntex-%E2%80%93-sharepoint-advanced-management-sam-add-on-%E2%80%93-announcing-genera/3754188 ／ 機能表の整理: https://sharepointsmartsolutions.com/blog/sharepoint-advanced-management-sam-copilot-license-explained（Microsoft Learn の機能表に基づく旨を明記した解説）</p>
+<h3 id="23-premium">2.3 関連サービスとの関係（Premium の一部ではないもの）</h3>
+<p>Ignite 2023 で同時発表されたため混同されやすいが、以下は <strong>SharePoint Premium の一部ではなく、独立したサービス</strong>である。いずれも従量課金で、SharePoint Premium / ドキュメント処理とは別々に有効化・課金される。</p>
+<table>
+<thead>
+<tr>
+<th>サービス</th>
+<th>役割</th>
+<th>課金</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microsoft 365 Archive</strong></td>
+<td>非アクティブな SharePoint サイトを低価格のコールドストレージ層へ移行。メタデータ・権限・検索可能性は保持し、再アクティブ化が可能</td>
+<td>$0.05/GB/月。ただし課金されるのは「アーカイブ済み容量＋アクティブ容量がテナントのライセンス済み SharePoint 容量上限を超えた分」だけ。再アクティブ化費用は 2025年3月に撤廃され無料</td>
+</tr>
+<tr>
+<td><strong>Microsoft 365 Backup</strong></td>
+<td>SharePoint / OneDrive / Exchange のポイントインタイムバックアップ・高速復元（直近2週間は10分間隔の復元ポイント、1年分まで保持する設計）</td>
+<td>$0.15/GiB/月。復元は無料</td>
+</tr>
+</tbody>
+</table>
+<p>出典: Microsoft Learn 価格ページ「Storage services」 https://learn.microsoft.com/ro-ro/microsoft-365/syntex/syntex-pay-as-you-go-services</p>
+<p>SAM の非アクティブサイトポリシーから Archive へ自動移行させる、といった <strong>連携は可能だが、ライセンス・課金は別</strong>、という理解が正しい。</p>
+<hr />
+<h2 id="3_1">3. ライセンスと課金</h2>
+<h3 id="31-3">3.1 全体像:3つの課金モデルが同居する</h3>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>課金モデル</th>
+<th>支払い先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ドキュメント処理サービス（コンテンツ AI）</td>
+<td>処理量に応じた従量課金</td>
+<td>Azure サブスクリプション（月次後払い、Azure Cost Management で確認）</td>
+</tr>
+<tr>
+<td>SAM</td>
+<td>(a) Copilot ライセンスによる解放、または (b) Plan 1 アドオンのユーザーライセンス</td>
+<td>Microsoft 365 のライセンス契約</td>
+</tr>
+<tr>
+<td>Microsoft 365 Archive / Backup</td>
+<td>容量に応じた従量課金</td>
+<td>Azure サブスクリプション</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-pay-as-you-go">3.2 従量課金（pay-as-you-go）の仕組み</h3>
+<ul>
+<li><strong>前提</strong>: Microsoft 365 と同一テナントの Azure サブスクリプションと、その中のリソースグループが必要。Azure を他に使っていなくても、課金専用に用意すればよい。</li>
+<li><strong>設定手順（管理センター）</strong>: Microsoft 365 管理センター → セットアップ →「請求とライセンス」→「従量課金サービスを有効にする」→ Azure サブスクリプション、リソースグループ、<strong>リージョン</strong> を選択し、従量課金の利用規約に同意して保存する。設定には SharePoint 管理者またはグローバル管理者の権限と、Azure サブスクリプションに対する所有者／共同作成者権限が必要。</li>
+<li><strong>リージョン選択の意味</strong>: 選択したリージョンには、テナント ID やサイト名などの利用状況情報が保存される。データ所在地の観点から、設定時に自社のデータレジデンシー方針と照らして選ぶこと。</li>
+<li><strong>有効化の範囲</strong>: 請求を接続すると、ドキュメント処理モデル、Autofill 列、タクソノミータグ付け、画像タグ付け、コンテンツアセンブリ、OCR、翻訳は全サイトに対して自動的にセットアップ・有効化される（eSignature のみ管理者が個別にオンにする）。課金は実際にライブラリで処理が走った分だけだが、<strong>「全サイト有効化が既定」という点はガバナンス上の注意点</strong>であり、サービスごとに適用サイトを絞る設定を最初に行うべきである（二次情報による補足を含む）。</li>
+<li><strong>コストの見える化</strong>: 利用量は Azure Cost Management でメーター別に確認できる。Microsoft は試算用に <strong>SharePoint cost calculator</strong> を提供している。</li>
+<li><strong>無償試用枠</strong>: Learn 価格ページには「2026年6月まで、従量課金を設定した組織には対象サービスについて毎月一定量の無償枠が含まれる（Archive / Backup は対象外）」と記載されている。一部二次情報では 2026年12月までの延長が報じられており、現在の適用状況は要確認（第8章）。</li>
+</ul>
+<p>出典: Microsoft Learn「Set up pay-as-you-go billing for document processing」 https://learn.microsoft.com/et-ee/microsoft-365/documentprocessing/syntex-azure-billing ／ 同「Set up or disconnect pay-as-you-go billing in the Setup node」 https://learn.microsoft.com/en-us/microsoft-365/commerce/services/pay-as-you-go-setup ／ 価格ページ（無償枠・コスト計算ツール） https://learn.microsoft.com/ro-ro/microsoft-365/syntex/syntex-pay-as-you-go-services</p>
+<h3 id="33-microsoft-learn-2026-12-08">3.3 従量課金の単価表（Microsoft Learn 掲載の定価、確認日 2026-12-08）</h3>
+<table>
+<thead>
+<tr>
+<th>サービス</th>
+<th>数え方（メーター）</th>
+<th>単価（USD）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autofill 列</td>
+<td>Word/PDF/TIFF はページ数、Excel はシート数、PowerPoint はスライド数、その他はファイル数。1ページあたりのプロンプト数によらず同額</td>
+<td><strong>$0.005 / トランザクション</strong></td>
+</tr>
+<tr>
+<td>事前構築済みモデル処理</td>
+<td>PDF・画像のページ数。適用モデルごとに数える（2モデル × 5ページ = 10ページ分）。分類・抽出の成否によらず課金。学習は無料</td>
+<td><strong>$0.01 / ページ</strong></td>
+</tr>
+<tr>
+<td>構造化・フリーフォームモデル処理</td>
+<td>同上。AI Builder クレジットが割り当てられていればそちらを先に消費</td>
+<td><strong>$0.05 / ページ</strong></td>
+</tr>
+<tr>
+<td>非構造化モデル処理</td>
+<td>ページ／シート／スライド／ファイル数。適用モデルごとに数える。学習は無料</td>
+<td><strong>$0.005 / ページ</strong></td>
+</tr>
+<tr>
+<td>OCR</td>
+<td>画像・PDF のページ数、Teams チャットやメール内の埋め込み画像数。<strong>ファイルが編集されるたびに再処理され課金</strong></td>
+<td><strong>$0.001 / トランザクション</strong></td>
+</tr>
+<tr>
+<td>画像タグ付け</td>
+<td>処理した画像数（ライブラリで有効化した場合のみ課金）</td>
+<td><strong>$0.001 / トランザクション</strong></td>
+</tr>
+<tr>
+<td>タクソノミータグ付け</td>
+<td>処理した文書数（ライブラリで有効化した場合のみ課金）</td>
+<td><strong>$0.05 / トランザクション</strong></td>
+</tr>
+<tr>
+<td>コンテンツアセンブリ</td>
+<td>テンプレートから生成した文書数。旧来のユーザーライセンス保持時は手動生成は無償だが、Power Automate による自動生成は課金対象</td>
+<td><strong>$0.15 / 文書</strong></td>
+</tr>
+<tr>
+<td>ドキュメント翻訳</td>
+<td>処理した文字数（空白・句読点を含む）</td>
+<td><strong>$15.00 / 100万文字</strong></td>
+</tr>
+<tr>
+<td>eSignature</td>
+<td>作成した署名依頼数。<strong>1依頼あたり最大10名まで受信者を含められる</strong></td>
+<td><strong>$2.00 / 依頼</strong></td>
+</tr>
+<tr>
+<td>（参考）Microsoft 365 Archive</td>
+<td>アーカイブ容量（容量上限超過分のみ課金）</td>
+<td>$0.05 / GB / 月</td>
+</tr>
+<tr>
+<td>（参考）Microsoft 365 Backup</td>
+<td>バックアップしたデータ量</td>
+<td>$0.15 / GiB / 月</td>
+</tr>
+<tr>
+<td>（参考）SharePoint 容量超過</td>
+<td>テナント容量上限を超えた分</td>
+<td>$0.20 / GB / 月</td>
+</tr>
+</tbody>
+</table>
+<p>出典: Microsoft Learn「Pay-as-you-go pricing for document processing for Microsoft 365」（2026-12-08 に本文を確認） https://learn.microsoft.com/ro-ro/microsoft-365/syntex/syntex-pay-as-you-go-services</p>
+<p>補足:
+- <strong>AI Builder クレジットの終了</strong>: 2025年10月に AI Builder クレジットの段階的終了が発表された。構造化・フリーフォーム処理は、移行後は従量メーターへの課金が前提になる。既存のクレジット前提で組んだ試算は見直しが必要。
+- <strong>試算の感覚</strong>: 例えば請求書の事前構築済みモデルで月1万ページ処理しても $100、非構造化モデルなら $50 が目安。単価は小さいが、既存文書の一括処理や OCR の再処理（編集のたび）で想定外に膨らむケースがあるため、Azure 側の予算アラート設定が実質必須（第5章）。</p>
+<h3 id="34-sam">3.4 SAM のライセンス</h3>
+<p>前提となるベースサブスクリプション: Office 365 E3 / E5 / A5、Microsoft 365 E1 / E3 / E5 / A5、または政府系クラウド（GCC / GCC High / DoD）のいずれか。そのうえで、次のいずれかを満たすと SAM 機能が使える。</p>
+<table>
+<thead>
+<tr>
+<th>ルート</th>
+<th>条件</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) Copilot ライセンス</td>
+<td><strong>組織内の少なくとも1名のユーザーに Microsoft 365 Copilot ライセンスが割り当てられている</strong>こと（そのユーザーが SharePoint 管理者である必要はない。購入しただけでは不可で「割り当て」が必要）</td>
+<td>解放されるのは「Copilot 展開を支援する」範囲の SAM 機能。SharePoint 管理者が利用できるようになる</td>
+</tr>
+<tr>
+<td>(b) Plan 1 アドオン</td>
+<td>SharePoint K / P1 / P2 を含むサブスクリプション ＋ <strong>SharePoint Advanced Management Plan 1</strong> アドオンを購入</td>
+<td>定価 <strong>$3.00 / ユーザー / 月</strong>（年契約、商用・Microsoft 価格リスト）。管理センター、CSP、ボリュームライセンスで購入可能</td>
+</tr>
+<tr>
+<td>(c) Microsoft 365 E7</td>
+<td>E7（Frontier Suite。E5 ＋ Copilot ＋ Entra Suite ＋ Agent 365 を同梱）に含まれる</td>
+<td>―</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>例外</strong>: 「アプリによるサイト作成の制限（Restricted site creation）」など一部の機能は、Copilot ライセンスによる解放の対象外で、<strong>Plan 1 アドオンが別途必要</strong>。</li>
+<li><strong>アドオンの必要ライセンス数</strong>: Plan 1 はユーザーライセンス型であり、Microsoft のライセンスドキュメント上はゲストを除く組織の全ユーザーが対象になる、という整理が二次情報で示されている。大企業では (a) のルートで足りる範囲と (b) が必要な範囲を切り分け、全社員分購入の要否を契約前に Microsoft / 販売パートナーへ確認すること（第8章の未確認事項）。</li>
+<li>外部ユーザー（ゲスト）にライセンスは不要。</li>
+</ul>
+<p>出典: Microsoft Learn「Prerequisites for SharePoint Advanced Management」 https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites ／ Plan 1 価格: Microsoft CSP 価格リストに基づく二次情報（2026年10月・12月の価格リストで $3.00 を確認） https://o365hq.com/subscriptions/sharepoint-advanced-management ／ https://secureframe.com/marketplace/microsoft/sharepoint-advanced-management-plan-1</p>
+<h3 id="35-microsoft-365">3.5 前提となる Microsoft 365 ライセンス（全体）</h3>
+<ul>
+<li>ドキュメント処理サービス: テナントに SharePoint を含むライセンスが少なくとも1つ必要で、Microsoft 365 ライセンスを持つユーザーが利用できる。サービス自体にユーザーライセンスのコミットメントはない（使った分だけ）。</li>
+<li>旧来の Syntex / SharePoint Premium のユーザーライセンスは <strong>新規購入不可</strong>。既存ライセンスは有効期限まで使えるが、期限後は従量課金へ移行する必要がある（Learn のライセンス案内を引用する二次情報による）。</li>
+<li>Microsoft 365 Copilot は別途アドオンライセンス（定価 $30.00 / ユーザー / 月、年払い。対象のベースライセンスが必要）。
+  出典: Microsoft 公式価格ページ https://www.microsoft.com/en-us/copilot/pricing/enterprise</li>
+</ul>
+<hr />
+<h2 id="4-copilot">4. Copilot との違い（最重要）</h2>
+<h3 id="41-ai-ai">4.1 役割の違い:「使う AI」と「整える AI」</h3>
+<p>Microsoft 365 Copilot と SharePoint Premium 系（ドキュメント処理 ＋ SAM）は、同じ「AI」でも <strong>働くレイヤーが正反対</strong> である。</p>
+<ul>
+<li><strong>Copilot は対話・生成のレイヤー</strong>: ユーザーがプロンプトを投げ、その場で要約・作成・検索の回答を返す。価値は「人の作業時間の削減」に直結する。</li>
+<li><strong>ドキュメント処理は構造化のレイヤー</strong>: 人が介在せず、文書が保存された瞬間に分類・抽出・タグ付けを行う。価値は「コンテンツが機械可読になり、検索・自動化・Copilot の材料になる」こと。</li>
+<li><strong>SAM は統制のレイヤー</strong>: 誰が何を見られるべきかを管理者が決め、逸脱を検出して直す。価値は「事故の防止」と「監査対応」。</li>
+</ul>
+<h3 id="42">4.2 比較表</h3>
+<table>
+<thead>
+<tr>
+<th>観点</th>
+<th>Microsoft 365 Copilot</th>
+<th>ドキュメント処理（旧 Premium のコンテンツ AI）</th>
+<th>SharePoint Advanced Management</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>生成・要約・対話による個人の生産性向上</td>
+<td>文書の分類・抽出・メタデータ付与など、コンテンツの構造化と定型処理の自動化</td>
+<td>過剰共有の是正、サイトライフサイクル、アクセス統制などのガバナンス</td>
+</tr>
+<tr>
+<td>主な利用者</td>
+<td>全従業員（ライセンス保有者）</td>
+<td>業務部門・情シス（設定後は自動で動く）</td>
+<td>SharePoint 管理者・セキュリティ担当</td>
+</tr>
+<tr>
+<td>動作タイミング</td>
+<td>ユーザーのプロンプト起点（オンデマンド）</td>
+<td>ファイルのアップロード／更新起点（イベント駆動・バックグラウンド）</td>
+<td>管理者のポリシー設定とレポート実行（継続的監視）</td>
+</tr>
+<tr>
+<td>動作レイヤー</td>
+<td>Microsoft Graph / Semantic Index を介した回答生成</td>
+<td>SharePoint ライブラリ内部の処理パイプライン</td>
+<td>SharePoint 管理センターの管理プレーン</td>
+</tr>
+<tr>
+<td>出力</td>
+<td>チャット回答、文書の下書き、要約</td>
+<td>列（メタデータ）、分類、生成文書、署名済み文書</td>
+<td>レポート、ポリシー、アクセス制限</td>
+</tr>
+<tr>
+<td>課金</td>
+<td>ユーザーライセンス $30/月（年払い）＋ 一部機能は Copilot Credits の従量</td>
+<td>処理量の従量課金（Azure）</td>
+<td>Copilot ライセンスで一部解放 ／ Plan 1 アドオン $3/ユーザー/月</td>
+</tr>
+<tr>
+<td>得意な仕事</td>
+<td>「この会議を要約して」「この文書から提案書の下書きを作って」</td>
+<td>「請求書1万件から金額と支払期日を抜いて一覧化」「契約書に更新日を自動で付ける」</td>
+<td>「全社員に公開されているサイトを洗い出して閉じる」「放置サイトを自動で棚卸しする」</td>
+</tr>
+<tr>
+<td>苦手なこと</td>
+<td>権限の不備を直すこと、大量文書の一括構造化（一括処理の仕組みではない）</td>
+<td>対話や文章生成そのもの</td>
+<td>文書の中身を理解して業務を進めること</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-premium-copilot">4.3 補完関係:Premium 系が Copilot の効果と安全性を決める</h3>
+<p>両者は競合ではなく、<strong>Copilot の導入効果を左右する前提条件</strong>として Premium 系が位置づけられる。公式情報に基づく整理は次のとおり。</p>
+<ol>
+<li>
+<p><strong>権限はそのまま Copilot の回答範囲になる</strong>
+   Copilot はユーザーが少なくとも閲覧権限を持つ組織データだけを回答に使う（Microsoft のデータ・プライバシー文書）。逆に言えば、<strong>過剰共有された文書は、そのまま Copilot 経由で「見つけられてしまう」</strong>。従来は「場所を知らなければ辿り着けなかった」ことが暗黙の防御になっていたが、Copilot はその摩擦を取り除く。したがって Copilot 展開前に SAM の DAG レポートで過剰共有を洗い出し、RCD で高リスクサイトを一時的に検出対象から外し、RAC やアクセスレビューで恒久是正する、という順序が Microsoft の導入ガイダンス（Secure and Governed Data Foundation ブループリント等）の骨格になっている。
+   出典: Microsoft の Copilot データ・プライバシー文書の要旨および SAM 前提条件ページ https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites ／ ブループリントの整理（二次情報） https://explainx.ai/blog/microsoft-365-copilot-readiness-admins-oversharing-purview-2026</p>
+</li>
+<li>
+<p><strong>メタデータが grounding の質を上げる</strong>
+   Copilot や検索は、ライブラリの列メタデータを追加のシグナルとして利用する。ドキュメント処理や Autofill 列で「契約相手・金額・期限・文書種別」が列として揃っているコンテンツは、フォルダに埋もれた無名のファイルより正確に見つけられ、引用されやすくなる。Microsoft 自身が「SharePoint Premium はコンテンツを Copilot のために準備し grounding する最良の方法」と表現しているのはこの関係である。
+   出典: 公式ブログ https://techcommunity.microsoft.com/blog/spblog/sharepoint-premium-and-content-management-2023-in-review-and-what%E2%80%99s-next-in-2024/4024391 ／ 情報アーキテクチャとメタデータに関する Learn ガイダンスの整理（二次情報） https://www.epcgroup.net/blog/sharepoint-information-architecture-before-copilot-2026</p>
+</li>
+<li>
+<p><strong>SAM は Copilot 導入で「実質ついてくる」</strong>
+   第3.4節のとおり、Copilot ライセンスを1名にでも割り当てれば、Copilot 展開支援範囲の SAM 機能が管理者に解放される。つまり Copilot を入れる企業は、追加費用なしで過剰共有対策の道具立てを手に入れる設計になっている（逆に、Copilot を入れない企業が SAM だけを使う場合は Plan 1 アドオンが要る）。</p>
+</li>
+<li>
+<p><strong>境界の整理</strong></p>
+</li>
+<li>Copilot は権限を「迂回」しない。問題は常に権限設定そのものにある。Premium 系はその設定を直す側、Copilot は直った前提で力を発揮する側。</li>
+<li>文書の大量・定型処理は Copilot の仕事ではない。Copilot に1万件の請求書を読ませるのではなく、ドキュメント処理で列に落としてから、人は Copilot でその一覧を要約・分析する、という分担が正しい。</li>
+</ol>
+<hr />
+<h2 id="5">5. 大企業での導入ステップ</h2>
+<p>前提: 数万サイト・数千万ファイル規模のテナントを想定する。順序の原則は <strong>「ガバナンス先行、処理は小さく始めて広げる」</strong>。Microsoft の Copilot 導入ガイダンス（過剰共有の是正 → ガードレール設定 → 規制対応という3本柱）とも整合する。</p>
+<h3 id="0">ステップ 0: 体制と意思決定（着手前）</h3>
+<ul>
+<li><strong>やること</strong>: 推進体制（情シス、SharePoint 管理者、セキュリティ／コンプライアンス、対象業務部門、調達）を決める。対象範囲（全社か事業部単位か）と、費用負担の考え方（Azure 従量課金はどの予算で持つか）を先に決める。</li>
+<li><strong>注意点</strong>: 従量課金は Azure の請求書に乗るため、Microsoft 365 のライセンス費とは予算科目が分かれることが多い。財務・調達との早期調整が必須。</li>
+</ul>
+<h3 id="1_2">ステップ 1: 現状把握（コンテンツとサイトの棚卸し）</h3>
+<ul>
+<li><strong>やること</strong>:</li>
+<li>SharePoint の総容量、サイト数、ファイル数、増加ペースを把握する（管理センターの利用状況レポート、容量上限超過の有無）。</li>
+<li>SAM の <strong>コンテンツ管理アセスメント</strong> を実行し、DAG レポートで「全員公開」「誰でもリンク」などの過剰共有サイト、オーナーレスサイト、非アクティブサイトの規模を数値で掴む。</li>
+<li>文書の所在と業務量を部門ヒアリングで把握する（契約書・請求書・申請書など、定型文書がどこに・月何件発生するか）。</li>
+<li><strong>注意点</strong>: この段階ではまだ何も変更しない。<strong>「どれだけ汚れているか」を経営層・部門長に見せられる数字にすること</strong> が、後続ステップの合意形成の材料になる。</li>
+</ul>
+<h3 id="2-sam">ステップ 2: ガバナンス先行（SAM による是正）</h3>
+<ul>
+<li><strong>やること</strong>:</li>
+<li>高リスクサイト（機密文書を含むのに広く共有されているもの）から順に、サイトアクセスレビューを所有者に回し、権限を是正する。</li>
+<li>是正に時間がかかるサイトは <strong>RCD</strong> で検索・Copilot の検出対象から一時的に外す（権限は変えないため業務影響が小さい）。</li>
+<li>本当に閉じるべきサイトには <strong>RAC</strong> を適用する。</li>
+<li>サイト所有権ポリシーと非アクティブサイトポリシーを有効化し、「作りっぱなし」を止める。非アクティブサイトは Microsoft 365 Archive への移行候補として切り分ける。</li>
+<li><strong>注意点</strong>:</li>
+<li>RCD は「見えなくする」だけで権限は直らない。恒久対策（権限是正）とセットで運用し、RCD 適用サイトの一覧と解除条件を台帳管理する。</li>
+<li>権限の一括変更は業務影響が大きい。部門ごとの所有者レビューを経る順序を崩さない。</li>
+</ul>
+<h3 id="3_2">ステップ 3: ユースケース選定</h3>
+<ul>
+<li><strong>やること</strong>: ドキュメント処理の対象を「<strong>定型 × 大量 × 手作業が重い</strong>」文書から選ぶ。典型例:</li>
+<li>請求書・納品書の項目抽出（事前構築済みモデルで即効性が高い）</li>
+<li>契約書の当事者・期間・更新日の抽出と台帳化（更新漏れ防止に直結）</li>
+<li>申請書・稟議書の分類とメタデータ付与</li>
+<li>紙スキャン文書の OCR による検索可能化</li>
+<li>定型文書の自動生成（コンテンツアセンブリ）、社内手続きの署名（eSignature）</li>
+<li><strong>注意点</strong>: 最初から全社・全書類を狙わない。効果測定ができる単一業務・単一部門で始める。日本語文書へのモデル適合（特に事前構築済みモデルの対応範囲）はパイロットで実文書を使って検証すること（第8章）。</li>
+</ul>
+<h3 id="4">ステップ 4: 従量課金の請求設定とコスト試算</h3>
+<ul>
+<li><strong>やること</strong>:</li>
+<li>Azure サブスクリプションと専用リソースグループを用意し、管理センターで従量課金を接続する（第3.2節の手順）。リージョンはデータ所在地方針に合わせて選ぶ。</li>
+<li><strong>サービスごとに適用サイトを絞る</strong>（全サイト有効化が既定のため、パイロット対象サイト以外はオフにする）。</li>
+<li>Azure Cost Management に予算とアラート（例: 月次予算の 50% / 80% / 100% で通知）を設定する。</li>
+<li>SharePoint cost calculator と対象文書量から月額を試算し、稟議資料に「想定レンジ」として記載する。</li>
+<li><strong>注意点</strong>:</li>
+<li>課金の膨らみ方には癖がある: ①既存文書の一括処理、②OCR は編集のたびに再課金、③複数モデル適用はモデル数倍。試算には必ずこの3点を織り込む。</li>
+<li>AI Builder クレジット前提の旧試算は使わない（段階的終了が発表済み）。</li>
+</ul>
+<h3 id="5_1">ステップ 5: パイロット（モデル学習と精度検証）</h3>
+<ul>
+<li><strong>やること</strong>:</li>
+<li>対象ライブラリでモデルを適用する。非構造化モデルは自社の実文書サンプルで学習させ、分類・抽出の精度を業務側と共同で検証する（正解データとの突合せ、誤抽出のパターン分析）。</li>
+<li>Autofill 列はプロンプトの文言を業務部門と調整し、出力形式（日付形式、表記ゆれ）を揃える。</li>
+<li>処理結果の確認・修正フローを決める（AI の出力は誤り得る前提で、誰が・いつ・どうチェックするか）。</li>
+<li><strong>注意点</strong>:</li>
+<li>Microsoft 自身も Autofill 等について「AI 生成コンテンツは誤っている可能性があるため結果を確認すること」と注意喚起している。<strong>精度検証なき本番投入はしない</strong>。特に金額・日付など業務クリティカルな項目は、人手チェックまたは下流システムでの突合を設計に入れる。</li>
+<li>抽出項目の列設計（コンテンツタイプと列の設計）が精度と検索性を左右する。ここが実質の「設計」であり、情シスと業務部門の共同作業になる。</li>
+</ul>
+<h3 id="6">ステップ 6: セキュリティ／コンプライアンス確認</h3>
+<ul>
+<li><strong>やること</strong>:</li>
+<li>データの取り扱い確認: 従量課金設定時に選んだリージョンへ利用状況情報（テナント ID、サイト名等）が保存される点、処理対象文書の取り扱い範囲を、自社のデータ分類・レジデンシー方針と照合する。</li>
+<li>監査: ドキュメント処理や eSignature の操作が監査ログにどう残るか、保持ポリシー（Purview の保持ラベル等）とどう整合するかを確認する。</li>
+<li>eSignature を使う場合は、契約類型ごとの法的有効性を法務と確認する（簡易電子署名の位置づけ、社内規程・取引先との合意要否）。</li>
+<li>SAM 側のポリシー変更（RAC 等）が監査証跡として追えることを確認する。</li>
+<li><strong>注意点</strong>: 「Microsoft 365 の中だから自動的に自社の規程を満たす」とは考えない。特に eSignature とリージョン選択は、後から変更しにくい初期判断である。</li>
+</ul>
+<h3 id="7">ステップ 7: 展開と教育</h3>
+<ul>
+<li><strong>やること</strong>:</li>
+<li>対象サイト・部門を段階的に広げる（パイロット部門 → 類似業務の部門 → 全社）。</li>
+<li>業務部門向けには「何が自動化され、何が変わるか」の説明と、新しい列・タグを使った検索の仕方の教育を行う。</li>
+<li>サイト所有者向けには、アクセスレビューへの対応手順と、共有時の作法（「全員」共有の抑制など）のガイドラインを配る。</li>
+<li><strong>注意点</strong>: メタデータが付いても、使う側が検索・絞り込みの文化を持たなければ効果は出ない。教育は機能説明ではなく業務手順の変更として扱う。</li>
+</ul>
+<h3 id="8">ステップ 8: 効果測定と拡大</h3>
+<ul>
+<li><strong>やること</strong>:</li>
+<li>KPI を測る: 処理件数、手作業時間の削減、抽出精度の推移、過剰共有サイト数の削減、非アクティブサイトの削減量（＝ Archive 移行による容量単価の改善）、従量課金の実績 vs 試算。</li>
+<li>Azure Cost Management の実績を月次でレビューし、想定外のメーター（特に OCR の再処理、複数モデル適用）があれば適用範囲を見直す。</li>
+<li>効果が出たユースケースを横展開し、Copilot の活用範囲拡大と連動させる（メタデータが整った領域から Copilot の利用を促す）。</li>
+<li><strong>注意点</strong>: 従量課金は「使い続ける限り増え続ける」費用。四半期ごとに「費用対効果が合うサービスだけ残す」棚卸しを運用に組み込む。</li>
+</ul>
+<hr />
+<h2 id="6_1">6. 勘所と得られる効果</h2>
+<h3 id="61">6.1 導入の勘所</h3>
+<ol>
+<li>
+<p><strong>メタデータの品質が、検索と Copilot の質を決める</strong>
+   ドキュメント処理の本質的な価値は「抽出」そのものより、文書に一貫したメタデータが付くことにある。列設計とコンテンツタイプの設計を疎かにすると、AI で埋めた列も検索にも Copilot にも活きない。逆に言えば、ここに投資すれば効果は複利で効く。</p>
+</li>
+<li>
+<p><strong>権限整理は「Copilot 導入の前提工事」</strong>
+   Copilot は権限を迂回しないが、過剰共有を「発見可能な事故」に変える。SAM による是正を Copilot 展開と別プロジェクトにせず、同一の工程表で進めるのが実務上の要点。Copilot ライセンスを1つ割り当てるだけで SAM の主要機能が解放される点も、工程設計に織り込むとよい。</p>
+</li>
+<li>
+<p><strong>従量課金は「単価の安さ」より「膨らみ方の癖」で見る</strong>
+   単価は $0.001〜$0.05/ページと小さいが、一括処理・再処理・複数モデルで膨らむ。適用サイトの絞り込み、予算アラート、月次レビューがコスト統制の実体であり、「有効化して放置」が最も危険。</p>
+</li>
+<li>
+<p><strong>定型・大量の文書から始める</strong>
+   非定型で少量の文書は AI 化しても費用対効果が出にくい。請求書・契約書のような「型があり、量があり、今は人が読んで転記している」文書が第一候補。事前構築済みモデルが使える領域は学習コストも低い。</p>
+</li>
+<li>
+<p><strong>「AI の出力は誤り得る」を業務設計に織り込む</strong>
+   抽出結果を無検証で基幹システムに流す設計は避ける。金額・日付など重要項目には人手確認か突合チェックを残し、精度が上がってから自動化範囲を広げる。</p>
+</li>
+<li>
+<p><strong>名称と SKU の変遷に惑わされない</strong>
+   「SharePoint Premium」という名前で見積もると、現在の SKU 体系（ドキュメント処理の従量課金、SAM Plan 1、Archive、Backup）と突き合わず混乱する。調達・稟議では必ず現在の提供形態の名称で記載する。</p>
+</li>
+<li>
+<p><strong>eSignature は法務確認が先</strong>
+   技術的にはすぐ使えるが、簡易電子署名という位置づけ上、契約類型によっては自社の電子契約規程に合わない場合がある。導入判断は情シスではなく法務と共同で行う。</p>
+</li>
+</ol>
+<h3 id="62">6.2 得られる効果</h3>
+<table>
+<thead>
+<tr>
+<th>領域</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文書処理の自動化</td>
+<td>請求書・契約書等の転記作業の削減、契約更新日の台帳化による更新漏れ防止、定型文書の自動生成</td>
+</tr>
+<tr>
+<td>検索性・発見性</td>
+<td>OCR とメタデータ付与により「探せない文書」が減る。スキャン文書も全文検索と Copilot の対象になる</td>
+</tr>
+<tr>
+<td>Copilot の土台整備</td>
+<td>メタデータ整備で grounding の質が上がり、権限是正で「見せてはいけない回答」のリスクが下がる。Copilot 投資の効果と安全性の両方に効く</td>
+</tr>
+<tr>
+<td>ガバナンス強化</td>
+<td>過剰共有の可視化と是正、オーナーレス／放置サイトの継続的な棚卸し、変更履歴による監査対応力の向上</td>
+</tr>
+<tr>
+<td>ストレージコスト</td>
+<td>非アクティブサイトを Archive（$0.05/GB/月）へ寄せることで、標準容量単価（超過分 $0.20/GB/月）との差でコストを抑制。Backup による復元力の確保（ランサムウェア・誤削除対策）</td>
+</tr>
+<tr>
+<td>署名プロセス</td>
+<td>文書を Microsoft 365 の外に出さずに署名依頼が完結し、署名済み文書の保管も SharePoint に一元化される</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7_1">7. 提供状況</h2>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>状態</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ドキュメント処理サービス（各モデル、Autofill 列、OCR、タグ付け、翻訳、コンテンツアセンブリ）</td>
+<td>GA（従量課金）</td>
+<td>2023年3月に従量課金 GA。商用クラウド向け</td>
+</tr>
+<tr>
+<td>eSignature</td>
+<td>GA</td>
+<td>2023年11月に米国から開始し、2025年8月に全世界提供（Microsoft 365 パブリッククラウド。インドネシアを除く、と Learn に記載。公式ブログではインドネシア・トルコ等を除く旨）。日本も対象に含まれる。Word 文書からの署名依頼も全世界提供済み</td>
+</tr>
+<tr>
+<td>SharePoint Advanced Management</td>
+<td>GA</td>
+<td>2023年にアドオンとして GA。現在は Copilot ライセンスによる解放が主経路</td>
+</tr>
+<tr>
+<td>Microsoft 365 Archive</td>
+<td>GA</td>
+<td>従量課金。再アクティブ化費用は 2025年3月に撤廃</td>
+</tr>
+<tr>
+<td>Microsoft 365 Backup</td>
+<td>GA</td>
+<td>従量課金</td>
+</tr>
+<tr>
+<td>Viva Topics（旧 Premium 文脈で併記されることがあった）</td>
+<td><strong>廃止</strong>（2025年2月22日）</td>
+<td>代替は SharePoint ページと Microsoft Search / Copilot</td>
+</tr>
+<tr>
+<td>旧 Syntex / SharePoint Premium ユーザーライセンス</td>
+<td><strong>新規購入不可</strong></td>
+<td>既存分は期限まで利用可、以後は従量課金へ移行</td>
+</tr>
+</tbody>
+</table>
+<p>日本での提供状況について: eSignature は全世界提供に日本を含むことが公式に確認できる。その他のドキュメント処理サービスも商用クラウドで提供されるが、<strong>モデルごとの日本語対応範囲（特に事前構築済みモデルの請求書・領収書・契約書モデルが日本語文書にどこまで対応するか）は、本調査では Learn の個別モデルページまで確認できていない</strong>。パイロットで実文書による検証を必須とすること（第8章）。</p>
+<hr />
+<h2 id="8_1">8. 未確認事項・要確認事項</h2>
+<ol>
+<li><strong>従量課金の無償試用枠の現在の適用状況</strong>: Learn 価格ページは「2026年6月まで」と記載する一方、二次情報では 2026年12月までの延長が報じられている。導入時点の管理センター表示で確認すること。</li>
+<li><strong>Autofill 列の課金形態の詳細</strong>: Copilot in SharePoint 経由の Autofill（Copilot ライセンスに含まれる範囲と、Copilot Credits を消費するリアルタイム処理の切り分け）は二次情報に基づく整理であり、自社テナントでの有効化形態・課金条件を Microsoft / 販売パートナーに確認すること。</li>
+<li><strong>SAM Plan 1 アドオンの必要ライセンス数</strong>: 「ゲストを除く全ユーザーが対象」という整理が二次情報にある。全社員分が必要かどうかで大企業の費用は大きく変わるため、契約前に必ず確認すること。</li>
+<li><strong>事前構築済みモデルの日本語対応範囲</strong>: 請求書・領収書・本人確認書類などのモデルが日本の文書様式・日本語にどの程度対応するかは未確認。パイロット検証が前提。</li>
+<li><strong>日本円価格</strong>: 本レポートの価格はすべて米ドル定価。EA / CSP での日本円単価、為替・価格改定の影響は見積もりで確認すること。</li>
+<li><strong>eSignature 連携（Adobe Acrobat Sign / Docusign）の課金</strong>: SharePoint 側の導線から他社署名サービスを使う場合の費用負担（各社契約が別途必要か）は未確認。</li>
+<li><strong>データ処理の場所</strong>: ドキュメント処理の実行リージョンと、利用状況情報の保存リージョン（設定時に選択）の関係、および日本のデータレジデンシー要件への適合は、導入設計時に Learn の最新ドキュメントで確認すること。</li>
+</ol>
+<hr />
+<h2 id="9">9. 出典一覧</h2>
+<h3 id="microsoft">一次情報（Microsoft 公式）</h3>
+<ol>
+<li>Microsoft Learn「Pay-as-you-go pricing for document processing for Microsoft 365」（単価表、メーター定義、Archive / Backup の価格、無償枠、コスト計算ツール） https://learn.microsoft.com/ro-ro/microsoft-365/syntex/syntex-pay-as-you-go-services</li>
+<li>Microsoft Learn「Prerequisites for SharePoint Advanced Management」（ベースライセンス、Copilot ライセンスによる解放、Plan 1 アドオン、E7） https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites</li>
+<li>Microsoft Learn「Set up pay-as-you-go billing for document processing」（前提、設定手順、リージョン選択） https://learn.microsoft.com/et-ee/microsoft-365/documentprocessing/syntex-azure-billing</li>
+<li>Microsoft Learn「Set up or disconnect pay-as-you-go billing in the Setup node of the Microsoft 365 admin center」 https://learn.microsoft.com/en-us/microsoft-365/commerce/services/pay-as-you-go-setup</li>
+<li>Microsoft Learn「Overview of eSignature」（提供地域、署名の位置づけ） https://learn.microsoft.com/ka-ge/microsoft-365/documentprocessing/esignature-overview</li>
+<li>Microsoft 公式ブログ「Introducing SharePoint Premium – the future of AI powered content management and experiences」（Ignite 2023 発表、2023-11-15） https://techcommunity.microsoft.com/blog/spblog/introducing-sharepoint-premium-%E2%80%93-the-future-of-ai-powered-content-management-and/3981076</li>
+<li>Microsoft 公式ブログ「SharePoint Premium and Content Management: 2023 in Review and What's Next in 2024」（"best way to prepare and ground your content for Copilot" の表現、提供状況表） https://techcommunity.microsoft.com/blog/spblog/sharepoint-premium-and-content-management-2023-in-review-and-what%E2%80%99s-next-in-2024/4024391</li>
+<li>Microsoft 公式ブログ「Microsoft Syntex – SharePoint Advanced Management (SAM) Add-on – Announcing General Availability」 https://techcommunity.microsoft.com/blog/spblog/microsoft-syntex-%E2%80%93-sharepoint-advanced-management-sam-add-on-%E2%80%93-announcing-genera/3754188</li>
+<li>Microsoft 公式ブログ「Microsoft Syntex pay-as-you-go will be generally available on March 7, 2023」 https://techcommunity.microsoft.com/blog/spblog/microsoft-syntex-pay-as-you-go-will-be-generally-available-on-march-7-2023/3749868</li>
+<li>Microsoft 公式ブログ「eSignature now available worldwide」 https://techcommunity.microsoft.com/blog/spblog/esignature-now-available-worldwide/4456007</li>
+<li>Microsoft 公式価格ページ「Microsoft Copilot Plans and Pricing - Enterprise」（Copilot $30.00/ユーザー/月） https://www.microsoft.com/en-us/copilot/pricing/enterprise</li>
+</ol>
+<h3 id="_1">二次情報（公式情報の整理・価格リスト確認に使用）</h3>
+<ol>
+<li>M365.FM「SharePoint Premium Document Processing: 2026 Guide」（2026-12-04 更新。名称再編、Autofill の制約、Copilot 経由の Autofill） https://www.m365.fm/learn/course/m365-administration-professional/sharepoint-premium-document-processing/</li>
+<li>M365.FM「SharePoint Advanced Management: 2026 Admin Guide」（2026-12-04 更新） https://www.m365.fm/learn/course/m365-administration-professional/sharepoint-advanced-management/</li>
+<li>SharePoint Smart Solutions「SharePoint Advanced Management (SAM) Explained」（2026-11-11 に Learn で確認した機能表） https://sharepointsmartsolutions.com/blog/sharepoint-advanced-management-sam-copilot-license-explained</li>
+<li>Centric「How to Implement SharePoint Premium AI Content Management」（Learn のライセンス案内の引用、実装ステップ） https://www.centricdxb.com/insights/how-to-implement-sharepoint-premium-ai-content-management</li>
+<li>O365HQ「Microsoft 365 Document Processing: Meters and Azure Billing」（課金の仕組み、コスト管理） https://o365hq.com/blog/sharepoint-premium-pay-as-you-go-meters-services-and-predictable-azure-billing</li>
+<li>IT Partner / Secureframe の CSP 価格リスト情報（SharePoint Advanced Management Plan 1: $3.00/ユーザー/月） https://o365hq.com/subscriptions/sharepoint-advanced-management ／ https://secureframe.com/marketplace/microsoft/sharepoint-advanced-management-plan-1</li>
+<li>Explainx.ai「Copilot Readiness Checklist: Oversharing, Purview (2026)」（Secure and Governed Data Foundation ブループリントの整理） https://explainx.ai/blog/microsoft-365-copilot-readiness-admins-oversharing-purview-2026</li>
+<li>EPC Group「SharePoint Information Architecture for Copilot」（Learn の情報アーキテクチャ・メタデータガイダンスの整理） https://www.epcgroup.net/blog/sharepoint-information-architecture-before-copilot-2026</li>
+<li>Vlad Catrinescu「SharePoint Content Resilience: Backup, Archive &amp; Multi-Geo」（Archive の課金条件、再アクティブ化無料化） https://vladtalkstech.com/microsoft-365/sharepoint/sharepoint-content-resilience/</li>
+</ol>
+<hr />
+<p><em>本レポートは 2026年12月8日時点の公開情報に基づく。製品名称・価格・提供形態は変更されることがあるため、導入判断の際は出典の一次情報を再確認すること。</em></p>
+</main></body></html>
