@@ -4,21 +4,88 @@
 <title>Windows 11 更新プログラム配信のネットワーク効率化 調査レポート</title>
 <style>
 :root{color-scheme:light dark}
-body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.85;margin:0;padding:24px 16px 64px;background:#fdfdfb;color:#1c2733}
-main{max-width:860px;margin:0 auto}
-h1{font-size:1.55rem;line-height:1.4;border-bottom:3px solid #0F5499;padding-bottom:.4em}
-h2{font-size:1.25rem;margin-top:2.2em;border-left:5px solid #0F5499;padding-left:.5em}
-h3{font-size:1.08rem;margin-top:1.6em}
-table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92rem;display:block;overflow-x:auto}
-th,td{border:1px solid #b9c4ce;padding:.45em .6em;text-align:left;vertical-align:top}
-th{background:#eaf1f8}
+*{box-sizing:border-box}
+body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.9;margin:0;background:#fdfdfb;color:#1c2733;font-size:16.5px}
+.layout{display:flex;max-width:1360px;margin:0 auto;align-items:flex-start}
+nav.toc{position:sticky;top:0;height:100vh;overflow-y:auto;width:300px;flex:0 0 300px;padding:28px 18px 40px 24px;border-right:1px solid #d7e0e8;font-size:.86rem;line-height:1.55}
+nav.toc .toc-title{font-weight:700;font-size:.95rem;margin-bottom:.6em;color:#0F5499}
+nav.toc ul{list-style:none;padding-left:.9em;margin:.2em 0}
+nav.toc>ul{padding-left:0}
+nav.toc a{color:#33506e;text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+main{flex:1;min-width:0;padding:32px 44px 80px}
+h1{font-size:1.7rem;line-height:1.45;border-bottom:3px solid #0F5499;padding-bottom:.45em;margin-top:0}
+h2{font-size:1.32rem;margin-top:2.4em;border-left:6px solid #0F5499;padding-left:.55em}
+h3{font-size:1.12rem;margin-top:1.7em}
+table{border-collapse:collapse;width:100%;margin:1.1em 0;font-size:.93rem}
+th,td{border:1px solid #b9c4ce;padding:.5em .7em;text-align:left;vertical-align:top}
+th{background:#eaf1f8;white-space:nowrap}
 code{background:#eef1f4;padding:.1em .35em;border-radius:4px;font-size:.9em}
 pre{background:#14202c;color:#e8f0f7;padding:14px;border-radius:8px;overflow-x:auto}
 pre code{background:none;color:inherit}
 a{color:#0F5499}
 blockquote{border-left:4px solid #c8d4e0;margin:1em 0;padding:.2em 1em;color:#40536a}
-@media (prefers-color-scheme:dark){body{background:#13181f;color:#dbe4ec}th{background:#22303f}th,td{border-color:#3a4a5a}code{background:#22303f}a{color:#7db3e8}blockquote{color:#a9bccd}}
-</style></head><body><main><h1 id="windows-11">Windows 11 更新プログラム配信のネットワーク効率化 調査レポート</h1>
+@media (prefers-color-scheme:dark){body{background:#13181f;color:#dbe4ec}nav.toc{border-color:#33424f}nav.toc a{color:#a9c4de}th{background:#22303f}th,td{border-color:#3a4a5a}code{background:#22303f}a{color:#7db3e8}blockquote{color:#a9bccd}}
+</style></head><body>
+<div class="layout">
+<nav class="toc"><div class="toc-title">目次</div><div class="toc">
+<ul>
+<li><a href="#windows-11">Windows 11 更新プログラム配信のネットワーク効率化 調査レポート</a><ul>
+<li><a href="#0">0. 設計前提（本レポートの土台・必須要件）</a></li>
+<li><a href="#1">1. 結論（要点）</a></li>
+<li><a href="#2-do">2. 前提の整理：DO が全方式の土台である</a><ul>
+<li><a href="#21-windows-autopatch">2.1 Windows Autopatch との関係</a></li>
+</ul>
+</li>
+<li><a href="#3-1do">3. 方式1：配信の最適化（DO）のピアツーピア共有</a><ul>
+<li><a href="#31">3.1 仕組みとダウンロードモード</a></li>
+<li><a href="#32-id-ad-dhcp">3.2 ピアグループの境界設計（グループ ID と AD サイト／DHCP の関係）</a></li>
+<li><a href="#33-do">3.3 DO を使うために整えるべき環境・前提</a></li>
+<li><a href="#34-lan-ledbat">3.4 LAN 帯域への配慮（LEDBAT）</a></li>
+<li><a href="#35">3.5 ピア率を上げる設定と、その副作用（遅延ポリシー）</a></li>
+<li><a href="#36-do">3.6 DO のコスト構造</a></li>
+</ul>
+</li>
+<li><a href="#4-2lbosd-wan">4. 方式2：LBO＋SD-WAN 帯域制御で回線側を調整する</a><ul>
+<li><a href="#41">4.1 位置づけ</a></li>
+<li><a href="#42">4.2 トレードオフ：制御が効く＝総量は減らない</a></li>
+<li><a href="#43-do-sd-wan">4.3 DO 側の帯域制限ポリシー（SD-WAN と二重に絞らない）</a></li>
+<li><a href="#44-lbo">4.4 LBO＋帯域制御方式のコスト構造</a></li>
+</ul>
+</li>
+<li><a href="#5-3microsoft-connected-cachemcc">5. 方式3：Microsoft Connected Cache（MCC）をオンプレに置く</a><ul>
+<li><a href="#51">5.1 仕組み</a></li>
+<li><a href="#52">5.2 要件（公式プリレクイジット）</a></li>
+<li><a href="#53">5.3 推奨ハードウェアとサイジング</a></li>
+<li><a href="#54-configuration-manager">5.4 Configuration Manager 環境の場合</a></li>
+<li><a href="#55-mcc">5.5 MCC のコスト構造と運用負荷</a></li>
+</ul>
+</li>
+<li><a href="#6-do">6. DO の問題が起きやすい構成（指定論点の検証）</a><ul>
+<li><a href="#61-ap">6.1 無線 AP がコントローラー経由の折り返し（集中スイッチング）になっている構成</a></li>
+<li><a href="#62-lan">6.2 複数建屋をまたぐ LAN・大きなサブネットマスク</a></li>
+<li><a href="#63">6.3 極端に遅い端末の混在</a></li>
+<li><a href="#64-autopilot-do">6.4 Autopilot プロビジョニング時の DO／帯域制御の引っかかり</a></li>
+</ul>
+</li>
+<li><a href="#7">7. トラブル時の切り分けと可視性</a></li>
+<li><a href="#8">8. 方式比較表</a></li>
+<li><a href="#9">9. ネットワーク構成別の向き不向き</a></li>
+<li><a href="#10">10. 推奨構成パターン（ハイブリッド設計指針）</a><ul>
+<li><a href="#a-do">パターン A：標準拠点（ネットワークが綺麗な拠点）＝ DO 中心</a></li>
+<li><a href="#bautopilot-mcc">パターン B：問題拠点・大規模拠点・Autopilot 拠点 ＝ MCC 中心</a></li>
+<li><a href="#c-mcc-or-do">パターン C：回線が細い小規模拠点 ＝ MCC 小型ノード or DO＋絶対値制限</a></li>
+<li><a href="#_1">共通の設計原則</a></li>
+</ul>
+</li>
+<li><a href="#11">11. 未確認事項</a></li>
+<li><a href="#12">12. 出典一覧（一次情報）</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+<main><h1 id="windows-11">Windows 11 更新プログラム配信のネットワーク効率化 調査レポート</h1>
 <p>― 配信の最適化（ピア）／ LBO＋SD-WAN 帯域制御 ／ Microsoft Connected Cache の徹底比較 ―</p>
 <ul>
 <li>調査日: 2026-12-09</li>
@@ -26,13 +93,22 @@ blockquote{border-left:4px solid #c8d4e0;margin:1em 0;padding:.2em 1em;color:#40
 <li>前提: 企業の Windows 11 端末が Windows Update（Windows Update クライアントポリシー／Windows Autopatch）経由でインターネットから更新プログラムを取得する構成。WSUS／Configuration Manager のソフトウェア更新ポイントから配る構成は対象外（ただし MCC と Configuration Manager の関係は §5.4 で触れる）。</li>
 </ul>
 <hr />
+<h2 id="0">0. 設計前提（本レポートの土台・必須要件）</h2>
+<p>本レポートの比較と推奨は、次の3点を<strong>必須の設計前提</strong>として置く。これらを満たさない DO ピア運用は「設計されていない状態」であり、本レポートの評価対象にしない。</p>
+<ol>
+<li><strong>ダウンロードモードは「2（グループ）」を使う。</strong> モード 1（LAN）やモード 100（バイパス）ではなく、グループ境界を明示的に設計できるモード 2 を標準とする。</li>
+<li><strong>Group ID を切り直す。</strong> 既定のグループ境界（AD サイト → ドメイン SID → Entra テナント ID の自動決定）に任せず、<strong>建屋・サブネット単位で Group ID を設計して割り当てる</strong>。ピア範囲が建屋間や WAN をまたぐ既定任せの構成は採らない。</li>
+<li><strong>ピア選択をサブネット内に制限する（DORestrictPeerSelectionBy = 1）。</strong> グループ内であっても、実際にピア候補になるのは同一サブネット内の端末に限るよう制限し、大きなサブネットマスクや複数建屋をまたぐ LAN でもピア通信が拡散しないようにする。</li>
+</ol>
+<p>この3点を入れて初めて、DO ピアは「拠点内・サブネット内で閉じた、予測可能な仕組み」になる。以降の各方式の評価、問題パターンの検証（§6）、推奨構成（§10）は、すべてこの前提を満たした構成を基準に論じる。前提を満たせない拠点（サブネット設計が複雑で切り直せない、無線の折り返し構成を変えられない等）は、DO ピアの評価以前に「MCC で解消する側」に倒すのが本レポートの立場である。</p>
+<hr />
 <h2 id="1">1. 結論（要点）</h2>
 <ol>
 <li><strong>3方式は「代替」ではなく「層」が違う。</strong> 配信の最適化（Delivery Optimization、以下 DO）は全方式の土台になるダウンロード機構そのものであり、MCC も DO の取得先の1つとして動作する。LBO＋SD-WAN 帯域制御は「インターネットに出る経路」の制御、DO ピアと MCC は「インターネットに出る量そのもの」の削減である。したがって実務上の問いは「どれか1つ」ではなく「拠点ごとに DO ピアを使うか、MCC を置くか、その上で回線側の帯域制御をどう重ねるか」になる。</li>
 <li><strong>DO ピアは追加機器ゼロで始められるが、「ネットワークが綺麗な拠点」でしか本領を発揮しない。</strong> サブネット設計が素直で、有線中心、端末の電源状態が揃う拠点では機器コストなしでインターネット帯域を大きく削れる。逆に、無線の集中スイッチング、巨大サブネット、建屋間をまたぐ LAN、極端に遅い端末の混在がある拠点では、ピア通信の迂回・拡散・律速と、障害時の切り分け困難が顕在化する。</li>
 <li><strong>MCC は「お金（機器＋運用）で確実性を買う」方式。</strong> 拠点のインターネット回線を実質1本分のダウンロードで済ませ（最初の1台分だけがインターネットから取得し、残りは LAN 内のキャッシュから取る）、適用時間の見通しも立つ。対価として、物理サーバーまたは VM の常設・運用、Azure サブスクリプション、対象デバイス側のライセンス要件が発生する。Autopilot のプロビジョニングセンターや大規模拠点では、Microsoft 自身が MCC を「永続的なローカルコンテンツ源」として位置づけており、DO ピア単独より推奨される場面が明確にある。</li>
 <li><strong>LBO＋SD-WAN 帯域制御は単独では「削減」にならない。</strong> 帯域制御は回線の奪い合いを整えるだけで、ダウンロード総量は減らない。制御枠を使い切ればパッチ適用はその分遅れる。ただし DO 側にも帯域制限ポリシー（絶対値／割合／営業時間帯）が揃っており、SD-WAN 側の QoS と二重に絞ると過剰に遅くなる。どちらか一方を主制御にする設計が要る。</li>
-<li><strong>推奨はハイブリッド。</strong> 「ネットワークが綺麗な拠点＝DO ピア（グループモード＋サブネット制限）」「問題が出やすい／台数が多い／Autopilot を回す拠点＝MCC」「全拠点共通で LBO は有効化し、帯域制御は DO ポリシー側を主、SD-WAN 側は保護目的の上限のみ」という使い分けが、コストと確実性のバランスが最も良い（§9 に推奨パターンを提示）。</li>
+<li><strong>推奨はハイブリッド。</strong> 「ネットワークが綺麗な拠点＝DO ピア（§0 の設計前提を満たしたグループモード＋サブネット制限）」「問題が出やすい／台数が多い／Autopilot を回す拠点＝MCC」「全拠点共通で LBO は有効化し、帯域制御は DO ポリシー側を主、SD-WAN 側は保護目的の上限のみ」という使い分けが、コストと確実性のバランスが最も良い（§9 に推奨パターンを提示）。</li>
 </ol>
 <hr />
 <h2 id="2-do">2. 前提の整理：DO が全方式の土台である</h2>
@@ -660,4 +736,5 @@ blockquote{border-left:4px solid #c8d4e0;margin:1em 0;padding:.2em 1em;color:#40
 <li>Configure your network - Windows Autopatch（Autopatch のネットワーク最適化と DO）: https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/prepare/windows-autopatch-configure-network</li>
 <li>参考（Microsoft 公式ブログ／Tech Community）: Configure Delivery Optimization for Windows to save bandwidth and speed up deployments: https://techcommunity.microsoft.com/blog/IntuneCustomerSuccess/configure-delivery-optimization-for-windows-to-save-bandwidth-and-speed-up-deplo/4547592</li>
 </ul>
-<p>※ 本レポートの数値・仕様は 2026-12-09 時点の公式ドキュメントに基づく。DO／MCC は更新頻度が高いため、導入判断の前に最新の公式ドキュメントで再確認すること。</p></main></body></html>
+<p>※ 本レポートの数値・仕様は 2026-12-09 時点の公式ドキュメントに基づく。DO／MCC は更新頻度が高いため、導入判断の前に最新の公式ドキュメントで再確認すること。</p></main>
+</div></body></html>
