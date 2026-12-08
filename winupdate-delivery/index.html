@@ -472,7 +472,7 @@ blockquote{border-left:4px solid #c8d4e0;margin:1em 0;padding:.2em 1em;color:#40
 <ul>
 <li>モード 1（LAN）は「同じ NAT の背後」がグループ境界であり、NAT の内側が複数建屋にまたがる設計では建屋間リンクをピア通信が流れる。公式ガイドも、ハブ＆スポーク型トポロジーではグループモードの利用やピア選択のサブネット制限を検討するよう案内している。</li>
 <li>モード 2 でも、Group ID の既定決定（AD サイト）が粗いと範囲は広がる（§3.2）。大きなサブネットマスク（例: /16 を1セグメントにする設計）では、DORestrictPeerSelectionBy=1（同一サブネット制限）を入れても制限範囲そのものが広く、ピア候補が過大になる。</li>
-<li>本レポートの前提では、対策は「モード 2＋国内単一 Group ID＋RestrictPeerSelectionBy=1」に固定される。この規模では DHCP オプション 234 でスコープ単位に Group ID を配る方法も技術的には存在するが、2,000超拠点の DHCP スコープ管理まで含めると運用が破綻しやすく、採用しない。残る論点は「サブネット内のピアプールの大きさ」だけになり、大きな拠点のサブネット分割状況がそのまま DO の効きを決める。</li>
+<li>本レポートの前提では、対策は「モード 2＋国内単一 Group ID＋RestrictPeerSelectionBy=1」に固定される。この規模では DHCP オプション 234 でスコープ単位に Group ID を配る方法も技術的には存在するが、2,000超拠点の DHCP スコープ管理まで含めると運用が破綻しやすく、採用しない。さらに根本的な限界として、<strong>DHCP 配布の粒度もサブネット制限の粒度も、どちらも「セグメントの設計」そのもので決まる</strong>。サブネットマスクが広い拠点や、建屋間で同じセグメントを延伸している拠点では、DHCP で Group ID を分けてもセグメント単位までしか分けられず、建屋単位の局所性は作れない。ポリシー側の工夫でセグメント設計より細かい局所性は生まれないため、こうした拠点は DO の設計対象から外し、MCC で解消する側に倒すのが筋になる。残る論点は「サブネット内のピアプールの大きさ」だけになり、大きな拠点のサブネット分割状況がそのまま DO の効きを決める。</li>
 </ul>
 <p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-setup">Configure Delivery Optimization for Windows</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a></p>
 <h3 id="63">6.3 極端に遅い端末の混在</h3>
