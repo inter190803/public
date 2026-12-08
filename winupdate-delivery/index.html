@@ -97,8 +97,8 @@ blockquote{border-left:4px solid #c8d4e0;margin:1em 0;padding:.2em 1em;color:#40
 <p>本レポートの比較と推奨は、次の3点を<strong>必須の設計前提</strong>として置く。これらを満たさない DO ピア運用は「設計されていない状態」であり、本レポートの評価対象にしない。</p>
 <ol>
 <li><strong>ダウンロードモードは「2（グループ）」を使う。</strong> モード 1（LAN）やモード 100（バイパス）ではなく、グループ境界を明示的に設計できるモード 2 を標準とする。</li>
-<li><strong>Group ID を切り直す。</strong> 既定のグループ境界（AD サイト → ドメイン SID → Entra テナント ID の自動決定）に任せず、<strong>建屋・サブネット単位で Group ID を設計して割り当てる</strong>。ピア範囲が建屋間や WAN をまたぐ既定任せの構成は採らない。</li>
-<li><strong>ピア選択をサブネット内に制限する（DORestrictPeerSelectionBy = 1）。</strong> グループ内であっても、実際にピア候補になるのは同一サブネット内の端末に限るよう制限し、大きなサブネットマスクや複数建屋をまたぐ LAN でもピア通信が拡散しないようにする。</li>
+<li><strong>Group ID は国内で1つに統一する。</strong> 対象は約15万台・2,000を超える拠点であり、端末がどの建屋にいるかを動的に判定して建屋単位の Group ID を割り当てる運用は成立しない。建屋ごとに分けるのは理想だが現実的でないため、<strong>Group ID は GUID 直接指定で国内単一</strong>とし、全端末に同一ポリシーで配る。グループの局所性は Group ID では担保せず、次のサブネット制限に一本化する。</li>
+<li><strong>ピア選択をサブネット内に制限する（DORestrictPeerSelectionBy = 1）。</strong> これが実質的な局所性の担保手段になる。Group ID が国内単一でも、実際にピア候補になるのは同一サブネット内の端末に限られるため、ピア通信が建屋間リンクや WAN をまたぐことはない。代償として、大きなサブネットマスクの拠点では「サブネット内」の範囲そのものが広く、ピアプールが過大になる問題は残る（§6.2）。</li>
 </ol>
 <p>この3点を入れて初めて、DO ピアは「拠点内・サブネット内で閉じた、予測可能な仕組み」になる。以降の各方式の評価、問題パターンの検証（§6）、推奨構成（§10）は、すべてこの前提を満たした構成を基準に論じる。前提を満たせない拠点（サブネット設計が複雑で切り直せない、無線の折り返し構成を変えられない等）は、DO ピアの評価以前に「MCC で解消する側」に倒すのが本レポートの立場である。</p>
 <hr />
@@ -180,7 +180,7 @@ blockquote{border-left:4px solid #c8d4e0;margin:1em 0;padding:.2em 1em;color:#40
 <li><strong>DOGroupIDSource</strong>: 1=AD サイト、2=認証ドメイン SID、3=DHCP オプション 234（GUID を返す）、4=DNS サフィックス、5=Microsoft Entra テナント ID</li>
 <li>どちらも未構成の場合の既定の決定順は <strong>AD サイト → ドメイン SID → Entra テナント ID</strong></li>
 </ul>
-<p>つまり、<strong>何も設計しないと「AD サイト全体」が1つのピアグループになる</strong>。AD サイトが複数建屋・複数拠点をまとめた設計になっている環境では、ピア通信が建屋間リンクや WAN をまたぐ危険がある。逆に言えば、Group ID を建屋／サブネット単位に切れば、モード 2 のままピア範囲を意図した範囲に閉じられる。</p>
+<p>つまり、<strong>何も設計しないと「AD サイト全体」が1つのピアグループになる</strong>。AD サイトが複数建屋・複数拠点をまとめた設計になっている環境では、ピア通信が建屋間リンクや WAN をまたぐ危険がある。本レポートの前提（§0）では、約15万台・2,000超拠点という規模から Group ID は国内単一に統一し、ピア範囲の局所性は Group ID ではなく DORestrictPeerSelectionBy（サブネット制限）で担保する。</p>
 <p>さらに <strong>DORestrictPeerSelectionBy</strong> でピア選択を追加で絞れる。</p>
 <ul>
 <li>0 = 追加制限なし</li>
@@ -472,7 +472,7 @@ blockquote{border-left:4px solid #c8d4e0;margin:1em 0;padding:.2em 1em;color:#40
 <ul>
 <li>モード 1（LAN）は「同じ NAT の背後」がグループ境界であり、NAT の内側が複数建屋にまたがる設計では建屋間リンクをピア通信が流れる。公式ガイドも、ハブ＆スポーク型トポロジーではグループモードの利用やピア選択のサブネット制限を検討するよう案内している。</li>
 <li>モード 2 でも、Group ID の既定決定（AD サイト）が粗いと範囲は広がる（§3.2）。大きなサブネットマスク（例: /16 を1セグメントにする設計）では、DORestrictPeerSelectionBy=1（同一サブネット制限）を入れても制限範囲そのものが広く、ピア候補が過大になる。</li>
-<li>対策は「モード 2＋Group ID を建屋／セグメント単位に切る」か「モード 2＋RestrictPeerSelectionBy=1 の併用」。DHCP オプション 234 で Group ID を配る方法は、DHCP スコープ＝サブネット単位でグループを切りたい設計と相性が良い。</li>
+<li>本レポートの前提では、対策は「モード 2＋国内単一 Group ID＋RestrictPeerSelectionBy=1」に固定される。この規模では DHCP オプション 234 でスコープ単位に Group ID を配る方法も技術的には存在するが、2,000超拠点の DHCP スコープ管理まで含めると運用が破綻しやすく、採用しない。残る論点は「サブネット内のピアプールの大きさ」だけになり、大きな拠点のサブネット分割状況がそのまま DO の効きを決める。</li>
 </ul>
 <p>出典: <a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-setup">Configure Delivery Optimization for Windows</a>、<a href="https://learn.microsoft.com/en-us/windows/deployment/do/waas-delivery-optimization-reference">Delivery Optimization reference</a></p>
 <h3 id="63">6.3 極端に遅い端末の混在</h3>
@@ -640,9 +640,9 @@ blockquote{border-left:4px solid #c8d4e0;margin:1em 0;padding:.2em 1em;color:#40
 </tr>
 <tr>
 <td>複数建屋を 1 つの大きなサブネット／AD サイトで運用</td>
-<td>△（Group ID の切り直しが必須）</td>
+<td>△（サブネット制限前提でも範囲が広い）</td>
 <td>◎</td>
-<td>既定のグループ境界ではピアが建屋間をまたぐ。設計し直せば DO も可だが、手間と引き換えになる</td>
+<td>Group ID は国内単一が前提のため、局所性はサブネット制限のみが担保する。サブネット自体が建屋をまたぐ設計ではピアもまたぐ</td>
 </tr>
 <tr>
 <td>拠点回線が細い（衛星・低速回線・従量制）</td>
@@ -680,7 +680,7 @@ blockquote{border-left:4px solid #c8d4e0;margin:1em 0;padding:.2em 1em;color:#40
 <h2 id="10">10. 推奨構成パターン（ハイブリッド設計指針）</h2>
 <h3 id="a-do">パターン A：標準拠点（ネットワークが綺麗な拠点）＝ DO 中心</h3>
 <ul>
-<li>Download Mode = 2（Group）、Group ID は拠点／建屋単位（AD サイトが拠点と一致するなら GroupIDSource=1、一致しないなら GUID 直接指定か DHCP オプション 234）</li>
+<li>Download Mode = 2（Group）、Group ID は GUID 直接指定で国内単一（全端末に同一ポリシーで配布。建屋単位の割り当ては所在判定ができず運用不能なため採らない）。局所性は DORestrictPeerSelectionBy=1（サブネット制限）で担保</li>
 <li>DORestrictPeerSelectionBy = 1（同一サブネットに制限）</li>
 <li>遅延: 背景 60 秒、前景 30 秒（公式の開始点）。「更新が始まらない」という問い合わせが出る拠点では前景を短くする</li>
 <li>DOMinFileSizeToCache: 30 台超の拠点では 10 MB、100 台超では 1 MB へ（公式ガイドの目安）</li>
