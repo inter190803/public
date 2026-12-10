@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サラテ、カディスへの期限付き移籍が実を結んでいる：注目すべき数字 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025205.html">← 前の記事<span class="pn-title">ユヴェントス5得点、アタランタ6得点：欧州戦で大勝</span></a></div><div class="pn right"><a href="news-1025200.html">次の記事 →<span class="pn-title">エデル：「インテルでは、おそらくもっとできたかもしれない。だが、後悔はない」</span></a></div></nav>
+<h1>サラテ、カディスへの期限付き移籍が実を結んでいる：注目すべき数字</h1>
+<div class="meta"><span class="cat">移籍</span><time>2026-12-11 04:28 JST</time></div>
+<div class="article-body">
+<p>今夏、欧州の複数のクラブがディラン・サラテに関心を示していたが、彼はカディスで成長を続けるための環境を手に入れた。8月にアンダルシアへ加入したこのミッドフィールダーは、すぐにチームに馴染み、先発の座を勝ち取った。直近11節すべてで先発出場しており、チームの戦力として重要な存在となっている。こうした活躍を、ミラノ側も注視している。</p>
+<p>わずか19歳にして、サラテはリーグ戦出場時間1,015分を記録し、すでにカディスで4番目の出場時間を誇る選手となっている。インテルとは異なる環境への適応は迅速で、その数字がチーム内での役割を裏付けている。「あらゆるトレーニングと試合において、常に全力を尽くしている」と、彼は数日前のインタビューで自身の取り組みについて語っていた。</p>
+<p>彼が出場した試合で、カディスはリーグ戦で挙げた全21ゴールのうち17ゴールを記録した。また、このミッドフィールダーはインターセプト数14回でチーム最多となっている。これらのデータは、彼がビルドアップと守備の両面で貢献していることを物語っている。</p>
+<p>ボールコントロールの質</p>
+<p>個人スタッツからも興味深い傾向が見て取れる。サラテは、ラ・リーガ・ハイパーモーションにおける1試合あたりのスルーパス成功数でミッドフィールダー中2位となっており、平均は0.34回である。これは、相手ゴールから20メートル圏内で完了したスペースプレーを指す。データによれば、この特定のカテゴリーにおいて彼はまだミスを犯していない。一方、パス成功率は全体で84.82%となっている。</p>
+<p>レアル・ソシエダB戦のヒートマップでは、ピッチのさまざまなエリアに分布しており、ミッドフィールドの複数のポジションや役割で起用可能であることと整合している。</p>
+<p>サラテはまた、プログレッシブパスの精度が80.36%に達し、1試合あたりの前方へのパス成功数が12.91本である点でも際立っている。彼はカディスにおいて、ビルドアップとポゼッション管理の要の一人となっている。</p>
+<p>リーグ屈指のU-20選手の一人</p>
+<p>同カテゴリーの他のU-20選手と比較すると、彼の優れたパフォーマンスが裏付けられる。サラテはプログレッシブパス成功数でトップ5に入っており、1試合平均3.87本を記録している。さらに、前方へのパス割合（0.33）、ファイナルサードでのパス数（4.22）、ショートパス成功率（89.21%）、シュートブロック数（0.43）など、複数の項目でトップ10に入っている。</p>
+<p>これらの数字は、攻守両面に関与し、ボール循環や縦への展開を通じて攻撃に貢献できるミッドフィールダーの姿を物語っている。</p>
+<p>スペイン年代別代表での歩み</p>
+<p>スペイン年代別代表での実績も良好で、U-19およびU-20合わせて11試合に出場し、11勝を挙げている。U-19での10試合とU-20での唯一の出場において、スペイン代表が許した失点は合計でわずか3点であった。しかも、その失点はいずれも公式戦でのものではなかった。</p>
+<p>サラテは、昨夏に無失点で欧州選手権優勝を果たしたU-19代表の中盤において重要な役割を担った。大会の全試合に出場し、グループステージのデンマーク戦ではアシストも記録している。</p>
+<p>インテルが成長を注視</p>
+<p>ネラッズーリは、このミッドフィールダーの資質を十分に把握しており、彼はレンタル移籍での経験を活かして出場時間を積み上げ、トップレベルのサッカーに触れている。両利きであり、中盤のさまざまなポジションで起用できるほか、ヒートマップが示す通り、その身体的特性を活かしてよりサイドの位置でもプレー可能である。過去には、何度かインテルのトップチームでトレーニングを行う機会もあった。</p>
+<p>サラテの歩みは、これまでもユースレベルで重要な実績に裏打ちされてきた。前シーズンには7ゴール2アシストを記録し、インテルのプリマヴェーラ・スーペルコッパおよびプリマヴェーラリーグ優勝に貢献した。今回のカディスへのレンタル移籍は、自身の成長を測り、将来に向けた展望を見極めるためのさらなるステップとなる。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Zarate, il prestito al Cadiz sta dando i suoi frutti: numeri importanti</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/news/zarate-prestito-cadiz-dando-frutti-numeri-importanti-1025191" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025205.html">← 前の記事<span class="pn-title">ユヴェントス5得点、アタランタ6得点：欧州戦で大勝</span></a></div><div class="pn right"><a href="news-1025200.html">次の記事 →<span class="pn-title">エデル：「インテルでは、おそらくもっとできたかもしれない。だが、後悔はない」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-11 05:15 更新。</footer>
+</div>
+</div>
+</body>
+</html>
