@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怒りと挫折の涙 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025136.html">← 前の記事<span class="pn-title">スタンコヴィッチがPrime Videoに語る：「ピオは兄弟のような存在だ。彼が私に話してくれたことはこうだ」</span></a></div><div class="pn right"><a href="news-1025108.html">次の記事 →<span class="pn-title">BVB、コヴァチが記者会見で語る：「PK？インテルの苛立ちは理解できるが、双方の視点を考慮すべきだ」</span></a></div></nav>
+<h1>怒りと挫折の涙</h1>
+<div class="meta"><span class="cat">チーム</span><time>2026-12-10 08:18 JST</time></div>
+<div class="article-body">
+<p>これほど苦い思いを消化するには、時間が必要だろう。ドルトムント戦であれほど好パフォーマンスを見せた後の敗北は不自然であり、強い憤りを感じさせる。特に、昨夜マイケル・オリバーがブッフォンのあの有名な奇怪な感情爆発さえも正当化するという理不尽な判定を下す前は、ネラッズーリは引き分けに終わるよりも、追加点を奪う方に近かったように見えた。困難な状況下ではあったが、インテルはブンデスリーガ首位を相手に好印象を与えていた。前半は、スタジアム全体を歓喜に包み込むほどの教科書通りのディマルコの得点でリードを許した形だった。その後も、特に決定的な勝利を確定させ、UEFAチャンピオンズリーグのトップ8入りという目標を現実のものにするチャンスが何度もあった。しかし、試合の流れとは全く関係のない審判の判定が、見事なプレーや守備のセーブ以上に、試合に影響を及ぼした。ペポの涙は象徴的だ。とはいえ、彼はカウンター時の自制心をより身につけるべきだろう。</p>
+<p>責任の範囲を超えてまで頻繁に批判にさらされる若者の、怒りと挫折感に満ちた涙。今回の件に関しては、彼は本当に自業自得とは言い難かった。</p>
+<p>伏せておくわけにはいかなかったこの一件を脇に置けば、容易に答えの出ない問いが浮かび上がる。すべてが避けられない引き分けへと向かっている状況で、どうして95分という土壇場で試合を落とすことができるのか。試合終了のホイッスルを待つ間に、このような集中力の欠如があることは容認できない。せっかくの好パフォーマンスが、最終的な敗北にそぐわない形で台無しになってしまうからだ。これはバイアーへの贈り物とも言える。個人の、具体的にはスペンスの集中力欠如がもたらした結果であり、彼がペナルティエリアにあのボールが舞い込んできたとき、一体何を考えていたのだろうか。やはり良くない。インテルはまたしても、自らの落ち度を遥かに超えて、集中力の欠如に高い代償を払うことになった。そして、こうした中断をどう解決すべきかを、当の選手や監督に問い続けることにほとんど意味はない。もし答えがあるならば、解決策はすでに見つかっているはずだからだ。</p>
+<p>あるいは、唯一の答えは、バレッラが意外なタイミングで口にした言葉にあるのかもしれない。彼は、チームが潜在能力を最大限に発揮できるのは100分間集中し続けたときだけであり、わずか5分間の気の緩みがあるだけで、手痛い代償を払うことになると強調した。シグナル・イドゥナ・パルクでのアディショナルタイムにまさにそれが起こり、ホームチームが勝利を収める一方で、ネラッズーリは呆然とした表情で、またしても自らの傷を舐めることとなった。</p>
+<p>今やトップ8入りは事実上の蜃気楼であり、そう主張するのは心苦しい。というのも、ある時点でインテルは順位表で7位まで浮上し、巻き返しに向けて快調に突き進んでいたからだ。単純に、再びプレーオフという過酷な試練を乗り越える必要があるという認識を持たなければならない。この2つの追加日程は、ただでさえ酷使されている選手たち（直近の犠牲者はテュラムだ）の体に決して良い影響を与えず、クラブの最低限の目標であるベスト16進出を深刻な危険にさらす。BVB戦の展開以前は、ゴールが本当に近く見えていただけに、実に惜しい。今は気持ちを切り替え、次戦のトリノ戦に目を向けること。それが現在の至上命題だ。チャンピオンズリーグのことは来年から考えればいい。そして、キヴが言ったように、もしプレーオフになれば、戦う。回りくどい言い方は抜きにして。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Lacrime di rabbia e frustrazione</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/editoriale/lacrime-rabbia-frustrazione-1025077" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025136.html">← 前の記事<span class="pn-title">スタンコヴィッチがPrime Videoに語る：「ピオは兄弟のような存在だ。彼が私に話してくれたことはこうだ」</span></a></div><div class="pn right"><a href="news-1025108.html">次の記事 →<span class="pn-title">BVB、コヴァチが記者会見で語る：「PK？インテルの苛立ちは理解できるが、双方の視点を考慮すべきだ」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-10 18:12 更新。</footer>
+</div>
+</div>
+</body>
+</html>
