@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エルナネス：「インテルは電子レンジの仕組みから学ぶべきだ」 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025250.html">← 前の記事<span class="pn-title">オリバーの采配を批判する動画、マルディーニも賛同</span></a></div><div class="pn right"><a href="news-1025254.html">次の記事 →<span class="pn-title">ディ・マルツィオ：「マルロン・ゴメスとアリソン・サンタナを狙うイタリアのクラブは4チーム。インテルも名を連ねている」</span></a></div></nav>
+<h1>エルナネス：「インテルは電子レンジの仕組みから学ぶべきだ」</h1>
+<div class="meta"><span class="cat">クラブ</span><time>2026-12-11 23:56 JST</time></div>
+<div class="article-body">
+<p>インテルは……電子レンジになるべきだ。これはエルナネスが、好パフォーマンスと勝利が不安を抱かせる停滞期と交互に訪れる今シーズンに、決定的な転機をどうもたらすべきかをイタリア王者たちに示唆するために用いた独特な比喩だ。「サッカーと電子レンジ……一体どんな関係があるのか？」と、この「預言者」はXで自問した後、自身の独特な見解を説明した。</p>
+<p>「インテルは傲慢だ。選手たちは自信過剰で、自分の姿に見惚れることに時間を費やしすぎている。守備は乱れ、集中力を欠き、時には試合中に居眠りしているように見える」と元ブラジル人MFは記した。「どう考え、どう言おうと自由だが、実のところ、彼らが集中したときには世界最高のサッカーを展開する。ボルシア・ドルトムント戦におけるネラッズーリの先制ゴールを見ればわかる。まさにサッカーの教科書のようなプレーだ。だからこそ、彼らはこれほどまでに傲慢でいられるのだ」</p>
+<p>しかし、エルナネスによれば、これはネラッズーリが早急に修正すべき先天的な欠陥だという。「だが、結果を求める者は、電子レンジの仕組みから学ぶべきだ。まさにその通りだ！ 電子レンジは電気エネルギーを、食品の分子を刺激する電波に変換し、そのエネルギーを熱に変える。そうして食品が温まるのだ。インテルがすべきこともまさにそれだ。敗北の熱を受け止め、その怒りを闘志へと変えること。批判を受け入れ、それを自己認識へと転換すること。いつ気を緩めたか、いつ自分を省みることに時間を費やしすぎたか、あるいは勝利を掴む前にそれを当然視してしまったかを理解すること。そうしたあらゆる負のエネルギーを、勝利へと変えなければならない。これはサッカーに限らず、あらゆるチームに当てはまる。才能は扉を開くが、結果をもたらすのは、批判や敗北を学びの機会に変える能力なのだ」</p>
+<p>サッカーと電子レンジ……一体どんな関係があるのか？「@インテル_brは傲慢だ。選手たちは横柄で、鏡に映る自分に見惚れすぎ、守備は乱れ、一貫性に欠け、時には試合中に居眠りしているように見える」。好きに考え、好きに口を叩けばいい。だが実のところ、彼らが本気になれば、世界最高のサッカーを披露する。イタリア勢が@BlackYellow相手に挙げた先制ゴールを見てほしい。まさにサッカーの教科書だ。だからこそ、彼らはそんな傲慢さに浸っていられる。だが、結果を勝ち取りたい者は、電子レンジの仕組みを学ぶ必要がある。そう、よく理解しただろうか！ 電子レンジは電気エネルギーを、食品の分子を刺激する電波に変換し、そのエネルギーを熱エネルギーに変えて、食べ物を温めるからだ。そしてそれこそが、インテルがすべきことなのだ。敗北の熱を受け止め、その怒りを闘志に変えること。批判を受け止め、それを自覚に変えること。いつ気を緩め、いつ鏡に見惚れすぎ、いつ勝利を確信してしまったのかを理解することだ。</p>
+<p>「こうしたあらゆる負のエネルギーを勝利へと変える必要がある」。サッカーに限らず、あらゆるチームに当てはまる。才能は扉を開くが、批判や敗北を学びへと変え、結果に結びつけることこそが重要なのだ。そう思わないか？ インテル / 解説</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Hernanes: &quot;L&#x27;Inter deve imparare dal funzionamento del forno microonde&quot;</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/copertina/hernanes-l-inter-imparare-funzionamento-forno-microonde-1025253" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025250.html">← 前の記事<span class="pn-title">オリバーの采配を批判する動画、マルディーニも賛同</span></a></div><div class="pn right"><a href="news-1025254.html">次の記事 →<span class="pn-title">ディ・マルツィオ：「マルロン・ゴメスとアリソン・サンタナを狙うイタリアのクラブは4チーム。インテルも名を連ねている」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-12 05:24 更新。</footer>
+</div>
+</div>
+</body>
+</html>
