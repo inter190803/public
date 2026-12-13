@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ラウタロは好調を維持したが、実力は伴わなかった。インテル、トリノに3-3で痛恨のドロー。 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025407.html">← 前の記事<span class="pn-title">インテル対トリノ、最高の選手は誰だったか？クリックして投票しよう</span></a></div><div class="pn right"><a href="news-1025406.html">次の記事 →<span class="pn-title">インテル対トリノ、採点：バレッラは一歩も引かず、ストーンズは不安定</span></a></div></nav>
+<h1>ラウタロは好調を維持したが、実力は伴わなかった。インテル、トリノに3-3で痛恨のドロー。</h1>
+<div class="meta"><span class="cat">試合</span><time>2026-12-14 00:58 JST</time></div>
+<div class="article-body">
+<p>栄光なき引き分け。いや、むしろインテルの不調をさらに際立たせる結果となった。イニャツィオ・アバーテ率いるトリノは、3度のリードを奪うという大勝を予感させ、動きが鈍く、精彩を欠き、アイデアに乏しいネラッズーリの限界を露呈させた。ラウタロ・マルティネスの鋭い突破は、ニコロ・バレッラの1-1とするゴールを導き、その後自らも2得点を挙げたが、サン・シーロでこの午後に露呈した欠点を補うには、あまりに心許ない一葉に過ぎなかった。インテルは、終盤にまたしても勝利を予感させる場面があったにもかかわらず、あまりにぎこちなく、決定力に欠けていた。しかし今回はうまくいかず、ローマとの勝ち点差はわずか1に縮まり、ラツィオは現在+5となっている。</p>
+<p>インテル対トリノ 試合記録 3-3 得点者：8&#x27; アダムス (T), 14&#x27; バレッラ (I), 29&#x27; マンドラゴーラ (T), 50&#x27;, 89&#x27; ラウタロ・マルティネス (I), 60&#x27; シメオネ (T)</p>
+<p>インテル：1 J. マルティネス; 28 パヴァール (78&#x27; 14 ボニー), 6 ストーンズ, 25 アカンジ; 17 ディウフ (46&#x27; 99 スペンス), 23 バレッラ, 5 スタンコヴィッチ (69&#x27; 21 ジョーンズ), 8 スチッチ (69&#x27; 22 ムヒタリアン), 32 ディマルコ; 94 エスポージト, 10 ラウタロ・マルティネス.</p>
+<p>ベンチ：12 ラッファエーレ・ディ・ジェンナーロ, 49 プロヴェデル, 9 テュラム, 11 ルイス・エンリケ, 45 スタンテ, 46 ボヴィオ, 48 モスコーニ.</p>
+<p>監督：クリスティアン・キヴ</p>
+<p>トリノ：20 ペッリ; 23 ココ, 44 イスマイリ, 15 コムッツォ; 2 パターソン, 21 ブラガンサ (73&#x27; 28 フィッツ＝ジム, 87&#x27; 29 フォルティーニ), 8 マンドラゴーラ, 22 カサデイ, 66 ジネイティス; 19 アダムス (58&#x27; 18 シメオネ), 91 サパタ (58&#x27; 9 ペッレグリ, 87&#x27; 5 コメルト).</p>
+<p>ベンチ：26 マスカルディ, 76 シヴィエロ, 3 ビラーギ, 6 イルハン, 7 アブーハラル, 10 ヴラシッチ, 11 オリスターニオ, 17 クレノヴィッチ.</p>
+<p>監督：イニャツィオ・アバーテ</p>
+<p>主審：ズッフェッリ. 副審：モロ - ミニウッティ. 第4審判：アビッソ. VAR：マリニ. VARアシスタント：ペッツート.</p>
+<p>備考 観客数：76,100人 退場：コムッツォ (T) 84分. 警告：コムッツォ (T), アバーテ (T), スペンス (I) ボール支配率：66%-34% 枠内シュート：7-5 総シュート数：22-12 コーナーキック：8-6 アディショナルタイム：1stT 1&#x27;, 2ndT 5&#x27;.</p>
+<p>ライブリプレイ</p>
+<p>90&#x27; + 5 - ズッフェッリ主審が笛を吹く。サン・シーロでの試合はこのまま終了！インテルは89分に3-3の同点に追いついたが、大勝を予感させていたトリノにとって、その影が消えることはなく、悔しさが残る結果となった。</p>
+<p>90&#x27; + 4 - ラウタロの鋭いクロスをペッリがセーブ。</p>
+<p>90&#x27; + 3 - ムヒタリアンの強烈なシュート、クロスはスタンドへ。</p>
+<p>90&#x27; + 2 - アディショナルタイム5分、スペンスに警告。</p>
+<p>ラウタロのゴール：バレッラのクロスがエリア内を横切り、そこへ飛び込んだラウタロがヘディングで同点弾を決めた。</p>
+<p>89&#x27; - ゴール ゴール ゴォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォール！！！ ラウタァァァァァァァァァァァァァァァァァァァァァァァァロォォォォォォォォォォォォォォォォォォォォォォォォォォォォォ！！！ マルティネェェェェェェェェェェェェェェェェェェェェェェェェェェェズゥゥゥゥゥゥゥゥゥゥゥゥゥ！！！</p>
+<p>87&#x27; - トリノはペッレグリとフィッツ＝ジムの2名が交代で退場し、コメルトとフォルティーニが投入された。</p>
+<p>86&#x27; - ボニーがエリア内であり得ないオーバーヘッドキックを試みるが、ボールは完全に枠を外れた。</p>
+<p>84&#x27; - トリノが10人に、コムッツォが退場！スペンスへのファウルにより、すでに警告を受けていたグラナータのDFは早々にピッチを去ることとなった。</p>
+<p>81&#x27; - ラウタロが絶好のポジションからシュートを放つが、枠外へ。バレッラに倒されたペッリが倒れ込み、医療スタッフが駆けつけた。</p>
+<p>79&#x27; - ムヒタリアンのシュートがポスト付近をかすめる。コースが変わった。コーナーキックから、エスポージトのヘディングがペッリを脅かす。</p>
+<p>78&#x27; - キヴがボニーを起用。パヴァールが足を引きずりながらピッチを去る。</p>
+<p>77&#x27; - ディマルコがフィッツ＝ジムにボールを渡し、そこからマンドラゴーラがシュートを放つが、マルティネスがセーブ。</p>
+<p>74&#x27; - グラナータのDFがエリア内で腕を大きく出したため、ズッフェッリがVARのマリニに確認。マリニの判定は問題なし。</p>
+<p>71&#x27; - ジョーンズがエリア内に侵入した際、ズッフェッリがカサデイのファウルを判定。</p>
+<p>69&#x27; - キヴが交代。スタンコヴィッチとスチッチが退き、ジョーンズとムヒタリアンが投入。</p>
+<p>68&#x27; - スタンコヴィッチのクロス。PKスポットに立ったセルビア人キッカーのシュートはポストを叩く。</p>
+<p>68&#x27; - ラウタロへの見事なパスが出るが、ココに阻まれる。</p>
+<p>64&#x27; - シメオネがマルティネスの手からボールを奪い、ズッフェッリの判定は問題なし。</p>
+<p>62&#x27; - コムッツォがこの試合最初の警告。バレッラへのファウル。グラナータのアバーテ監督にもイエローカード。</p>
+<p>60&#x27; - トリノの3点目！シメオネだ！「チョリート」が誰にも寄せ付けず跳躍し、ストーンズのコーナーキックからゴール隅に流し込んだ。</p>
+<p>58&#x27; - トリノがフォワードを交代。ザパタとアダムスに代わり、ペッレグリとシメオネが投入。</p>
+<p>57&#x27; - パヴァールがザパタより先に反応したが、ズッフェッリはファウルを認めず。</p>
+<p>56&#x27; - インテルが目を覚ましたようだ。エスポージトがコーナーキックを獲得。</p>
+<p>53&#x27; - 再びラウタロがエスポージトのパスを受けて抜け出しシュートを放つが、枠を外れる。</p>
+<p>ラウタロのゴール：イスマイリのクリアミスでラウタロがフリーでボールを受ける。トリノは二度チャンスを逃さない。エリア内へ飛び込むと、ペッリが鋭いシュートで仕留めた。</p>
+<p>50&#x27; - ゴール ゴール ゴォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォール！！！ ラウタァァァァァァァァァァァァァァァァァァァァァァロォォォォォォォォォォォォォォォォォォォォォォォォォォ！！！ マルティネェェェェェェェェェェェェェェェェェェェェェェェェェズゥゥゥゥゥゥゥゥゥゥゥゥゥ！！</p>
+<p>48&#x27; - グラナータのエリア内で小競り合いがあり、ペッリがディマルコのシュートをセーブ。その後、エスポージトがシュートを放つが、ボールは高く上がった。</p>
+<p>48&#x27; - スピードに乗ったパスを出さなかったスペンスに対し、スタンコヴィッチが激怒。</p>
+<p>46&#x27; - ザパタがスピードに乗ってスタンコヴィッチを抜き去る。バレッラが介入してチームメイトを援護。</p>
+<p>----</p>
+<p>16.02 - インテルが後半のキックオフを行う：試合開始！</p>
+<p>16.01 - スペンスの出番。ディウフが退く。</p>
+<p>16.01 - 後半開始のため、両チームがピッチに戻る。</p>
+<p>15.59 - キヴの最初のプレーはおそらくスペンスになるだろう。元トッテナムの選手にとって、激しいウォーミングアップだ。</p>
+<p>15.57 - サン・シーロには76,100人の観客が詰めかけ、そのうち177人がアウェイ席に座っている。</p>
+<p>ハーフタイムレポート - ここ数日盛んに語られていた「自信」など、この試合の展開とは全く関係がない。インテルは45分間、完全にガス欠状態だった。トリノは、それほど素晴らしい試合をしたわけではないものの、方向性も論理も欠いた、混乱状態のネラッズーリを相手に楽にプレーしていた。チェ・アダムスとロランド・マンドラゴラのゴールの間に見せたニコロ・バレッラの閃きも単なる幻想に過ぎず、構成力のかけらもない45分間の火遊びだった。多くの観客から繰り返し聞こえたブーイング（チームを鼓舞し続けようとした「第二の緑の輪」がそれに対抗した）は、高まり続ける不満の兆候である。</p>
+<p>-----</p>
+<p>45&#x27; + 1 - ディマルコが試みるが、シュートは角度が悪く高く上がった。これが前半最後のプレーとなる。トリノが2-1でリードして前半を折り返し、インテルは「第二の緑の輪」の声援とスタジアムの大部分からのブーイングの中でピッチを後にした。</p>
+<p>45&#x27; - 攻撃側22メートルエリア内でボールを奪い、ディウフからパスを受けたエスポージトがペッリに阻まれる。アディショナルタイム1分。</p>
+<p>44&#x27; - ネラッズーリは試合の流れを全く掴めておらず、トリノがあまりに楽に試合を進めている。</p>
+<p>40&#x27; - パヴァールがファウルで倒され、ズッフェッリがわずかに遅れて笛を吹く。</p>
+<p>40&#x27; - マルティネスがボールを持って時間を稼ぐたびに、ブーイングが飛ぶ。</p>
+<p>37&#x27; - エスポージトがラウタロへパスを試みるが、ラウタロは相手ディフェンスの網に絡まってしまう。</p>
+<p>36&#x27; - トリノに再びチャンス。チェ・アダムスがアカンジへパスを出し、アカンジがシュートを放つがゴールの外側を叩く。</p>
+<p>33&#x27; - マルティネスが時間を稼ぐ。サン・シーロの観客はしびれを切らしている。</p>
+<p>32&#x27; - インテルの組み立てた攻撃から、ディウフのアシストを受けたエスポージトがアクロバティックなシュートを放つが、ボールは高く上がる。</p>
+<p>31&#x27; - 試合のリズムに乗れていないインテルに、サン・シーロの観客は不満を露わにする。</p>
+<p>29&#x27; - トリノが2点目を決める！マンドラゴラ！ジネイティスのアシストからロングシュートを放ち、パヴァールがわずかにコースを変えてマルティネスを欺く。</p>
+<p>29&#x27; - マンドラゴラがスタンコヴィッチとアカンジの間を突破し、ファウルを誘う。</p>
+<p>26&#x27; - ザパタが3人のディフェンダーに阻まれながらも、エリア内でアダムスへパスを通す。シュートはコースを変え、マルティネスがコントロールする。</p>
+<p>24&#x27; - 再びラウタロがディマルコのパスを受けてカウンターからシュートを放つが、そもそもオフサイドだった。</p>
+<p>22&#x27; - ロストしたかに見えたボールからディマルコがチャンスを作り、ラウタロへパス。キャプテンがエリア内に侵入してシュートを放つが、ペッリがコーナーキックに逃れる。</p>
+<p>20&#x27; - スタンコヴィッチがマルティネスからパスを受けるが、ディウフへのパスを誤り、トリノのスローインとなる。</p>
+<p>18&#x27; - ラウタロが2人のディフェンダーの間を突破しようとしてつまずき、ボールを失う。</p>
+<p>バレッラのゴール：エスポージトが巧みにボールをクリアしてバレッラへ繋ぎ、バレッラがラウタロと連携。トリノが跳ね返ったボールに反応し、バレッラがヘディングでペッリを破る。</p>
+<p>14&#x27; - ゴール！ゴール！ゴォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォォール！！ニィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィ</p>
+<p>11&#x27; - トリノに再びシュート。ココが狙うが、マルティネスがブロック。</p>
+<p>10&#x27; - ジネイティスのボール奪取でトリノが反撃。ザパタからアダムスへパスが渡るが、アカンジの壁に阻まれる。</p>
+<p>8&#x27; - トリノが攻勢！アダムスだ！スチッチがクリアミスで再びチャンス。トリノがスコットランド人選手へアシストを供給し、強烈なシュートを放つが、マルティネスがこれを阻止。</p>
+<p>6&#x27; - スチッチ！インテルに最初のチャンス。クロアチア人選手がディフェンスに弾かれたボールをコントロールし、ボレーを放つが枠外へ。</p>
+<p>5&#x27; - ストーンズがグラナータにボールをプレゼント。幸いにもディフェンスが危機を回避。</p>
+<p>4&#x27; - カサデイのスルーパスに抜け出した選手がシュートを放つが、ストーンズが弾き出しコーナーキックへ。</p>
+<p>3&#x27; - 右サイドからコーナーキック。トリノの選手2人がファーポストでフリーになる。イスマイリがヘディングを放つが、高く上がる。</p>
+<p>2&#x27; - カサデイがジョーンズからコーナーキックを勝ち取る。</p>
+<p>----</p>
+<p>15.00 - トリノのキックオフで試合開始：キックオフ！</p>
+<p>14.58 - 抽選のため、ラウタロとザパタがズッフェッリの前に。</p>
+<p>14.56 - インテルとトリノが試合前のウォーミングアップのためピッチに入る。</p>
+<p>14.54 - フランチェスコ・ピオ・エスポージトがベッペ・マロッタから11月の「ライジング・スター賞」を授与される。</p>
+<p>14.43 - 選手たちがロッカールームに戻る。キックオフまであと数分。</p>
+<p>----</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Lautaro salva la forma, non la sostanza: brutto 3-3 Inter col Torino</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/lautaro-salva-forma-sostanza-brutto-3-3-inter-torino-1025390" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025407.html">← 前の記事<span class="pn-title">インテル対トリノ、最高の選手は誰だったか？クリックして投票しよう</span></a></div><div class="pn right"><a href="news-1025406.html">次の記事 →<span class="pn-title">インテル対トリノ、採点：バレッラは一歩も引かず、ストーンズは不安定</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-14 05:18 更新。</footer>
+</div>
+</div>
+</body>
+</html>
