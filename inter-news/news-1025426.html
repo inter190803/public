@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無失点？まずはジャリッセのサンレモ復帰だ | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025450.html">← 前の記事<span class="pn-title">GdS採点 - ラウタロ 8、バレッラ 7。ディウフは筋肉系のトラブル。</span></a></div><div class="pn right"><a href="news-1025433.html">次の記事 →<span class="pn-title">マラゴー：「U17、イタリアサッカーに誇りをもたらす快挙」</span></a></div></nav>
+<h1>無失点？まずはジャリッセのサンレモ復帰だ</h1>
+<div class="meta"><span class="cat">チーム</span><time>2026-12-14 16:00 JST</time></div>
+<div class="article-body">
+<p>「言葉の川！ 僕らの間に流れる言葉の川！ 遅かれ早かれ、それは僕らをさらっていく」。誰もが人生で一度は、たとえ口ずさまずとも頭の中で歌ったことがあるであろう、非常に耳に残るメロディーとサビだ。もちろん、ここで語っているのは、音楽デュオ「ジャリッセ（Jalisse）」の有名な楽曲――おそらく唯一の曲であろう――『Fiumi di parole』のことだ。ファウスト・ブリッツィ監督の映画『Ex』でパオロ役を演じたファビオ・デ・ルイジが語ったように、「このサウンドを聴いてくれ！ 人々がじっと座っていられない様子を見てくれ」。ファビオ・リッチとアレッサンドラ・ドルシアンの夫婦によるこのデュオにまつわる物語は、皮肉であると同時に興味深い。1997年に前述のシングルをリリースして一躍脚光を浴び、同年のサンレモ音楽祭でサプライズ優勝を果たした二人だったが、その後、奇妙で説明のつかない不運が相次いだ。曲のリリース以来、多くの業界関係者や国内メディアは、サンレモ音楽祭の優勝曲が80年代のカルト的な名曲、スウェーデンのロクセット（Roxette）による『Listen to Your Heart』の盗作――あるいは半ば盗作――ではないかという説を唱えていた。</p>
+<p>この最初の告発は大きな反響を呼ぶことはなく、楽曲は規定通り、続くダブリンでのユーロビジョン・ソング・コンテストに出場し、最終的に4位となった。この後者の点については、ジャーナリストのジジ・ヴェジーニャが著書『Vox Populi』の中で唱えた、陰謀論的な説も流布した。同記者によれば、ローマとヴェネト出身のこのデュオを欧州音楽コンテストの表彰台から突き落としたのは、なんとRAIであったという。というのも、イタリア代表が優勝した場合、RAIが1998年のユーロビジョンを主催しなければならなくなることを恐れたためである（規定により、優勝国は翌年の大会を主催する義務がある、注）。実際、イタリアの公共放送にとって、イベントの主催は経済的資源の浪費であり、同時に利益も乏しいと見込まれていた。この内部情報によれば、リッチとドルシアンは巧妙に妨害されたということになる。</p>
+<p>その後数年にわたり、不運な夫婦は、アリストン劇場で毎年行われるこの恒例行事の続く27回にわたって応募を繰り返したが、そのたびにきっぱりと「いいえ、結構です」と断られたと主張した。</p>
+<p>『Fiumi di parole』とわずかな事実</p>
+<p>年月が経つにつれ、この恒例行事を次々と率いた歴代ディレクターたちによる拒絶に対し、ジャリッセ夫妻が置かれていた状況は、次第に定番のミームのような様相を呈していった。当事者たち自身も、度重なる不参加について何度も皮肉を飛ばし、それがユーザーの笑いを誘い、リグーリア州ポネンテにある歴史ある劇場への復帰を求める冗談めいた主張が世間に急速に広まった。そして2026年12月12日、ついに転機が訪れた。この日、2027年大会の司会を務めるステファノ・デ・マルティーノが、「呪い」の終焉を正式に発表した。ジャリッセ夫妻は、前回から30年の時を経て、楽曲「Dai e dai」でサンレモ音楽祭の「ビッグ」な出場陣に名を連ねることになる。実に素晴らしい、大きな快挙だ（まあ、どうでもいいと思う人々にとっては）。少々待ち望まれすぎた感はあるが、「忍耐は強者の美徳」である。</p>
+<p>さて、本題に入ろう。インテルの無失点記録はいつまで続くのだろうか。いや、だって……ネット上のミームの覇権は、クリスティアン・キヴと不運な選手たちの手へと移りつつあるからだ。トリノ戦のホームでの引き分けは、ネラッズーリ、特に守備陣を締め付けている混乱と拙劣さの渦における、単なる最新の不名誉な一章に過ぎない。攻撃の切り込み役がゴールを量産している一方で（インテルが今シーズンここまで全試合で得点を挙げており、現在リーグ得点ランキングで43ゴールと首位に立っていることがそれを裏付けている）、トップ下以下の選手たちは、毎週のように「ボール拾い役」に徹する姿勢を繰り返している。つい先週だけでも、ミラノ出身の正GK――マルティネスであれプロヴェデルであれ――は、なんと9回もゴールネットからボールを拾い上げる羽目になった。昨シーズンに実力で勝ち取ったタイトルの防衛を目指し、周囲を圧倒して突き進むべきチームにしては、奇妙なほど細かな点である。</p>
+<p>それでも、時系列で見れば、一歩前進するたびに、完全な後退へと向かうさらなるつまずきとなっているように感じられる。個々のミス、少ないチャンスしかない状況でも相手の決定機を潰す本能（ましてや、チャンスなどほとんどない状況で！）、独創的な審判の判定、そしてほぼ常態化している「度胸」の欠如。統計によれば、セリエAでの失点数は24点に及び、カリアリ、ジェノア、ボローニャ、さらには現在低迷しているナポリやユヴェントスといった「ビッグクラブ」さえも上回っている。時を経て、キヴらはいつもの「トゥッタポッパー」的な口調で、ありとあらゆる言葉を吐き出してきた。「努力しなければならない」「団結しなければならない」といった具合に。それはそれで結構だが、こうした宣言は、もはや何世紀も前から繰り返されてきた不協和音のような決まり文句に聞こえ、もつれた糸の端さえまだ見当たらない。現実を直視し、話し合い、解決すべきだ。それとも、我々もまた、到達不可能に思える幻想を堪能するために、さらに30年も待たなければならないのだろうか。「言葉の洪水」は減らし、事実をもっと重視すべきだ。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Porta inviolata? Prima il ritorno dei Jalisse a Sanremo</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/porta-inviolata-ritorno-jalisse-sanremo-1025426" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025450.html">← 前の記事<span class="pn-title">GdS採点 - ラウタロ 8、バレッラ 7。ディウフは筋肉系のトラブル。</span></a></div><div class="pn right"><a href="news-1025433.html">次の記事 →<span class="pn-title">マラゴー：「U17、イタリアサッカーに誇りをもたらす快挙」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-15 05:17 更新。</footer>
+</div>
+</div>
+</body>
+</html>
