@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サイクルの終わりなのか？ | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025433.html">← 前の記事<span class="pn-title">マラゴー：「U17、イタリアサッカーに誇りをもたらす快挙」</span></a></div><div class="pn right"><a href="news-1025445.html">次の記事 →<span class="pn-title">アヴェッリーノ対エンポリの熱狂：ディ・マッジョが勝利を決定づける（そして夕食を勝ち取る）</span></a></div></nav>
+<h1>サイクルの終わりなのか？</h1>
+<div class="meta"><span class="cat">チーム</span><time>2026-12-14 08:00 JST</time></div>
+<div class="article-body">
+<p>たとえ痛みを伴おうとも、現実を直視する勇気を持たなければならない時がある。そして今日、現実が告げているのは、インテルはトップを争えるチームではないということだ。少なくとも、今見せている姿を見る限りではそうだ。6年間にわたり最高レベルに君臨してきた今、それを認める時が来た。そして何よりも、我々が初めて本当に岐路に立たされていることを理解する時だ。</p>
+<p>なぜなら、昨シーズンとは根本的な違いがあるからだ。当時は困難や敗戦が序盤の数週間に訪れていたが、今は12月になっても問題は依然として残っている。それどころか、さらに悪化しているように見える。インテルは精神的に脆く、守備面ではお粗末で、混乱しており、決定力に欠けるチームだ。チームを代表する選手たちの一部は、勝負に出ることや、責任を負うこと、そして状況が悪化した時にチームを背負い上げることを恐れているように見える。</p>
+<p>安定して残留できているのは、実質的に10番と、いつもの2、3人だけだ。イタリア、そして欧州サッカーの頂点を目指すチームとしては、あまりに不十分である。わずか180分間でフロジノーネ戦とトリノ戦で計7失点したという数字は、単なる偶然として片付けられるものではない。システムが崩壊したのだ。今こそ、誰かが勇気を持ってボンネットを開け、手を汚して再びエンジンをかけ直さなければならない。もはや言葉や言い訳、あるいは不運のせいにするだけでは済まない。</p>
+<p>クリスティアン・キヴもまた、自らの責任を負わなければならない。確かに個人のミスは存在し、それが響くこともあるが、それがより根深い問題を隠す口実になってはならない。セリエAで事実上あらゆる相手を圧倒していたインテルは、一体どうなってしまったのか。今やサン・シーロに乗り込んでくる相手はどこも、恐れることなく、チャンスを作り出しゴールを決められるという確信を持ってプレーしている。長年このチームを特徴づけていたあの優越感は消え去った。そして、相手がもはや恐れなくなったということは、どこかに亀裂が入ったということだ。</p>
+<p>だが、最も懸念すべき問題はピッチ上のことだけではない。精神面にある。ラウタロとバレッラの言葉は極めて雄弁であり、深く掘り下げるべき状況を浮き彫りにした。とりわけキャプテンの言葉は、否応なしに考えさせられる。このグループの中に、インテルに所属することが何を意味するのかを、まだ十分に理解していない者がいるということだ。このユニフォームが何を象徴し、どのような責任を伴い、どのようなメンタリティが求められるのか。ただ身に纏うだけでは不十分であり、日々それに見合う人間でなければならない。</p>
+<p>野心的なグループのDNAであるはずの結束力やハングリー精神、そして一体感が失われてしまったという印象だ。インテルは、ナポリ対ミラン、ラツィオ対ローマの試合が行われていたまさにその日に躓いた。ライバルたちの結果に乗じて、自らの野心を再燃させる絶好の機会だったはずだ。しかし、もたらされたのは再びの失望だった。これは単に勝ち点を取りこぼしたという問題ではなく、メンタリティの問題である。キャプテンまでもが特定のメッセージを打ち出す必要性を感じているということは、ロッカールームのどこかに深い反省を要する点があるということだろう。</p>
+<p>技術的・戦術的な面でも、衰退は明白だ。連携はもはや機能せず、動きは読みやすく、バランスは容易に崩れる。プレーのアイデンティティさえも、失われてしまったかのようだ。</p>
+<p>1月には、クラブにとって決して逃すことのできない好機が訪れる。移籍市場は、過ちを正し、不足している部分を補い、必要であれば、もはやプロジェクトに見合う実力を示せなくなった者を排除するための場とならなければならない。たとえ不都合な決断を下すことになっても。すでに投じた多額の投資を断念することになっても。多額の資金を投じたことが、保証のない選手に賭け続ける正当化理由になってはならない。インテルとは何かを理解している者、ハングリーな者、個性を備えた者、そしてチームを何よりも優先させる覚悟のある者がプレーすべきだ。</p>
+<p>そしてもう一つの側面がある。常に同じ楽譜を演奏し直すことだけが解決策だと考え続けてはならない。この3-5-2は予測可能なものとなり、変える勇気が必要な時に、逃げ込む避難所のようになってしまった。実験を試み、新たな解決策を模索し、何か異なるものを提示しようとする意志が見て取れない。しかし、監督は自らのチームを再構築する術も知らなければならない。とりわけ、定着した仕組みが機能しなくなった時には。</p>
+<p>したがって、責任は集団にある。選手から始まり、監督を経て、必然的にフロントへと及ぶ。誰一人として責任を逃れることはできない。</p>
+<p>我々はしばしば、ベッペ・マロッタをフロントの筆頭と呼んできた。経験、管理能力、そして選択における明晰さゆえに。今こそ、それを改めて証明すべき時だ。必要なのは決断であり、形式的な表明ではない。誰が今もこのプロジェクトの一員であり、誰がもはや外れているのかを理解する必要がある。誰の顔色も窺うことなく、介入しなければならない。</p>
+<p>なぜなら、インテルは過去の実績に甘んじて生きることも、かつての姿の陰に隠れ続けることもできないからだ。6年間の成功が、相応しい未来を保証するわけではない。シーズンはまだ挽回可能だが、言い訳が通用する時間はもう終わった。</p>
+<p>マシンは止まってしまった。単にタイヤを一つ替えただけで再始動できるわけではない。一度解体し、何が機能していないのかを検証し、壊れたものを再構築する勇気が必要だ。</p>
+<p>1月に必要なのは、単に移籍市場を動かすことではない。インテルがどうありたいかを決めることだ。そして何より、誰が今もその一員であるにふさわしいのかを決めることだ。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Siamo a fine ciclo?</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/editoriale/editoriale-inter-torino-1025439" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025433.html">← 前の記事<span class="pn-title">マラゴー：「U17、イタリアサッカーに誇りをもたらす快挙」</span></a></div><div class="pn right"><a href="news-1025445.html">次の記事 →<span class="pn-title">アヴェッリーノ対エンポリの熱狂：ディ・マッジョが勝利を決定づける（そして夕食を勝ち取る）</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-15 05:17 更新。</footer>
+</div>
+</div>
+</body>
+</html>
