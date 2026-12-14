@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GdS採点 - ラウタロ 8、バレッラ 7。ディウフは筋肉系のトラブル。 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025451.html">← 前の記事<span class="pn-title">ディ・カニオ：「インテルにはもう一人のマルティネスが必要だった。リーダーとしてのエミリアーノだ」</span></a></div><div class="pn right"><a href="news-1025426.html">次の記事 →<span class="pn-title">無失点？まずはジャリッセのサンレモ復帰だ</span></a></div></nav>
+<h1>GdS採点 - ラウタロ 8、バレッラ 7。ディウフは筋肉系のトラブル。</h1>
+<div class="meta"><span class="cat">試合</span><time>2026-12-14 16:10 JST</time></div>
+<div class="article-body">
+<p>トリノ戦での期待外れの引き分けを受け、『ガゼッタ・デロ・スポルト』紙の紙面版におけるクリスティアン・キヴのインテル評は、一部の評価こそ変わったものの、全体的な不合格判定は変わらなかった。ラウタロ・マルティネスの評価は8に上がり、ジョン・ストーンズは「未知数」と評され、ペタル・スチッチは不名誉にも「最悪の選手」の座に就いた。</p>
+<p>詳細は以下の通り：</p>
+<p>キヴ 5.5 – ビセックのフリーキック後に守備をゼロから構築したという言い訳はある。しかし、チームは完全に不安定だ。迅速な方向転換に向けた修正が急務である。</p>
+<p>ラウタロ 8（最高評価） – コンディションはまだ万全ではないが、常にインテルの魂となっている。3得点すべてに主導的に関わり、決定的な2ゴールでトリノを追い詰めた。</p>
+<p>スチッチ 5（最低評価） – 0-0の場面での最初のシュートは、素晴らしい日曜日の予感を抱かせた。しかし、すべてが裏目に出た。1点目はマンドラゴラに抜かれ、そこから完全に崩れた。</p>
+<p>マルティネス 5 – 何も止められず、一度もセーブできなかった。アダムスのシュートに不格好に倒れ込んだ。また、判断ミスから危うく4点目を献上するところだった。</p>
+<p>パヴァール 5.5 – 1-2を招いたコースのズレは、本人の過失というよりは不運だった。しかし全体的に見れば、急造のトリオの中で信頼感に欠ける。</p>
+<p>ストーンズ 5 – 未知数であり、おそらく解決策はない。3点目ではシメオネに圧倒され、前半も精彩を欠いた。</p>
+<p>アカンジ 5.5 – 左センターに配置されたが、効果的な守備に苦戦し、ボールコントロールで何度かミスを犯した。</p>
+<p>ディウフ 5 – 活気に欠け、非常に読みやすかった。意欲なく走り、筋肉系のトラブルで途中で止まった。</p>
+<p>バレッラ 7 – 巧みなゴールと、3-3に追いつく効率的なクロスを記録。いつもの必死な追い上げの中で不可欠な存在だった。</p>
+<p>スタンコヴィッチ 5 – 退場直前にクロスバーを叩いた。苦しみと混乱に満ちた試合の中で、唯一の救いだった。</p>
+<p>ディマルコ 6 – 昨シーズンのような止まらない牽引役ではないが、まずまずの貢献でインテルの攻撃をサポートした。クロス成功率は7本。</p>
+<p>P. エスポージト 5 – デュエルに勝てなかった。通常はこの分野で圧倒的な強さを誇る彼にしては奇妙だ。数回の鋭い突破で脅威となったが、それだけだった。</p>
+<p>スペンス 6 – ドルトムント戦の大失態を経て、後半は適切な決意を持ってプレーした。終盤には純粋なサイドバックとしても安定感を見せた。</p>
+<p>ジョーンズ 5.5 – 中盤のインサイドから入り、キヴが4-2-4に転換するとウィングとしてプレーした。しかし、切り込みに時間がかかり、空回りする場面が多かった。</p>
+<p>ムヒタリアン 5.5 – 試合へのインパクトは乏しかった。乱れがあり、精度に欠けていた。審判と口論するなど、やや神経質な面が見受けられた。</p>
+<p>ボニー 5.5 – 特にパニーニのカードになりそうなシザースタックルを試みた場面が印象的だった。左ウィングとしては突破口を開くことができなかった。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Pagelle GdS - Lautaro da 8, Barella da 7. Problema muscolare per Diouf</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/focus/pagelle-i-gds-i-lautaro-8-barella-7-problema-muscolare-diouf-1025450" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025451.html">← 前の記事<span class="pn-title">ディ・カニオ：「インテルにはもう一人のマルティネスが必要だった。リーダーとしてのエミリアーノだ」</span></a></div><div class="pn right"><a href="news-1025426.html">次の記事 →<span class="pn-title">無失点？まずはジャリッセのサンレモ復帰だ</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-15 05:17 更新。</footer>
+</div>
+</div>
+</body>
+</html>
