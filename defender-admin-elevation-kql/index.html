@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Defender for Endpoint（MDE）Advanced Hunting（KQL）による管理者権限（昇格）利用実態の統計調査レポート</title>
+<style>
+:root{
+  --ink:#1a2332; --muted:#5a6a7f; --line:#d7dee8; --bg:#f4f6f9;
+  --accent:#0b5cad; --accent-bg:#eaf2fa; --card:#ffffff;
+  --conf:#0d7a43; --conf-bg:#e6f4ec; --prac:#9a6a00; --prac-bg:#fdf3d7;
+  --unconf:#b03a2e; --unconf-bg:#fbeae8; --code-bg:#0f1b2d; --code-ink:#dbe7f5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;
+  line-height:1.85;font-size:16px;-webkit-text-size-adjust:100%}
+.page{max-width:920px;margin:0 auto;padding:32px 20px 72px}
+header.doc{background:linear-gradient(135deg,#0b3d6e,#0b5cad);color:#fff;
+  border-radius:14px;padding:34px 30px 26px;margin-bottom:22px}
+header.doc h1{font-size:1.55rem;line-height:1.5;margin:0 0 14px}
+header.doc .meta{font-size:.9rem;color:#d6e6f5}
+header.doc .meta ul{margin:6px 0;padding-left:1.2em}
+header.doc .meta code{background:rgba(255,255,255,.16);color:#fff}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:28px 30px;margin-bottom:22px}
+section.summary{border:2px solid var(--accent);background:var(--accent-bg)}
+section.summary h2{border-bottom-color:#bcd6ef}
+h2{font-size:1.32rem;line-height:1.5;margin:.2em 0 .8em;padding-bottom:.35em;
+  border-bottom:2px solid var(--line)}
+h3{font-size:1.13rem;line-height:1.55;margin:1.5em 0 .55em;padding-left:.55em;
+  border-left:4px solid var(--accent)}
+h4{font-size:1.02rem;margin:1.3em 0 .45em;color:#0b3d6e}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0 .8em;padding-left:1.5em}
+li{margin:.28em 0}
+a{color:var(--accent);word-break:break-all}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  background:#eef2f7;border:1px solid #dde5ee;border-radius:5px;
+  padding:.05em .35em;font-size:.86em;word-break:break-all}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;
+  padding:16px 18px;overflow-x:auto;line-height:1.6;margin:.9em 0}
+pre code{background:none;border:none;color:inherit;padding:0;font-size:.84rem;word-break:normal}
+.table-wrap{overflow-x:auto;margin:.9em 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.65;min-width:560px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#eef3f9;white-space:nowrap}
+tr td:last-child,tr th:last-child{border-right:none}
+tbody tr:last-child td{border-bottom:none}
+blockquote{background:#f7f9fc;border-left:4px solid var(--muted);
+  margin:.9em 0;padding:.6em 1em;color:#33475e}
+blockquote p{margin:.3em 0}
+hr{border:none;border-top:1px solid var(--line);margin:1.4em 0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;line-height:1.4;
+  border-radius:999px;padding:.08em .6em;margin:0 .15em;vertical-align:.08em;white-space:nowrap}
+.b-conf{background:var(--conf-bg);color:var(--conf);border:1px solid #bfe3cf}
+.b-prac{background:var(--prac-bg);color:var(--prac);border:1px solid #ecd9a0}
+.b-unconf{background:var(--unconf-bg);color:var(--unconf);border:1px solid #f0c4bf}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px 30px 12px;margin-bottom:22px}
+nav.toc h2{font-size:1.05rem;border-bottom:none;margin-bottom:.3em;padding-bottom:0}
+nav.toc ul{columns:2;column-gap:36px;margin:.2em 0 .6em}
+nav.toc li{margin:.32em 0;break-inside:avoid}
+footer.doc{color:var(--muted);font-size:.85rem;text-align:center;margin-top:8px}
+@media (max-width:640px){
+  body{font-size:15px}
+  .page{padding:16px 10px 48px}
+  header.doc{padding:24px 18px 18px}
+  header.doc h1{font-size:1.28rem}
+  section.card{padding:20px 16px}
+  nav.toc{padding:16px 18px 8px}
+  nav.toc ul{columns:1}
+  pre{padding:12px}
+  pre code{font-size:.78rem}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc">
+<h1>Microsoft Defender for Endpoint（MDE）Advanced Hunting（KQL）による管理者権限（昇格）利用実態の統計調査レポート</h1>
+<div class="meta"><ul>
+<li><strong>調査基準日</strong>: 2026年12月16日</li>
+<li><strong>対象依頼</strong>: <code>gemini-defender-admin-elevation-kql-1216.request.md</code></li>
+<li><strong>凡例</strong>:
+<ul>
+<li><code>【確定情報】</code>: Microsoft Learn 等の一次ドキュメント・公式ブログで裏取りできた仕様・数値・事実</li>
+<li><code>【実践者の知見】</code>: コミュニティ・実務検証記事・運用現場の知見に基づく設計ノウハウ</li>
+<li><code>【未確認】</code>: 2026年12月時点で公開一次情報から確定できなかった事項（推測で補完せず、第4章に一覧化）</li>
+</ul>
+</li>
+</ul>
+<hr>
+</div>
+</header>
+
+<section class="card summary">
+<h2>結論サマリー</h2>
+<p><strong>結論: KQL で昇格利用の統計調査は可能である。</strong> <code>DeviceProcessEvents</code> テーブルの <code>ProcessTokenElevation</code> 列を中心に、開始プロセス側の <code>InitiatingProcessTokenElevation</code> 列および整合性レベル列を組み合わせることで、プロセス単位の昇格実行を定量集計できる（第1章 項目1）。</p><p>ただし、KQL で測れるのは「実際に昇格を使った実績」であり、「ローカル管理者権限を持っていること」そのものではない。権限保有者の把握には <code>DeviceLogonEvents</code> の <code>IsLocalAdmin</code> 列や Intune 修復スクリプト等の代替手段を組み合わせる（第1章 項目2）。詳細は以下の「測れること／測れないこと」一覧と第1章・第2章を参照。</p><h2 id="sum-1">第3章 Web レポート化に使える要約</h2>
+<h3 id="sum-2">3-1. 「KQL で測れること／測れないこと」一覧</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">観点</th>
+<th style="text-align:left">MDE Advanced Hunting（KQL）で測れること</th>
+<th style="text-align:left">KQL だけでは測れないこと（補完手段）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>昇格の実行実績</strong></td>
+<td style="text-align:left">〇 <code>DeviceProcessEvents.ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;</code> で、いつ・誰が・どの端末で・何のアプリを昇格実行したか定量集計可能</td>
+<td style="text-align:left">× 昇格時に利用者が入力した「業務上の理由」や、UAC 画面でキャンセル（拒否）した試行の網羅把握（EPM 監査レポートや ETW で補完）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>昇格の頻度・偏り</strong></td>
+<td style="text-align:left">〇 ユーザー別・端末別の昇格日数、昇格起点回数、全プロセス比、最終昇格日を集計可能</td>
+<td style="text-align:left">× 既定30日（ISOC 90日）を超える長期トレンド（週次 CSV 蓄積、Microsoft Sentinel、Streaming API で補完）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>対象アプリと発行元</strong></td>
+<td style="text-align:left">〇 ファイル名・パス・メタデータ会社名、さらに <code>DeviceFileCertificateInfo</code> 結合でデジタル署名者（<code>Signer</code>）まで特定可能</td>
+<td style="text-align:left">× 「本当に管理者権限が必須なのか、単なるインストーラー／誤設定なのか」の業務妥当性（アプリ棚卸し＋パイロット検証で補完）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ローカル管理者「保有者」</strong></td>
+<td style="text-align:left">△ <code>DeviceLogonEvents.IsLocalAdmin == true</code> で「期間内にログオンした管理者」は把握可能</td>
+<td style="text-align:left">× 未ログオンのローカルアカウントやローカル <code>Administrators</code> グループの完全メンバー表、Entra ロール設定（Entra 管理センター＋Intune 修復スクリプトで補完）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>対象端末のカバレッジ</strong></td>
+<td style="text-align:left">〇 MDE オンボード済みかつ正常通信中の全 Windows 端末</td>
+<td style="text-align:left">× 未オンボード端末・オフライン端末・非管理端末（Intune / Entra デバイス台帳と突合）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sum-3">3-2. 依頼者への推奨する調査・移行手順の骨子</h3>
+<ol>
+<li><strong>フェーズ0（追加コスト0円・1〜2ヶ月）</strong>: 既存の MDE Advanced Hunting（本レポートの KQL クエリ1〜7）で、<strong>「ローカル管理者なのに昇格ゼロのユーザー比率」<strong>と</strong>「昇格上位20アプリの集中度」</strong>を定量化する。あわせて Entra ID のデバイス設定（追加のローカル管理者ロール・参加時管理者設定）を確認する。</li>
+<li><strong>フェーズ1（移行方式の選定）</strong>:
+<ul>
+<li>大多数の利用者には <strong>標準ユーザー化＋Intune EPM</strong> を第一候補とする（<strong>Microsoft 365 E5 契約なら2026年7月以降は追加ライセンス不要で標準利用可能</strong>。E3 等なら単体アドオン／Intune Suite または90日無料トライアルで検証）。</li>
+<li>どうしてもローカル管理者権限を残す少数の特例端末（ただし Windows 365 / AVD / LAPS 管理端末 / Hyper-V 必須端末を除く）には、OS 標準の <strong>Windows 11 Administrator Protection</strong>（GA 済み）で多層防御をかける。</li>
+</ul>
+</li>
+<li><strong>フェーズ2（EPM 監査モード→段階剥奪）</strong>: パイロット群へ EPM を「監査のみ（Audit only）」で配布し、EPM レポートから証明書／ハッシュ付きルールを生成。Readiness ダッシュボードで「管理昇格のみ」になった層から Intune Account Protection（<code>Local user group membership</code>）でローカル管理者権限を順次剥奪する。</li>
+</ol>
+<hr>
+
+</section>
+
+<nav class="toc">
+<h2>目次</h2>
+<ul><li><a href="#sum-1">第3章 Web レポート化に使える要約</a></li><li><a href="#ch1-4">第1章 調査結果（項目 1〜11）</a></li><li><a href="#ch2-16">第2章 コピペで使える Advanced Hunting KQL クエリ集</a></li><li><a href="#ch4-24">第4章 確認できなかった点の一覧</a></li></ul>
+</nav>
+
+<section class="card">
+<h2 id="ch1-4">第1章 調査結果（項目 1〜11）</h2>
+<h3 id="ch1-5">1. 昇格実行を KQL で判定できるか</h3>
+<p><strong>結論</strong>: <strong>可能である</strong>。<code>DeviceProcessEvents</code> テーブルの <code>ProcessTokenElevation</code> 列を中心に、開始プロセス側の <code>InitiatingProcessTokenElevation</code> 列および整合性レベル列を組み合わせることで、プロセス単位の昇格実行を定量集計できる <code><span class="badge b-conf">確定情報</span></code>。</p>
+<h4>1-1. <code>DeviceProcessEvents</code> テーブルの公式スキーマ仕様</h4>
+<p><code><span class="badge b-conf">確定情報</span></code> Microsoft Learn のスキーマリファレンス（2026年8月7日更新）に基づく主要列の正確な仕様は以下の通りである（<a href="https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceprocessevents-table">DeviceProcessEvents テーブル - Microsoft Learn</a>）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">列名</th>
+<th style="text-align:left">データ型</th>
+<th style="text-align:left">公式定義・取りうる値</th>
+<th style="text-align:left">調査での役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>ProcessTokenElevation</code></td>
+<td style="text-align:left"><code>string</code></td>
+<td style="text-align:left">新しく作成されたプロセスに適用されるトークン昇格の種類。取りうる値は以下の3種：&lt;br&gt;・<code>TokenElevationTypeFull</code>（管理者特権／elevated）&lt;br&gt;・<code>TokenElevationTypeLimited</code>（制限付き／restricted）&lt;br&gt;・<code>TokenElevationTypeDefault</code>（標準／standard）</td>
+<td style="text-align:left"><strong>昇格実行の主判定列</strong>。<code>TokenElevationTypeFull</code> で昇格プロセスを抽出する</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>InitiatingProcessTokenElevation</code></td>
+<td style="text-align:left"><code>string</code></td>
+<td style="text-align:left">イベントを開始した（親）プロセスに適用される UAC 特権昇格の有無を示すトークンの種類</td>
+<td style="text-align:left"><strong>「非昇格 → 昇格」の境界（昇格起点）</strong>を見分けるために使用（後述のノイズ分離で重要）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>ProcessIntegrityLevel</code></td>
+<td style="text-align:left"><code>string</code></td>
+<td style="text-align:left">新しく作成されたプロセスの整合性レベル（Integrity Level）</td>
+<td style="text-align:left">補助判定用。昇格された管理者プロセスは通常 High 以上（SYSTEM 等は System）となる</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>InitiatingProcessIntegrityLevel</code></td>
+<td style="text-align:left"><code>string</code></td>
+<td style="text-align:left">イベントを開始したプロセスの整合性レベル</td>
+<td style="text-align:left">親プロセスとの権限差の確認に使用</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>AccountName</code> / <code>AccountDomain</code> / <code>AccountSid</code> / <code>AccountUpn</code></td>
+<td style="text-align:left"><code>string</code></td>
+<td style="text-align:left">新しく作成されたプロセスを実行したアカウント情報（Entra ID 登録端末では Entra ID ユーザー名／UPN が入る場合あり）</td>
+<td style="text-align:left">昇格実行アカウントの集計・システムアカウント除外に使用</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>InitiatingProcessAccountName</code> / <code>InitiatingProcessAccountDomain</code> / <code>InitiatingProcessAccountSid</code> / <code>InitiatingProcessAccountUpn</code></td>
+<td style="text-align:left"><code>string</code></td>
+<td style="text-align:left">イベントを開始したプロセスを実行したアカウント情報（※依頼文中の <code>InitiatorProcessAccountName</code> ではなく <strong><code>InitiatingProcessAccountName</code></strong> が正確な列名）</td>
+<td style="text-align:left">誰の操作セッションから昇格が起動されたかの確認に使用</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>ProcessVersionInfoCompanyName</code> / <code>ProcessVersionInfoProductName</code> / <code>ProcessVersionInfoFileDescription</code></td>
+<td style="text-align:left"><code>string</code></td>
+<td style="text-align:left">作成されたプロセスのファイルバージョン情報（メタデータ）</td>
+<td style="text-align:left">軽量なアプリ・ベンダー別集計に使用（ただし<strong>デジタル署名の有無は示さない</strong>点に注意）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code><span class="badge b-conf">確定情報</span></code> <strong>署名・発行元の正確な取得方法</strong>: Microsoft Learn では、<code>ProcessVersionInfo*</code> 列は単なるファイルバージョンメタデータであり、デジタル署名されているかどうかは示さないと明記されている。作成されたプロセスのデジタル署名者（<code>Signer</code>）・発行者（<code>Issuer</code>）・信頼状態（<code>IsSigned</code>, <code>IsTrusted</code>）を取得するには、<strong><code>SHA1</code> 列をキーに <code>DeviceFileCertificateInfo</code> テーブルへ <code>join kind=leftouter</code> する</strong>のが公式手順である（<a href="https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceprocessevents-table">DeviceProcessEvents テーブル - Microsoft Learn</a>）。なお、<code>InitiatingProcessSignerType</code> および <code>InitiatingProcessSignatureStatus</code> は開始プロセス側の情報であり、新しく起動されたプロセス側ではない点も公式ドキュメントで注意喚起されている。</li>
+<li><code><span class="badge b-conf">確定情報</span></code> <code>TOKEN_ELEVATION_TYPE</code> の Win32 API 定義（<code>winnt.h</code>）上、3値はそれぞれ <code>TokenElevationTypeDefault</code>（リンクされたトークンなし）、<code>TokenElevationTypeFull</code>（昇格されたトークン）、<code>TokenElevationTypeLimited</code>（制限付きトークン）に対応する（<a href="https://learn.microsoft.com/ja-jp/windows/win32/api/winnt/ne-winnt-token_elevation_type">TOKEN_ELEVATION_TYPE 列挙 - Microsoft Learn</a>）。</li>
+<li><code><span class="badge b-unconf">未確認</span></code> <code>ProcessIntegrityLevel</code> 列に格納される正確な文字列値一覧（例：<code>Untrusted</code>, <code>Low</code>, <code>Medium</code>, <code>High</code>, <code>System</code> の表記揺れ有無）は、Microsoft Learn の <code>DeviceProcessEvents</code> スキーマ本文上では列挙リストとして明記されていなかった（実テナントでの <code>distinct ProcessIntegrityLevel</code> 確認を推奨）。</li>
+</ul>
+<hr>
+<h3 id="ch1-6">2. 「管理者権限を持っていること」と「実際に昇格を使っていること」の区別</h3>
+<ul>
+<li><code><span class="badge b-conf">確定情報</span></code> <strong>理解の正否</strong>: <code>DeviceProcessEvents</code> の <code>ProcessTokenElevation</code> で測れるのは<strong>「実際に昇格トークンでプロセスを実行した実績」</strong>であり、「そのユーザーがローカル Administrators グループに所属しているか（権限保有の有無）」そのものではない。たとえばローカル管理者権限を持っていても、調査期間中に一度も昇格操作を行わなければ <code>TokenElevationTypeFull</code> には現れない。</li>
+<li><code><span class="badge b-conf">確定情報</span></code> <strong>Advanced Hunting でのローカル管理者所属の取得可否</strong>:
+<ul>
+<li>ローカル <code>Administrators</code> グループの全メンバー一覧をそのまま保持する静的インベントリテーブルは、標準の MDE <code>Device*</code> イベントテーブルには存在しない。</li>
+<li>代替として <strong><code>DeviceLogonEvents</code> テーブルの <code>IsLocalAdmin</code> 列（boolean）</strong> を参照すると、<strong>「期間内にそのデバイスへログオンしたユーザーが、ログオン時点でローカル管理者であったか」</strong>を判定できる（<a href="https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicelogonevents-table">DeviceLogonEvents テーブル - Microsoft Learn</a>）。ただし、あくまで「ログオン実績があったユーザー」に限られ、一度もサインインしていないローカル管理者アカウントや、グループ内のネスト構成そのものは見えない <code><span class="badge b-prac">実践者の知見</span></code>（<a href="https://techcommunity.microsoft.com/discussions/microsoftthreatprotection/advanced-hunting/3815454">Microsoft Community Hub</a>、<a href="https://gudszent.hu/posts/Get-local-admins-from-windows-clients/">Gudszent Blog</a>）。</li>
+</ul>
+</li>
+</ul>
+<h4>ローカル管理者「保有者」を網羅把握するための代替手段</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">手法</th>
+<th style="text-align:left">取得できる範囲</th>
+<th style="text-align:left">長所・制約</th>
+<th style="text-align:left">根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. <code>DeviceLogonEvents</code> (<code>IsLocalAdmin == true</code>)</strong></td>
+<td style="text-align:left">過去30日（ISOC は90日）以内にサインインしたローカル管理者</td>
+<td style="text-align:left">MDE のみで即時集計可能。<code>DeviceProcessEvents</code> と突き合わせて「管理者権限を持つが昇格実績ゼロのユーザー」を特定できる。未ログオンアカウントは漏れる</td>
+<td style="text-align:left"><code><span class="badge b-conf">確定情報</span></code> <a href="https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-devicelogonevents-table">DeviceLogonEvents</a> / <code><span class="badge b-prac">実践者の知見</span></code> <a href="https://blog.ciaops.com/2023/09/27/controlling-local-user-group-membership-with-intune/">CIAOPS</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. Microsoft Security Exposure Management（旧 Vulnerability Management 統合先）</strong></td>
+<td style="text-align:left">広範囲の端末でローカル管理者権限を持つ ID（<code>Widespread Local Admin on Workstations</code> / <code>Servers</code> 分類等）および <code>ExposureGraphEdges</code></td>
+<td style="text-align:left">Defender ポータルの Exposure Management 配下に Vulnerability Management 機能が統合済み。攻撃パス分析や広範なローカル管理者 ID の可視化に強い。個別端末の全ローカルグループメンバー一覧の純粋な棚卸し用途とはやや軸が異なる</td>
+<td style="text-align:left"><code><span class="badge b-conf">確定情報</span></code> <a href="https://learn.microsoft.com/en-us/security-exposure-management/whats-new">What's new in Microsoft Security Exposure Management</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. Entra ID デバイス設定の確認</strong></td>
+<td style="text-align:left">① <code>Microsoft Entra Joined Device Local Administrator</code> ロール割当者（全 Entra 参加端末の管理者）&lt;br&gt;② Global Administrator&lt;br&gt;③ デバイス参加時の「参加ユーザーをローカル管理者にする」設定</td>
+<td style="text-align:left"><strong>重要仕様</strong>: Entra のロール経由で付与される管理者権限は、端末側のローカル <code>Administrators</code> グループに直接ユーザー名として並ばず、サインイン時の <strong>Primary Refresh Token（PRT）</strong> で評価される（反映・剥奪に最大4時間＋再サインイン要）。端末側 <code>net localgroup</code> だけでは見落とすため、必ず Entra 側も確認する</td>
+<td style="text-align:left"><code><span class="badge b-conf">確定情報</span></code> <a href="https://learn.microsoft.com/en-us/entra/identity/devices/assign-local-admin">How to manage local administrators on Microsoft Entra joined devices</a> / <a href="https://learn.microsoft.com/en-us/answers/questions/5868213/registering-user-is-added-as-local-administrator-o">Microsoft Q&amp;A</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4. Intune 修復スクリプト（Remediations）／カスタムインベントリ</strong></td>
+<td style="text-align:left">各端末の <code>Get-LocalGroupMember -Group &quot;Administrators&quot;</code> の実値（ローカルアカウント・AD グループ・Entra SID 含む）</td>
+<td style="text-align:left">最も網羅的。未ログオンの残存ローカルアカウントまで把握可能。ただし Entra ロール（<code>S-1-12-1-...</code> の SID として表示）は Entra 側のロールメンバーと突合する必要がある</td>
+<td style="text-align:left"><code><span class="badge b-prac">実践者の知見</span></code> <a href="https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/account-protection">Intune Account Protection</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5. Intune Account Protection（Local user group membership）</strong></td>
+<td style="text-align:left">把握というより「強制統制（Replace）」手段</td>
+<td style="text-align:left">移行フェーズ（Phase 4）で <code>Add (Replace)</code> を使い、Global Admin と Entra Joined Device Local Admin の2つの SID だけを残して全エンドユーザーの管理者権限を一括剥奪できる（端末リセット不要）</td>
+<td style="text-align:left"><code><span class="badge b-conf">確定情報</span></code> <a href="https://learn.microsoft.com/en-us/intune/epm/tutorial-admin-to-standard-user">Use EPM to transition users</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="ch1-7">3. ユーザー別・デバイス別の昇格利用量の設計ポイント</h3>
+<p><code><span class="badge b-conf">確定情報</span></code> <code>DeviceProcessEvents</code> には、利用者操作によるプロセスのほか、Windows サービス（<code>SYSTEM</code>, <code>LOCAL SERVICE</code>, <code>NETWORK SERVICE</code>）、デスクトップウィンドウマネージャ（<code>DWM-*</code>）、フォントドライバ（<code>UMFD-*</code>）、マシンアカウント（末尾が <code>$</code>）などが大量に記録される（<a href="https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceprocessevents-table">DeviceProcessEvents テーブル - Microsoft Learn</a>）。</p>
+<ul>
+<li><strong>除外すべき非利用者アカウントの定番フィルタ</strong> <code><span class="badge b-prac">実践者の知見</span></code>:
+<ul>
+<li><code>AccountName !in~ (&quot;system&quot;, &quot;local service&quot;, &quot;network service&quot;, &quot;anonymous logon&quot;, &quot;&quot;)</code></li>
+<li><code>AccountName !startswith &quot;dwm-&quot; and AccountName !startswith &quot;umfd-&quot;</code></li>
+<li><code>AccountName !endswith &quot;$&quot;</code>（マシンアカウント除外）</li>
+<li><code>AccountDomain !in~ (&quot;nt authority&quot;, &quot;font driver host&quot;, &quot;window manager&quot;)</code></li>
+<li>さらに確実を期すなら <code>AccountSid !in (&quot;S-1-5-18&quot;, &quot;S-1-5-19&quot;, &quot;S-1-5-20&quot;)</code>（LocalSystem / LocalService / NetworkService の Well-Known SID）を併用する。</li>
+</ul>
+</li>
+<li><strong><code>AccountName</code> と <code>InitiatingProcessAccountName</code> の使い分け</strong> <code><span class="badge b-conf">確定情報</span></code> / <code><span class="badge b-prac">実践者の知見</span></code>:
+<ul>
+<li><code>AccountName</code> は「作成された（昇格後の）プロセスを実行しているアカウント」、<code>InitiatingProcessAccountName</code> は「そのプロセスを起動した親プロセスのアカウント」。</li>
+<li>現在の前提（利用者本人がローカル管理者で UAC 同意昇格）では両者は原則一致する。</li>
+<li>一方、サービス（<code>SYSTEM</code>）がユーザーセッション内で何かを起動した場合や、標準ユーザーが別アカウントで昇格した場合は両者が異なるため、<strong>「利用者本人の昇格利用」を測るには <code>AccountName</code> 側だけでなく <code>InitiatingProcessAccountName</code> 側の SYSTEM 除外、または両者の比較（第8項参照）</strong>が有効である。</li>
+</ul>
+</li>
+<li>※具体的なコピペ用クエリは <strong>第2章 クエリ1・クエリ2</strong> に記載。</li>
+</ul>
+<hr>
+<h3 id="ch1-8">4. 昇格で実行されるプロセスの棚卸し設計ポイント</h3>
+<ul>
+<li><code><span class="badge b-conf">確定情報</span></code> EPM の昇格ルール（Elevation rules policy）は、<strong>ファイルハッシュまたは証明書（署名者）のいずれかが必須</strong>であり、さらにファイル名・バージョン・ファイルパス等の複数属性を組み合わせて検出強度を高めるのが公式ベストプラクティスである（<a href="https://learn.microsoft.com/en-us/intune/epm/tutorial-admin-to-standard-user">Use EPM to transition users</a>、<a href="https://learn.microsoft.com/en-us/intune/epm/create-elevation-rules">Creating elevation rules with EPM</a>）。</li>
+<li>そのため KQL での棚卸しでは、単なる <code>FileName</code> 集計に留めず、以下の属性をセットで出力すると EPM 許可リスト設計へ直結する <code><span class="badge b-prac">実践者の知見</span></code>：
+<ol>
+<li><code>FileName</code> と <code>FolderPath</code>（ただしユーザー配下の <code>C:\Users\&lt;user&gt;\...</code> パスはそのまま集計すると分散するため、ユーザー名部分を正規化してグルーピングすると見やすい）</li>
+<li><code>ProcessVersionInfoCompanyName</code> / <code>ProcessVersionInfoProductName</code>（軽量な一次把握用）</li>
+<li><code>DeviceFileCertificateInfo</code> と <code>SHA1</code> で結合した <code>Signer</code>（デジタル署名者）および <code>IsSigned</code> / <code>IsTrusted</code>（EPM 証明書ルール候補の判定用）</li>
+<li>実行ユーザー数（<code>dcount(AccountName)</code>）と実行デバイス数（<code>dcount(DeviceId)</code>）——「1人が100回実行」か「50人が各2回実行」かを切り分けるため。</li>
+</ol>
+</li>
+<li>※具体的なコピペ用クエリは <strong>第2章 クエリ3・クエリ4</strong> に記載。</li>
+</ul>
+<hr>
+<h3 id="ch1-9">5. ユーザー別プロファイル（利用頻度・稼働日数・最終昇格日）の設計ポイント</h3>
+<ul>
+<li>昇格剥奪の優先順位づけ（＝「ほぼ使っていない利用者」から先に標準ユーザー化する判断）には、単なる「総昇格プロセス数」だけでは不十分である（1回のインストーラー実行で子プロセスが数十個一気に <code>Full</code> で起動し、総回数だけ跳ね上がるため） <code><span class="badge b-prac">実践者の知見</span></code>。</li>
+<li>そこで以下の4指標をユーザー別に並べる設計が実務上有効である：
+<ol>
+<li><strong>昇格実行日数</strong>: <code>dcount(bin(Timestamp, 1d))</code>（過去30日のうち何日昇格したか）</li>
+<li><strong>昇格起点イベント数</strong>: <code>InitiatingProcessTokenElevation != &quot;TokenElevationTypeFull&quot;</code> かつ <code>ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;</code> の件数（子プロセス連鎖の膨張を抑えた「昇格トリガ回数」に近い指標）</li>
+<li><strong>総昇格プロセス数</strong> および <strong>ユニーク昇格アプリ数</strong>（<code>dcount(FileName)</code>）</li>
+<li><strong>最終昇格日時</strong>（<code>max(Timestamp)</code>）と <strong>主な昇格アプリ上位例</strong>（<code>make_set(FileName, 10)</code>）</li>
+</ol>
+</li>
+<li>さらに <code>DeviceLogonEvents</code> (<code>IsLocalAdmin == true</code>) と突き合わせることで、<strong>「ローカル管理者権限を持っているが、過去30日間で昇格実行が0回のユーザー（最優先で剥奪可能な候補）」</strong>をリストアップできる。</li>
+<li>※具体的なコピペ用クエリは <strong>第2章 クエリ5・クエリ7</strong> に記載。</li>
+</ul>
+<hr>
+<h3 id="ch1-10">6. ノイズの分離（インストーラー・アップデーター・自動昇格コンポーネント等）</h3>
+<p><code><span class="badge b-prac">実践者の知見</span></code> <code>ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;</code> をそのまま集計すると、利用者の意図的な管理者操作とは言いにくいイベントが大量に混入する。実務では次の <strong>3層のフィルタリング</strong> を組み合わせるのが効果的である。</p>
+<ol>
+<li><strong>「昇格境界（非昇格→昇格）」の抽出（最重要テク）</strong>
+<ul>
+<li>すでに昇格済みの親プロセス（例：昇格されたインストーラーや管理者 PowerShell）が生成する大量の子プロセスは、すべて <code>TokenElevationTypeFull</code> を継承する。</li>
+<li><code>InitiatingProcessTokenElevation != &quot;TokenElevationTypeFull&quot;</code>（典型的には <code>TokenElevationTypeLimited</code> や <code>TokenElevationTypeDefault</code>）かつ <code>ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;</code> に絞ると、<strong>「非昇格状態から初めて昇格へ遷移した起点プロセス」</strong>を中心に抽出でき、子プロセス連鎖ノイズを大幅に削減できる。</li>
+<li>※ただし、<code>svchost.exe</code>（AppInfo サービス経由で UAC 昇格を仲介）や <code>consent.exe</code> が親・祖父に挟まるケースもあるため、まずは <code>InitiatingProcessFileName</code> の分布を確認し、必要に応じて <code>InitiatingProcessTokenElevation</code> 条件のあり／なしを比較するのが安全である。</li>
+</ul>
+</li>
+<li><strong>OS 標準コンポーネント・バックグラウンド処理の除外</strong>
+<ul>
+<li>Microsoft 公式の EPM 移行チュートリアルでも、<code>C:\Windows\System32\Dism\dismhost.exe</code> や <code>C:\Windows\System32\conhost.exe</code> のような OS 標準プロセスが昇格レポートに現れるが無視してよいと注記されている <code><span class="badge b-conf">確定情報</span></code>（<a href="https://learn.microsoft.com/en-us/intune/epm/tutorial-admin-to-standard-user">Use EPM to transition users</a>）。</li>
+<li>実務上は以下のような既知ノイズを <strong>「除外」ではなく「カテゴリ分類（<code>extend Category = case(...)</code>）」</strong> して集計するのが推奨される（最初から <code>where</code> で落とすと、正当な業務ツールや不審な昇格を見落とすリスクがあるため）：
+<ul>
+<li><strong>OS 管理・自動昇格系</strong>: <code>conhost.exe</code>, <code>dismhost.exe</code>, <code>consent.exe</code>, <code>dllhost.exe</code>, <code>taskhostw.exe</code>, <code>mmc.exe</code>, <code>fodhelper.exe</code>, <code>computerdefaults.exe</code>, <code>sdclt.exe</code>, <code>slui.exe</code>, <code>perfmon.exe</code>, <code>eventvwr.exe</code>, <code>msiexec.exe</code> 等</li>
+<li><strong>自動アップデーター系</strong>: <code>GoogleUpdate.exe</code>, <code>MicrosoftEdgeUpdate.exe</code>, <code>OfficeClickToRun.exe</code>, <code>AdobeARM.exe</code>, <code>TeamsUpdate.exe</code>, <code>ZoomInstaller.exe</code> 等</li>
+<li><strong>Intune / 管理エージェント系</strong>: <code>IntuneManagementExtension.exe</code>, <code>AgentExecutor.exe</code>, <code>SenseIR.exe</code>, <code>TiWorker.exe</code>, <code>TrustedInstaller.exe</code> 等</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>親子関係（<code>InitiatingProcessFileName</code> / <code>InitiatingProcessParentFileName</code>）による意図性の確認</strong>
+<ul>
+<li><code>explorer.exe</code> やユーザーのシェル（<code>cmd.exe</code>, <code>powershell.exe</code>, <code>pwsh.exe</code>, <code>WindowsTerminal.exe</code>）から直接起動された昇格は「利用者が意図して起動した」可能性が高い。</li>
+<li>一方、<code>services.exe</code>、<code>svchost.exe</code>（タスクスケジューラ／サービス経由）、<code>IntuneManagementExtension.exe</code> 等を起点とするものは、システムや管理ツールによるバックグラウンド実行である可能性が高い。</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li>※具体的なコピペ用クエリは <strong>第2章 クエリ6</strong> に記載。</li>
+</ul>
+<hr>
+<h3 id="ch1-11">7. データと実行の制約（公式仕様）</h3>
+<p><code><span class="badge b-conf">確定情報</span></code> Microsoft Learn の Advanced Hunting 概要ドキュメント（2026年11月17日更新）に基づく制約は以下の通りである（<a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview">Advanced hunting overview - Microsoft Learn</a>）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">制約項目</th>
+<th style="text-align:left">公式仕様（2026年12月時点）</th>
+<th style="text-align:left">調査設計への実務インパクト</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>データ保持期間</strong></td>
+<td style="text-align:left">・ネイティブ Defender データは既定 <strong>最大30日</strong>&lt;br&gt;・対象ライセンス（Microsoft Defender Suite / Microsoft 365 E5 / Microsoft 365 E7 等）で <strong>ISOC（Integrated Security Operations Center）</strong> の90日保持が有効な場合は、対象テーブルで <strong>最大90日</strong> まで参照可能&lt;br&gt;・Microsoft Sentinel ワークスペース連携時は Analytics 層の保持期間に依存（Streaming API による外部長期保管も可能）</td>
+<td style="text-align:left">既定30日では月次処理・四半期処理（決算・年末調整・四半期ソフト更新等）を取りこぼす。30日環境では <strong>週次〜隔週でスナップショット出力（CSV 保存）を積み上げる</strong> 運用が必須</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>結果行数上限</strong></td>
+<td style="text-align:left"><strong>1クエリあたり最大 100,000 行</strong></td>
+<td style="text-align:left">生の <code>DeviceProcessEvents</code> をそのまま取得すると数時間分で上限に達する。必ずクエリ内で <code>summarize</code> による事前集計を行い、ユーザー別・アプリ別サマリーとして返すこと</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>結果サイズ上限</strong></td>
+<td style="text-align:left"><strong>1クエリあたり最大 64 MB</strong>（列数・文字列長に依存）</td>
+<td style="text-align:left"><code>ProcessCommandLine</code> や大きな <code>make_set()</code> を大量に含めると10万行未満でも途中打ち切りになる。必要最小限の列に <code>project</code> / <code>summarize</code> する</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>実行タイムアウト</strong></td>
+<td style="text-align:left"><strong>10分／クエリ</strong></td>
+<td style="text-align:left">30日分の全端末 <code>DeviceProcessEvents</code> に <code>join</code>（<code>DeviceFileCertificateInfo</code> 等）をかけると重くなりやすい。先に <code>where Timestamp &gt; ago(30d)</code> と <code>where ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;</code> で行数を絞ってから <code>summarize</code> や <code>join</code> を行うこと</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CPU クォータ</strong></td>
+<td style="text-align:left">テナント規模に応じた割当量（<strong>15分サイクル</strong>）。10%超で警告、100%到達で次の15分サイクルまでブロック</td>
+<td style="text-align:left">大規模テナントでは30日一括ではなく7日単位で分割実行するか、軽量クエリから段階的に実行する</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>タイムゾーン</strong></td>
+<td style="text-align:left"><strong>クエリ内部はすべて UTC</strong>（ポータル表示時に設定タイムゾーンへ変換）</td>
+<td style="text-align:left">日別集計（<code>bin(Timestamp, 1d)</code>）を日本時間（JST）基準で揃えたい場合は <code>bin(Timestamp + 9h, 1d)</code> のように +9時間シフトする</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>対象端末の範囲</strong></td>
+<td style="text-align:left"><strong>Microsoft Defender for Endpoint にオンボード済みかつセンサーが正常に通信している端末のみ</strong></td>
+<td style="text-align:left">未オンボード端末・オフライン長期放置端末・BYOD 端末は統計に含まれない。事前に <code>DeviceInfo</code> で対象台数（母数）を確認すること</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>実行権限（ロール）</strong></td>
+<td style="text-align:left">・<strong>Microsoft Entra ID ロール</strong>: <code>Global Administrator</code>、<code>Security Administrator</code>、<code>Security Reader</code>、<code>Global Reader</code> は全 Advanced Hunting データの読み取り権限を持つ&lt;br&gt;・<strong>Defender for Endpoint RBAC / Defender URBAC</strong>: エンドポイントデータへのアクセスは MDE の RBAC 設定（デバイスグループ単位のスコープ含む）または Defender URBAC（<code>Security operations &gt; Security data &gt; Security data basics (read)</code> 等）で制御される</td>
+<td style="text-align:left">顧客環境で調査を行う際、調査担当者に最低でも <code>Security Reader</code>（または適切な MDE RBAC / URBAC 読み取りロール）と全対象デバイスグループへの閲覧スコープが付与されていることを確認する</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>API 経由の制限と移行注意</strong></td>
+<td style="text-align:left">旧 MDE Advanced Hunting API（30日上限・10万行・50MB・1リクエスト200秒・45回/分）は <strong>2026年1月から廃止（Retirement）開始</strong>。後継は <strong>Microsoft Graph Security API</strong>（<code>runHuntingQuery</code>）</td>
+<td style="text-align:left">自動定期収集スクリプトを組む場合は旧 MDE API ではなく Microsoft Graph Security API を採用すること（<a href="https://learn.microsoft.com/en-us/defender-endpoint/api/run-advanced-query-api">Advanced Hunting API - Microsoft Learn</a>）</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="ch1-12">8. UAC 分離トークンの意味論と解釈の落とし穴</h3>
+<p><code><span class="badge b-conf">確定情報</span></code> Windows の UAC（ユーザーアカウント制御）と分離トークン（Split Token）の仕組み上、KQL の結果を解釈する際には以下の落とし穴を必ず踏まえる必要がある（<a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/user-account-control">User Account Control - Microsoft Learn</a>、<a href="https://learn.microsoft.com/ja-jp/windows/win32/api/winnt/ne-winnt-token_elevation_type">TOKEN_ELEVATION_TYPE - Microsoft Learn</a>）。</p>
+<ol>
+<li>
+<p><strong>「<code>Full</code> でない ＝ 管理者ではない」ではない</strong></p>
+<ul>
+<li>ローカル Administrators グループに属するユーザーが UAC 有効環境でサインインすると、Windows は「管理者権限をフィルタリングした <strong>制限付きトークン（<code>TokenElevationTypeLimited</code>）</strong>」と「リンクされた完全管理者トークン」の2つを作成する（分離トークン）。</li>
+<li>そのため、<strong>ローカル管理者ユーザーが普通にブラウザや Office を起動した場合、そのプロセスは <code>TokenElevationTypeLimited</code> として記録される</strong>。</li>
+<li>一方、<strong>標準ユーザー</strong>（分離トークンを持たない）が通常起動したプロセス、または UAC 無効環境／ビルトイン Administrator（Admin Approval Mode 無効時）等のリンクされたトークンを持たない実行は <strong><code>TokenElevationTypeDefault</code></strong> として記録される。</li>
+<li>したがって、統計上 <code>TokenElevationTypeLimited</code> が大量に出ているユーザーは「（UAC 有効下で）管理者権限を保有しているユーザー」である強いシグナルになりうる。</li>
+</ul>
+</li>
+<li>
+<p><strong>UAC「通知しない（Never notify）」設定時の挙動</strong></p>
+<ul>
+<li><code><span class="badge b-conf">確定情報</span></code> 公式ドキュメントの通り、UAC スライダーが「通知しない」に設定されていても管理者ユーザーには分離トークンが割り当てられ、昇格が必要な操作はユーザーへのプロンプトなしに<strong>自動で <code>TokenElevationTypeFull</code> に昇格</strong>される（<a href="https://learn.microsoft.com/en-us/windows/win32/secauthz/user-account-control">User Account Control - Microsoft Learn</a>）。</li>
+<li>つまり「利用者が UAC 画面を押した記憶がない」のに KQL では <code>TokenElevationTypeFull</code> が多数出ている場合、UAC 通知レベルが下がっている、あるいは Windows の自動昇格（auto-elevate）が働いている可能性がある。</li>
+</ul>
+</li>
+<li>
+<p><strong>標準ユーザー＋資格情報プロンプト経由の昇格（Over-the-Shoulder / 別アカウント昇格）の記録</strong></p>
+<ul>
+<li><code><span class="badge b-prac">実践者の知見</span></code> 標準ユーザー（例：<code>userA</code>）が「管理者として実行」を選び、UAC の資格情報プロンプトに別の管理者アカウント（例：<code>adminB</code>）を入力して昇格した場合：
+<ul>
+<li>作成された昇格プロセスの実行コンテキスト（<strong><code>AccountName</code> / <code>AccountSid</code></strong>）には、資格情報を入力した<strong>管理者アカウント（<code>adminB</code>）</strong>が記録され、<code>ProcessTokenElevation</code> は <strong><code>TokenElevationTypeFull</code></strong> となる。</li>
+<li>一方、親プロセス側の <strong><code>InitiatingProcessAccountName</code></strong> は、UAC を呼び出した元プロセス（例：<code>explorer.exe</code> 等）であれば <strong><code>userA</code></strong> となるが、Windows の UAC 仲介機構（<code>svchost.exe</code> 上の AppInfo サービス等）が親プロセスとして記録される場合は <code>InitiatingProcessAccountName</code> が <code>SYSTEM</code> になるケースもある。</li>
+</ul>
+</li>
+<li><code><span class="badge b-conf">確定情報</span></code> なお、<code>DeviceProcessEvents</code> スキーマには <code>LogonId</code> / <code>InitiatingProcessLogonId</code> に加え、<code>CreatedProcessSessionId</code> / <code>InitiatingProcessSessionId</code> が存在する（<a href="https://learn.microsoft.com/ja-jp/defender-xdr/advanced-hunting-deviceprocessevents-table">DeviceProcessEvents テーブル - Microsoft Learn</a>）。同じ端末・同時刻帯のセッション ID や <code>DeviceLogonEvents</code> と突き合わせることで、誰の対話セッション上で別アカウント昇格が行われたかを追跡できる。</li>
+<li><code><span class="badge b-unconf">未確認</span></code> Over-the-Shoulder 昇格時の <code>InitiatingProcessAccountName</code> が常に元ユーザーになるか <code>svchost.exe (SYSTEM)</code> になるかの厳密な OS ビルド別挙動差は、Microsoft Learn の <code>DeviceProcessEvents</code> 公式ドキュメント上に明示記載がないため、実テナントでの事前テスト（1回手動昇格してレコードを確認）を推奨する。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="ch1-13">9. Intune Endpoint Privilege Management（EPM）の要点（2026年12月時点）</h3>
+<h4>9-1. ライセンス要件（2026年7月改定反映）</h4>
+<p><code><span class="badge b-conf">確定情報</span></code> Microsoft Intune の公式ブログおよび製品ドキュメントにより、<strong>2026年7月1日発効（既存顧客へは2026年8月までに順次展開）</strong> で Intune Suite 機能のパッケージングが大幅改定された（<a href="https://techcommunity.microsoft.com/blog/microsoftintuneblog/advanced-microsoft-intune-capabilities-now-available-in-microsoft-365-e3-and-e5/4529335">Advanced Microsoft Intune capabilities now available in Microsoft 365 E3 and E5 - Microsoft Intune Blog</a>、<a href="https://learn.microsoft.com/en-us/intune/fundamentals/advanced-capabilities">Microsoft Intune advanced capabilities - Microsoft Learn</a>）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">顧客の契約プラン</th>
+<th style="text-align:left">EPM の利用可否（2026年12月時点）</th>
+<th style="text-align:left">補足・参考価格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Microsoft 365 E5</strong></td>
+<td style="text-align:left"><strong>標準同梱（追加購入不要）</strong></td>
+<td style="text-align:left">2026年7月改定で EPM、Cloud PKI、Enterprise App Management を含む Intune Suite 相当機能が E5 に統合された</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Microsoft 365 E3 / EM+S E3</strong></td>
+<td style="text-align:left"><strong>非同梱（追加ライセンス要）</strong></td>
+<td style="text-align:left">E3 には 2026年7月に Intune Plan 2・Remote Help・Advanced Analytics が追加されたが、<strong>EPM は含まれない</strong>。単体アドオンまたは Intune Suite の追加が必要</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Microsoft 365 Business Premium / Intune Plan 1 単体</strong></td>
+<td style="text-align:left"><strong>非同梱（追加ライセンス要）</strong></td>
+<td style="text-align:left">Intune Plan 1 が前提条件。その上で EPM 単体アドオン（参考：$3/ユーザー/月）または Intune Suite（参考：$10/ユーザー/月）を追加購入（<a href="https://samexpert.com/intune-suite-microsoft-365-e5-2026/">SAMexpert</a>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>試用版（トライアル）</strong></td>
+<td style="text-align:left"><strong>90日間無料・最大250ユーザー／テナント</strong></td>
+<td style="text-align:left">1機能あたり1テナント1回。終了後30日間の猶予期間あり（<a href="https://learn.microsoft.com/en-us/intune/fundamentals/advanced-capabilities">Microsoft Learn</a>）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code><span class="badge b-conf">確定情報</span></code> 対象ファイル形式は <strong><code>.exe</code>、<code>.msi</code>、<code>.ps1</code></strong>（さらに Elevation system settings policy により、IPv4/IPv6/DNS 等のネットワーク設定変更の昇格にも対応）（<a href="https://learn.microsoft.com/en-us/intune/epm/overview">Use EPM with Microsoft Intune - Microsoft Learn</a>）。</li>
+</ul>
+<h4>9-2. 昇格タイプ（Elevation Types）の違い</h4>
+<p><code><span class="badge b-conf">確定情報</span></code> 2026年6月更新の公式ドキュメントでは、以下の <strong>5種類</strong> の昇格タイプが定義されている（<a href="https://learn.microsoft.com/en-us/intune/epm/overview">Use EPM with Microsoft Intune</a>、<a href="https://learn.microsoft.com/en-us/intune/epm/deployment-planning">Plan and Prepare for EPM Deployment</a>、<a href="https://learn.microsoft.com/en-us/intune/epm/manage-support-approvals">Use EPM support approvals</a>）。</p>
+<ol>
+<li><strong>Automatic（自動昇格）</strong>: ユーザー操作なしで自動的に昇格する。利便性は高いが、広すぎるルールはセキュリティリスクが大きいため低リスクの限定アプリに絞る。</li>
+<li><strong>User confirmed（ユーザー確認）</strong>: ユーザーが右クリックメニュー「管理者特権で実行（Run with elevated access）」から起動。追加検証として<strong>業務上の理由（Business justification）の入力</strong>、<strong>Windows 認証（再認証）</strong>、または<strong>その両方</strong>を必須にできる。既定では仮想アカウント（Virtual account）で隔離実行される。</li>
+<li><strong>Elevate as current user（現在のユーザーとして昇格）</strong>: 仮想アカウントではユーザープロファイルや環境変数の都合で動かないアプリ向け。サインイン中ユーザー本人のコンテキストで昇格し、Windows 認証を要求する。互換性は高いが、ユーザーデータからの隔離が弱まるため、仮想アカウントで動かない場合の限定利用が推奨される。</li>
+<li><strong>Support approved（サポート承認）</strong>: ユーザーが業務理由を入力してリクエストを送信 → Intune 管理センターの「Elevation requests」タブで権限を持つ管理者が承認／却下。<strong>承認されると、そのユーザーはそのデバイスで24時間、対象ファイルを昇格実行できる</strong>（24時間のカスタム変更や途中キャンセルは現時点で非対応）。却下時は自動通知されないため管理者が手動連絡する。</li>
+<li><strong>Deny（拒否）</strong>: 特定ファイルの昇格を明示的にブロックする。</li>
+</ol>
+<h4>9-3. EPM 自身のレポート機能と、KQL 事前調査との役割分担</h4>
+<p><code><span class="badge b-conf">確定情報</span></code> EPM を有効化し <code>Elevation settings policy</code> でデータ収集（<code>Send elevation data for reporting: Yes</code>、<code>Reporting scope: Diagnostic data and all endpoint elevations</code>）をオンにすると、<strong>過去30日分</strong>のレポートと Readiness ダッシュボード（直近48時間のスナップショット）が利用できる（<a href="https://learn.microsoft.com/en-us/intune/epm/monitor-reports">Reports for EPM - Microsoft Learn</a>）。</p>
+<ul>
+<li>主なレポート：<strong>Elevation report</strong>（管理対象＋非管理対象の全昇格）、<strong>Managed elevations report</strong>、<strong>Elevation report by applications</strong>、<strong>by publisher</strong>、<strong>by user</strong>。</li>
+<li>Readiness ダッシュボードでは「非管理昇格のみのユーザー」「管理＋非管理の両方があるユーザー」「管理昇格のみのユーザー（＝ローカル管理者剥奪の準備完了）」を可視化できる。</li>
+<li>レポート内のファイル名からワンクリックで「Create a rule with these file details」により、ハッシュや証明書情報入りのルールを直接作成できる（<a href="https://learn.microsoft.com/en-us/intune/epm/create-elevation-rules">Creating elevation rules</a>）。</li>
+</ul>
+<p><strong>事前 KQL 調査と EPM レポートの役割分担</strong> <code><span class="badge b-prac">実践者の知見</span></code>:</p>
+<ul>
+<li><strong>MDE KQL（導入前）</strong>: <strong>追加ライセンス不要（既存 MDE のみ）<strong>で、現時点の「全端末の昇格総量・頻度・上位アプリ・ユーザー別偏り」を定量把握し、</strong>「そもそも EPM を購入／導入する投資対効果があるか」「どの部署・ペルソナから始めるか」を経営判断・要件定義する</strong>フェーズに使う。</li>
+<li><strong>EPM レポート（導入・移行期〜運用期）</strong>: EPM ライセンス取得後（または90日トライアル開始後）に、まず「監査のみ（Audit only）」モードで展開し、<strong>証明書チェーン・ファイルハッシュを含む正確な EPM ルールを自動生成しつつ、剥奪準備完了ユーザーを見極める</strong>フェーズに使う。</li>
+</ul>
+<hr>
+<h3 id="ch1-14">10. Windows 11 Administrator Protection の提供状況（2026年12月時点）と EPM との違い</h3>
+<h4>10-1. 2026年12月時点の提供状態・要件・制約</h4>
+<p><code><span class="badge b-conf">確定情報</span></code> Microsoft Learn の公式ドキュメント（2026年11月20日更新）および Windows IT Pro Blog によると、提供状況は以下の通り <strong>一般提供（GA）済み</strong> である（<a href="https://learn.microsoft.com/ja-jp/windows/security/application-security/application-control/administrator-protection/">管理者保護 - Microsoft Learn</a>、<a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/administrator-protection-on-windows-11/4303482">Administrator protection on Windows 11 - Microsoft Community Hub</a>）。</p>
+<ul>
+<li><strong>提供状態</strong>: <strong>GA 済み</strong>（2026年8月26日アナウンス、<code>KB5120998</code> で利用可能、既定はオフ）。</li>
+<li><strong>セキュリティベースラインでの扱い</strong>: <strong>2026年10月の Windows セキュリティ更新プログラム以降、Windows 11（24H2 / 25H2 / 26H2）の Windows セキュリティベースラインでは既定で有効</strong>になった。</li>
+<li><strong>対応エディション</strong>: Windows 11 <strong>Home / Pro / Enterprise / Education</strong>（追加ライセンス不要の OS 標準機能）。</li>
+<li><strong>仕組み</strong>: ローカル管理者ユーザーであっても通常時は特権のないトークンで動作し、昇格が必要なたびに <strong>Windows Hello 等での対話認証</strong>を強制。承認時のみ、システムが生成した<strong>プロファイル分離済みの隠し管理者アカウント</strong>で一時的な管理者トークンを発行し、プロセス終了時に破棄する。<strong>自動昇格（auto-elevate）は完全に無効化</strong>される。</li>
+<li><strong>設定方法</strong>: Intune 設定カタログ（<code>Local Policies Security Options</code>）、<code>LocalPoliciesSecurityOptions</code> CSP、グループポリシー（<code>secpol.msc</code> / GPO）、Windows セキュリティ設定アプリ（段階展開中）。有効化・無効化には<strong>再起動が必要</strong>。</li>
+<li><strong>監視イベント</strong>: <code>Microsoft-Windows-LUA</code> ETW プロバイダー（GUID: <code>{93c05d69-51a3-485e-877f-1806a8731346}</code>）にイベント ID <strong><code>15031</code>（昇格承認）</strong>、<strong><code>15032</code>（昇格拒否/失敗）</strong> が追加されている。</li>
+<li><strong>重要な非対応・非推奨環境（公式明記）</strong>:
+<ul>
+<li><strong>Windows 365 クラウド PC</strong>、<strong>Azure Virtual Desktop（AVD）セッションホスト</strong>、<strong>Windows Server</strong> は現時点で未対応（将来リリース計画）。</li>
+<li>公式トラブルシューティングで、<strong>LAPS で管理されているデバイス</strong>、<strong>Hyper-V を必要とするデバイス</strong>、<strong>プロファイルを跨いで共有ファイルにアクセスするアプリを使う環境</strong>では<strong>有効にしないこと</strong>と明記されている。</li>
+<li>また、標準セッションの SSO 資格情報やマップ済みネットワークドライブは昇格セッションに引き継がれない制約がある。</li>
+</ul>
+</li>
+</ul>
+<h4>10-2. Intune EPM と Windows 11 Administrator Protection の違い・使い分け</h4>
+<p><code><span class="badge b-conf">確定情報</span></code> / <code><span class="badge b-prac">実践者の知見</span></code>（<a href="https://learn.microsoft.com/ja-jp/windows/security/application-security/application-control/administrator-protection/">管理者保護 - Microsoft Learn</a>、<a href="https://msendpointmgr.com/2025/10/07/microsoft-epm-vs-windows-11-administrator-protection-enhancing-your-least-privilege-architecture/">MSEndpointMgr 比較記事</a>）</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">比較軸</th>
+<th style="text-align:left">Intune Endpoint Privilege Management（EPM）</th>
+<th style="text-align:left">Windows 11 Administrator Protection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>前提とするユーザー権限</strong></td>
+<td style="text-align:left"><strong>標準ユーザー</strong>（ローカル管理者権限を完全剥奪）</td>
+<td style="text-align:left"><strong>ローカル管理者ユーザー</strong>（管理者グループ所属のまま保護強化）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>何が昇格できるか</strong></td>
+<td style="text-align:left"><strong>IT 管理者がルールで許可した特定の <code>.exe</code>/<code>.msi</code>/<code>.ps1</code> のみ</strong>（または都度サポート承認）</td>
+<td style="text-align:left">ユーザーが Windows Hello 等で承認すれば<strong>任意のアプリ・システム設定を昇格可能</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>集中管理・監査レポート</strong></td>
+<td style="text-align:left">Intune で全端末の昇格ログ・承認履歴・ルールを一元管理</td>
+<td style="text-align:left">OS 単体の保護機能（集中承認ワークフローや Intune 統合レポートはなし。ETW で個別収集）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>追加ライセンス</strong></td>
+<td style="text-align:left">必要（M365 E5 に同梱、E3 等はアドオン／Intune Suite）</td>
+<td style="text-align:left"><strong>不要</strong>（Windows 11 OS 標準機能）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>最適な使い分け</strong></td>
+<td style="text-align:left"><strong>大多数の一般社員・開発者</strong>（標準ユーザー化＋許可アプリのみ昇格させる本命手段）</td>
+<td style="text-align:left"><strong>どうしてもローカル管理者権限を残さざるを得ない一部の IT 管理者・特例パワーユーザー</strong>の多層防御（※LAPS / W365 / AVD / Hyper-V 非対応制約に注意）</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h3 id="ch1-15">11. 調査設計の進め方（現状調査 → 移行判断 → パイロット展開）</h3>
+<p><code><span class="badge b-conf">確定情報</span></code> Microsoft の公式 EPM 移行チュートリアル（2026年12月10日更新）の5フェーズ（Auditing → Persona identification → Create rules → Remove local admin rights → Monitoring）に、導入前の MDE KQL 調査を接続する進め方が最も手戻りが少ない（<a href="https://learn.microsoft.com/en-us/intune/epm/tutorial-admin-to-standard-user">Use EPM to transition users - Microsoft Learn</a>）。</p>
+<ol>
+<li><strong>Step 0：母数と権限保有者の確定（1週目）</strong>
+<ul>
+<li><code>DeviceInfo</code> で MDE オンボード済みの Windows クライアント台数を確定。</li>
+<li><code>DeviceLogonEvents</code>（<code>IsLocalAdmin == true</code>）＋ Entra ID デバイス設定確認（＋可能なら Intune 検出スクリプト）で、「現在ローカル管理者権限を持つユーザー／端末」のリストを作る。</li>
+</ul>
+</li>
+<li><strong>Step 1：MDE KQL によるベースライン計測（最低4週間・可能なら月次またぎ）</strong>
+<ul>
+<li>保持期間が30日の環境では、<strong>月末・月初をまたぐように2週間ごと、または4週間ごとに KQL クエリを実行して CSV 出力を保管</strong>し、1〜2ヶ月分の昇格実態を蓄積する（ISOC 90日環境なら一括で60〜90日分析が可能）。</li>
+<li><strong>定義すべき主要 KPI（意思決定指標）</strong>:
+<ul>
+<li><strong>ローカル管理者保有率</strong> ＝ ローカル管理者ログオン実績ユーザー数 ÷ 全アクティブユーザー数</li>
+<li><strong>実質昇格利用ユーザー率</strong> ＝ 期間中にノイズ除外後の昇格を1回以上行ったユーザー数 ÷ ローカル管理者保有ユーザー数</li>
+<li><strong>昇格実行率（プロセス比）</strong> ＝ 昇格（<code>Full</code>）プロセス数 ÷ 全ユーザープロセス数</li>
+<li><strong>上位20アプリカバー率</strong> ＝ 上位20種の昇格アプリで全昇格起点イベントの何%を占めるか（パレートの法則で80%以上を少数アプリが占めるなら EPM ルール設計コストは低い）</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Step 2：ペルソナ分類と移行方針の決定</strong>
+<ul>
+<li>ユーザー別プロファイル（第2章 クエリ5）の結果から、利用者を以下の3〜4層に分類する：
+<ul>
+<li><strong>層A（昇格ゼロ／年数回）</strong>: 一般事務・営業等 → <strong>最優先で標準ユーザー化</strong>（EPM の <code>Deny</code> または <code>Support approved</code> で十分）</li>
+<li><strong>層B（決まった数種のアプリのみ昇格）</strong>: 経理・業務部門等 → <strong>EPM 許可ルール（<code>Automatic</code> / <code>User confirmed</code>）を作って標準ユーザー化</strong></li>
+<li><strong>層C（多種多様なツールを頻繁に昇格）</strong>: 開発者・情シス等 → <strong>EPM の <code>User confirmed</code> ＋ <code>Support approved</code> 併用、または一部特例のみ Administrator Protection 検討</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Step 3：パイロット展開（IT 部門 → 層Aの先行部署）</strong>
+<ul>
+<li>EPM ライセンス（または90日無料トライアル）を有効化し、まずはローカル管理者権限を剥がさずに <strong>EPM「Audit only（監査のみ）」ポリシー</strong> をパイロット群へ配布。</li>
+<li>2〜4週間、EPM レポートでハッシュ／証明書付きの正確なアプリ一覧を収集し、ワンクリックで EPM ルールを作成。</li>
+<li>Readiness ダッシュボードで「User with only managed elevations（管理昇格のみのユーザー）」になった対象から、Intune Account Protection（<code>Local user group membership</code> の <code>Add (Replace)</code>）でローカル管理者権限を剥奪し、サポート負荷を確認したうえで全社展開へ進む。</li>
+</ul>
+</li>
+</ol>
+<hr>
+
+</section>
+
+<section class="card">
+<h2 id="ch2-16">第2章 コピペで使える Advanced Hunting KQL クエリ集</h2>
+<blockquote>
+<p><strong>共通の注意</strong>:</p>
+<ul>
+<li>すべてのクエリは Microsoft Defender ポータルの <strong>Advanced Hunting</strong> にそのまま貼り付けて実行できる（期間設定はポータルUI側も「過去30日」等に合わせること）。</li>
+<li><code>Timestamp</code> の日別集計は JST 基準（<code>Timestamp + 9h</code>）に調整している。UTC 基準でよい場合は <code>+ 9h</code> を外す。</li>
+<li>非利用者アカウントの除外条件は環境固有のサービスアカウント（例：<code>svc_*</code> 等）があれば適宜追加すること。</li>
+</ul>
+</blockquote>
+<h3 id="ch2-17">クエリ 1：ユーザー別の昇格利用量と昇格実行率（過去30日）</h3>
+<p><strong>何が分かるか</strong>: ユーザーごとに全プロセス数・昇格（<code>Full</code>）プロセス数・昇格実行率（%）・昇格起点回数・利用端末数を一覧化し、昇格依存度の高い利用者を特定できる。</p>
+<pre><code class="language-kql">let Lookback = 30d;
+let ExcludedAccounts = dynamic([&quot;system&quot;, &quot;local service&quot;, &quot;network service&quot;, &quot;anonymous logon&quot;, &quot;&quot;]);
+let ExcludedDomains = dynamic([&quot;nt authority&quot;, &quot;font driver host&quot;, &quot;window manager&quot;]);
+DeviceProcessEvents
+| where Timestamp &gt; ago(Lookback)
+| where isnotempty(AccountName)
+| where AccountName !in~ (ExcludedAccounts)
+| where AccountDomain !in~ (ExcludedDomains)
+| where not(AccountName startswith &quot;dwm-&quot; or AccountName startswith &quot;umfd-&quot; or AccountName endswith &quot;$&quot;)
+| where AccountSid !in (&quot;S-1-5-18&quot;, &quot;S-1-5-19&quot;, &quot;S-1-5-20&quot;)
+| summarize
+    TotalProcesses = count(),
+    ElevatedProcesses = countif(ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;),
+    LimitedProcesses = countif(ProcessTokenElevation == &quot;TokenElevationTypeLimited&quot;),
+    DefaultProcesses = countif(ProcessTokenElevation == &quot;TokenElevationTypeDefault&quot;),
+    ElevationEntryPoints = countif(ProcessTokenElevation == &quot;TokenElevationTypeFull&quot; and InitiatingProcessTokenElevation != &quot;TokenElevationTypeFull&quot;),
+    DeviceCount = dcount(DeviceId)
+    by AccountUpn = coalesce(AccountUpn, strcat(AccountDomain, &quot;\\&quot;, AccountName)), AccountName
+| extend ElevationRatePct = round(100.0 * ElevatedProcesses / TotalProcesses, 2)
+| order by ElevationEntryPoints desc, ElevatedProcesses desc
+</code></pre>
+<h3 id="ch2-18">クエリ 2：デバイス別の昇格利用量と昇格実行率（過去30日）</h3>
+<p><strong>何が分かるか</strong>: 端末ごとに利用者アカウントによる全プロセス数・昇格プロセス数・昇格実行率・昇格実行ユーザー数を集計し、昇格が多発している端末を特定できる。</p>
+<pre><code class="language-kql">let Lookback = 30d;
+let ExcludedAccounts = dynamic([&quot;system&quot;, &quot;local service&quot;, &quot;network service&quot;, &quot;anonymous logon&quot;, &quot;&quot;]);
+let ExcludedDomains = dynamic([&quot;nt authority&quot;, &quot;font driver host&quot;, &quot;window manager&quot;]);
+DeviceProcessEvents
+| where Timestamp &gt; ago(Lookback)
+| where isnotempty(AccountName)
+| where AccountName !in~ (ExcludedAccounts)
+| where AccountDomain !in~ (ExcludedDomains)
+| where not(AccountName startswith &quot;dwm-&quot; or AccountName startswith &quot;umfd-&quot; or AccountName endswith &quot;$&quot;)
+| where AccountSid !in (&quot;S-1-5-18&quot;, &quot;S-1-5-19&quot;, &quot;S-1-5-20&quot;)
+| summarize
+    TotalProcesses = count(),
+    ElevatedProcesses = countif(ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;),
+    ElevationEntryPoints = countif(ProcessTokenElevation == &quot;TokenElevationTypeFull&quot; and InitiatingProcessTokenElevation != &quot;TokenElevationTypeFull&quot;),
+    ElevatedUserCount = dcountif(AccountName, ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;)
+    by DeviceName, DeviceId
+| extend ElevationRatePct = round(100.0 * ElevatedProcesses / TotalProcesses, 2)
+| order by ElevationEntryPoints desc, ElevatedProcesses desc
+</code></pre>
+<h3 id="ch2-19">クエリ 3：昇格で実行されるプロセスの棚卸し（軽量版：バージョン情報ベース）</h3>
+<p><strong>何が分かるか</strong>: 昇格実行されたプロセスをファイル名・会社名（メタデータ）・製品名・正規化フォルダパス別に集計し、管理者権限を必要としている上位アプリ一覧を高速に把握できる。</p>
+<pre><code class="language-kql">let Lookback = 30d;
+let ExcludedAccounts = dynamic([&quot;system&quot;, &quot;local service&quot;, &quot;network service&quot;, &quot;anonymous logon&quot;, &quot;&quot;]);
+let ExcludedDomains = dynamic([&quot;nt authority&quot;, &quot;font driver host&quot;, &quot;window manager&quot;]);
+DeviceProcessEvents
+| where Timestamp &gt; ago(Lookback)
+| where ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;
+| where AccountName !in~ (ExcludedAccounts)
+| where AccountDomain !in~ (ExcludedDomains)
+| where not(AccountName startswith &quot;dwm-&quot; or AccountName startswith &quot;umfd-&quot; or AccountName endswith &quot;$&quot;)
+| where AccountSid !in (&quot;S-1-5-18&quot;, &quot;S-1-5-19&quot;, &quot;S-1-5-20&quot;)
+// ユーザー固有パスを正規化して集計しやすくする
+| extend NormalizedFolder = replace_regex(FolderPath, @&quot;(?i)^c:\\users\\[^\\]+\\&quot;, @&quot;C:\Users\&lt;user&gt;\&quot;)
+| extend NormalizedDir = replace_regex(NormalizedFolder, @&quot;\\[^\\]+$&quot;, &quot;&quot;)
+| summarize
+    TotalElevatedRuns = count(),
+    EntryPointRuns = countif(InitiatingProcessTokenElevation != &quot;TokenElevationTypeFull&quot;),
+    UniqueUsers = dcount(AccountName),
+    UniqueDevices = dcount(DeviceId),
+    SampleInitiators = make_set(InitiatingProcessFileName, 5)
+    by FileName, CompanyName = ProcessVersionInfoCompanyName, ProductName = ProcessVersionInfoProductName, NormalizedDir
+| order by UniqueUsers desc, EntryPointRuns desc
+| take 200
+</code></pre>
+<h3 id="ch2-20">クエリ 4：EPM 許可リスト設計用の署名者（デジタル証明書）付き棚卸し</h3>
+<p><strong>何が分かるか</strong>: <code>DeviceFileCertificateInfo</code> と結合することで、昇格アプリのデジタル署名有無・署名者（<code>Signer</code>）・信頼状態を確認でき、EPM の証明書ルール候補を抽出できる（※重くなりやすいためまず <code>7d</code>〜<code>14d</code> で試し、問題なければ <code>30d</code> に広げる）。</p>
+<pre><code class="language-kql">let Lookback = 14d;
+let ExcludedAccounts = dynamic([&quot;system&quot;, &quot;local service&quot;, &quot;network service&quot;, &quot;anonymous logon&quot;, &quot;&quot;]);
+let ExcludedDomains = dynamic([&quot;nt authority&quot;, &quot;font driver host&quot;, &quot;window manager&quot;]);
+let ElevatedApps =
+    DeviceProcessEvents
+    | where Timestamp &gt; ago(Lookback)
+    | where ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;
+    | where InitiatingProcessTokenElevation != &quot;TokenElevationTypeFull&quot;
+    | where AccountName !in~ (ExcludedAccounts)
+    | where AccountDomain !in~ (ExcludedDomains)
+    | where not(AccountName startswith &quot;dwm-&quot; or AccountName startswith &quot;umfd-&quot; or AccountName endswith &quot;$&quot;)
+    | where AccountSid !in (&quot;S-1-5-18&quot;, &quot;S-1-5-19&quot;, &quot;S-1-5-20&quot;)
+    | extend NormalizedDir = replace_regex(replace_regex(FolderPath, @&quot;(?i)^c:\\users\\[^\\]+\\&quot;, @&quot;C:\Users\&lt;user&gt;\&quot;), @&quot;\\[^\\]+$&quot;, &quot;&quot;)
+    | summarize
+        EntryPointRuns = count(),
+        UniqueUsers = dcount(AccountName),
+        UniqueDevices = dcount(DeviceId),
+        SampleSHA1 = any(SHA1)
+        by FileName, NormalizedDir, CompanyName = ProcessVersionInfoCompanyName;
+let CertInfo =
+    DeviceFileCertificateInfo
+    | where Timestamp &gt; ago(Lookback)
+    | summarize arg_max(Timestamp, IsSigned, IsTrusted, Signer, Issuer) by SHA1;
+ElevatedApps
+| join kind=leftouter CertInfo on $left.SampleSHA1 == $right.SHA1
+| project
+    FileName,
+    NormalizedDir,
+    CompanyName,
+    Signer = coalesce(Signer, &quot;(未署名または証明書未取得)&quot;),
+    IsSigned,
+    IsTrusted,
+    UniqueUsers,
+    UniqueDevices,
+    EntryPointRuns
+| order by UniqueUsers desc, EntryPointRuns desc
+| take 200
+</code></pre>
+<h3 id="ch2-21">クエリ 5：ユーザー別プロファイル（昇格日数・総回数・最終昇格日・利用アプリ）</h3>
+<p><strong>何が分かるか</strong>: ユーザーごとに「過去30日で何日昇格したか」「何回昇格したか」「最後にいつ昇格したか」を集計し、「ほぼ使っていない利用者」と「頻繁に使う利用者」を分類できる。</p>
+<pre><code class="language-kql">let Lookback = 30d;
+let ExcludedAccounts = dynamic([&quot;system&quot;, &quot;local service&quot;, &quot;network service&quot;, &quot;anonymous logon&quot;, &quot;&quot;]);
+let ExcludedDomains = dynamic([&quot;nt authority&quot;, &quot;font driver host&quot;, &quot;window manager&quot;]);
+DeviceProcessEvents
+| where Timestamp &gt; ago(Lookback)
+| where ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;
+| where AccountName !in~ (ExcludedAccounts)
+| where AccountDomain !in~ (ExcludedDomains)
+| where not(AccountName startswith &quot;dwm-&quot; or AccountName startswith &quot;umfd-&quot; or AccountName endswith &quot;$&quot;)
+| where AccountSid !in (&quot;S-1-5-18&quot;, &quot;S-1-5-19&quot;, &quot;S-1-5-20&quot;)
+| extend EventDateJST = bin(Timestamp + 9h, 1d)
+| summarize
+    ElevatedDays = dcount(EventDateJST),
+    TotalElevatedRuns = count(),
+    EntryPointRuns = countif(InitiatingProcessTokenElevation != &quot;TokenElevationTypeFull&quot;),
+    UniqueApps = dcount(FileName),
+    LastElevationTimeUTC = max(Timestamp),
+    TopApps = make_set(FileName, 10)
+    by AccountUpn = coalesce(AccountUpn, strcat(AccountDomain, &quot;\\&quot;, AccountName)), AccountName
+| extend LastElevationTimeJST = LastElevationTimeUTC + 9h
+| extend UsageBand = case(
+    ElevatedDays &gt;= 10, &quot;高頻度 (10日以上/30日)&quot;,
+    ElevatedDays &gt;= 3,  &quot;中頻度 (3〜9日/30日)&quot;,
+    &quot;低頻度 (1〜2日/30日)&quot;
+)
+| project AccountUpn, AccountName, UsageBand, ElevatedDays, EntryPointRuns, TotalElevatedRuns, UniqueApps, LastElevationTimeJST, TopApps
+| order by ElevatedDays desc, EntryPointRuns desc
+</code></pre>
+<h3 id="ch2-22">クエリ 6：ノイズ分離付き・昇格カテゴリ別集計（OS 自動昇格・アップデーター・業務アプリの切り分け）</h3>
+<p><strong>何が分かるか</strong>: 昇格実行を「OS 標準／自動昇格」「インストーラー／アップデーター」「管理・スクリプトツール」「その他（業務アプリ候補）」および「親プロセス種別」で自動分類し、純粋な業務要件だけを見分けられる。</p>
+<pre><code class="language-kql">let Lookback = 30d;
+let ExcludedAccounts = dynamic([&quot;system&quot;, &quot;local service&quot;, &quot;network service&quot;, &quot;anonymous logon&quot;, &quot;&quot;]);
+let ExcludedDomains = dynamic([&quot;nt authority&quot;, &quot;font driver host&quot;, &quot;window manager&quot;]);
+let OsNoiseApps = dynamic([
+    &quot;conhost.exe&quot;, &quot;dismhost.exe&quot;, &quot;consent.exe&quot;, &quot;dllhost.exe&quot;, &quot;taskhostw.exe&quot;,
+    &quot;svchost.exe&quot;, &quot;werfault.exe&quot;, &quot;searchindexer.exe&quot;, &quot;smartscreen.exe&quot;,
+    &quot;fodhelper.exe&quot;, &quot;computerdefaults.exe&quot;, &quot;sdclt.exe&quot;, &quot;slui.exe&quot;, &quot;compattelrunner.exe&quot;
+]);
+let UpdaterInstallerApps = dynamic([
+    &quot;msiexec.exe&quot;, &quot;setup.exe&quot;, &quot;install.exe&quot;, &quot;installer.exe&quot;, &quot;unins000.exe&quot;,
+    &quot;googleupdate.exe&quot;, &quot;microsoftedgeupdate.exe&quot;, &quot;officeclicktorun.exe&quot;,
+    &quot;adobearm.exe&quot;, &quot;zoominstaller.exe&quot;, &quot;update.exe&quot;
+]);
+let AdminShellTools = dynamic([
+    &quot;cmd.exe&quot;, &quot;powershell.exe&quot;, &quot;pwsh.exe&quot;, &quot;windowsterminal.exe&quot;, &quot;mmc.exe&quot;,
+    &quot;regedit.exe&quot;, &quot;taskmgr.exe&quot;, &quot;netsh.exe&quot;, &quot;sc.exe&quot;, &quot;bcdedit.exe&quot;, &quot;diskpart.exe&quot;
+]);
+DeviceProcessEvents
+| where Timestamp &gt; ago(Lookback)
+| where ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;
+| where InitiatingProcessTokenElevation != &quot;TokenElevationTypeFull&quot;
+| where AccountName !in~ (ExcludedAccounts)
+| where AccountDomain !in~ (ExcludedDomains)
+| where not(AccountName startswith &quot;dwm-&quot; or AccountName startswith &quot;umfd-&quot; or AccountName endswith &quot;$&quot;)
+| where AccountSid !in (&quot;S-1-5-18&quot;, &quot;S-1-5-19&quot;, &quot;S-1-5-20&quot;)
+| extend Category = case(
+    FileName in~ (OsNoiseApps), &quot;1_OS標準・自動昇格系（ノイズ候補）&quot;,
+    FileName in~ (UpdaterInstallerApps) or FileName has_any (&quot;setup&quot;, &quot;install&quot;, &quot;update&quot;), &quot;2_インストーラー・アップデーター系&quot;,
+    FileName in~ (AdminShellTools), &quot;3_管理ツール・シェル系&quot;,
+    &quot;4_業務アプリ・その他（EPMルール最有力候補）&quot;
+)
+| extend TriggerOrigin = case(
+    InitiatingProcessFileName =~ &quot;explorer.exe&quot;, &quot;エクスプローラー起点（手動操作濃厚）&quot;,
+    InitiatingProcessFileName in~ (&quot;svchost.exe&quot;, &quot;services.exe&quot;, &quot;intunemanagementextension.exe&quot;), &quot;サービス・管理基盤起点&quot;,
+    strcat(&quot;その他親プロセス: &quot;, InitiatingProcessFileName)
+)
+| summarize
+    EntryPointRuns = count(),
+    UniqueUsers = dcount(AccountName),
+    UniqueDevices = dcount(DeviceId)
+    by Category, FileName, CompanyName = ProcessVersionInfoCompanyName, TriggerOrigin
+| order by Category asc, UniqueUsers desc, EntryPointRuns desc
+</code></pre>
+<h3 id="ch2-23">クエリ 7：【補助】ローカル管理者権限を持つが「昇格実績ゼロ」のユーザー抽出</h3>
+<p><strong>何が分かるか</strong>: <code>DeviceLogonEvents</code> でローカル管理者としてサインイン実績があるユーザーと、<code>DeviceProcessEvents</code> で実際に昇格したユーザーを突き合わせ、<strong>「管理者権限を持っているのに30日間一度も使っていない（最優先で剥奪可能な）利用者」</strong>を洗い出せる。</p>
+<pre><code class="language-kql">let Lookback = 30d;
+let ExcludedAccounts = dynamic([&quot;system&quot;, &quot;local service&quot;, &quot;network service&quot;, &quot;anonymous logon&quot;, &quot;&quot;]);
+let ExcludedDomains = dynamic([&quot;nt authority&quot;, &quot;font driver host&quot;, &quot;window manager&quot;]);
+let LocalAdminLogonUsers =
+    DeviceLogonEvents
+    | where Timestamp &gt; ago(Lookback)
+    | where IsLocalAdmin == true
+    | where ActionType == &quot;LogonSuccess&quot;
+    | where AccountName !in~ (ExcludedAccounts)
+    | where AccountDomain !in~ (ExcludedDomains)
+    | where not(AccountName startswith &quot;dwm-&quot; or AccountName startswith &quot;umfd-&quot; or AccountName endswith &quot;$&quot;)
+    | summarize
+        AdminLogonCount = count(),
+        AdminDevices = make_set(DeviceName, 5),
+        LastAdminLogonUTC = max(Timestamp)
+        by AccountName;
+let ElevatedUsers =
+    DeviceProcessEvents
+    | where Timestamp &gt; ago(Lookback)
+    | where ProcessTokenElevation == &quot;TokenElevationTypeFull&quot;
+    | where InitiatingProcessTokenElevation != &quot;TokenElevationTypeFull&quot;
+    | where AccountName !in~ (ExcludedAccounts)
+    | where AccountDomain !in~ (ExcludedDomains)
+    | summarize
+        ElevatedDays = dcount(bin(Timestamp + 9h, 1d)),
+        EntryPointRuns = count()
+        by AccountName;
+LocalAdminLogonUsers
+| join kind=leftouter ElevatedUsers on AccountName
+| extend
+    ElevatedDays = coalesce(ElevatedDays, 0),
+    EntryPointRuns = coalesce(EntryPointRuns, 0),
+    MigrationPriority = case(
+        coalesce(ElevatedDays, 0) == 0, &quot;最優先（昇格実績ゼロ）&quot;,
+        ElevatedDays &lt;= 2,              &quot;高（低頻度：月1〜2日）&quot;,
+        &quot;中〜低（要EPMルール設計）&quot;
+    )
+| project AccountName, MigrationPriority, ElevatedDays, EntryPointRuns, AdminLogonCount, LastAdminLogonJST = LastAdminLogonUTC + 9h, AdminDevices
+| order by ElevatedDays asc, AdminLogonCount desc
+</code></pre>
+<hr>
+
+</section>
+
+<section class="card">
+<h2 id="ch4-24">第4章 確認できなかった点の一覧</h2>
+<p>以下の事項は、2026年12月16日時点の公開一次情報（Microsoft Learn 等）からは確定できなかったため、実テナントでの事前検証または契約窓口での確認が必要である。</p>
+<ol>
+<li><strong><code>ProcessIntegrityLevel</code> 列の正確な列挙値一覧</strong>: <code>DeviceProcessEvents</code> スキーマ本文に格納される文字列の厳密な一覧（<code>Untrusted</code> / <code>Low</code> / <code>Medium</code> / <code>High</code> / <code>System</code> 等）が明記されていなかった。実環境で <code>DeviceProcessEvents | distinct ProcessIntegrityLevel</code> を実行して確認すること。</li>
+<li><strong>Over-the-Shoulder 昇格（標準ユーザー＋別管理者資格情報入力）時の <code>InitiatingProcessAccountName</code> の OS ビルド別挙動</strong>: 作成プロセスの <code>AccountName</code> には昇格先管理者アカウントが入るが、親プロセスが常に元ユーザー（<code>explorer.exe</code> 等）として記録されるか、AppInfo サービス（<code>svchost.exe</code> / <code>SYSTEM</code>）が挟まるかの厳密な仕様記載は公式スキーマ上に見当たらなかった。実機で1回テスト実行してレコード構造を確認すること。</li>
+<li><strong>Intune EPM 単体アドオン／Intune Suite の2026年12月時点の日本円公式定価</strong>: 米国ドル参考価格（EPM 単体 $3/ユーザー/月、Intune Suite $10/ユーザー/月）は複数ソースで確認できたが、Microsoft 公式の最新日本円価格表（特に2026年7月改定後の正確な円建て定価）は未確認。Microsoft 365 管理センターまたはリセラー見積りで確認すること。</li>
+<li><strong>Windows 11 Administrator Protection 有効時の <code>DeviceProcessEvents</code> 上の記録変化</strong>: 隠し管理者アカウント（システム生成の分離プロファイル）で昇格実行されたプロセスが、MDE の <code>AccountName</code> / <code>AccountSid</code> / <code>ProcessTokenElevation</code> にどのように記録されるか（元ユーザー名か、システム生成アカウント名か）については、2026年12月時点で Microsoft Learn に明示的な記載が確認できなかった。Administrator Protection 併用を検討する場合はパイロット端末で実測すること。</li>
+</ol>
+
+</section>
+
+<footer class="doc">調査基準日: 2026年12月16日 ／ 出典: Microsoft Learn 等の一次情報（各項目に出典リンクを記載）</footer>
+</div>
+</body>
+</html>
