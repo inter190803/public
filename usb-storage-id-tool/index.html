@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外部記憶媒体 識別情報表示ツール 設計書（Windows / macOS）</title>
+<meta name="description" content="USBメモリ・外付けHDD等の VID / PID / シリアル番号と論理ボリュームを対応づけて表示するツールの設計書。Windows は PowerShell + WinForms、Mac は Swift。シリアルの3層区別、PnP親チェーンとIOKitによる取得経路、精度・性能・CSV仕様までを一次情報に基づいて設計。">
+<style>
+:root{
+  --ink:#1a2332; --muted:#5a6a7f; --line:#d7dee8; --bg:#f4f6f9;
+  --accent:#0b5cad; --accent-bg:#eaf2fa; --card:#ffffff;
+  --conf:#0d7a43; --conf-bg:#e6f4ec; --prac:#9a6a00; --prac-bg:#fdf3d7;
+  --unconf:#b03a2e; --unconf-bg:#fbeae8; --code-bg:#0f1b2d; --code-ink:#dbe7f5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;
+  line-height:1.85;font-size:16px;-webkit-text-size-adjust:100%}
+.page{max-width:920px;margin:0 auto;padding:32px 20px 72px}
+header.doc{background:linear-gradient(135deg,#0b3d6e,#0b5cad);color:#fff;
+  border-radius:14px;padding:34px 30px 26px;margin-bottom:22px}
+header.doc h1{font-size:1.55rem;line-height:1.5;margin:0 0 14px}
+header.doc .meta{font-size:.9rem;color:#d6e6f5}
+header.doc .meta ul{margin:6px 0;padding-left:1.2em}
+header.doc .meta code{background:rgba(255,255,255,.16);color:#fff}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:28px 30px;margin-bottom:22px}
+section.summary{border:2px solid var(--accent);background:var(--accent-bg)}
+section.summary h2{border-bottom-color:#bcd6ef}
+h2{font-size:1.32rem;line-height:1.5;margin:.2em 0 .8em;padding-bottom:.35em;
+  border-bottom:2px solid var(--line)}
+h3{font-size:1.13rem;line-height:1.55;margin:1.5em 0 .55em;padding-left:.55em;
+  border-left:4px solid var(--accent)}
+h4{font-size:1.02rem;margin:1.3em 0 .45em;color:#0b3d6e}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0 .8em;padding-left:1.5em}
+li{margin:.28em 0}
+a{color:var(--accent);word-break:break-all}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  background:#eef2f7;border:1px solid #dde5ee;border-radius:5px;
+  padding:.05em .35em;font-size:.86em;word-break:break-all}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;
+  padding:16px 18px;overflow-x:auto;line-height:1.6;margin:.9em 0}
+pre code{background:none;border:none;color:inherit;padding:0;font-size:.84rem;word-break:normal}
+.table-wrap{overflow-x:auto;margin:.9em 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.65;min-width:560px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#eef3f9}
+tr td:last-child,tr th:last-child{border-right:none}
+tbody tr:last-child td{border-bottom:none}
+blockquote{background:#f7f9fc;border-left:4px solid var(--muted);
+  margin:.9em 0;padding:.6em 1em;color:#33475e}
+blockquote p{margin:.3em 0}
+hr{border:none;border-top:1px solid var(--line);margin:1.4em 0}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px 30px 12px;margin-bottom:22px}
+nav.toc h2{font-size:1.05rem;border-bottom:none;margin-bottom:.3em;padding-bottom:0}
+nav.toc ul{columns:2;column-gap:36px;margin:.2em 0 .6em}
+nav.toc li{margin:.32em 0;break-inside:avoid}
+footer.doc{color:var(--muted);font-size:.85rem;text-align:center;margin-top:8px}
+/* --- GUI mock --- */
+.mock-note{font-size:.82rem;color:var(--muted);margin:1em 0 .4em}
+.mock-window{border:1px solid #b9c4d2;border-radius:10px;overflow:hidden;
+  background:#fdfdfe;font-size:.8rem;line-height:1.55;margin:.4em 0 1.2em;
+  box-shadow:0 4px 18px rgba(20,40,70,.12)}
+.mock-titlebar{background:linear-gradient(180deg,#eef3f9,#dde7f2);padding:7px 12px;
+  display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c3cfdd}
+.mock-title{font-weight:700;color:#20344d}
+.mock-winbtns i{display:inline-block;width:11px;height:11px;border-radius:50%;
+  background:#c8d3e0;margin-left:6px}
+.mock-winbtns i.close{background:#e08a80}
+.mock-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:8px 12px;border-bottom:1px solid #e2e8f0;background:#f7fafc}
+.mock-radio{border:1px solid #c3cfdd;border-radius:999px;padding:2px 10px;background:#fff}
+.mock-radio.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.mock-search{border:1px solid #c3cfdd;border-radius:6px;padding:2px 10px;color:#7a8aa0;background:#fff;flex:1;min-width:180px}
+.mock-check{color:#33475e}
+.mock-btn{border:1px solid #c3cfdd;border-radius:6px;padding:3px 12px;background:#fff;font-weight:600}
+.mock-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.mock-auto{margin-left:auto;color:#33475e}
+table.mock-table{min-width:0;font-size:.76rem;line-height:1.5}
+table.mock-table th{background:#eef3f9;white-space:nowrap}
+table.mock-table td{white-space:nowrap}
+table.mock-table tr.child td{background:#fbfcfe;color:#43536a}
+table.mock-table tr.group td{background:#f2f7fc}
+.mono{font-family:Consolas,"Liberation Mono",Menlo,monospace}
+.ditto{color:#8a99ad}
+.num{text-align:right}
+.mock-badge{display:inline-block;border-radius:999px;padding:0 .55em;font-size:.72rem;font-weight:700}
+.mock-badge.ext{background:var(--conf-bg);color:var(--conf);border:1px solid #bfe3cf}
+.mock-conf{font-weight:700;white-space:nowrap}
+.mock-conf.high{color:var(--conf)}
+.mock-conf.mid{color:var(--prac)}
+.mock-conf.low{color:var(--unconf)}
+.mock-detail{border-top:2px solid #c3cfdd;background:#fbfcfe;padding:10px 12px}
+.mock-detail-head{font-weight:700;color:#20344d;margin-bottom:6px}
+.mock-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.mock-warn{grid-column:1/-1;background:var(--prac-bg);border:1px solid #ecd9a0;
+  border-radius:8px;padding:6px 10px;color:#6b5200}
+.mock-statusbar{display:flex;flex-wrap:wrap;gap:6px 22px;background:#eef3f9;
+  border-top:1px solid #c3cfdd;padding:6px 12px;color:#43536a;font-size:.76rem}
+@media (max-width:640px){
+  body{font-size:15px}
+  .page{padding:16px 10px 48px}
+  header.doc{padding:24px 18px 18px}
+  section.card{padding:20px 16px}
+  .mock-detail-grid{grid-template-columns:1fr}
+  nav.toc ul{columns:1}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc">
+<h1>外部記憶媒体 識別情報表示ツール 設計書</h1>
+<div class="meta">
+<p>許可リスト運用の前提として、接続中の外部記憶媒体（USBメモリ・外付けHDD/SSD等）の VID / PID / シリアル番号と論理ボリュームを正確に対応づけて表示するツールの設計書。対象 OS は Windows と macOS。本書は設計のみで、実装は含まない。</p>
+<ul>
+<li>作成: 2026-12-17</li>
+<li>設計確定: 一次情報調査（Microsoft Learn / Apple Developer Documentation 等）に基づき Antigravity Neon で確定、ガフが照合・統合</li>
+<li>凡例: <code>[事実]</code> 一次情報で確認済み / <code>[設計判断]</code> 本設計での決定 / <code>[設計目標]</code> 目標値 / <code>[推測]</code> / <code>[要実機確認]</code> 第13章に集約</li>
+</ul>
+</div>
+</header>
+<section class="card summary">
+<h2>要点</h2>
+<h3>設計の結論</h3>
+<ul>
+<li><strong>主キーは「USB 記述子シリアル」</strong>: 許可リスト照合（例: Microsoft Defender for Endpoint のデバイス制御）で実際に使われるのは、デバイス インスタンス パスの末尾＝USB ディスクリプタの <code>iSerialNumber</code> 由来値。ストレージ層のシリアルやボリュームシリアルとは別物であり、本設計では3層を厳密に分離して表示する（第2章）。</li>
+<li><strong>データモデルは物理デバイス起点＋ボリューム LEFT JOIN</strong>: 論理ドライブ起点だと未フォーマット・ロック中・レター未割当の媒体が消えるため、必ず物理起点で列挙し、ボリュームは 0..N 件を結合する（第4章）。</li>
+<li><strong>Windows: PowerShell 5.1 + WinForms</strong>。VID/PID/シリアルは PnP 親チェーン（<code>DEVPKEY_Device_Parent</code>）を辿って USB ノードから解決するのが主軸。UAS（<code>SCSI\</code> 列挙）でもこの方式なら空振りしない（第7章）。</li>
+<li><strong>Mac: Swift（SwiftUI/AppKit）</strong>。IOKit の <code>IOUSBHostDevice</code> 列挙＋IOMedia 親辿り＋DiskArbitration 結合が主経路。<code>system_profiler</code> / <code>diskutil</code> は遅さと解析の脆さから検証・フォールバック専用（第8章）。</li>
+<li><strong>精度</strong>: OS 生成 ID（<code>&amp;</code> 含有）の疑い、固定・重複シリアル、ブリッジケースを自動検知し、信頼度ランク（High / Medium / Low / None）で「個体指定で登録してよいか」を明示する（第9章）。</li>
+<li><strong>性能</strong>: 取得は全て非同期、ボリューム単位 2秒・全体 8秒の2段階タイムアウトと部分結果表示で、応答しない媒体があっても画面を固めない。挿抜はイベント駆動＋デバウンス、手動再検出を正とする（第10章）。</li>
+<li><strong>CSV</strong>: 1ボリューム1行・全32列の Win/Mac 共通スキーマ。UTF-8 BOM、VID/PID への <code>0x</code> 接頭辞で Excel の識別子破壊を防ぎ、媒体由来文字列には CSV インジェクション対策を適用する（第11章）。</li>
+</ul>
+<h3>未確定事項</h3>
+<p>実装着手前に実機で確認すべき10件（Mac の TCC 発火条件、企業端末の CLM/AppLocker 制約、Storage モジュールの権限差、Thunderbolt 直結 SSD の実値 等）を第13章に集約した。本書の数値目標はいずれも設計目標であり、実測値ではない。</p>
+</section>
+<nav class="toc"><h2>目次</h2><ul><li><a href="#ch1">1. 目的と位置づけ</a></li><li><a href="#ch2">2. 用語と識別子の整理</a></li><li><a href="#ch3">3. 対象範囲</a></li><li><a href="#ch4">4. 共通データモデル</a></li><li><a href="#ch5">5. 機能設計</a></li><li><a href="#ch6">6. 画面設計</a></li><li><a href="#ch7">7. Windows 設計</a></li><li><a href="#ch8">8. Mac 設計</a></li><li><a href="#ch9">9. 精度設計</a></li><li><a href="#ch10">10. 性能・安定性設計</a></li><li><a href="#ch11">11. CSV 仕様</a></li><li><a href="#ch12">12. エッジケース対応表</a></li><li><a href="#ch13">13. 要実機確認事項（[要実機確認]）</a></li><li><a href="#ch14">14. 一次情報の出典一覧</a></li></ul></nav>
+<section class="card legend"><blockquote>
+<p><strong>凡例（情報の性質の区別）</strong>
+本設計書では、記述の根拠を明確にするため以下のラベルを付与する。
+- <strong><code>[事実]</code></strong>: 一次情報（Microsoft Learn / Apple Developer Documentation / USB 仕様 / SANS 研究等）で確認済みの仕様・挙動。
+- <strong><code>[設計判断]</code></strong>: 本ツールにおける要件充足のためのアーキテクチャ・仕様上の決定事項。
+- <strong><code>[設計目標]</code></strong>: 性能・応答時間等の目標値（実機計測でチューニングする前提の設計値）。
+- <strong><code>[推測]</code></strong>: 一次情報から合理的に導かれる見込みだが、環境依存性があり確定していない事項。
+- <strong><code>[要実機確認]</code></strong>: 実装着手前またはプロトタイプ段階で実機検証が必須となる確認項目（第13章に集約）。</p>
+</blockquote>
+<hr />
+</section>
+<section class="card" id="ch1">
+<h2>1. 目的と位置づけ</h2>
+<h3>1.1 背景と目的</h3>
+<p>企業・組織において USB メモリや外付け HDD/SSD 等の外部記憶媒体の利用を制御する際、許可リスト（ホワイトリスト）運用が広く採用されている。しかし運用現場では、以下の課題が頻発する。</p>
+<ol>
+<li><strong>物理媒体と論理ドライブの対応づけが困難</strong>: 複数台の外部媒体を同時接続した際、「今エクスプローラーの <code>D:</code> ドライブ（または macOS の <code>/Volumes/BACKUP</code>）として見えている媒体が、どの VID / PID / シリアル番号の物理デバイスなのか」を OS 標準 UI だけで正確に突き合わせるには、デバイスマネージャーやディスク管理・システム情報を往復する必要があり、誤登録のリスクが高い。</li>
+<li><strong>許可リスト照合値と別レイヤーのシリアル混同</strong>: OS や管理ツール上で「シリアル番号」と表示される値には、USB 記述子由来・ストレージ層（SCSI/ATA）由来・ファイルシステム層（ボリュームシリアル）の3系統が存在し、誤った値を許可リストへ登録すると許可が効かない。</li>
+<li><strong>シリアル欠落・OS 生成 ID・ブリッジ変換の見落とし</strong>: USB 仕様上シリアル番号を持たない安価な媒体や、外付けケースのブリッジチップ経由の媒体では、個体識別が不安定または不可能となるが、運用者がそれに気づかず申請・登録してしまう。</li>
+</ol>
+<p>本ツールは、<strong>端末に接続中の外部記憶媒体の識別情報（VID / PID / シリアル番号等）と、論理ボリューム情報（ドライブレター / マウントポイント、ラベル、容量等）を正確に紐づけて一覧・詳細表示し、許可リスト申請・棚卸し・障害切り分けを支援すること</strong>を目的とする。</p>
+<h3>1.2 許可リスト運用との接続と照合識別子の定義</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> Microsoft Defender for Endpoint（MDE）のデバイス制御ポリシー（Device control policies）では、リムーバブル記憶域の識別子として <code>VID</code>（ベンダーID）、<code>PID</code>（プロダクトID）、<code>SerialNumberId</code>（シリアル番号）等を使用する。</li>
+<li><strong><code>[事実]</code></strong> MDE のドキュメント上、Windows デバイスマネージャーの「デバイス インスタンス パス（Device Instance Path）」は <code>USB\VID_090C&amp;PID_1000\FBH1111183300721</code> の形式をとり、その<strong>末尾要素（<code>FBH1111183300721</code>）が <code>SerialNumberId</code> に対応</strong>する。これは USB デバイスディスクリプタの <code>iSerialNumber</code> 文字列由来の値である。</li>
+<li><strong><code>[設計判断]</code></strong> したがって本ツールでは、許可リスト運用で実際に照合される識別子の正（Primary Identifier）を以下の3点セットと定義し、最優先で表示・出力する。
+  1. <strong>VID</strong>: USB ベンダーID（4桁16進数）
+  2. <strong>PID</strong>: USB プロダクトID（4桁16進数）
+  3. <strong>デバイスシリアル（USB 記述子シリアル）</strong>: USB デバイスノードが報告する <code>iSerialNumber</code> 由来値（Windows の USB デバイスインスタンスID末尾、macOS の <code>IOUSBHostDevice</code> の <code>"USB Serial Number"</code>）</li>
+</ul>
+<h3>1.3 ツールの責務範囲（スコープ外）</h3>
+<ul>
+<li><strong><code>[設計判断]</code></strong> 本ツールは<strong>完全な読み取り専用（Read-Only）の可視化・エクスポートツール</strong>とする。許可リスト（MDE / Intune / MDM / EDR 等）への直接登録、デバイスのブロック・アンマウント・フォーマット、レジストリ変更等は一切行わない。</li>
+</ul>
+<hr />
+
+</section><section class="card" id="ch2">
+<h2>2. 用語と識別子の整理</h2>
+<h3>2.1 シリアル番号の3層構造</h3>
+<p>外部記憶媒体には名称の似た3種類の「シリアル番号」が存在する。本ツールではこれらを厳密に分離して管理・表示し、混同を防止する。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">層（レイヤー）</th>
+<th style="text-align: left;">本設計書での用語</th>
+<th style="text-align: left;">由来・意味</th>
+<th style="text-align: left;">Windows での代表的取得元</th>
+<th style="text-align: left;">macOS での代表的取得元</th>
+<th style="text-align: left;">許可リスト照合での扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>第1層: USB バス / デバイス層</strong></td>
+<td style="text-align: left;"><strong>デバイスシリアル</strong>（USB 記述子シリアル）</td>
+<td style="text-align: left;"><code>[事実]</code> USB デバイスディスクリプタの <code>iSerialNumber</code> 文字列。USB 仕様上は<strong>任意項目</strong>であり未実装の製品が存在する。</td>
+<td style="text-align: left;">USB 親ノードの <code>DeviceInstanceId</code> 末尾要素（例: <code>USB\VID_090C&amp;PID_1000\&lt;ここ&gt;</code>）</td>
+<td style="text-align: left;"><code>IOUSBHostDevice</code> の <code>"USB Serial Number"</code> プロパティ</td>
+<td style="text-align: left;"><strong>照合の正（必須表示）</strong>。欠落・OS生成IDの場合は個体指定不可として警告する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>第2層: ストレージ / ブロックデバイス層</strong></td>
+<td style="text-align: left;"><strong>ストレージシリアル</strong>（ディスクシリアル）</td>
+<td style="text-align: left;"><code>[事実]</code> SCSI INQUIRY（VPD Page 0x80 等）や ATA/NVMe コマンド経由で報告される媒体・ブリッジ側のシリアル。USB 記述子シリアルとは別物になり得る。外付けケースではブリッジチップ側の値が見えることがある。</td>
+<td style="text-align: left;"><code>Win32_DiskDrive.SerialNumber</code> / <code>MSFT_Disk.SerialNumber</code></td>
+<td style="text-align: left;"><code>IOBlockStorageDevice</code> の <code>"Device Characteristics"</code> 内 <code>"Serial Number"</code></td>
+<td style="text-align: left;"><strong>切り分け・補助情報（保持）</strong>。第1層との不一致検知やブリッジケース判定に利用する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>第3層: ファイルシステム / 論理ボリューム層</strong></td>
+<td style="text-align: left;"><strong>ボリュームシリアル / Volume UUID</strong></td>
+<td style="text-align: left;"><code>[事実]</code> パーティションをフォーマット（初期化）した際にファイルシステムへ割り当てられる識別子。再フォーマットで変化し、クローンコピーで複製され得る。</td>
+<td style="text-align: left;"><code>Win32_LogicalDisk.VolumeSerialNumber</code>（8桁16進等）</td>
+<td style="text-align: left;">DiskArbitration の <code>DAVolumeUUID</code>（<code>kDADiskDescriptionVolumeUUIDKey</code>）</td>
+<td style="text-align: left;"><strong>許可リストには使用不可（保持・混同防止）</strong>。詳細ペインおよび CSV の論理ボリューム列に明確に区別して格納する。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.2 その他の主要用語</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">用語</th>
+<th style="text-align: left;">定義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>物理デバイス（USB / バスノード）</strong></td>
+<td style="text-align: left;">PC のバス（USB / Thunderbolt 等）に物理接続された機器単位。1つの USB デバイスが複数の論理ユニット（マルチ LUN）や複数機能（複合デバイス）を持つことがある。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ストレージユニット（ディスク / LUN）</strong></td>
+<td style="text-align: left;">OS がブロックデバイスとして認識する単位（Windows: <code>\\.\PHYSICALDRIVE n</code>、macOS: Whole <code>IOMedia</code> である <code>/dev/diskN</code>）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>論理ボリューム</strong></td>
+<td style="text-align: left;">パーティションまたは APFS コンテナ上に構築され、ドライブレターやマウントポイントが割り当てられ得るファイルシステム単位（Windows: <code>D:</code> 等、macOS: <code>/Volumes/XXX</code> 等）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>デバイスインスタンスID（Windows）</strong></td>
+<td style="text-align: left;"><code>[事実]</code> PnP マネージャーが各デバイスノードに付与する一意の識別子（例: <code>USB\VID_090C&amp;PID_1000\FBH1111183300721</code>）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ハードウェアID（Windows）</strong></td>
+<td style="text-align: left;"><code>[事実]</code> ドライバ照合用 ID。USB では <code>USB\VID_vvvv&amp;PID_pppp&amp;REV_rrrr</code> 形式をとり、リビジョン（REV）を含む。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>生成 ID（OS 生成シリアル）</strong></td>
+<td style="text-align: left;"><code>[事実]</code> USB デバイスに <code>iSerialNumber</code> が無い場合、Windows が接続ポート位置等から動的に生成してインスタンスID末尾へ割り当てる ID（例: <code>6&amp;1dad96a8&amp;0&amp;0000</code>）。端末・ポートが変わると変化するため許可リスト登録に適さない。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.3 ツールの主キー（内部識別子）の決め方</h3>
+<ul>
+<li><strong><code>[設計判断]</code></strong> <code>VID + PID + デバイスシリアル</code> の組は、シリアル欠落・重複・マルチ LUN により一意にならないため、<strong>ツールの内部主キーにしてはならない</strong>。</li>
+<li><strong><code>[設計判断]</code></strong> 本ツールでは、以下の2階層の安定キーを内部主キーとして採用する。
+  1. <strong>ストレージユニット主キー（<code>storage_unit_key</code>）</strong> — 物理媒体一覧の基本行キー<ul>
+<li><strong>Windows</strong>: <code>DiskInstanceId</code>（<code>Win32_DiskDrive.PNPDeviceID</code>、例: <code>USBSTOR\DISK&amp;VEN_...</code> または <code>SCSI\DISK&amp;...</code>）。ストレージを伴わない USB デバイス（全デバイス表示モード時）は <code>UsbInstanceId</code> を採用。</li>
+<li><strong>macOS</strong>: Whole <code>IOMedia</code> の <code>IORegistryEntryID</code>（64bit 整数を16進文字列化）または <code>WholeBSDName</code>（例: <code>disk4</code>）＋ <code>IOUSBHostDevice</code> の <code>IORegistryEntryID</code>。非ストレージ USB デバイスは <code>IOUSBHostDevice</code> の <code>IORegistryEntryID</code> を採用。
+  2. <strong>親デバイスグループキー（<code>usb_device_key</code>）</strong> — マルチ LUN や複合デバイスを同一物理機器として紐づけるキー</li>
+<li><strong>Windows</strong>: 解決された親 USB ノードの <code>DeviceInstanceId</code>（例: <code>USB\VID_xxxx&amp;PID_yyyy\zzzz</code>）。</li>
+<li><strong>macOS</strong>: 親 <code>IOUSBHostDevice</code> の <code>IORegistryEntryID</code>（および補助として <code>locationID</code>）。
+  3. <strong>論理ボリューム主キー（<code>volume_key</code>）</strong></li>
+<li><strong>Windows</strong>: ボリューム GUID パス（<code>\\?\Volume{...}\</code>）を優先し、未取得時は <code>DiskIndex + PartitionIndex + DriveLetter</code>。</li>
+<li><strong>macOS</strong>: <code>VolumeBSDName</code>（例: <code>disk5s1</code>）＋ <code>VolumeUUID</code>（存在時）。</li>
+</ul>
+</li>
+</ul>
+<hr />
+
+</section><section class="card" id="ch3">
+<h2>3. 対象範囲</h2>
+<h3>3.1 外部記憶媒体の定義</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> Windows の <code>Win32_LogicalDisk.DriveType = 2</code>（Removable）のみを条件にすると、<strong>固定ディスク（Fixed / <code>DriveType = 3</code>）として振る舞う USB 外付け HDD/SSD や Windows To Go 認証系 USB メモリを取りこぼす</strong>。</li>
+<li><strong><code>[設計判断]</code></strong> したがって本ツールの「外部記憶媒体（既定モードの対象）」は、論理ドライブ種別ではなく<strong>物理バス経路とストレージ構造</strong>により定義する。</li>
+<li><strong>基本定義</strong>: OS にブロックストレージデバイス（ディスク）として認識されており、かつ以下のいずれかを満たす媒体。<ol>
+<li>PnP / IOKit の親チェーン上に USB バスノード（Windows: <code>USB\VID_...</code> / macOS: <code>IOUSBHostDevice</code>）が存在する（USB マスストレージ BOT および UAS/UASP を包含）。</li>
+<li>外部インターフェース（Thunderbolt / USB4 / FireWire / 外部 SD カードスロット等）経由で接続された非内蔵ストレージ（macOS: <code>DeviceInternal == false</code>、Windows: <code>BusType</code> が USB / SD / MMC / FireWire 等、または外部リムーバブル判定）。</li>
+</ol>
+</li>
+<li><strong>除外対象（既定モードでは非表示、全デバイス表示モードでは「対象外」として表示）</strong>:<ul>
+<li>内蔵システムディスク・内蔵固定ディスク（SATA / NVMe / Apple Fabric 等で内蔵判定されたもの）</li>
+<li>仮想ディスク（VHD / VHDX / ISO / macOS DMG ディスクイメージ / RAM ディスク）</li>
+<li>ネットワークドライブ（SMB / NFS / WebDAV）</li>
+<li>ストレージを伴わない USB デバイス（マウス、キーボード、Web カメラ、ハブ単体等）</li>
+</ul>
+</li>
+</ul>
+<h3>3.2 境界ケースの扱い</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">境界ケース</th>
+<th style="text-align: left;">技術的背景・OS上の特徴</th>
+<th style="text-align: left;">既定モード（外部記憶媒体のみ）</th>
+<th style="text-align: left;">全デバイス表示モード</th>
+<th style="text-align: left;">本ツールでの扱い・補足</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>UAS / UASP 接続の外付け SSD・HDD</strong></td>
+<td style="text-align: left;"><code>[事実]</code> Windows では <code>USBSTOR\</code> ではなく <code>SCSI\DISK&amp;...</code> として列挙されるが、PnP 親を辿ると <code>USB\VID_...</code> に到達する。macOS では <code>IOUSBHostDevice</code> 配下に UASP ドライバ経由で <code>IOMedia</code> がぶら下がる。</td>
+<td style="text-align: left;"><strong>対象（表示）</strong></td>
+<td style="text-align: left;"><strong>対象（表示）</strong></td>
+<td style="text-align: left;">親チェーン遡上により USB VID / PID / デバイスシリアルを正確に解決し、バス種別を <code>USB (UASP)</code> 等と明示する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Thunderbolt / USB4 接続ストレージ</strong></td>
+<td style="text-align: left;"><code>[推測]</code> USB トンネリング経由なら USB ノードが出現するが、PCIe トンネリング直結の NVMe ケースは USB ノードを持たない（Windows: <code>PCI\VEN_...</code>、macOS: <code>IOPCIDevice</code> / <code>DeviceProtocol = "PCI-Express"</code> 等）。</td>
+<td style="text-align: left;"><strong>対象（表示）</strong></td>
+<td style="text-align: left;"><strong>対象（表示）</strong></td>
+<td style="text-align: left;">USB 経由なら USB VID/PID を表示。PCIe 直結時は外部ストレージとして表示しつつ、USB VID/PID は「非USB接続（対象外）」と明示し、PCI ベンダー/デバイスID・ストレージシリアルを保持情報へ格納する（<code>[要実機確認]</code>）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SD カードリーダー（USB 外付け / 内蔵）</strong></td>
+<td style="text-align: left;"><code>[事実]</code> USB 外付けリーダーはリーダー本体の VID / PID / シリアルが報告される。内蔵 PCIe 型リーダーは USB VID/PID を持たない場合がある。挿入された SD カード自体の固有シリアル（CID）は一般的な USB マスストレージ規格では OS へ透過されない。</td>
+<td style="text-align: left;"><strong>対象（表示）</strong></td>
+<td style="text-align: left;"><strong>対象（表示）</strong></td>
+<td style="text-align: left;">USB 外付けリーダーはリーダーの VID/PID/シリアルを表示し、カード固有識別ではない旨の注記（またはカード未挿入時の状態）を示す。内蔵リーダーは <code>BusType=SD</code> 等で外部媒体扱いとする。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>マルチ LUN デバイス</strong>（多スロットカードリーダー、一部複合ストレージ）</td>
+<td style="text-align: left;">1つの USB デバイス（同一 VID/PID/デバイスシリアル）配下に複数の <code>DISK</code> / <code>IOMedia</code>（LUN 0, LUN 1...）がぶら下がる。</td>
+<td style="text-align: left;"><strong>対象（LUN ごとに表示）</strong></td>
+<td style="text-align: left;"><strong>対象（表示）</strong></td>
+<td style="text-align: left;">同一の <code>usb_device_key</code> でグルーピングしつつ、スロット（LUN）単位でストレージ情報を表示。未挿入スロット（容量 0・メディアなし）も状態明示する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>未フォーマット / RAW / ロック中（BitLocker・FileVault）/ レター未割当・アンマウント媒体</strong></td>
+<td style="text-align: left;">論理ボリューム情報の一部または全部が欠落する。論理起点クエリでは一覧から消失する。</td>
+<td style="text-align: left;"><strong>対象（表示）</strong></td>
+<td style="text-align: left;"><strong>対象（表示）</strong></td>
+<td style="text-align: left;"><strong>物理デバイス起点 LEFT JOIN</strong> により必ず表示し、マウント状態を <code>未マウント</code> / <code>ロック中</code> / <code>未初期化・RAW</code> 等として明示する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>複合デバイス（Composite Device）</strong></td>
+<td style="text-align: left;"><code>[事実]</code> 複数インターフェースを持つ USB 機器（例: 暗号化 USB メモリの「仮想 CD-ROM＋データ領域」、ハブ内蔵機器等）。Windows では子ノードが <code>USB\VID_...&amp;PID_...&amp;MI_00</code> のようにインターフェース番号付きになる。</td>
+<td style="text-align: left;"><strong>対象（ストレージ機能を持つ親/子を表示）</strong></td>
+<td style="text-align: left;"><strong>対象（全インターフェース・親を表示）</strong></td>
+<td style="text-align: left;">Windows では <code>MI_xx</code> 層で止めず、さらに親の複合デバイス本体（<code>USB\VID_vvvv&amp;PID_pppp\&lt;serial&gt;</code>）まで遡って本来の VID/PID/デバイスシリアルを解決する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MTP / PTP デバイス</strong>（スマートフォン、デジカメ）</td>
+<td style="text-align: left;">ブロックデバイス（<code>Win32_DiskDrive</code> / <code>IOMedia</code>）としてマウントされず、Windows では WPD（Windows Portable Devices）、macOS では ImageCapture 経由の USB デバイスとして認識される。</td>
+<td style="text-align: left;"><strong>除外（既定）</strong></td>
+<td style="text-align: left;"><strong>表示（区分: 非マスストレージ USB）</strong></td>
+<td style="text-align: left;">「スマホが外部記憶媒体一覧に出ない」時の切り分けとして、全デバイス表示モードで USB VID/PID/シリアルとクラス種別を確認できるようにする。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>USB ハブ単体 / HID / オーディオ等</strong></td>
+<td style="text-align: left;">ストレージ層を持たない一般 USB デバイス。</td>
+<td style="text-align: left;"><strong>除外</strong></td>
+<td style="text-align: left;"><strong>表示（区分: 対象外）</strong></td>
+<td style="text-align: left;">外部媒体が認識不良で不明デバイスやハブ止まりになっている際の切り分け用に、全デバイス表示モードで確認可能とする。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+
+</section><section class="card" id="ch4">
+<h2>4. 共通データモデル</h2>
+<h3>4.1 データ構造方針（物理起点 LEFT JOIN と粒度固定）</h3>
+<ul>
+<li><strong><code>[設計判断]</code></strong> 内部データモデルは <strong>「物理デバイス（ストレージユニット）起点 → 論理ボリュームを LEFT JOIN（1 : 0..N）」</strong> とする。論理ボリュームが存在しない媒体（未フォーマット、ロック中、ドライブレター未割当、アンマウント、カード未挿入リーダー）も絶対に欠落させない。</li>
+<li><strong><code>[設計判断]</code></strong> 1媒体に複数ボリューム（例: 複数パーティション、APFS コンテナ内の複数ボリューム）が存在する場合の粒度方針を以下の通り最初に固定する。</li>
+<li><strong>内部モデル（メモリ上）</strong>: <code>PhysicalDevice</code>（1） → <code>LogicalVolume</code>（0..N）の親子階層オブジェクト。</li>
+<li><strong>GUI 表示</strong>: 親行（物理媒体：VID / PID / シリアル等）の下に子行（論理ボリューム：ドライブレター / マウントポイント、ラベル、容量等）をネスト展開、または 1 ボリューム時は1行集約表示（詳細は第6章）。</li>
+<li><strong>CSV 出力</strong>: <strong>「1論理ボリューム = 1行」</strong>のフラット構造（親の物理デバイス情報を各行に重複出力）。論理ボリュームが 0 件の物理媒体も、論理ボリューム列を空欄として <strong>必ず 1 行出力</strong>する（詳細は第11章）。</li>
+</ul>
+<pre><code class="language-text">[PhysicalDevice (storage_unit_key)]  ── 1 : 0..N (LEFT JOIN) ──&gt; [LogicalVolume (volume_key)]
+  ├── 親USB/バス識別情報 (VID, PID, DeviceSerial, UsbInstanceId / IORegistryID ...)
+  ├── ストレージ層情報 (StorageSerial, DiskPath, PhysicalSize, BusType ...)
+  ├── 判定・信頼度情報 (TargetCategory, SerialStatus, WarningCodes ...)
+  └── Volumes[]
+        ├── Volume 1 (DriveLetter / MountPoint, Label, FS, Total, Free, VolumeSerial/UUID ...)
+        └── Volume 2 (...)
+</code></pre>
+<h3>4.2 フィールド定義表</h3>
+<p>区分凡例: <strong>必須</strong>＝要件の必須表示項目、<strong>付随</strong>＝要件の付随表示項目、<strong>保持</strong>＝切り分け用保持情報（詳細ペイン・CSV 出力対象）、<strong>判定</strong>＝ツール内部判定・精度表示用項目。</p>
+<h4>A. 物理デバイス・識別子グループ（親エンティティ）</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">論理項目名（CSV列名）</th>
+<th style="text-align: left;">意味・仕様</th>
+<th style="text-align: left;">区分</th>
+<th style="text-align: left;">型 / 書式規約</th>
+<th style="text-align: left;">Windows 取得元</th>
+<th style="text-align: left;">macOS 取得元</th>
+<th style="text-align: left;">欠落時の扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>vendor_id</code></td>
+<td style="text-align: left;">USB ベンダーID（VID）</td>
+<td style="text-align: left;"><strong>必須</strong></td>
+<td style="text-align: left;">4桁大文字16進（例: <code>090C</code>）※表示/CSV規約は第6・11章</td>
+<td style="text-align: left;">親 USB ノード <code>DeviceInstanceId</code> または <code>HardwareID</code> の <code>VID_xxxx</code> を正規表現抽出</td>
+<td style="text-align: left;"><code>IOUSBHostDevice</code> の <code>"idVendor"</code>（数値→4桁0埋め16進変換）</td>
+<td style="text-align: left;">非 USB（PCIe等）は空欄（GUI: <code>— (非USB)</code>）。取得失敗時は空欄＋警告</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>product_id</code></td>
+<td style="text-align: left;">USB プロダクトID（PID）</td>
+<td style="text-align: left;"><strong>必須</strong></td>
+<td style="text-align: left;">4桁大文字16進（例: <code>1000</code>）</td>
+<td style="text-align: left;">親 USB ノード <code>DeviceInstanceId</code> または <code>HardwareID</code> の <code>PID_xxxx</code> を正規表現抽出</td>
+<td style="text-align: left;"><code>IOUSBHostDevice</code> の <code>"idProduct"</code>（数値→4桁0埋め16進変換）</td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>device_serial</code></td>
+<td style="text-align: left;"><strong>デバイスシリアル</strong>（USB 記述子 <code>iSerialNumber</code> 由来・許可リスト照合正値）</td>
+<td style="text-align: left;"><strong>必須</strong></td>
+<td style="text-align: left;">文字列（トリム済み、大文字小文字は OS 報告値を保持）</td>
+<td style="text-align: left;">親 USB ノード <code>DeviceInstanceId</code> の末尾要素（<code>\</code> 区切り第3要素）</td>
+<td style="text-align: left;"><code>IOUSBHostDevice</code> の <code>"USB Serial Number"</code></td>
+<td style="text-align: left;">未設定時は空欄（GUI: <code>（未設定）</code>）＋警告。Win 生成ID疑いは生文字列を保持し <code>serial_status</code> で明示</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>usb_revision</code></td>
+<td style="text-align: left;">USB デバイスリビジョン（REV / bcdDevice）</td>
+<td style="text-align: left;"><strong>保持</strong></td>
+<td style="text-align: left;">4桁大文字16進（例: <code>1100</code>）</td>
+<td style="text-align: left;">親 USB ノード <code>DEVPKEY_Device_HardwareIds</code> の <code>REV_xxxx</code></td>
+<td style="text-align: left;"><code>IOUSBHostDevice</code> の <code>"bcdDevice"</code>（数値→4桁16進変換）</td>
+<td style="text-align: left;">空欄</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>vendor_name</code></td>
+<td style="text-align: left;">ベンダー名（製造元表示名）</td>
+<td style="text-align: left;"><strong>付随</strong></td>
+<td style="text-align: left;">文字列</td>
+<td style="text-align: left;">優先順位: ①<code>DEVPKEY_Device_BusReportedDeviceDesc</code> / <code>Manufacturer</code> ②<code>Win32_DiskDrive.Manufacturer</code> ③（補助）組み込み USB ID 辞書（<code>VID</code> 引き）※<code>Standard disk drives</code> 等の汎用値は補助補完対象</td>
+<td style="text-align: left;">優先順位: ①<code>IOUSBHostDevice</code> <code>"USB Vendor Name"</code> ②<code>DADiskCopyDescription</code> <code>kDADiskDescriptionDeviceVendorKey</code> ③<code>IOBlockStorageDevice</code> <code>Device Characteristics.Vendor Name</code></td>
+<td style="text-align: left;">空欄（GUI: <code>（不明）</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>product_name</code></td>
+<td style="text-align: left;">製品名（モデル名）</td>
+<td style="text-align: left;"><strong>付随</strong></td>
+<td style="text-align: left;">文字列</td>
+<td style="text-align: left;">優先順位: ①<code>Win32_DiskDrive.Model</code> ②親 USB ノード <code>DEVPKEY_Device_BusReportedDeviceDesc</code> / <code>FriendlyName</code></td>
+<td style="text-align: left;">優先順位: ①<code>IOUSBHostDevice</code> <code>"USB Product Name"</code> ②<code>DADiskCopyDescription</code> <code>kDADiskDescriptionDeviceModelKey</code> ③<code>IOBlockStorageDevice</code> <code>Device Characteristics.Product Name</code></td>
+<td style="text-align: left;">空欄（GUI: <code>（不明）</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bus_protocol</code></td>
+<td style="text-align: left;">接続バス・プロトコル種別</td>
+<td style="text-align: left;"><strong>保持</strong></td>
+<td style="text-align: left;">列挙文字列（<code>USB</code>, <code>USB (UASP)</code>, <code>Thunderbolt</code>, <code>PCIe</code>, <code>SD</code>, <code>SATA</code>, <code>NVMe</code>, <code>Virtual</code>, <code>Other</code>）</td>
+<td style="text-align: left;"><code>MSFT_Disk.BusType</code> ＋ PnP 親チェーン（<code>SCSI\DISK</code> かつ親が <code>USB\</code> なら <code>USB (UASP)</code>）＋ <code>Win32_DiskDrive.InterfaceType</code></td>
+<td style="text-align: left;"><code>DADiskCopyDescription</code> <code>kDADiskDescriptionDeviceProtocolKey</code> ＋ IOKit 親クラス（<code>IOUSBHostDevice</code> / UASP クラス等）</td>
+<td style="text-align: left;"><code>Unknown</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>is_internal</code></td>
+<td style="text-align: left;">内蔵/外付け判定</td>
+<td style="text-align: left;"><strong>判定</strong></td>
+<td style="text-align: left;">真偽値 / 列挙（<code>External</code>, <code>Internal</code>, <code>Virtual</code>, <code>Unknown</code>）</td>
+<td style="text-align: left;">PnP 親チェーン（USB 到達＝External）＋ <code>BusType</code> ＋ <code>MediaType</code> 総合判定</td>
+<td style="text-align: left;"><code>kDADiskDescriptionDeviceInternalKey</code>（<code>false</code>＝External）＋ <code>IOUSBHostDevice</code> 有無</td>
+<td style="text-align: left;"><code>Unknown</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>target_category</code></td>
+<td style="text-align: left;">ツール対象区分フラグ</td>
+<td style="text-align: left;"><strong>判定</strong></td>
+<td style="text-align: left;">列挙（<code>ExternalStorage</code>, <code>NonStorageUSB</code>, <code>InternalStorage</code>, <code>VirtualStorage</code>, <code>Other</code>）</td>
+<td style="text-align: left;">第7章 判定ロジック結果</td>
+<td style="text-align: left;">第8章 判定ロジック結果</td>
+<td style="text-align: left;">欠落不可（必ずいずれかに分類）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>usb_instance_id</code></td>
+<td style="text-align: left;">USB 層デバイス識別子（切り分け用）</td>
+<td style="text-align: left;"><strong>保持</strong></td>
+<td style="text-align: left;">文字列</td>
+<td style="text-align: left;">親 USB ノードの <code>DeviceInstanceId</code>（例: <code>USB\VID_090C&amp;PID_1000\...</code>）</td>
+<td style="text-align: left;"><code>IOUSBHostDevice</code> の IORegistry EntryID（16進）＋ <code>locationID</code>（例: <code>0x02100000</code>）</td>
+<td style="text-align: left;">非 USB 時は空欄</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>disk_instance_id</code></td>
+<td style="text-align: left;">ストレージ層デバイス識別子（切り分け用）</td>
+<td style="text-align: left;"><strong>保持</strong></td>
+<td style="text-align: left;">文字列</td>
+<td style="text-align: left;"><code>Win32_DiskDrive.PNPDeviceID</code>（例: <code>USBSTOR\DISK&amp;...</code> / <code>SCSI\DISK&amp;...</code>）</td>
+<td style="text-align: left;">Whole <code>IOMedia</code> の IORegistry Path / EntryID</td>
+<td style="text-align: left;">非ストレージ USB 時は空欄</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>physical_device_path</code></td>
+<td style="text-align: left;">OS 物理ディスクパス</td>
+<td style="text-align: left;"><strong>保持</strong></td>
+<td style="text-align: left;">文字列</td>
+<td style="text-align: left;"><code>Win32_DiskDrive.DeviceID</code>（例: <code>\\.\PHYSICALDRIVE1</code>）</td>
+<td style="text-align: left;">Whole <code>IOMedia</code> の <code>BSD Name</code>（例: <code>/dev/disk4</code>）</td>
+<td style="text-align: left;">非ストレージ USB 時は空欄</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>storage_serial</code></td>
+<td style="text-align: left;"><strong>ストレージシリアル</strong>（第2層）</td>
+<td style="text-align: left;"><strong>保持</strong></td>
+<td style="text-align: left;">文字列（トリム済み）</td>
+<td style="text-align: left;"><code>Win32_DiskDrive.SerialNumber</code> / <code>MSFT_Disk.SerialNumber</code></td>
+<td style="text-align: left;"><code>IOBlockStorageDevice</code> <code>"Device Characteristics"</code> 内 <code>"Serial Number"</code></td>
+<td style="text-align: left;">空欄（GUI詳細: <code>（未報告）</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>physical_size_bytes</code></td>
+<td style="text-align: left;">物理ディスク総容量（バイト）</td>
+<td style="text-align: left;"><strong>付随</strong></td>
+<td style="text-align: left;">64bit 整数（GUI では GB/TB 換算併記）</td>
+<td style="text-align: left;"><code>Win32_DiskDrive.Size</code> / <code>MSFT_Disk.Size</code></td>
+<td style="text-align: left;"><code>kDADiskDescriptionMediaSizeKey</code> / <code>IOMedia</code> <code>"Size"</code></td>
+<td style="text-align: left;">未挿入カードリーダー等は <code>0</code> または空欄（状態: メディア未挿入）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>serial_status</code></td>
+<td style="text-align: left;">デバイスシリアル状態分類</td>
+<td style="text-align: left;"><strong>判定</strong></td>
+<td style="text-align: left;">列挙（<code>Valid</code>, <code>Missing</code>, <code>OsGeneratedSuspected</code>, <code>DummyOrWeak</code>, <code>Duplicate</code>, <code>NotApplicable</code>）</td>
+<td style="text-align: left;">第9章 精度ロジック判定結果</td>
+<td style="text-align: left;">同左</td>
+<td style="text-align: left;">欠落不可</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>serial_confidence</code></td>
+<td style="text-align: left;">許可リスト適格性・信頼度ランク</td>
+<td style="text-align: left;"><strong>判定</strong></td>
+<td style="text-align: left;">列挙（<code>High</code>, <code>Medium</code>, <code>Low</code>, <code>None</code>）</td>
+<td style="text-align: left;">第9章 精度ロジック判定結果</td>
+<td style="text-align: left;">同左</td>
+<td style="text-align: left;">欠落不可</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>warning_codes</code></td>
+<td style="text-align: left;">検出された警告コード一覧</td>
+<td style="text-align: left;"><strong>判定</strong></td>
+<td style="text-align: left;">セミコロン区切りコード群（例: <code>W_SERIAL_MISMATCH;W_BRIDGE_SUSPECTED</code>）</td>
+<td style="text-align: left;">第9章 ルール群</td>
+<td style="text-align: left;">同左</td>
+<td style="text-align: left;">警告なし時は空欄</td>
+</tr>
+</tbody>
+</table></div>
+<h4>B. 論理ボリュームグループ（子エンティティ・LEFT JOIN 対象）</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">論理項目名（CSV列名）</th>
+<th style="text-align: left;">意味・仕様</th>
+<th style="text-align: left;">区分</th>
+<th style="text-align: left;">型 / 書式規約</th>
+<th style="text-align: left;">Windows 取得元</th>
+<th style="text-align: left;">macOS 取得元</th>
+<th style="text-align: left;">欠落時の扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>mount_state</code></td>
+<td style="text-align: left;">マウント状態</td>
+<td style="text-align: left;"><strong>付随</strong></td>
+<td style="text-align: left;">列挙（<code>Mounted</code>, <code>Unmounted</code>, <code>NoDriveLetter</code>, <code>Locked</code>, <code>UnformattedOrRaw</code>, <code>NoMedia</code>, <code>Timeout</code>, <code>NotApplicable</code>）</td>
+<td style="text-align: left;">Partition/Volume 結合結果＋BitLocker/FileSystem有無＋<code>PhysicalSize</code>有無から判定</td>
+<td style="text-align: left;"><code>kDADiskDescriptionVolumePathKey</code> 有無＋APFS暗号化/ロック状態＋<code>IOMedia</code> 構成から判定</td>
+<td style="text-align: left;">非ストレージ時は <code>NotApplicable</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mount_point</code></td>
+<td style="text-align: left;">ドライブレター / マウントポイント</td>
+<td style="text-align: left;"><strong>付随</strong></td>
+<td style="text-align: left;">文字列（例: <code>D:\</code>, <code>C:\mnt\usb\</code>, <code>/Volumes/BACKUP</code>）</td>
+<td style="text-align: left;"><code>Win32_LogicalDisk.DeviceID</code>（<code>D:</code>）または <code>MSFT_Partition.AccessPaths</code>（フォルダマウント含む）</td>
+<td style="text-align: left;"><code>kDADiskDescriptionVolumePathKey</code>（<code>NSURL.path</code>）</td>
+<td style="text-align: left;">未マウント・レター未割当時は空欄（GUI: <code>（未マウント）</code> 等）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>volume_label</code></td>
+<td style="text-align: left;">ボリュームラベル</td>
+<td style="text-align: left;"><strong>付随</strong></td>
+<td style="text-align: left;">文字列</td>
+<td style="text-align: left;"><code>Win32_LogicalDisk.VolumeName</code> / <code>MSFT_Volume.FileSystemLabel</code></td>
+<td style="text-align: left;"><code>kDADiskDescriptionVolumeNameKey</code></td>
+<td style="text-align: left;">未設定時は空欄（GUI: <code>（ラベルなし）</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>file_system</code></td>
+<td style="text-align: left;">ファイルシステム種別</td>
+<td style="text-align: left;"><strong>付随</strong></td>
+<td style="text-align: left;">文字列（例: <code>NTFS</code>, <code>exFAT</code>, <code>FAT32</code>, <code>APFS</code>, <code>HFS+</code>, <code>RAW</code>）</td>
+<td style="text-align: left;"><code>Win32_LogicalDisk.FileSystem</code> / <code>MSFT_Volume.FileSystem</code></td>
+<td style="text-align: left;"><code>kDADiskDescriptionVolumeKindKey</code>（例: <code>apfs</code>, <code>exfat</code>, <code>msdos</code>, <code>hfs</code>）</td>
+<td style="text-align: left;">未フォーマット/ロック時は空欄または <code>RAW</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>volume_total_bytes</code></td>
+<td style="text-align: left;">ボリューム総容量（バイト）</td>
+<td style="text-align: left;"><strong>付随</strong></td>
+<td style="text-align: left;">64bit 整数</td>
+<td style="text-align: left;"><code>Win32_LogicalDisk.Size</code> / <code>MSFT_Volume.Size</code></td>
+<td style="text-align: left;"><code>NSURL.resourceValues(forKeys: [.volumeTotalCapacityKey])</code> または <code>statfs</code>（未マウント時は <code>MediaSize</code> 補助）</td>
+<td style="text-align: left;">未マウント・ロック・タイムアウト時は空欄（GUI: <code>—</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>volume_free_bytes</code></td>
+<td style="text-align: left;">ボリューム空き容量（バイト）</td>
+<td style="text-align: left;"><strong>付随</strong></td>
+<td style="text-align: left;">64bit 整数</td>
+<td style="text-align: left;"><code>Win32_LogicalDisk.FreeSpace</code> / <code>MSFT_Volume.SizeRemaining</code></td>
+<td style="text-align: left;"><code>NSURL.resourceValues(forKeys: [.volumeAvailableCapacityKey])</code> または <code>statfs</code>（<code>f_bavail * f_bsize</code>）</td>
+<td style="text-align: left;">未マウント・ロック・TCC拒否・タイムアウト時は空欄（GUI: <code>—</code> または <code>権限なし</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>volume_serial_or_uuid</code></td>
+<td style="text-align: left;"><strong>ボリュームシリアル / UUID</strong>（第3層・混同防止用）</td>
+<td style="text-align: left;"><strong>保持</strong></td>
+<td style="text-align: left;">文字列</td>
+<td style="text-align: left;"><code>Win32_LogicalDisk.VolumeSerialNumber</code></td>
+<td style="text-align: left;"><code>kDADiskDescriptionVolumeUUIDKey</code>（UUID文字列）</td>
+<td style="text-align: left;">未マウント・未フォーマット時は空欄</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>volume_device_id</code></td>
+<td style="text-align: left;">OS 論理ボリューム内部パス</td>
+<td style="text-align: left;"><strong>保持</strong></td>
+<td style="text-align: left;">文字列</td>
+<td style="text-align: left;"><code>MSFT_Volume.UniqueId</code>（<code>\\?\Volume{...}\</code>）</td>
+<td style="text-align: left;">ボリューム <code>IOMedia</code> の <code>BSD Name</code>（例: <code>disk5s1</code>）および APFS コンテナ名（例: <code>disk5</code>）</td>
+<td style="text-align: left;">空欄</td>
+</tr>
+</tbody>
+</table></div>
+<h4>C. スキャンメタ情報（CSV 付加・画面ステータス用）</h4>
+<ul>
+<li><code>scan_timestamp</code>（ISO 8601 ローカル＋タイムゾーン、例: <code>2026-12-17T08:30:00+09:00</code>）</li>
+<li><code>os_platform</code>（<code>Windows</code> / <code>macOS</code>）および <code>os_version</code></li>
+<li><code>hostname</code>（端末ホスト名：棚卸し CSV を複数端末から回収した際の突合用）</li>
+<li><code>view_mode</code>（<code>ExternalOnly</code> / <code>AllDevices</code>）</li>
+</ul>
+<hr />
+
+</section><section class="card" id="ch5">
+<h2>5. 機能設計</h2>
+<h3>5.1 機能一覧</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">機能ID</th>
+<th style="text-align: left;">機能名</th>
+<th style="text-align: left;">概要・仕様</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>F-01</strong></td>
+<td style="text-align: left;"><strong>表示モード切替</strong></td>
+<td style="text-align: left;"><strong>(1) 外部記憶媒体のみ（既定）</strong> と <strong>(2) 全デバイス表示</strong> をツールバーのトグル／セグメントボタンで即座に切り替える。全デバイス表示時は内蔵ディスク・仮想ディスク・非ストレージ USB デバイス（スマホ MTP、ハブ、HID 等）を含めて一覧化し、対象区分（<code>対象: 外部記憶媒体</code> / <code>対象外: 内蔵</code> / <code>対象外: 非ストレージUSB</code> 等）を視覚バッジと列値の両方で明示する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>F-02</strong></td>
+<td style="text-align: left;"><strong>手動再検出（リフレッシュ）</strong></td>
+<td style="text-align: left;">「再検出」ボタンおよびショートカット（Win: <code>F5</code> / Mac: <code>Cmd+R</code>）で最新状態を再スキャンする。実行中は UI をフリーズさせず非同期で取得し、進捗インジケータを表示する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>F-03</strong></td>
+<td style="text-align: left;"><strong>自動挿抜検知（リアルタイム更新）</strong></td>
+<td style="text-align: left;">OS のデバイス変更通知（Win: <code>WM_DEVICECHANGE</code>、Mac: DiskArbitration コールバック＋IOKit 通知）を受け、デバウンス＋遅延再読込で自動更新する。大量操作時等に画面が動くのを防ぐため「自動更新 ON/OFF」チェックボックスを備える（既定 ON）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>F-04</strong></td>
+<td style="text-align: left;"><strong>検索・クイックフィルタ</strong></td>
+<td style="text-align: left;">テキストボックスにドライブレター（<code>D:</code>）、マウントポイント（<code>BACKUP</code>）、VID/PID、シリアル番号、製品名の一部を入力することで、一覧をリアルタイムに絞り込む（大文字小文字無視）。「警告ありのみ表示」フィルタトグルも備える。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>F-05</strong></td>
+<td style="text-align: left;"><strong>詳細インスペクタ表示</strong></td>
+<td style="text-align: left;">一覧で選択した物理デバイス／ボリュームの全フィールド（3層シリアル比較、親 USB ノード〜ディスク〜パーティション/APFS コンテナの結合経路、デバイスインスタンスID / IORegistry Path、ハードウェアID、警告の具体的原因と許可リスト登録上の推奨アクション）を下部または右側ペインに表示する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>F-06</strong></td>
+<td style="text-align: left;"><strong>警告・信頼度表示</strong></td>
+<td style="text-align: left;">第9章の精度ロジックに基づき、シリアル欠落・OS生成ID疑い・重複シリアル・ダミーシリアル・USB↔ストレージシリアル不一致・ブリッジケース疑い・タイムアウト等をアイコン＋短文ラベル（色のみに依存しない表示）で一覧および詳細ペインに明示する。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>F-07</strong></td>
+<td style="text-align: left;"><strong>許可リスト用コピー操作</strong></td>
+<td style="text-align: left;">選択行から、許可リスト申請・設定にそのまま使える形式をワンクリックまたは右クリックメニューでクリップボードへコピーする。<br>・個別値コピー（VID / PID / デバイスシリアル / デバイスインスタンスID）<br>・申請用セットコピー（<code>VID=xxxx / PID=yyyy / Serial=zzzz</code> やタブ区切り1行）<br>※信頼度 <code>Low</code> / <code>None</code> のシリアルをコピーしようとした際は、ステータスバーまたは軽量通知で「個体識別不可のシリアルです」と注意喚起する（コピー自体は切り分けのため阻害しない）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>F-08</strong></td>
+<td style="text-align: left;"><strong>CSV エクスポート</strong></td>
+<td style="text-align: left;">現在の一覧データ（またはダイアログ選択で「現在の表示モード全件」／「フィルタ適用後のみ」）を第11章仕様の CSV ファイルとして保存する。保存先ダイアログの既定ファイル名は <code>external-storage_&lt;hostname&gt;_YYYYMMDD-HHMMSS.csv</code> とする。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>F-09</strong></td>
+<td style="text-align: left;"><strong>診断情報ダンプ（任意・切り分け補助）</strong></td>
+<td style="text-align: left;">全デバイス表示でも想定媒体が見えない場合のサポート用として、現在の取得エラー・タイムアウト履歴・OS バージョン・権限状態（Win: 管理者有無/CLM状態、Mac: TCC 状態）を詳細ペインまたは診断ダイアログで確認できる。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+
+</section><section class="card" id="ch6">
+<h2>6. 画面設計</h2>
+<h3>6.1 画面構成・レイアウト図（テキストベース）</h3>
+<p>Windows（WinForms）・macOS（SwiftUI / AppKit）双方で操作感と情報構造を統一する。視認性と情報密度のバランスから、<strong>上部ツールバー＋中央一覧テーブル＋下部詳細ペイン＋最下部ステータスバー</strong>の上下分割レイアウト（スプリッターで高さ調整可能）を採用する。</p>
+<div class="mock-note">画面モック（HTML/CSS によるレイアウト案。表示データは設計書内の例示値）</div>
+<div class="mock-window" role="img" aria-label="メイン画面のモック: ツールバー、一覧テーブル、詳細ペイン、ステータスバーで構成されるウィンドウ">
+  <div class="mock-titlebar">
+    <span class="mock-title">外部記憶媒体 識別情報ビューア</span>
+    <span class="mock-winbtns"><i></i><i></i><i class="close"></i></span>
+  </div>
+  <div class="mock-toolbar">
+    <span class="mock-radio on">● 外部記憶媒体のみ</span>
+    <span class="mock-radio">○ 全デバイス表示</span>
+    <span class="mock-search">検索: ドライブ / VID / シリアル / 製品名</span>
+    <span class="mock-check">☑ 警告のみ</span>
+  </div>
+  <div class="mock-toolbar">
+    <span class="mock-btn primary">↻ 再検出 (F5)</span>
+    <span class="mock-btn">許可リスト情報コピー</span>
+    <span class="mock-btn">CSV エクスポート</span>
+    <span class="mock-auto">自動更新: <b>ON</b></span>
+  </div>
+  <table class="mock-table">
+    <thead>
+      <tr><th>区分</th><th>ドライブ</th><th>ボリューム名</th><th>VID</th><th>PID</th><th>デバイスシリアル</th><th>信頼度 / 警告</th><th>製品名</th><th>空き / 総容量</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="mock-badge ext">外部</span></td>
+        <td class="mono">D:\</td><td>WORK_USB</td>
+        <td class="mono">090C</td><td class="mono">1000</td>
+        <td class="mono">FBH1111183300721</td>
+        <td><span class="mock-conf high">● 高</span></td>
+        <td>SanDisk Ultra（exFAT）</td><td class="num">18.2 / 32.0 GB</td>
+      </tr>
+      <tr class="group">
+        <td><span class="mock-badge ext">外部</span></td>
+        <td class="mono">▼ 2ボリューム</td><td></td>
+        <td class="mono">152D</td><td class="mono">0578</td>
+        <td class="mono">0123456789ABCDEF</td>
+        <td><span class="mock-conf mid">▲ 中: 不一致</span></td>
+        <td>JMicron Bridge</td><td class="num">物理 500 GB</td>
+      </tr>
+      <tr class="child">
+        <td></td><td class="mono">├─ E:\</td><td>DATA_01</td>
+        <td class="mono ditto">〃</td><td class="mono ditto">〃</td><td class="ditto">（同一物理デバイス）</td>
+        <td></td><td></td><td class="num">410 / 500 GB</td>
+      </tr>
+      <tr class="child">
+        <td></td><td class="mono">└─ F:\</td><td>BACKUP_02</td>
+        <td class="mono ditto">〃</td><td class="mono ditto">〃</td><td class="ditto">（同一物理デバイス）</td>
+        <td></td><td></td><td class="num">120 / 500 GB</td>
+      </tr>
+      <tr>
+        <td><span class="mock-badge ext">外部</span></td>
+        <td class="mono">（未マウント）</td><td>（取得不可）</td>
+        <td class="mono">0781</td><td class="mono">5583</td>
+        <td class="mono">6&amp;1dad96a8&amp;0&amp;0000</td>
+        <td><span class="mock-conf low">■ 不可: 生成ID疑い</span></td>
+        <td>Generic Flash</td><td class="num">物理 16.0 GB</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="mock-detail">
+    <div class="mock-detail-head">詳細インスペクタ: JMicron Bridge（E:\ / F:\）</div>
+    <div class="mock-detail-grid">
+      <div><b>許可リスト照合識別子（USB 記述子）</b><br><span class="mono">VID: 152D　PID: 0578　デバイスシリアル: 0123456789ABCDEF</span></div>
+      <div><b>シリアル 3層比較</b><br>
+        1. デバイスシリアル（照合正値）: <span class="mono">0123456789ABCDEF</span>［信頼度: 中 / ブリッジ疑い］<br>
+        2. ストレージシリアル: <span class="mono">WD-WCC4N7XXXXXX</span>［⚠ 第1層と不一致］<br>
+        3. ボリュームシリアル（照合不可）: <span class="mono">E: A1B2-C3D4 / F: E5F6-7890</span></div>
+      <div><b>接続経路</b><br>バス種別: USB (UASP)　物理パス: <span class="mono">\\.\PHYSICALDRIVE2</span><br>親 USB ID: <span class="mono">USB\VID_152D&amp;PID_0578\0123456789ABCDEF</span></div>
+      <div class="mock-warn">⚠ W_SERIAL_MISMATCH / W_BRIDGE_SUSPECTED: USB 記述子シリアルとストレージシリアルが異なります。外付けケースのブリッジチップ経由の可能性があり、内蔵ディスクを換装しても同一 USB シリアルとして扱われる点に注意してください。</div>
+    </div>
+  </div>
+  <div class="mock-statusbar">
+    <span>状態: 検出完了（外部記憶媒体: 3台 / ボリューム: 4件）</span>
+    <span>最終更新: 08:30:00</span>
+    <span>警告: 2件</span>
+  </div>
+</div>
+<pre><code class="language-text">+---------------------------------------------------------------------------------------------------+
+| [外部記憶媒体 識別情報ビューア]                                                   [自動更新: ON]  |
++---------------------------------------------------------------------------------------------------+
+| モード: (●) 外部記憶媒体のみ   ( ) 全デバイス表示   | 検索: [_____________________] [ ] 警告のみ  |
+| [ ↻ 再検出 (F5) ]  [ 📋 許可リスト情報コピー ]  [ ⬇ CSVエクスポート ]                            |
++---------------------------------------------------------------------------------------------------+
+| 対象区分 | ドライブ/マウント  | ボリューム名 | VID  | PID  | デバイスシリアル    | 状態/警告 | 製品名 / 容量    |
++----------+--------------------+--------------+------+------+---------------------+-----------+------------------+
+| [外部]   | D:\                | WORK_USB     | 090C | 1000 | FBH1111183300721    | ● 正常(高)| SanDisk Ultra    |
+|          |                    | (exFAT)      |      |      |                     |           | 空 18.2/32.0 GB  |
++----------+--------------------+--------------+------+------+---------------------+-----------+------------------+
+| [外部]   | ▼ (2ボリューム)    |              | 152D | 0578 | 0123456789ABCDEF    | ▲ 要確認  | JMicron Bridge   |
+|          |   ├─ E:\           | DATA_01      |  &quot;   |  &quot;   | (同一物理デバイス)  | (不一致)  | 空 410/500 GB    |
+|          |   └─ F:\           | BACKUP_02    |  &quot;   |  &quot;   | (同一物理デバイス)  |           | 空 120/500 GB    |
++----------+--------------------+--------------+------+------+---------------------+-----------+------------------+
+| [外部]   | (未マウント/ロック)| (取得不可)   | 0781 | 5583 | 6&amp;1dad96a8&amp;0&amp;0000   | ■ 不可    | Generic Flash    |
+|          |                    |              |      |      |                     | (生成ID疑)| 総容量 16.0 GB   |
++----------+--------------------+--------------+------+------+---------------------+-----------+------------------+
+| [詳細インスペクタ: JMicron Bridge (E:\, F:\)]                                     [インスタンスIDコピー] |
+| ------------------------------------------------------------------------------------------------- |
+| 【許可リスト照合識別子 (USB記述子)】   VID: 152D   PID: 0578   デバイスシリアル: 0123456789ABCDEF |
+| 【シリアル3層比較】                                                                               |
+|   1. デバイスシリアル (USB記述子 / 照合正値) : 0123456789ABCDEF  [信頼度: 中 / ブリッジ疑い]      |
+|   2. ストレージシリアル (Disk/SCSI層)        : WD-WCC4N7XXXXXX   [⚠ 第1層と不一致]                |
+|   3. ボリュームシリアル (FS層 / 照合不可)    : E:=A1B2-C3D4, F:=E5F6-7890                         |
+| 【接続経路・切り分け識別子】                                                                      |
+|   バス種別: USB (UASP) | 物理パス: \\.\PHYSICALDRIVE2 | 親USB ID: USB\VID_152D&amp;PID_0578\0123...   |
+|   Disk ID : SCSI\DISK&amp;VEN_JMICRON&amp;PROD_GENERIC...\000000                                          |
+| 【警告・運用ガイド】                                                                              |
+|   ⚠ W_SERIAL_MISMATCH: USB記述子シリアルとストレージシリアルが異なります。外付けケースのブリッジ  |
+|     チップ経由の可能性があり、内蔵ディスク換装時に同一USBシリアルとして扱われる点に注意。         |
++---------------------------------------------------------------------------------------------------+
+| 状態: 検出完了 (外部記憶媒体: 3台 / ボリューム: 4件) | 最終更新: 14:25:10 | 警告: 2件 | [更新中..] |
++---------------------------------------------------------------------------------------------------+
+</code></pre>
+<h3>6.2 メイン一覧の列設計</h3>
+<ul>
+<li><strong><code>[設計判断]</code></strong> 現場の最大関心事である「どのドライブレター/マウントポイントが、どの VID/PID/シリアルか」を左から視線移動一回で把握できる列順とする。</li>
+<li><strong><code>[設計判断]</code></strong> <code>VID</code>、<code>PID</code>、<code>デバイスシリアル</code>、<code>インスタンスID</code> には必ず<strong>等幅フォント</strong>（Windows: <code>Consolas</code> / <code>Cascadia Mono</code>、macOS: <code>SF Mono</code> / <code>Menlo</code>）を適用し、<code>0</code>（ゼロ）と <code>O</code>（オー）、<code>1</code>（イチ）と <code>I</code>（アイ）と <code>l</code>（エル）の誤読を防ぐ。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">表示順</th>
+<th style="text-align: left;">列名</th>
+<th style="text-align: left;">表示内容・フォーマット</th>
+<th style="text-align: left;">アライメント / フォント</th>
+<th style="text-align: left;">表示モードによる扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><strong>区分</strong></td>
+<td style="text-align: left;">バッジ表示（<code>外部記憶</code>, <code>対象外:内蔵</code>, <code>対象外:非USB</code>, <code>対象外:非ｽﾄﾚｰｼﾞ</code> 等）</td>
+<td style="text-align: left;">中央 / 標準</td>
+<td style="text-align: left;">既定モードでは幅狭または非表示可。<strong>全デバイス表示モードでは必須表示</strong>。</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><strong>ドライブ / マウント</strong></td>
+<td style="text-align: left;"><code>D:\</code>, <code>/Volumes/USB</code>, <code>(未マウント)</code>, <code>(ロック中)</code>, <code>(メディアなし)</code></td>
+<td style="text-align: left;">左 / 等幅</td>
+<td style="text-align: left;">常時表示</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><strong>ボリューム名</strong></td>
+<td style="text-align: left;">ボリュームラベル（空時は <code>(ラベルなし)</code>）</td>
+<td style="text-align: left;">左 / 標準</td>
+<td style="text-align: left;">常時表示</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><strong>VID</strong></td>
+<td style="text-align: left;">4桁大文字16進（例: <code>090C</code>）※非USB時は <code>—</code></td>
+<td style="text-align: left;">中央 / 等幅</td>
+<td style="text-align: left;">常時表示（必須）</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><strong>PID</strong></td>
+<td style="text-align: left;">4桁大文字16進（例: <code>1000</code>）※非USB時は <code>—</code></td>
+<td style="text-align: left;">中央 / 等幅</td>
+<td style="text-align: left;">常時表示（必須）</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><strong>デバイスシリアル</strong></td>
+<td style="text-align: left;">USB 記述子シリアル（欠落時は <code>(未設定)</code>）</td>
+<td style="text-align: left;">左 / 等幅</td>
+<td style="text-align: left;">常時表示（必須）</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><strong>信頼度 / 警告</strong></td>
+<td style="text-align: left;">アイコン＋短文（<code>● 高</code>, <code>▲ 中:不一致</code>, <code>■ 不可:生成ID疑</code>, <code>■ 不可:欠落</code> 等）</td>
+<td style="text-align: left;">左 / 標準</td>
+<td style="text-align: left;">常時表示</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;"><strong>ベンダー名</strong></td>
+<td style="text-align: left;">製造元名</td>
+<td style="text-align: left;">左 / 標準</td>
+<td style="text-align: left;">常時表示</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;"><strong>製品名</strong></td>
+<td style="text-align: left;">モデル名</td>
+<td style="text-align: left;">左 / 標準</td>
+<td style="text-align: left;">常時表示</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;"><strong>ファイルシステム</strong></td>
+<td style="text-align: left;"><code>exFAT</code>, <code>NTFS</code>, <code>APFS</code>, <code>FAT32</code>, <code>RAW</code> 等</td>
+<td style="text-align: left;">中央 / 標準</td>
+<td style="text-align: left;">常時表示</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;"><strong>空き / 総容量</strong></td>
+<td style="text-align: left;">例: <code>18.2 GB / 32.0 GB (57%)</code>（未マウント時は物理総容量のみ）</td>
+<td style="text-align: left;">右 / 等幅数値</td>
+<td style="text-align: left;">常時表示</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"><strong>バス種別</strong></td>
+<td style="text-align: left;"><code>USB</code>, <code>USB (UASP)</code>, <code>Thunderbolt</code> 等</td>
+<td style="text-align: left;">中央 / 標準</td>
+<td style="text-align: left;">既定で右端に表示（列幅調整可）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.3 1媒体×複数ボリュームの表現規約</h3>
+<ul>
+<li><strong><code>[設計判断]</code></strong> 1媒体にボリュームが 0件または 1件の場合は<strong>単一行</strong>でコンパクトに表示する。</li>
+<li><strong><code>[設計判断]</code></strong> 1媒体に複数ボリューム（例: 2パーティション、APFS 複数ボリューム）がある場合のプラットフォーム別最適表現は以下の通りとする。</li>
+<li><strong>macOS（SwiftUI <code>OutlineGroup</code> / AppKit <code>NSOutlineView</code>）</strong>: ネイティブのツリー階層（親行＝物理媒体、子行＝各ボリューム）を展開状態で表示。</li>
+<li><strong>Windows（WinForms <code>DataGridView</code>）</strong>: <code>DataGridView</code> は標準でツリー機能を持たないため、複雑で壊れやすいカスタム描画を避け、<strong>親行（集約サマリー行、<code>▼</code> トグル列付き）＋直下にインデント付き子行（<code>├─ E:\</code>, <code>└─ F:\</code>）をフラット配列で表現し、同一物理媒体グループを薄い背景色ストライプと左端アクセントバーで視覚的に束ねる方式</strong>を採用する。</li>
+</ul>
+<h3>6.4 警告・状態表示のアクセシビリティと視認性</h3>
+<ul>
+<li>色だけで状態を伝えない（色覚多様性配慮）：形状アイコン（<code>●</code> 正常、<code>▲</code> 要確認、<code>■</code> 個体識別不可）＋背景ティント（薄緑 / 薄黄 / 薄赤）＋具体的な短文テキストを併用する。</li>
+<li><strong>非ブロッキング状態表示</strong>: スキャン中・遅延デバイス応答待ち中も一覧の閲覧やコピーを阻害せず、ステータスバーにスピナーと「応答待ち: 1台（タイムアウトまで残り X 秒）」を表示する。</li>
+</ul>
+<hr />
+
+</section><section class="card" id="ch7">
+<h2>7. Windows 設計</h2>
+<h3>7.1 言語・ランタイム選定と確定理由</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> PowerShell 5.1（Windows PowerShell）は現行のすべてのサポート対象 Windows（Windows 10 / 11）に標準搭載されており、追加ランタイムのインストールが不要である。</li>
+<li><strong><code>[事実]</code></strong> GUI フレームワークとして WinForms（<code>System.Windows.Forms</code> / <code>DataGridView</code>）は PowerShell からの利用が素直であり、WPF は XAML 読込・イベント配線・スレッド制約が煩雑になりやすい。</li>
+<li><strong><code>[設計判断]</code></strong> <strong>Windows PowerShell 5.1 ＋ .NET Framework WinForms（<code>System.Windows.Forms</code>）</strong>を正とする（PowerShell 7 での互換動作は <code>[要実機確認]</code> として副次対応）。</li>
+<li>単一の <code>.ps1</code> スクリプト（または署名付き <code>.ps1</code> ＋最小構成モジュール）で配布可能。</li>
+<li>管理者権限を必須とせず、標準ユーザー権限での動作を基本設計とする（権限依存箇所は第13章で実機検証）。</li>
+</ul>
+<h3>7.2 取得経路の詳細手順（PnP 親チェーン主軸）</h3>
+<p><code>[事実]</code> Windows のストレージ列挙は <code>USBSTOR\DISK&amp;...</code>（従来 BOT）と <code>SCSI\DISK&amp;...</code>（UAS/UASP）の2系統に分かれるが、どちらも <strong><code>DEVPKEY_Device_Parent</code> による PnP 親チェーン遡上</strong>で USB デバイスノード（<code>USB\VID_vvvv&amp;PID_pppp\&lt;serial&gt;</code>）へ確実に到達できる。</p>
+<h4>擬似的な取得手順（5ステップ）</h4>
+<pre><code class="language-text">[Step 1] 物理ディスク一覧の高速取得（CIM クエリ・対象限定）
+  - Get-CimInstance -ClassName Win32_DiskDrive を実行
+    → DeviceID (\\.\PHYSICALDRIVE n), Index, PNPDeviceID, Model, Manufacturer,
+      InterfaceType, MediaType, Size, SerialNumber (ストレージ層シリアル) を取得
+  - 補助として Storage モジュール Get-Disk を試行（権限・環境が許せば）
+    → BusType (USB/NVMe/SATA/SD等), UniqueId, PartitionStyle, Number を補完結合（Index == Number）
+    ※ Get-Disk が権限不足等で失敗した場合は Win32_DiskDrive 単体でフォールバック継続
+
+[Step 2] 各ディスクから PnP 親チェーンを辿り USB ノードを解決
+  - 各ディスクの PNPDeviceID（例: USBSTOR\DISK&amp;... または SCSI\DISK&amp;...）を起点にループ（最大深さ 10、循環防止セット保持）
+    1. Get-PnpDeviceProperty -InstanceId &lt;currentId&gt; -KeyName 'DEVPKEY_Device_Parent' で親 InstanceId を取得
+       ※ 同一 InstanceId の結果はスキャン内メモリキャッシュで再利用し呼び出し回数を削減
+    2. 取得した親 ID のパターンを評価:
+       - &quot;USB\VID_([0-9A-Fa-f]{4})&amp;PID_([0-9A-Fa-f]{4})&amp;MI_[0-9A-Fa-f]{2}\...&quot;
+         → 複合デバイスのインターフェース層であるため止めずに更に親へ遡上
+       - &quot;USB\VID_([0-9A-Fa-f]{4})&amp;PID_([0-9A-Fa-f]{4})\(.+)&quot;
+         → 【解決】目的の USB デバイスノードに到達！
+           ・VID = 第1キャプチャ（4桁大文字）
+           ・PID = 第2キャプチャ（4桁大文字）
+           ・DeviceSerial = 第3キャプチャ（インスタンスID末尾）
+       - ルート到達（HTREE\ROOT\0）または親なし
+         → 非 USB 接続（内蔵 SATA/NVMe、Thunderbolt PCIe 直結、SD ホスト直結等）として確定
+
+[Step 3] 解決した USB ノードの付加プロパティ取得
+  - 解決した USB InstanceId に対して Get-PnpDeviceProperty で以下を一括取得:
+    ・DEVPKEY_Device_HardwareIds → &quot;REV_([0-9A-Fa-f]{4})&quot; を抽出
+    ・DEVPKEY_Device_BusReportedDeviceDesc → USB 記述子由来の製品名補完
+    ・DEVPKEY_Device_Manufacturer → ベンダー名補完
+    ・DEVPKEY_Device_FriendlyName / DeviceDesc
+
+[Step 4] 物理ディスク ⇔ 論理ボリューム結合（LEFT JOIN）
+  - 主経路（WMI 関連付け・標準ユーザーで高信頼）:
+    Win32_DiskDrive
+      ──(Win32_DiskDriveToDiskPartition)──&gt; Win32_DiskPartition
+      ──(Win32_LogicalDiskToPartition)──&gt;   Win32_LogicalDisk
+        → DeviceID (ドライブレター), VolumeName, FileSystem, Size, FreeSpace,
+          VolumeSerialNumber (第3層・保持), DriveType
+  - 補完経路（Storage モジュール利用可能時）:
+    Get-Partition -DiskNumber &lt;Index&gt; → Get-Volume
+      → DriveLetter 未割当だが AccessPaths（フォルダマウント）があるボリュームや、
+        RAW / 未フォーマットパーティション、Volume UniqueId (\\?\Volume{...}\) を補完
+  - 結合結果が 0 件の場合:
+    ・PhysicalSize == 0 またはメディア未装填 → mount_state = NoMedia
+    ・パーティションなし / RAW → mount_state = UnformattedOrRaw
+    ・パーティションあり・ドライブレターなし → mount_state = NoDriveLetter
+    ・FileSystem 欠落かつ BitLocker 関連兆候（または容量未取得）→ mount_state = Locked（要実機確認で精度向上）
+
+[Step 5] 全デバイス表示モード時の追加列挙（モード2選択時のみ実行）
+  - Get-PnpDevice -Class USB, WPD, DiskDrive, SCSIAdapter -PresentOnly 等の絞り込み列挙を実施
+  - Step 2 で既に紐づいた USB InstanceId 以外の USB デバイス（MI_xx の子ノードや Root Hub を除く、VID/PID を持つエンドデバイス）を抽出
+  - 対象区分を &quot;NonStorageUSB&quot;（WPD/MTP、HID、カメラ等）として一覧に追加
+</code></pre>
+<h3>7.3 外部記憶媒体の判定ロジック（Windows）</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> <code>Win32_LogicalDisk.DriveType == 2</code> のみでの判定は外付け固定ディスク（USB HDD/SSD）を取りこぼすため不適切である。</li>
+<li><strong><code>[設計判断]</code></strong> 以下の優先順位付きルールで <code>target_category</code> を判定する。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">優先順位</th>
+<th style="text-align: left;">条件</th>
+<th style="text-align: left;"><code>target_category</code></th>
+<th style="text-align: center;">既定モード表示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>PNPDeviceID</code> が <code>SWD\</code> / <code>VHD</code> / <code>MSFT</code> 仮想ディスク（<code>BusType == FileBackedVirtual</code> または <code>Spaces</code>）</td>
+<td style="text-align: left;"><code>VirtualStorage</code></td>
+<td style="text-align: center;">非表示</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Step 2 で PnP 親チェーンが <code>USB\VID_...&amp;PID_...</code> に到達（<code>USBSTOR</code> および UASP <code>SCSI</code> 双方を含む）</td>
+<td style="text-align: left;"><strong><code>ExternalStorage</code></strong></td>
+<td style="text-align: center;"><strong>表示</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><code>MSFT_Disk.BusType</code> が <code>USB</code>, <code>SD</code>, <code>MMC</code>, <code>1394</code>（FireWire）のいずれか、または <code>Win32_DiskDrive.InterfaceType == "USB"</code></td>
+<td style="text-align: left;"><strong><code>ExternalStorage</code></strong></td>
+<td style="text-align: center;"><strong>表示</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>PNPDeviceID</code> 親チェーン上に Thunderbolt / 外部ホットプラグ PCIe ポートが検出された非システムディスク（<code>[要実機確認]</code>）</td>
+<td style="text-align: left;"><strong><code>ExternalStorage</code></strong></td>
+<td style="text-align: center;"><strong>表示</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">上記以外の <code>Win32_DiskDrive</code>（内蔵 SATA / NVMe / RAID 等）</td>
+<td style="text-align: left;"><code>InternalStorage</code></td>
+<td style="text-align: center;">非表示</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Step 5 で追加されたストレージ非伴随の USB デバイス</td>
+<td style="text-align: left;"><code>NonStorageUSB</code></td>
+<td style="text-align: center;">非表示（全モードで表示）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.4 イベント検知と更新方式（Windows）</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> <code>Win32_DeviceChangeEvent</code>（WMI イベント）は粒度が粗く、複数回発火や取りこぼしが起きやすい。確実なのは WinForms フォームの <code>WndProc</code> で Windows メッセージ <code>WM_DEVICECHANGE</code>（<code>0x0219</code>）を受信する方式である。</li>
+<li><strong><code>[設計判断]</code></strong></li>
+<li>PowerShell 5.1 で <code>System.Windows.Forms.Form</code> を継承した軽量サブクラス（<code>WndProc</code> オーバーライド）を定義するか、<code>NativeWindow</code> サブクラスをフォームハンドルにアタッチして <code>WM_DEVICECHANGE</code> を捕捉する。<ul>
+<li>※注意点: PowerShell の <code>Add-Type</code>（C# コンパイル）は <strong>Constrained Language Mode（CLM）</strong> 環境でブロックされる（後述 7.6 節）。そのため、C# <code>Add-Type</code> が利用可能な環境では <code>NativeWindow</code> による <code>WM_DEVICECHANGE</code> 検知を有効化し、<strong>CLM 等で <code>Add-Type</code> が制限される環境では自動的にフォールバック（手動リフレッシュ＋任意の低負荷ポーリングまたは WMI イベント補助）へ切り替える2段構え</strong>とする。</li>
+</ul>
+</li>
+<li>検知対象 <code>wParam</code>:<ul>
+<li><code>DBT_DEVICEARRIVAL</code>（<code>0x8000</code>）: デバイス接続・ボリュームマウント到着</li>
+<li><code>DBT_DEVICEREMOVECOMPLETE</code>（<code>0x8004</code>）: デバイス取り外し・アンマウント完了</li>
+<li><code>DBT_DEVNODES_CHANGED</code>（<code>0x0007</code>）: デバイスツリー変更（未マウント媒体の挿抜も捕捉可能）</li>
+</ul>
+</li>
+<li><strong>デバウンス＋遅延再読込</strong>: <code>[事実]</code> 物理接続から論理ボリュームのマウント完了までタイムラグがある。イベント受信後、デバウンスタイマー（<code>[設計目標]</code> 500ms）で連続イベントを束ねて1回目の再読込を行い、さらに未マウント状態の USB 媒体が残っている場合は追加で 1,500ms 後に1回だけ補完再読込を実施する。</li>
+</ul>
+<h3>7.5 性能配慮（Windows）</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> <code>Win32_PnPEntity</code> の無フィルタ全件列挙は数秒〜十数秒を要し極めて遅いため<strong>全面禁止</strong>とする。</li>
+<li><strong><code>[事実]</code></strong> <code>Win32_DiskDrive</code> 等の対象限定 CIM クエリ、および <code>-PresentOnly</code>＋クラス絞り込みの <code>Get-PnpDevice</code> は高速である。</li>
+<li><strong><code>[設計判断]</code></strong></li>
+<li>WMI 旧コマンドレット（<code>Get-WmiObject</code>）ではなく <code>Get-CimInstance</code> を使用し、関連付け取得も必要最小限のプロパティのみを投影（<code>-Property</code>）または単一スナップショットで一括取得してメモリ内で Join する（ディスク1台ごとに WMI 往復を繰り返さない）。</li>
+<li>取得処理はすべてバックグラウンド <strong>PowerShell Runspace（<code>RunspaceFactory</code> / <code>PowerShell.Create()</code>）</strong> で実行し、UI スレッド（WinForms メッセージループ）を一切ブロックしない。完了後に <code>Form.BeginInvoke</code> で安全に UI へ反映する。</li>
+</ul>
+<h3>7.6 権限・配布上の注意（Windows）</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> 企業端末では <code>ExecutionPolicy</code>、PowerShell の <code>Constrained Language Mode（CLM）</code>、および <code>AppLocker</code> / <code>WDAC（Windows Defender Application Control）</code> の制約が存在し、読み取り専用ツールであってもスクリプトの起動や .NET 型操作が制限され得る。</li>
+<li><strong><code>[設計判断]</code></strong> 企業配布を見据えた対応指針を以下とする。
+  1. <strong>ExecutionPolicy 対策</strong>: 社内配布時はコード署名証明書（社内 PKI または商用コードサイニング証明書）による Authenticode 署名を標準とし、<code>AllSigned</code> / <code>RemoteSigned</code> 環境でそのまま実行可能にする。起動用ショートカット（<code>.lnk</code>）またはラッパーから <code>-STA</code>（Single-Threaded Apartment、WinForms 必須）付きで起動する。
+  2. <strong>Constrained Language Mode（CLM）対策</strong>:<ul>
+<li>CLM 下では任意の .NET クラス呼び出し（WinForms の生成や <code>Add-Type</code>）自体が制限されるケースがある。社内配布で CLM が強制されている場合は、AppLocker / WDAC の許可ルールに<strong>署名済みスクリプト（信頼された発行元）として登録し Full Language Mode での実行を許可</strong>してもらう運用を前提とする。</li>
+<li>起動時に <code>$ExecutionContext.SessionState.LanguageMode</code> を検査し、<code>ConstrainedLanguage</code> の場合は無言エラーで落とさず「CLM 制限により GUI 起動不可。管理者にスクリプト署名許可を依頼してください」とコンソールへ明示する（CLI テキスト出力フォールバックを任意検討）。
+  3. <strong>最小権限原則</strong>: 管理者権限（UAC 昇格）を要求しない設計とする。万一特定環境で <code>Get-Disk</code> 等が管理者権限を要求した場合はエラーで停止せず、<code>Win32_DiskDrive</code>＋<code>Win32_LogicalDisk</code> 経路で縮退動作し、診断情報に権限不足を記録する（<code>[要実機確認]</code>）。</li>
+</ul>
+</li>
+</ul>
+<hr />
+
+</section><section class="card" id="ch8">
+<h2>8. Mac 設計</h2>
+<h3>8.1 言語選定と比較表</h3>
+<p>macOS 版の実装言語・技術スタックを比較評価する。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">候補</th>
+<th style="text-align: left;">IOKit / DiskArbitration 直接利用</th>
+<th style="text-align: left;">GUI 品質・応答性</th>
+<th style="text-align: left;">配布容易性（追加ランタイム）</th>
+<th style="text-align: left;">性能・安定性</th>
+<th style="text-align: center;">総合評価</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Swift（SwiftUI または AppKit）</strong></td>
+<td style="text-align: left;"><strong>◎ 直接呼出可能</strong>（C ブリッジ標準対応）</td>
+<td style="text-align: left;"><strong>◎ ネイティブ</strong>（macOS 標準 UI、高 DPI・ダークモード対応）</td>
+<td style="text-align: left;"><strong>◎ 単一 <code>.app</code> バンドル</strong>（Apple Silicon / Intel Universal Binary、追加ランタイム不要）</td>
+<td style="text-align: left;"><strong>◎ 最速・最安定</strong>（サブ秒級、外部コマンド出力のパース脆さなし）</td>
+<td style="text-align: center;"><strong>採用（本命）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Python（PyObjC / Tkinter 等）</strong></td>
+<td style="text-align: left;">△ PyObjC 経由で煩雑、IOKit 型変換が壊れやすい</td>
+<td style="text-align: left;">△ ネイティブ感に劣る／バンドル肥大化</td>
+<td style="text-align: left;"><strong>× 不適</strong>（<code>[事実]</code> macOS に Python 標準ランタイムは同梱されなくなっており、PyInstaller 等での梱包・公証が煩雑）</td>
+<td style="text-align: left;">○〜△ 起動遅延・依存破壊リスク</td>
+<td style="text-align: center;">不採用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Go / Rust</strong></td>
+<td style="text-align: left;"><strong>△ バインディング未成熟</strong>（<code>[事実]</code> CGo/FFI で IOKit・DA・AppKit を大量に自前ラップする必要があり保守コスト大）</td>
+<td style="text-align: left;">△ ネイティブ GUI 統合が弱い（WebView 等は肥大化）</td>
+<td style="text-align: left;">○ 単一バイナリ可（ただし <code>.app</code> 化・署名が必要）</td>
+<td style="text-align: left;">◎ バックエンドは高速だが GUI 結合がボトルネック</td>
+<td style="text-align: center;">不採用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Shell / AppleScript（<code>system_profiler</code>・<code>diskutil</code> ラッパー）</strong></td>
+<td style="text-align: left;">× 間接実行のみ</td>
+<td style="text-align: left;">× 高度な表・詳細ペイン・イベント連動が困難</td>
+<td style="text-align: left;">◎ 標準コマンドのみ</td>
+<td style="text-align: left;"><strong>× 不適</strong>（<code>[事実]</code> <code>system_profiler SPUSBDataType -json</code> は数秒級で遅く、<code>vendor_id</code> に <code>"0x0781 (Vendor Name)"</code> のような文字列混在があり解析が脆い）</td>
+<td style="text-align: center;">不採用（検証・フォールバック用途のみ）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>[設計判断]</code></strong> <strong>Swift（macOS 13 Ventura 以降を基準ターゲット、Universal Binary：arm64 + x86_64、GUI は SwiftUI ベース＋必要に応じ AppKit 連携）</strong>を確定採用する。</li>
+</ul>
+<h3>8.2 取得経路の詳細手順（IOKit ＋ DiskArbitration ＋ 容量 API）</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> IOKit の <code>IOServiceGetMatchingServices</code> による <code>IOUSBHostDevice</code> 列挙と、DiskArbitration（<code>DADiskCopyDescription</code>）の組み合わせは外部コマンドに依存せず高速・安定である。</li>
+<li><strong><code>[事実]</code></strong> macOS の APFS は 1 物理ディスク上のパーティション（Physical Store）から APFS コンテナ（合成ディスク / Synthesized Disk）および複数の論理ボリュームがぶら下がる多対多に近い構造をとる。</li>
+</ul>
+<h4>擬似的な取得手順（5ステップ）</h4>
+<pre><code class="language-text">[Step 1] IOKit で全 USB デバイスノード（IOUSBHostDevice）を列挙・インデックス化
+  - IOServiceMatching(&quot;IOUSBHostDevice&quot;) → IOServiceGetMatchingServices で全ノードを走査
+  - 各ノードから IORegistryEntryGetRegistryEntryID で 64bit EntryID を取得し辞書（usbMap[entryID]）へ登録
+  - 取得プロパティ（IORegistryEntryCreateCFProperty）:
+    ・&quot;idVendor&quot; (UInt16 → 4桁16進)
+    ・&quot;idProduct&quot; (UInt16 → 4桁16進)
+    ・&quot;bcdDevice&quot; (UInt16 → 4桁16進 REV)
+    ・&quot;USB Serial Number&quot; (String? → デバイスシリアル・許可リスト正値)
+    ・&quot;USB Vendor Name&quot; (String?)
+    ・&quot;USB Product Name&quot; (String?)
+    ・&quot;locationID&quot; (UInt32 → 16進文字列)
+    ・&quot;bDeviceClass&quot; / &quot;bDeviceSubClass&quot;（非ストレージUSB分類の補助）
+
+[Step 2] IOKit で全 IOMedia（ディスク＆パーティション＆APFS合成ボリューム）を列挙し親を解決
+  - IOServiceMatching(&quot;IOMedia&quot;) → IOServiceGetMatchingServices で走査
+  - 各 IOMedia から基本プロパティを取得:
+    ・&quot;BSD Name&quot; (例: disk4, disk4s2, disk5, disk5s1)
+    ・&quot;Whole&quot; (Bool), &quot;Leaf&quot; (Bool), &quot;Removable&quot; (Bool), &quot;Ejectable&quot; (Bool)
+    ・&quot;Size&quot; (UInt64), &quot;Content&quot; (例: &quot;Apple_APFS&quot;, &quot;GUID_partition_scheme&quot;, &quot;Microsoft Basic Data&quot;)
+  - 各 IOMedia から IORegistryEntryCreateIterator(..., kIORegistryIterateParents | kIORegistryIterateRecursively)
+    で親チェーンを上位へ遡上し、以下を探索・紐づけ:
+    1. IOBlockStorageDevice ノード発見時:
+       → &quot;Device Characteristics&quot; 辞書から Vendor Name / Product Name / Serial Number（第2層: ストレージシリアル）を取得
+    2. IOUSBHostDevice ノード発見時:
+       → EntryID で Step 1 の usbMap と完全結合（VID / PID / デバイスシリアルを確定）
+    3. APFS 合成ディスク（AppleAPFSContainer / AppleAPFSVolume）の解決:
+       → IOKit の IOService プレーン上、APFS 合成ボリューム (disk5s1) → AppleAPFSContainer (disk5)
+         → AppleAPFSContainerScheme → Physical Store パーティション IOMedia (disk4s2)
+         → 物理 Whole IOMedia (disk4) → IOBlockStorageDevice → IOUSBHostDevice へと親チェーンが繋がる。
+       → これにより APFS 複数ボリュームを正確に物理ディスク（disk4）および親 USB デバイスへ 1:N 紐づけする。
+       ※ 複数 Physical Store に跨る APFS（Fusion 等）は親イテレータが全親を辿るため関連全物理ストアを検出可能（[要実機確認]）。
+
+[Step 3] DiskArbitration でマウント状態・プロトコル・ボリューム情報を結合
+  - DASessionCreate を作成し、Step 2 の各 Whole ディスクおよび Leaf/APFS ボリュームに対し
+    DADiskCreateFromIOMedia（または DADiskCreateFromBSDName）→ DADiskCopyDescription を実行
+  - 取得キー:
+    ・kDADiskDescriptionDeviceProtocolKey (&quot;USB&quot;, &quot;PCI-Express&quot;, &quot;Apple Fabric&quot;, &quot;Disk Image&quot; 等)
+    ・kDADiskDescriptionDeviceInternalKey (Bool: 内蔵/外付け判定の重要キー)
+    ・kDADiskDescriptionDeviceVendorKey / DeviceModelKey
+    ・kDADiskDescriptionMediaBSDNameKey / MediaSizeKey / MediaRemovableKey / MediaEjectableKey
+    ・kDADiskDescriptionVolumeNameKey / VolumePathKey (マウントポイント URL) / VolumeKindKey (FS種別)
+    ・kDADiskDescriptionVolumeUUIDKey (第3層: Volume UUID)
+
+[Step 4] マウント済みボリュームの総容量・空き容量取得
+  - `[事実]` DiskArbitration の記述辞書には空き容量が含まれない。
+  - VolumePathKey が存在（マウント済み）のボリュームに対し、バックグラウンドスレッドかつ個別タイムアウト付きで:
+    ・優先: URL.resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityKey])
+      または statfs(path, &amp;buf) による総量・空き容量取得
+    ・TCC 制限（EPERM / EACCES 等）またはタイムアウト発生時は容量を空欄とし、
+      警告・状態へ「容量取得不可（権限/応答なし）」を記録して表示全体を止めない。
+
+[Step 5] 外部記憶媒体判定 ＆ 全デバイス表示モード統合
+  - 外部記憶媒体判定（既定モード対象）:
+    ・Disk Image（kDADiskDescriptionDeviceProtocolKey == &quot;Disk Image&quot; / &quot;Virtual Interface&quot;）は VirtualStorage として除外
+    ・親チェーンに IOUSBHostDevice を持つストレージ、または DeviceInternal == false の物理ストレージ（Thunderbolt / SD 等）を ExternalStorage として採用
+  - 全デバイス表示モード時:
+    ・DeviceInternal == true の内蔵ディスク、Disk Image、および Step 1 の usbMap のうちストレージ（IOMedia）に紐づかなかった USB デバイス（MTP スマホ、ハブ、HID 等）を区分付きで追加
+</code></pre>
+<h4>フォールバック / 検証経路の位置づけ</h4>
+<ul>
+<li><strong><code>[事実]</code></strong> <code>system_profiler SPUSBDataType -json</code> は実行に数秒かかり、出力形式に文字列混在がある。<code>diskutil info -plist</code> も外部プロセス起動コストと解析の脆さがある。</li>
+<li><strong><code>[設計判断]</code></strong> これらは<strong>主経路には採用しない</strong>。診断機能（F-09）でサポート用に参照する場合、またはテスト時のクロスチェック用途に限定する。</li>
+</ul>
+<h3>8.3 イベント検知（macOS）</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> DiskArbitration は <code>DARegisterDiskAppearedCallback</code>、<code>DARegisterDiskDisappearedCallback</code>、<code>DARegisterDiskDescriptionChangedCallback</code> を提供し、ディスクの挿抜だけでなく<strong>マウント状態やボリューム名の変化</strong>も正確に捕捉できる。</li>
+<li><strong><code>[設計判断]</code></strong></li>
+<li>専用バックグラウンド <code>DispatchQueue</code> に <code>DASessionSetDispatchQueue</code> でセッションを接続し、上記3コールバックを登録する。</li>
+<li>さらに全デバイス表示モード（およびストレージ未認識の故障 USB メモリ検知）に対応するため、IOKit の <code>IOServiceAddMatchingNotification</code>（<code>kIOMatchedNotification</code> / <code>kIOTerminatedNotification</code>、対象 <code>IOUSBHostDevice</code>）も併用する。</li>
+<li>複数コールバック（物理ディスク出現 → APFS コンテナ出現 → ボリュームマウント完了）が連続発火するため、デバウンスタイマー（<code>[設計目標]</code> 400ms）で集約して再スキャン・差分更新する。</li>
+</ul>
+<h3>8.4 署名・公証・TCC 等の配布上の注意（macOS）</h3>
+<ul>
+<li><strong>コード署名と公証（Notarization）</strong>:</li>
+<li>社内・組織内配布であっても macOS Gatekeeper によるブロックを防ぐため、<strong>Developer ID Application 証明書による署名＋Apple Notarization（公証）＋ステープリング（Staple）</strong>を実施した <code>.app</code>（<code>.dmg</code> または <code>.pkg</code> 配布）を標準とする。MDM 配布時は構成プロファイル連携も考慮する。</li>
+<li><strong>App Sandbox の扱い</strong>:</li>
+<li><strong><code>[設計判断]</code></strong> Mac App Store 外での Developer ID 配布とし、<strong>App Sandbox は無効（Non-Sandboxed）</strong>とする（IOKit レジストリ走査、DiskArbitration、<code>statfs</code> による任意マウントポイントの容量確認は Sandbox 下では強い制限を受けるため）。Hardened Runtime は公証要件のため有効化する。</li>
+<li><strong>TCC（Transparency, Consent, and Control）— リムーバブルボリューム権限</strong>:</li>
+<li><strong><code>[事実]</code></strong> macOS では <code>/Volumes/</code> 配下のリムーバブルボリュームへのアクセス時に TCC（サービス名: <code>SystemPolicyRemovableVolumes</code>）が介入し、ユーザーへ許可ダイアログが表示される場合がある。</li>
+<li><strong><code>[設計判断]</code></strong><ol>
+<li><code>Info.plist</code> に <code>NSRemovableVolumesUsageDescription</code> を必ず記載し、「接続中の外部記憶媒体の空き容量・総容量を表示するために読み取りアクセスを行います（ファイル内容の読み取りや変更は行いません）」と目的を明示する。</li>
+<li><code>statfs</code> や <code>URL.resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityKey])</code> だけで TCC ダイアログが発火するか否かは macOS バージョン・配布形態に依存する可能性があるため <strong><code>[要実機確認]</code></strong> とする。</li>
+<li>万一ユーザーが TCC 許可を拒否した場合でも、IOKit / DiskArbitration 経由の <strong>VID / PID / デバイスシリアル / マウントポイント / ボリューム名 / 物理サイズ</strong> は取得継続し、空き容量列のみ <code>（アクセス未許可）</code> と表示するフォールバック設計とする。</li>
+</ol>
+</li>
+</ul>
+<hr />
+
+</section><section class="card" id="ch9">
+<h2>9. 精度設計</h2>
+<p>許可リスト運用で最も危険なのは「不確かなシリアルを固有 ID と誤認して登録すること」および「別レイヤーのシリアルを登録して許可が効かないこと」である。本章で精度担保のルールを定義する。</p>
+<h3>9.1 シリアルの二重性への対処</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> USB デバイスディスクリプタのシリアル（第1層）と、ストレージ層のシリアル（第2層: <code>Win32_DiskDrive.SerialNumber</code> / <code>IOBlockStorageDevice</code>）は一致しないケースが実在する。</li>
+<li><strong><code>[設計判断]</code></strong>
+  1. メイン一覧の「デバイスシリアル」列には<strong>常に第1層（USB 記述子シリアル）のみ</strong>を表示し、第2層や第3層を勝手にフォールバック代入しない（誤登録の最大原因を防ぐため）。
+  2. 両方が取得できた場合、正規化比較（前後空白除去・大文字小文字統一・Windows <code>USBSTOR</code> 由来の末尾 <code>&amp;0</code> 等の有無考慮）を行い、<strong>不一致の場合は <code>W_SERIAL_MISMATCH</code> 警告を付与</strong>し、詳細ペインで第1層と第2層を並べて比較表示する。</li>
+</ul>
+<h3>9.2 Windows OS 生成 ID（<code>&amp;</code>）の判定と表示規約</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> USB デバイスに <code>iSerialNumber</code> が無い場合、Windows はポート位置等から生成した ID をインスタンスID末尾に使用する。典型例として<strong>2文字目が <code>&amp;</code> である形式</strong>（例: <code>6&amp;1dad96a8&amp;0&amp;0000</code>）が知られるが、SANS のフォレンジック研究では「2文字目 <code>&amp;</code> ヒューリスティクスは絶対ではない」とされている。</li>
+<li><strong><code>[設計判断]</code></strong></li>
+<li><strong>検知ルール</strong>: Windows において、親 USB ノードのインスタンスID末尾（<code>device_serial</code>）に対し以下のパターンを検査する。<ul>
+<li>正規表現: <code>^[0-9A-Fa-f]&amp;[0-9A-Fa-f]+(&amp;[0-9A-Fa-f]+)+$</code>（例: <code>6&amp;1dad96a8&amp;0&amp;0000</code>）または 2文字目が <code>&amp;</code> である文字列。</li>
+</ul>
+</li>
+<li><strong>表示規約（断定を避けつつ明確に警告）</strong>:<ul>
+<li>該当時は <code>serial_status = OsGeneratedSuspected</code>、<code>warning_codes += W_OS_GENERATED_SERIAL</code> を付与する。</li>
+<li>画面には「<strong>OS生成IDの疑い（個体識別不可・許可リスト登録非推奨）</strong>」と明示し、値自体は切り分けのため消さずにそのまま表示・CSV出力する。</li>
+<li>2文字目が <code>&amp;</code> でない場合でも、後述の「固定・重複シリアル検知」と合わせて多層的に精度を検証する。</li>
+</ul>
+</li>
+<li><strong>macOS との対称性</strong>: macOS の <code>IOUSBHostDevice</code> は <code>iSerialNumber</code> が無い場合に <code>"USB Serial Number"</code> プロパティ自体が存在しない（または空文字）ため、OS 生成 ID を捏造しない。この場合は <code>serial_status = Missing</code> として直接検知する。</li>
+</ul>
+<h3>9.3 固定・ダミー・重複シリアルの警告</h3>
+<p>安価な USB メモリや OEM 製品・外付けケースでは、全個体に同じ固定文字列が書き込まれているケースがある。
+- <strong><code>[設計判断]</code></strong> 以下の2種類の自動検査を実装する。
+  1. <strong>同一端末内・重複検知（<code>W_DUPLICATE_SERIAL</code>）</strong>:
+     - スキャン結果において、異なる物理 USB ノード（<code>usb_device_key</code> が異なる複数デバイス）が同一の <code>VID + PID + device_serial</code>（または同一の非空 <code>device_serial</code>）を報告している場合、該当する全デバイスへ <code>serial_status = Duplicate</code>、<code>W_DUPLICATE_SERIAL</code> を付与する。
+     - ※マルチ LUN デバイス（同一 <code>usb_device_key</code> 配下の複数 LUN）は正常に同一シリアルを共有するため、重複警告の対象外とする。
+  2. <strong>既知ダミー・低エントロピー値検知（<code>W_WEAK_OR_DUMMY_SERIAL</code>）</strong>:
+     - <code>device_serial</code> が以下のいずれかに該当する場合、<code>serial_status = DummyOrWeak</code> として警告する。
+       - 同一文字の連続（例: <code>000000000000</code>, <code>FFFFFFFF</code>, <code>11111111</code>）
+       - 典型的な連番・テスト値（例: <code>0123456789</code>, <code>1234567890</code>, <code>0123456789ABCDEF</code>, <code>12345678</code>, <code>ABCDEFGH</code> 等）
+       - 意味的な未設定文字列（<code>NONE</code>, <code>NULL</code>, <code>N/A</code>, <code>UNKNOWN</code>, <code>SERIAL</code>, <code>0</code>, 空白のみ）
+       - 極端に短い文字列（4文字未満）</p>
+<h3>9.4 ブリッジケース（外付け HDD/SSD エンクロージャ）への対処</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> SATA/NVMe ドライブを USB 外付けケースに入れて接続した場合、USB 層（VID/PID/デバイスシリアル）には<strong>ケース内蔵の USB-SATA/NVMe ブリッジチップ（JMicron / ASMedia / Realtek 等）の情報</strong>が見えることが一般的であり、内蔵ドライブ本体のシリアルとは別物になる。</li>
+<li><strong><code>[設計判断]</code></strong></li>
+<li>USB 記述子シリアルとストレージシリアルが不一致（<code>W_SERIAL_MISMATCH</code>）である場合、または既知の主要ブリッジベンダー VID かつストレージ層モデル名と USB 製品名が大きく異なる場合に <code>W_BRIDGE_SUSPECTED</code>（ブリッジ経由の疑い）を情報警告として表示する。</li>
+<li>詳細ペインに「<strong>この VID/PID/シリアルは外付けケース（ブリッジ）側の値である可能性があります。ケース内のディスクを入れ替えても同一デバイスとして許可される点に留意してください</strong>」と運用上の注意を表示する。</li>
+</ul>
+<h3>9.5 欠落時の表示規約（GUI vs CSV）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">状態</th>
+<th style="text-align: left;">GUI 表示規約</th>
+<th style="text-align: left;">CSV 出力規約</th>
+<th style="text-align: left;">備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">正常取得</td>
+<td style="text-align: left;">値をそのまま表示</td>
+<td style="text-align: left;">値をそのまま出力</td>
+<td style="text-align: left;">等幅フォント推奨（ID/シリアル）</td>
+</tr>
+<tr>
+<td style="text-align: left;">媒体側に設定なし（例: <code>iSerialNumber</code> 未設定、ラベル未設定）</td>
+<td style="text-align: left;"><code>（未設定）</code> / <code>（ラベルなし）</code>（グレー表示）</td>
+<td style="text-align: left;">空文字 <code>""</code></td>
+<td style="text-align: left;">ステータス列（<code>serial_status = Missing</code> 等）で機械判別可能にする</td>
+</tr>
+<tr>
+<td style="text-align: left;">非該当（例: 非 USB 媒体の VID/PID、非ストレージ USB の容量）</td>
+<td style="text-align: left;"><code>—</code>（ダッシュ）</td>
+<td style="text-align: left;">空文字 <code>""</code></td>
+<td style="text-align: left;"><code>target_category</code> / <code>bus_protocol</code> で理由を明示</td>
+</tr>
+<tr>
+<td style="text-align: left;">権限不足・タイムアウトによる取得失敗</td>
+<td style="text-align: left;"><code>（取得不可: 権限）</code> / <code>（取得不可: 応答なし）</code></td>
+<td style="text-align: left;">空文字 <code>""</code></td>
+<td style="text-align: left;"><code>warning_codes</code> / <code>mount_state</code> に理由コードを記録</td>
+</tr>
+</tbody>
+</table></div>
+<h3>9.6 許可リスト適格性（信頼度ランク）の定義</h3>
+<p>許可リストへ「個体指定（<code>VID + PID + SerialNumberId</code>）」として安全に登録できるかの判断指標を4段階で定義する。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">信頼度ランク</th>
+<th style="text-align: left;">画面表示</th>
+<th style="text-align: left;">該当条件</th>
+<th style="text-align: left;">運用者への推奨ガイド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong><code>High</code></strong></td>
+<td style="text-align: left;"><code>● 高（登録可）</code></td>
+<td style="text-align: left;">USB VID/PID 取得済み、かつ <code>serial_status == Valid</code>、かつ重大警告なし（第1層・第2層一致または第2層未報告）</td>
+<td style="text-align: left;">そのまま許可リストの個体指定候補として利用可能。</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong><code>Medium</code></strong></td>
+<td style="text-align: left;"><code>▲ 中（要確認）</code></td>
+<td style="text-align: left;">USB VID/PID 取得済み、<code>serial_status == Valid</code> だが、<code>W_SERIAL_MISMATCH</code> または <code>W_BRIDGE_SUSPECTED</code> またはカードリーダー疑いがある</td>
+<td style="text-align: left;">登録は可能だが、ケース換装・カード差し替え時の運用リスクを確認すること。</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong><code>Low</code></strong></td>
+<td style="text-align: left;"><code>■ 低（個体指定不可）</code></td>
+<td style="text-align: left;"><code>OsGeneratedSuspected</code> / <code>DummyOrWeak</code> / <code>Duplicate</code> / <code>Missing</code> のいずれか</td>
+<td style="text-align: left;"><strong>個体シリアルでの許可登録は不可・非推奨</strong>。VID/PID 単位での制御検討、または別媒体への交換を推奨。</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong><code>None</code></strong></td>
+<td style="text-align: left;"><code>— （対象外/非USB）</code></td>
+<td style="text-align: left;">非 USB 接続（PCIe 直結等）、仮想ディスク、内蔵ディスク等</td>
+<td style="text-align: left;">USB 許可リストの標準 VID/PID/Serial スキーマでは直接照合できないため別途ポリシーを確認。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+
+</section><section class="card" id="ch10">
+<h2>10. 性能・安定性設計</h2>
+<h3>10.1 非同期実行アーキテクチャ</h3>
+<ul>
+<li><strong><code>[設計判断]</code></strong> すべてのデバイス列挙・CIM/WMI 問合せ・IOKit 走査・<code>statfs</code> 容量取得は、UI スレッドから分離したワーカースレッド（Windows: PowerShell Runspace、macOS: Swift Concurrency <code>Task.detached</code> / 専用 <code>DispatchQueue</code>）で実行する。</li>
+<li>スキャン実行中に新たな再検出要求（手動ボタン押下や挿抜イベント）が発生した場合は、実行中タスクへキャンセルフラグを立て（世代番号 <code>scanGeneration</code> をインクリメント）、古いスキャン結果が新しい結果を上書きするレースコンディションを防止する。</li>
+</ul>
+<h3>10.2 2段階タイムアウトと部分結果表示</h3>
+<p>外付け HDD のスピンアップ待ちや、故障しかけた USB メモリ・応答しないマウントポイントが 1 台あるだけでアプリ全体が固まる事象を防ぐ。
+- <strong><code>[設計判断]</code></strong> 以下の2段階タイムアウトを設ける。
+  1. <strong>個別ボリューム/デバイス単位タイムアウト</strong>（<code>[設計目標]</code> <strong>2.0 秒 / ボリューム</strong>）:
+     - 特にファイルシステム I/O を伴う空き容量取得（macOS の <code>statfs</code> / <code>NSURL.resourceValues</code>、Windows の特定ボリューム参照）は媒体ごとに分離タスクで実行する。
+     - タイムアウトした媒体は <code>mount_state = Timeout</code>、<code>warning_codes += W_VOLUME_TIMEOUT</code> としてマークし、物理層で取得済みの VID / PID / デバイスシリアルはそのまま一覧へ表示する（<strong>部分結果表示</strong>）。
+  2. <strong>全体スキャンタイムアウト</strong>（<code>[設計目標]</code> <strong>8.0 秒</strong>）:
+     - WMI / CIM / IOKit クエリ全体が異常遅延した場合でも 8 秒で打ち切り、それまでに収集済みの結果を表示しつつステータスバーに「一部情報の取得がタイムアウトしました。再検出をお試しください」と案内する。</p>
+<h3>10.3 デバウンスと遅延再読込</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> デバイス挿抜時は、物理デバイス認識イベントと論理ボリュームのマウント完了イベントが時間差で連続発生する。</li>
+<li><strong><code>[設計判断]</code></strong></li>
+<li><strong>デバウンス窓</strong>: <code>[設計目標]</code> <strong>Windows: 500ms / macOS: 400ms</strong>。連続イベントを1回のスキャンに集約する。</li>
+<li><strong>遅延補完再読込（Windows 主軸）</strong>: デバイス到着（<code>DBT_DEVICEARRIVAL</code> / <code>DBT_DEVNODES_CHANGED</code>）直後のスキャンで「USB 物理ディスクはあるが論理ドライブ未割当」の媒体を検出した場合、<code>[設計目標]</code> <strong>1,500ms 後</strong>に1回だけ自動補完スキャンを実行し、マウント完了後のドライブレター・容量を反映する（無限ループしないよう1回の到着サイクルにつき最大1回）。</li>
+</ul>
+<h3>10.4 性能目標（<code>[設計目標]</code>）</h3>
+<p>以下は実機検証で検証・調整すべき<strong>設計目標値</strong>である（一次情報の実測値ではない）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">処理項目</th>
+<th style="text-align: left;"><code>[設計目標]</code>（通常環境・外部媒体 1〜5台）</th>
+<th style="text-align: left;">備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">アプリ初回起動〜初期一覧描画完了</td>
+<td style="text-align: left;">Windows: <strong>2.0 秒以内</strong> / macOS: <strong>0.8 秒以内</strong></td>
+<td style="text-align: left;">PowerShell 5.1 は CLR/WinForms 初期化に約 0.5〜1.0 秒かかる見込み（<code>[推測]</code>）。</td>
+</tr>
+<tr>
+<td style="text-align: left;">手動再検出（外部記憶媒体のみモード）</td>
+<td style="text-align: left;">Windows: <strong>1.0 秒以内</strong> / macOS: <strong>0.3 秒以内</strong></td>
+<td style="text-align: left;">対象限定クエリ＋親チェーンキャッシュ前提。</td>
+</tr>
+<tr>
+<td style="text-align: left;">手動再検出（全デバイス表示モード）</td>
+<td style="text-align: left;">Windows: <strong>2.5 秒以内</strong> / macOS: <strong>0.6 秒以内</strong></td>
+<td style="text-align: left;">USB 接続デバイス数に比例。</td>
+</tr>
+<tr>
+<td style="text-align: left;">挿抜イベント発生〜画面自動反映</td>
+<td style="text-align: left;">デバウンス含め <strong>2.0 秒以内</strong></td>
+<td style="text-align: left;">HDD スピンアップ待ちは部分結果で先行表示。</td>
+</tr>
+<tr>
+<td style="text-align: left;">CSV エクスポート（100行規模）</td>
+<td style="text-align: left;"><strong>0.2 秒以内</strong></td>
+<td style="text-align: left;">メモリ上データから直接書出。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+
+</section><section class="card" id="ch11">
+<h2>11. CSV 仕様</h2>
+<h3>11.1 行粒度と構造</h3>
+<ul>
+<li><strong><code>[設計判断]</code></strong> 行粒度は <strong>「1論理ボリューム = 1行」</strong>（物理デバイス情報を各行に付与した非正規化フラット形式）とする。</li>
+<li>論理ボリュームを持たない物理媒体（未フォーマット、ロック中、カード未挿入、非ストレージ USB）も、論理ボリューム列を空欄にして <strong>必ず 1 行出力</strong>する。</li>
+<li>同一物理デバイスに複数ボリュームがある場合は、<code>storage_unit_key</code> および <code>usb_device_key</code> が同一値になるため、Excel ピボットやスクリプトでの物理台数集計が正確に可能である。</li>
+</ul>
+<h3>11.2 エンコーディング・フォーマット規約</h3>
+<ul>
+<li><strong>文字コード</strong>: <strong>UTF-8 with BOM（<code>EF BB BF</code>）</strong> — 日本語 Windows 環境の Excel で直接開いた際の文字化けを防止する。</li>
+<li><strong>改行コード</strong>: <strong>CRLF（<code>\r\n</code>）</strong> — RFC 4180 準拠および Windows Excel 互換。</li>
+<li><strong>区切り文字・クォート</strong>: カンマ区切り（<code>,</code>）、RFC 4180 準拠。値にカンマ・ダブルクォート・改行を含む場合はダブルクォートで囲み、内部のダブルクォートは <code>""</code> にエスケープする（安全のため原則全文字列フィールドをクォートする設計を推奨）。</li>
+<li><strong>ヘッダ行</strong>: 1行目に機械可読な<strong>固定英語識別子（snake_case）</strong>を出力する（Windows/macOS 間で完全同一スキーマとし、複数端末の CSV を結合集計可能にする）。</li>
+</ul>
+<h3>11.3 Excel における識別子破壊（先頭ゼロ消失・指数表記化）対策</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> <code>090C</code>、<code>0578</code>、<code>00012345</code>、<code>1234E56</code>、<code>123456789012345678</code> のような VID / PID / シリアル番号をそのまま CSV に出力して Excel でダブルクリック起動すると、Excel の自動型推論により<strong>先頭ゼロ消失（<code>0578</code> → <code>578</code>）</strong>、<strong>指数表記化（<code>1234E5</code> → <code>1.23E+08</code>）</strong>、<strong>15桁超の数値丸め（末尾桁が <code>0</code> に化ける）</strong>が発生し、許可リスト登録値が破壊される。</li>
+<li><strong><code>[設計判断]</code></strong> <code>="090C"</code> のような数式形式による回避は、CSV インジェクション対策と真っ向から衝突するうえ、Excel 以外のツール（PowerShell / Python / SIEM / MDM インポート）で <code>="</code> がゴミとして残るため<strong>不採用</strong>とする。代わりに以下を採用する。
+  1. <strong>VID / PID は <code>0x</code> 接頭辞付き文字列（例: <code>0x090C</code>, <code>0x0578</code>）を標準列（<code>vendor_id</code>, <code>product_id</code>）とする</strong>:<ul>
+<li>Excel は <code>0x</code> で始まる文字列を数値変換しないため、先頭ゼロ消失も <code>090E</code> の指数表記化も一切起きない。かつ数式でないため安全で、プログラムからも容易にパース可能。</li>
+<li>併せて MDE の <code>VID_PID</code> 形式等にそのまま使える結合列 <code>vid_pid</code>（例: <code>VID_090C&amp;PID_1000</code>）も出力する。
+  2. <strong>シリアル番号（<code>device_serial</code>, <code>storage_serial</code>, <code>volume_serial_or_uuid</code>）の保護</strong>:</li>
+<li>数字のみで構成される長桁シリアルや <code>00...</code>・<code>123E45</code> パターンは、値自体を改変すると許可リスト照合値と一致しなくなる。</li>
+<li>そのため、<code>device_serial</code> 列には<strong>改変しない生値（CSV インジェクション対象文字のみ後述の保護適用）</strong>を出力しつつ、Excel 直接閲覧時の破壊防止用に<strong>接頭辞付き参照列 <code>device_serial_excel_safe</code>（例: <code>SN:000123456789012345</code>）</strong>を併設し、エクスポート完了ダイアログおよびマニュアルで「Excel で開く場合は『データ ＞ テキストまたは CSV から』でテキスト列指定インポートすること」を案内する。</li>
+</ul>
+</li>
+</ul>
+<h3>11.4 CSV インジェクション対策・サニタイズ</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> ボリュームラベル、USB ベンダー名・製品名、さらには USB シリアル番号は<strong>媒体（攻撃者や第三者が作成可能な領域）から任意文字列を注入できる外部入力</strong>である。</li>
+<li><strong><code>[設計判断]</code></strong> OWASP の CSV Injection 対策指針に基づき、以下を適用する。
+  1. <strong>制御文字のサニタイズ</strong>: すべての文字列フィールドから NUL（<code>\0</code>）、CR（<code>\r</code>）、LF（<code>\n</code>）および非印字制御文字を除去（または半角スペースへ置換）し、行構造の破壊を防ぐ。
+  2. <strong>数式トリガー文字の無害化</strong>: フィールドの先頭文字（先頭空白を除去した後の先頭も含む）が <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, タブ（<code>\t</code>）のいずれかである場合、先頭にシングルクォート <code>'</code> を付与する（例: <code>=CMD|...</code> → <code>'=CMD|...</code>）。<ul>
+<li>例外管理: <code>device_serial</code> に対して数式無害化が発動した場合、<code>warning_codes</code> に <code>W_SERIAL_SANITIZED_IN_CSV</code> を自動記録し、元文字列が記号始まりであった事実を監査可能にする。</li>
+</ul>
+</li>
+</ul>
+<h3>11.5 CSV 列定義一覧（全32列・Win/Mac 共通スキーマ）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">列順</th>
+<th style="text-align: left;">CSV 列名</th>
+<th style="text-align: left;">区分</th>
+<th style="text-align: left;">出力形式・例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>scan_timestamp</code></td>
+<td style="text-align: left;">メタ</td>
+<td style="text-align: left;"><code>2026-12-17T08:30:00+09:00</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><code>hostname</code></td>
+<td style="text-align: left;">メタ</td>
+<td style="text-align: left;"><code>CORP-PC-001</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><code>os_platform</code></td>
+<td style="text-align: left;">メタ</td>
+<td style="text-align: left;"><code>Windows</code> / <code>macOS</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>os_version</code></td>
+<td style="text-align: left;">メタ</td>
+<td style="text-align: left;"><code>Windows 11 23H2</code> / <code>macOS 15.2</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><code>view_mode</code></td>
+<td style="text-align: left;">メタ</td>
+<td style="text-align: left;"><code>ExternalOnly</code> / <code>AllDevices</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><code>target_category</code></td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;"><code>ExternalStorage</code> / <code>NonStorageUSB</code> / <code>InternalStorage</code> / <code>VirtualStorage</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><code>storage_unit_key</code></td>
+<td style="text-align: left;">キー</td>
+<td style="text-align: left;">物理媒体の安定キー（複数ボリューム行の親結合用）</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;"><code>usb_device_key</code></td>
+<td style="text-align: left;">キー</td>
+<td style="text-align: left;">親 USB ノードの安定キー（マルチ LUN の親結合用）</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;"><code>vendor_id</code></td>
+<td style="text-align: left;"><strong>必須</strong></td>
+<td style="text-align: left;"><code>0x090C</code>（Excel 破壊防止のため <code>0x</code> 付与・非USB時は空）</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;"><code>product_id</code></td>
+<td style="text-align: left;"><strong>必須</strong></td>
+<td style="text-align: left;"><code>0x1000</code>（同上）</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;"><code>vid_pid</code></td>
+<td style="text-align: left;">補助</td>
+<td style="text-align: left;"><code>VID_090C&amp;PID_1000</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"><code>device_serial</code></td>
+<td style="text-align: left;"><strong>必須</strong></td>
+<td style="text-align: left;"><code>FBH1111183300721</code>（照合正値・欠落時は空）</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;"><code>device_serial_excel_safe</code></td>
+<td style="text-align: left;">補助</td>
+<td style="text-align: left;"><code>SN:FBH1111183300721</code>（Excel 桁落ち/0落ち確認用・欠落時は空）</td>
+</tr>
+<tr>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;"><code>serial_status</code></td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;"><code>Valid</code> / <code>Missing</code> / <code>OsGeneratedSuspected</code> / <code>DummyOrWeak</code> / <code>Duplicate</code> / <code>NotApplicable</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">15</td>
+<td style="text-align: left;"><code>serial_confidence</code></td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;"><code>High</code> / <code>Medium</code> / <code>Low</code> / <code>None</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;"><code>warning_codes</code></td>
+<td style="text-align: left;">判定</td>
+<td style="text-align: left;"><code>W_SERIAL_MISMATCH;W_BRIDGE_SUSPECTED</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">17</td>
+<td style="text-align: left;"><code>vendor_name</code></td>
+<td style="text-align: left;">付随</td>
+<td style="text-align: left;"><code>SanDisk</code>（サニタイズ済）</td>
+</tr>
+<tr>
+<td style="text-align: center;">18</td>
+<td style="text-align: left;"><code>product_name</code></td>
+<td style="text-align: left;">付随</td>
+<td style="text-align: left;"><code>Ultra USB 3.0</code>（サニタイズ済）</td>
+</tr>
+<tr>
+<td style="text-align: center;">19</td>
+<td style="text-align: left;"><code>usb_revision</code></td>
+<td style="text-align: left;">保持</td>
+<td style="text-align: left;"><code>0x1100</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">20</td>
+<td style="text-align: left;"><code>bus_protocol</code></td>
+<td style="text-align: left;">保持</td>
+<td style="text-align: left;"><code>USB</code>, <code>USB (UASP)</code>, <code>Thunderbolt</code> 等</td>
+</tr>
+<tr>
+<td style="text-align: center;">21</td>
+<td style="text-align: left;"><code>storage_serial</code></td>
+<td style="text-align: left;">保持</td>
+<td style="text-align: left;">第2層ストレージシリアル</td>
+</tr>
+<tr>
+<td style="text-align: center;">22</td>
+<td style="text-align: left;"><code>physical_device_path</code></td>
+<td style="text-align: left;">保持</td>
+<td style="text-align: left;"><code>\\.\PHYSICALDRIVE1</code> / <code>/dev/disk4</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">23</td>
+<td style="text-align: left;"><code>usb_instance_id</code></td>
+<td style="text-align: left;">保持</td>
+<td style="text-align: left;">Win: <code>USB\VID_090C&amp;PID_1000\...</code> / Mac: <code>entryID=...;loc=0x...</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">24</td>
+<td style="text-align: left;"><code>disk_instance_id</code></td>
+<td style="text-align: left;">保持</td>
+<td style="text-align: left;">Win: <code>USBSTOR\DISK&amp;...</code> / Mac: Whole <code>IOMedia</code> EntryID/Path</td>
+</tr>
+<tr>
+<td style="text-align: center;">25</td>
+<td style="text-align: left;"><code>mount_state</code></td>
+<td style="text-align: left;">付随</td>
+<td style="text-align: left;"><code>Mounted</code>, <code>Unmounted</code>, <code>NoDriveLetter</code>, <code>Locked</code>, <code>UnformattedOrRaw</code>, <code>NoMedia</code>, <code>Timeout</code>, <code>NotApplicable</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">26</td>
+<td style="text-align: left;"><code>mount_point</code></td>
+<td style="text-align: left;">付随</td>
+<td style="text-align: left;"><code>D:\</code> / <code>/Volumes/WORK_USB</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">27</td>
+<td style="text-align: left;"><code>volume_label</code></td>
+<td style="text-align: left;">付随</td>
+<td style="text-align: left;"><code>WORK_USB</code>（サニタイズ済）</td>
+</tr>
+<tr>
+<td style="text-align: center;">28</td>
+<td style="text-align: left;"><code>file_system</code></td>
+<td style="text-align: left;">付随</td>
+<td style="text-align: left;"><code>exFAT</code>, <code>NTFS</code>, <code>APFS</code> 等</td>
+</tr>
+<tr>
+<td style="text-align: center;">29</td>
+<td style="text-align: left;"><code>volume_total_bytes</code></td>
+<td style="text-align: left;">付随</td>
+<td style="text-align: left;">整数（バイト）</td>
+</tr>
+<tr>
+<td style="text-align: center;">30</td>
+<td style="text-align: left;"><code>volume_free_bytes</code></td>
+<td style="text-align: left;">付随</td>
+<td style="text-align: left;">整数（バイト）</td>
+</tr>
+<tr>
+<td style="text-align: center;">31</td>
+<td style="text-align: left;"><code>physical_size_bytes</code></td>
+<td style="text-align: left;">付随</td>
+<td style="text-align: left;">整数（バイト）</td>
+</tr>
+<tr>
+<td style="text-align: center;">32</td>
+<td style="text-align: left;"><code>volume_serial_or_uuid</code></td>
+<td style="text-align: left;">保持</td>
+<td style="text-align: left;">第3層ボリュームシリアル / Volume UUID（照合不可）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>※上記表の最終列数は <strong>32列</strong> とする（<code>scan_timestamp</code>〜<code>volume_serial_or_uuid</code>）。</p>
+</blockquote>
+<hr />
+
+</section><section class="card" id="ch12">
+<h2>12. エッジケース対応表</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th style="text-align: left;">エッジケース</th>
+<th style="text-align: left;">Windows 上の見え方</th>
+<th style="text-align: left;">macOS 上の見え方</th>
+<th style="text-align: left;">本ツールの扱い（表示・判定・警告）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><strong>UAS / UASP 接続の外付け SSD</strong></td>
+<td style="text-align: left;"><code>[事実]</code> <code>SCSI\DISK&amp;...</code> で列挙。<code>DEVPKEY_Device_Parent</code> 遡上で <code>USB\VID_...</code> に到達。</td>
+<td style="text-align: left;"><code>IOUSBHostDevice</code> 配下に UASP ドライバ経由で <code>IOMedia</code> がぶら下がる。</td>
+<td style="text-align: left;">既定モードで正常表示。<code>bus_protocol = USB (UASP)</code> とし、親 USB ノードの VID/PID/デバイスシリアルを確実に表示。</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><strong>Fixed（固定ディスク）扱いの USB 外付け HDD/SSD</strong></td>
+<td style="text-align: left;"><code>[事実]</code> <code>Win32_LogicalDisk.DriveType = 3</code>（Fixed）となる。</td>
+<td style="text-align: left;"><code>MediaRemovable = false</code> だが <code>DeviceInternal = false</code> かつ親が <code>IOUSBHostDevice</code>。</td>
+<td style="text-align: left;"><code>DriveType</code> に依存しないため取りこぼさず既定モードで表示。</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><strong>Thunderbolt / USB4 直結 NVMe ケース（PCIe トンネリング）</strong></td>
+<td style="text-align: left;"><code>[推測]</code> <code>SCSI\DISK</code> または <code>NVME</code> の親が <code>PCI\VEN_...</code> となり USB ノードなし。</td>
+<td style="text-align: left;"><code>IOPCIDevice</code> 配下で <code>DeviceProtocol = "PCI-Express"</code> かつ <code>DeviceInternal = false</code>。</td>
+<td style="text-align: left;">既定モードで外部媒体として表示。VID/PID は <code>— (非USB)</code>、<code>serial_confidence = None</code> とし、ストレージシリアルと保持 ID を表示（<code>[要実機確認]</code>）。</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><strong>マルチ LUN カードリーダー（複数スロット）</strong></td>
+<td style="text-align: left;">同一親 USB ノード配下に複数の <code>Win32_DiskDrive</code>（<code>USBSTOR\DISK...&amp;0</code>, <code>&amp;1</code>）が出現。</td>
+<td style="text-align: left;">同一 <code>IOUSBHostDevice</code> 配下に複数の Whole <code>IOMedia</code>（<code>disk4</code>, <code>disk5</code>）が出現。</td>
+<td style="text-align: left;">同一 <code>usb_device_key</code> でグルーピングし、スロットごとに行表示。同一親のため重複シリアル警告（<code>W_DUPLICATE_SERIAL</code>）は誤発火させない。</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><strong>カード未挿入の USB カードリーダー</strong></td>
+<td style="text-align: left;"><code>Win32_DiskDrive</code> は存在するが <code>Size = 0</code> または <code>null</code>、パーティションなし。</td>
+<td style="text-align: left;"><code>IOMedia</code> が未生成または <code>Size = 0</code>（<code>IOBlockStorageDevice</code> のみ存在）。</td>
+<td style="text-align: left;">物理媒体として表示し、<code>mount_state = NoMedia</code>（メディア未挿入）と明示。リーダー自体の VID/PID/シリアルは確認可能。</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><strong>APFS 複数ボリューム / 合成ディスク（macOS）</strong></td>
+<td style="text-align: left;">（Windows 標準では APFS 未認識→RAW/未マウント相当）</td>
+<td style="text-align: left;"><code>[事実]</code> 1物理ディスク（<code>disk4s2</code>）上に合成ディスク（<code>disk5</code>）と複数ボリューム（<code>disk5s1</code>, <code>disk5s2</code>）が生成。</td>
+<td style="text-align: left;">IOKit 親チェーン遡上で全 APFS ボリュームを物理 <code>disk4</code> および親 <code>IOUSBHostDevice</code> へ 1:N 結合。GUI でネスト、CSV でボリュームごとに展開出力。</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;"><strong>BitLocker / FileVault ロック中媒体</strong></td>
+<td style="text-align: left;">ドライブレターはあるが <code>FileSystem</code> / <code>Size</code> / <code>FreeSpace</code> が欠落、またはアクセス不可（<code>[要実機確認]</code>）。</td>
+<td style="text-align: left;">APFS 暗号化ボリュームが未解除・未マウント状態（<code>VolumePath</code> なし）。</td>
+<td style="text-align: left;">物理起点 LEFT JOIN により必ず表示。<code>mount_state = Locked</code>（判定不可時は <code>Unmounted</code>）として VID/PID/デバイスシリアルを正常表示。</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;"><strong>未フォーマット / RAW / 未知 FS（Linux ext4 等）</strong></td>
+<td style="text-align: left;"><code>Win32_DiskDrive</code> あり、論理ドライブなし（または <code>FileSystem = RAW</code>）。</td>
+<td style="text-align: left;">Whole <code>IOMedia</code> あり、<code>VolumePath</code> なし。</td>
+<td style="text-align: left;">物理起点 LEFT JOIN により必ず表示。<code>mount_state = UnformattedOrRaw</code>、物理総容量を表示。</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;"><strong>ドライブレター未割当 / フォルダマウントのみ（Windows）</strong></td>
+<td style="text-align: left;"><code>Win32_LogicalDisk</code> に出ないか、<code>AccessPaths</code> が <code>C:\mnt\usb\</code> 形式になる。</td>
+<td style="text-align: left;">（macOS は <code>/Volumes/...</code> 等へマウントされる）</td>
+<td style="text-align: left;">Storage モジュール（<code>Get-Partition</code> / <code>AccessPaths</code>）補完でマウント先を取得。未割当時は <code>mount_state = NoDriveLetter</code> として表示。</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;"><strong>USB 複合デバイス（仮想 CD-ROM 付き暗号化 USB 等）</strong></td>
+<td style="text-align: left;">インターフェース層が <code>USB\VID_...&amp;PID_...&amp;MI_00</code> / <code>MI_01</code> に分かれ、その親に本体 <code>USB\VID_...&amp;PID_...</code> がある。</td>
+<td style="text-align: left;"><code>IOUSBHostDevice</code> 配下に複数の <code>IOUSBHostInterface</code> がぶら下がる。</td>
+<td style="text-align: left;">Windows では <code>MI_xx</code> を越えて親の USB デバイス本体まで遡上し、正規の VID/PID/デバイスシリアルを解決する。</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;"><strong>USB ハブ経由の多段接続</strong></td>
+<td style="text-align: left;">PnP 親チェーンが <code>Disk → USBSTOR → USB Device → USB Hub → ...</code> となる。</td>
+<td style="text-align: left;"><code>IOMedia → ... → IOUSBHostDevice (媒体) → IOUSBHostDevice (ハブ)</code> のように入れ子になる。</td>
+<td style="text-align: left;"><strong>最も近い（最下位の）エンドデバイス <code>IOUSBHostDevice</code> / <code>USB\VID_...</code> で停止</strong>するロジックにより、誤ってハブの VID/PID を拾う事故を防止する。</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"><strong>シリアル番号欠落（<code>iSerialNumber</code> なし）USB メモリ</strong></td>
+<td style="text-align: left;"><code>[事実]</code> インスタンスID末尾に OS 生成 ID（例: <code>6&amp;1dad96a8&amp;0&amp;0000</code>）が入る。</td>
+<td style="text-align: left;"><code>"USB Serial Number"</code> プロパティが存在しない（または空文字）。</td>
+<td style="text-align: left;">Windows は <code>OsGeneratedSuspected</code>、macOS は <code>Missing</code> として <code>serial_confidence = Low</code> 警告を表示。</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;"><strong>同型番・固定（重複）シリアル製品を2台同時接続</strong></td>
+<td style="text-align: left;">2つの異なる USB ポートノードが同じ <code>VID/PID</code> と同じシリアル文字列を報告（Windows は重複防止で別ポート扱いになることもある）。</td>
+<td style="text-align: left;">2つの異なる <code>locationID</code> / <code>EntryID</code> の <code>IOUSBHostDevice</code> が同一 <code>"USB Serial Number"</code> を報告。</td>
+<td style="text-align: left;">両媒体へ <code>W_DUPLICATE_SERIAL</code> 警告、<code>serial_confidence = Low</code> を付与。固定値パターンなら <code>W_WEAK_OR_DUMMY_SERIAL</code> も併記。</td>
+</tr>
+<tr>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;"><strong>スピンアップ待ち HDD / 不良セクタで応答遅延</strong></td>
+<td style="text-align: left;">WMI / 容量取得が数秒〜数十秒ハングする。</td>
+<td style="text-align: left;"><code>statfs</code> / <code>NSURL.resourceValues</code> が長時間ブロックする。</td>
+<td style="text-align: left;">個別 2秒タイムアウトにより部分結果を先行表示。該当媒体は <code>mount_state = Timeout</code>＋<code>W_VOLUME_TIMEOUT</code> を表示し UI フリーズを防止。</td>
+</tr>
+<tr>
+<td style="text-align: center;">15</td>
+<td style="text-align: left;"><strong>スマートフォン（MTP / PTP 接続）</strong></td>
+<td style="text-align: left;">ブロックディスクにならず <code>WPD</code>（ポータブルデバイス）＋ USB ノードとして存在。</td>
+<td style="text-align: left;"><code>IOMedia</code> にならず <code>IOUSBHostDevice</code> のみ存在。</td>
+<td style="text-align: left;">既定モードでは対象外。全デバイス表示モードで <code>target_category = NonStorageUSB</code> として VID/PID/シリアルを表示し切り分け可能。</td>
+</tr>
+<tr>
+<td style="text-align: center;">16</td>
+<td style="text-align: left;"><strong>外付けケース（USB-SATA/NVMe ブリッジ）</strong></td>
+<td style="text-align: left;">USB 層はブリッジチップの VID/PID/シリアル、<code>Win32_DiskDrive.SerialNumber</code> は内蔵ドライブまたはブリッジ変換値。</td>
+<td style="text-align: left;"><code>IOUSBHostDevice</code> はブリッジ情報、<code>IOBlockStorageDevice</code> は内蔵ドライブまたはブリッジ情報。</td>
+<td style="text-align: left;">第1層を主表示しつつ、不一致時に <code>W_SERIAL_MISMATCH</code>＋<code>W_BRIDGE_SUSPECTED</code> を警告表示し、内蔵ディスク換装時の注意を案内。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+
+</section><section class="card" id="ch13">
+<h2>13. 要実機確認事項（<code>[要実機確認]</code>）</h2>
+<p>本設計を実装・展開する前に、以下の項目を実機（Windows 10/11 企業統制端末および標準端末、macOS Intel / Apple Silicon 実機）で検証し、結果に応じて設計パラメータを確定させる必要がある。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th style="text-align: center;">対象 OS</th>
+<th style="text-align: left;"><code>[要実機確認]</code> 項目</th>
+<th style="text-align: left;">確認内容・確認観点</th>
+<th style="text-align: left;">設計へのフィードバック先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>V-01</strong></td>
+<td style="text-align: center;">macOS</td>
+<td style="text-align: left;"><strong>TCC（<code>SystemPolicyRemovableVolumes</code>）の発火条件</strong></td>
+<td style="text-align: left;">Non-Sandboxed かつ公証済みの Swift アプリから、外付け USB メモリ / 外付け SSD のマウントパスに対し <code>NSURL.resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityKey])</code> および <code>statfs()</code> を呼んだ際に、TCC 許可ダイアログが発火するか（macOS 13 / 14 / 15 での挙動差、拒否時のエラーコード）。</td>
+<td style="text-align: left;">第8.4節（TCC 対応・<code>Info.plist</code> 文言・フォールバック分岐）</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V-02</strong></td>
+<td style="text-align: center;">Windows</td>
+<td style="text-align: left;"><strong>Storage モジュール ＆ <code>Get-PnpDeviceProperty</code> の標準ユーザー権限差</strong></td>
+<td style="text-align: left;">管理者権限を持たない一般ドメインユーザーアカウントで <code>Get-Disk</code>、<code>Get-Partition</code>、<code>Get-Volume</code>、<code>Get-PnpDevice</code>、<code>Get-PnpDeviceProperty -KeyName 'DEVPKEY_Device_Parent'</code> を実行した際、アクセス拒否（Access Denied）や一部プロパティ欠落が発生しないか。</td>
+<td style="text-align: left;">第7.2節・7.6節（WMI 経路との役割分担・フォールバック要否）</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V-03</strong></td>
+<td style="text-align: center;">Windows</td>
+<td style="text-align: left;"><strong>企業端末の CLM / AppLocker / WDAC 制約下での起動</strong></td>
+<td style="text-align: left;"><code>ConstrainedLanguage</code> モードや AppLocker スクリプト規則が有効な端末で、署名済み <code>.ps1</code> が WinForms（<code>System.Windows.Forms</code>）および <code>Add-Type</code>（<code>NativeWindow</code> の <code>WM_DEVICECHANGE</code>）を起動できるか。不可時のフォールバック方式の確認。</td>
+<td style="text-align: left;">第7.4節・7.6節（配布要件・イベント検知フォールバック）</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V-04</strong></td>
+<td style="text-align: center;">Windows</td>
+<td style="text-align: left;"><strong>PowerShell 7（<code>pwsh</code>）での互換動作</strong></td>
+<td style="text-align: left;">PowerShell 5.1 を正とするが、運用者が誤って PowerShell 7 から実行した場合に WinForms・<code>Get-PnpDeviceProperty</code>（Windows 互換性モジュール経由）・CIM クエリが正常動作するか、または 5.1 起動を強制するガードを入れるべきか。</td>
+<td style="text-align: left;">第7.1節（ランタイムガード仕様）</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V-05</strong></td>
+<td style="text-align: center;">Win / Mac</td>
+<td style="text-align: left;"><strong>Thunderbolt / USB4 PCIe トンネリング SSD の実測挙動</strong></td>
+<td style="text-align: left;">USB4 / Thunderbolt 3・4 対応 NVMe エンクロージャを接続した際、Windows の PnP 親チェーン（<code>PCI\</code> 配下）・<code>MSFT_Disk.BusType</code>、および macOS の <code>kDADiskDescriptionDeviceProtocolKey</code>・<code>DeviceInternal</code> がどのような実値を返すか。</td>
+<td style="text-align: left;">第3.2節・第7.3節・第8.2節（Thunderbolt 判定条件の厳密化）</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V-06</strong></td>
+<td style="text-align: center;">macOS</td>
+<td style="text-align: left;"><strong>APFS 複雑な構成での IOKit 親辿り</strong></td>
+<td style="text-align: left;">複数ボリュームを持つ APFS コンテナ、FileVault 暗号化ロック中 APFS ボリューム、および複数 Physical Store 構成で、<code>IORegistryEntryCreateIterator(..., kIORegistryIterateParents | kIORegistryIterateRecursively)</code> が確実に物理 <code>IOMedia</code> および <code>IOUSBHostDevice</code> へ到達するか。</td>
+<td style="text-align: left;">第8.2節（Step 2 走査ロジック）</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V-07</strong></td>
+<td style="text-align: center;">Windows</td>
+<td style="text-align: left;"><strong>BitLocker To Go ロック中ボリュームの WMI / Storage 戻り値</strong></td>
+<td style="text-align: left;">BitLocker でロックされた USB メモリ接続時、<code>Win32_LogicalDisk</code> と <code>Get-Volume</code> の各プロパティ（<code>FileSystem</code>, <code>Size</code>, <code>FreeSpace</code>, <code>VolumeName</code>）がどう返るか、および標準ユーザー権限で「ロック中」と「RAW/未フォーマット」を識別できるか。</td>
+<td style="text-align: left;">第7.2節（Step 4 <code>mount_state = Locked</code> 判定条件）</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V-08</strong></td>
+<td style="text-align: center;">Win / Mac</td>
+<td style="text-align: left;"><strong>主要 USB-SATA/NVMe ブリッジでのシリアル乖離パターン</strong></td>
+<td style="text-align: left;">ASMedia / JMicron / Realtek / RTL9210 等の市販外付けケース複数台で、第1層（USB 記述子シリアル）と第2層（ストレージシリアル）がどう変換・切り詰め・不一致になるか（例: 先頭ゼロ付与、スペースパディング、バイトスワップ有無）を実測。</td>
+<td style="text-align: left;">第9.1節・9.4節（正規化比較ルールとブリッジ判定精度）</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V-09</strong></td>
+<td style="text-align: center;">Win / Mac</td>
+<td style="text-align: left;"><strong>イベント検知〜マウント完了の遅延実測（デバウンス調整）</strong></td>
+<td style="text-align: left;">USB メモリ・外付け SSD・外付け HDD（スピンアップあり）を複数台挿抜し、<code>WM_DEVICECHANGE</code> / DiskArbitration コールバックから論理ボリューム・容量が取得可能になるまでの所要時間分布を計測。</td>
+<td style="text-align: left;">第10.3節・10.4節（デバウンス・遅延補完秒数の確定）</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>V-10</strong></td>
+<td style="text-align: center;">Win / Mac</td>
+<td style="text-align: left;"><strong>Excel（Windows 版 / Mac 版）での CSV 開き確認</strong></td>
+<td style="text-align: left;">第11章の UTF-8 BOM＋<code>0x</code> 接頭辞＋インジェクション無害化済み CSV を、日本語版 Excel（Windows / Mac 双方）で直接ダブルクリック開封およびデータ取り込みした際に、文字化け・VID/PID 破損・数式誤発火がないことを実機検証。</td>
+<td style="text-align: left;">第11.2〜11.4節（CSV 出力仕様の最終確定）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+
+</section><section class="card" id="ch14">
+<h2>14. 一次情報の出典一覧</h2>
+<p>本設計書における <code>[事実]</code> および参照仕様の根拠となる一次情報は以下の通りである。</p>
+<h3>14.1 許可リスト照合・Windows デバイス識別・API（Microsoft Learn）</h3>
+<ol>
+<li><strong>Microsoft Defender for Endpoint — Device control policies</strong>
+   - 内容: リムーバブル記憶域のデバイス制御ポリシーにおける識別プロパティ（<code>VID</code>, <code>PID</code>, <code>VID_PID</code>, <code>SerialNumberId</code>, <code>InstancePathId</code> 等）および <code>USB\VID_090C&amp;PID_1000\FBH1111183300721</code> 形式と <code>SerialNumberId</code> の対応仕様。
+   - URL: https://learn.microsoft.com/en-us/defender-endpoint/device-control-policies</li>
+<li><strong>Microsoft Learn — Standard USB Identifiers</strong>
+   - 内容: USB デバイスインスタンスID形式（<code>USB\VID_vvvv&amp;PID_pppp\&lt;serial&gt;</code>）、ハードウェアID（<code>USB\VID_vvvv&amp;PID_pppp&amp;REV_rrrr</code>）、および複合デバイス（<code>USB\COMPOSITE</code> / <code>MI_xx</code>）の識別子生成仕様。
+   - URL: https://learn.microsoft.com/windows-hardware/drivers/install/standard-usb-identifiers</li>
+<li><strong>Microsoft Learn — <code>DEVPKEY_Device_Parent</code> Device Property</strong>
+   - 内容: PnP デバイスツリー上の親ノードのデバイスインスタンスIDを取得する標準プロパティキー定義（<code>Get-PnpDeviceProperty</code> / <code>SetupDiGetDeviceProperty</code> 経由）。
+   - URL: https://learn.microsoft.com/windows-hardware/drivers/install/devpkey-device-parent</li>
+<li><strong>Microsoft Learn — <code>Win32_DiskDrive</code> / <code>Win32_LogicalDisk</code> 関連 WMI クラス群</strong>
+   - 内容: <code>Win32_DiskDrive</code>（<code>SerialNumber</code>, <code>PNPDeviceID</code>, <code>Model</code>, <code>Manufacturer</code>, <code>InterfaceType</code>, <code>Size</code>, <code>DeviceID</code>, <code>Index</code>）、<code>Win32_DiskDriveToDiskPartition</code>、<code>Win32_LogicalDiskToPartition</code>、<code>Win32_LogicalDisk</code>（<code>DeviceID</code>, <code>VolumeName</code>, <code>VolumeSerialNumber</code>, <code>FreeSpace</code>, <code>Size</code>, <code>FileSystem</code>, <code>DriveType</code>）。
+   - URL: https://learn.microsoft.com/windows/win32/cimwin32prov/win32-diskdrive
+   - URL: https://learn.microsoft.com/windows/win32/cimwin32prov/win32-logicaldisk</li>
+<li><strong>Microsoft Learn — Storage モジュール（<code>Get-Disk</code> / <code>Get-Partition</code> / <code>Get-Volume</code> / <code>MSFT_Volume</code>）</strong>
+   - 内容: Storage WMI クラスによるディスク・パーティション・ボリューム（<code>DriveLetter</code>, <code>FileSystemLabel</code>, <code>SizeRemaining</code>, <code>Size</code>, <code>FileSystem</code>, <code>DriveType</code>）取得仕様。
+   - URL: https://learn.microsoft.com/powershell/module/storage/</li>
+<li><strong>Microsoft Learn — <code>WM_DEVICECHANGE</code> message（<code>DBT_DEVICEARRIVAL</code> / <code>DBT_DEVICEREMOVECOMPLETE</code>）</strong>
+   - 内容: Win32 ウィンドウメッセージによるデバイス構成変更検知仕様。
+   - URL: https://learn.microsoft.com/windows/win32/devio/wm-devicechange</li>
+</ol>
+<h3>14.2 USB 仕様・シリアル番号フォレンジック知見</h3>
+<ol start="7">
+<li><strong>USB-IF — Universal Serial Bus Specification（Device Descriptor <code>iSerialNumber</code>）</strong>
+   - 内容: USB デバイスディスクリプタにおける <code>iSerialNumber</code> 文字列インデックスは任意（Optional、未実装時は <code>0</code>）である仕様。
+   - URL: https://www.usb.org/documents</li>
+<li><strong>SANS Institute — Windows USB Forensics（レジストリ <code>Enum\USB</code> / <code>USBSTOR</code> および <code>&amp;</code> 生成 ID に関する研究）</strong>
+   - 内容: <code>iSerialNumber</code> 欠落時に Windows がローカル固有の識別子を動的生成し、2文字目に <code>&amp;</code> が現れる典型的特徴と、そのヒューリスティクスが絶対ではない点に関するフォレンジック知見。
+   - 参照: SANS Digital Forensics &amp; Incident Response（DFIR）関連資料（Windows USB Registry Analysis）</li>
+</ol>
+<h3>14.3 macOS デバイス識別・ストレージ・プライバシー（Apple Developer Documentation）</h3>
+<ol start="9">
+<li><strong>Apple Developer Documentation — <code>IOUSBHostDevice</code> / IOKit (<code>IOServiceGetMatchingServices</code>, <code>IORegistryEntryGetParentEntry</code>, <code>IORegistryEntryCreateIterator</code>)</strong>
+   - 内容: IOKit による USB デバイスプロパティ（<code>idVendor</code>, <code>idProduct</code>, <code>"USB Serial Number"</code>, <code>"USB Vendor Name"</code>, <code>"USB Product Name"</code>, <code>"locationID"</code>）および <code>IOMedia</code> / <code>IOBlockStorageDevice</code> の I/O Registry 走査仕様。
+   - URL: https://developer.apple.com/documentation/iousbhost/iousbhostdevice
+   - URL: https://developer.apple.com/documentation/iokit</li>
+<li><strong>Apple Developer Documentation — Disk Arbitration Framework（<code>DADiskCreateFromBSDName</code>, <code>DADiskCreateFromIOMedia</code>, <code>DADiskCopyDescription</code>, <code>DARegisterDiskAppearedCallback</code> 等）</strong><ul>
+<li>内容: ブロックデバイス・マウント情報・プロトコル・イベント通知（<code>kDADiskDescriptionDeviceProtocolKey</code>, <code>DeviceInternal</code>, <code>VolumeName</code>, <code>VolumePath</code>, <code>VolumeUUID</code> 等）の取得仕様。</li>
+<li>URL: https://developer.apple.com/documentation/diskarbitration</li>
+</ul>
+</li>
+<li><strong>Apple Developer Documentation — <code>URLResourceKey</code>（<code>volumeTotalCapacityKey</code>, <code>volumeAvailableCapacityKey</code>）および <code>NSRemovableVolumesUsageDescription</code></strong><ul>
+<li>内容: マウント済みボリュームの総容量・空き容量の取得 API、およびリムーバブルボリュームアクセス時の TCC（<code>SystemPolicyRemovableVolumes</code>）プライバシー説明キー仕様。</li>
+<li>URL: https://developer.apple.com/documentation/foundation/urlresourcekey</li>
+<li>URL: https://developer.apple.com/documentation/bundleresources/information_property_list/nsremovablevolumesusagedescription</li>
+</ul>
+</li>
+</ol>
+<h3>14.4 CSV フォーマット・セキュリティ標準</h3>
+<ol start="12">
+<li><strong>IETF RFC 4180 — Common Format and MIME Type for Comma-Separated Values (CSV) Files</strong><ul>
+<li>内容: CSV のクォート・エスケープ・CRLF 改行仕様。</li>
+<li>URL: https://datatracker.ietf.org/doc/html/rfc4180</li>
+</ul>
+</li>
+<li><strong>OWASP — CSV Injection（Formula Injection）</strong><ul>
+<li>内容: <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, タブ, CR 始まりの外部由来文字列に対するスプレッドシート数式インジェクション対策指針。</li>
+<li>URL: https://owasp.org/www-community/attacks/CSV_Injection</li>
+</ul>
+</li>
+</ol>
+</section>
+<footer class="doc">外部記憶媒体 識別情報表示ツール 設計書 — 2026-12-17 作成（設計のみ・実装未着手）</footer>
+</div>
+</body>
+</html>
