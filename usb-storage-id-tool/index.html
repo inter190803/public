@@ -135,7 +135,7 @@ table.mock-table tr.group td{background:#f2f7fc}
 <header class="doc">
 <h1>外部記憶媒体 識別情報表示ツール 設計書</h1>
 <div class="meta">
-<p>許可リスト運用の前提として、接続中の外部記憶媒体（USBメモリ・外付けHDD/SSD等）の VID / PID / シリアル番号と論理ボリュームを正確に対応づけて表示するツールの設計書。対象 OS は Windows と macOS。本書は設計のみで、実装は含まない。</p>
+<p>許可リスト運用の前提として、接続中の外部記憶媒体（USBメモリ・外付けHDD/SSD等）の VID / PID / シリアル番号と論理ボリュームを正確に対応づけて表示するツールの設計書。対象 OS は Windows と macOS。設計に基づく実装コード（Windows / macOS）を末尾の「実装コード」節にリンクする（いずれも実機未検証）。</p>
 <ul>
 <li>作成: 2026-12-17</li>
 <li>設計確定: 一次情報調査（Microsoft Learn / Apple Developer Documentation 等）に基づき Antigravity Neon で確定、ガフが照合・統合</li>
@@ -144,7 +144,7 @@ table.mock-table tr.group td{background:#f2f7fc}
 </div>
 </header>
 <div class="layout">
-<nav class="toc"><h2>目次</h2><ul><li><a href="#ch1">1. 目的と位置づけ</a></li><li><a href="#ch2">2. 用語と識別子の整理</a></li><li><a href="#ch3">3. 対象範囲</a></li><li><a href="#ch4">4. 共通データモデル</a></li><li><a href="#ch5">5. 機能設計</a></li><li><a href="#ch6">6. 画面設計</a></li><li><a href="#ch7">7. Windows 設計</a></li><li><a href="#ch8">8. Mac 設計</a></li><li><a href="#ch9">9. 精度設計</a></li><li><a href="#ch10">10. 性能・安定性設計</a></li><li><a href="#ch11">11. CSV 仕様</a></li><li><a href="#ch12">12. エッジケース対応表</a></li><li><a href="#ch13">13. 要実機確認事項（[要実機確認]）</a></li><li><a href="#ch14">14. 一次情報の出典一覧</a></li></ul></nav>
+<nav class="toc"><h2>目次</h2><ul><li><a href="#ch1">1. 目的と位置づけ</a></li><li><a href="#ch2">2. 用語と識別子の整理</a></li><li><a href="#ch3">3. 対象範囲</a></li><li><a href="#ch4">4. 共通データモデル</a></li><li><a href="#ch5">5. 機能設計</a></li><li><a href="#ch6">6. 画面設計</a></li><li><a href="#ch7">7. Windows 設計</a></li><li><a href="#ch8">8. Mac 設計</a></li><li><a href="#ch9">9. 精度設計</a></li><li><a href="#ch10">10. 性能・安定性設計</a></li><li><a href="#ch11">11. CSV 仕様</a></li><li><a href="#ch12">12. エッジケース対応表</a></li><li><a href="#ch13">13. 要実機確認事項（[要実機確認]）</a></li><li><a href="#ch14">14. 一次情報の出典一覧</a></li><li><a href="#impl">実装コード（Windows / macOS）</a></li></ul></nav>
 <main class="content">
 <section class="card summary">
 <h2>要点</h2>
@@ -2185,7 +2185,37 @@ table.mock-table tr.group td{background:#f2f7fc}
 </li>
 </ol>
 </section>
-<footer class="doc">外部記憶媒体 識別情報表示ツール 設計書 — 2026-12-17 作成（設計のみ・実装未着手）</footer>
+<section class="card" id="impl">
+<h2>実装コード（Windows / macOS）</h2>
+<p>本設計書に基づく実装コードを、テキストとしてそのまま開ける形で公開する。いずれも本設計書の章立てに対応づけて書かれており、要所のコメントから設計根拠を辿れる。</p>
+<h3>検証状態について（重要）</h3>
+<ul>
+<li><strong>両版とも実機未検証</strong>である。開発環境に Windows / Mac 実機が存在しないため、実施した検証は「設計書との突き合わせ（機能チェックリスト）」と「構文レベルの静的確認」（Windows 版は PowerShell パーサーによる構文確認、Mac 版は構造チェック）までに留まる。<strong>動作確認済みではない。</strong></li>
+<li>実運用前に、第13章の<strong>要実機確認事項 V-01〜V-10</strong>（Mac の TCC 発火条件、企業端末の CLM/AppLocker、Storage モジュールの権限差、APFS 親辿り、BitLocker ロック中の戻り値 等）を実機で確認すること。</li>
+</ul>
+<h3>Windows 版（PowerShell 5.1 + WinForms）</h3>
+<ul>
+<li><a href="code/windows/UsbStorageIdViewer.ps1">UsbStorageIdViewer.ps1</a> — 単一ファイル。起動は <code>powershell.exe -STA -File .\UsbStorageIdViewer.ps1</code>（管理者権限不要）。</li>
+</ul>
+<h3>Mac 版（Swift / SwiftUI + IOKit + DiskArbitration）</h3>
+<ul>
+<li><a href="code/macos/README.md">macos/README.md</a> — ビルド手順・配布時の注意（署名・公証・Sandbox）</li>
+<li><a href="code/macos/build.sh">macos/build.sh</a> — swiftc による Universal Binary ビルド + .app 組み立て</li>
+<li><a href="code/macos/UsbStorageViewer/App.swift">App.swift</a> — エントリポイント</li>
+<li><a href="code/macos/UsbStorageViewer/Models.swift">Models.swift</a> — 共通データモデル（第4章）</li>
+<li><a href="code/macos/UsbStorageViewer/IOKitScanner.swift">IOKitScanner.swift</a> — IOKit 列挙 + IOMedia 親辿り + DiskArbitration 結合（第8.2節）</li>
+<li><a href="code/macos/UsbStorageViewer/DiskArbitrationObserver.swift">DiskArbitrationObserver.swift</a> — 挿抜イベント検知 + デバウンス（第8.3節）</li>
+<li><a href="code/macos/UsbStorageViewer/SerialAccuracy.swift">SerialAccuracy.swift</a> — シリアル精度判定・信頼度ランク（第9章）</li>
+<li><a href="code/macos/UsbStorageViewer/CSVExporter.swift">CSVExporter.swift</a> — CSV 出力・共通32列スキーマ（第11章）</li>
+<li><a href="code/macos/UsbStorageViewer/ContentView.swift">ContentView.swift</a> — GUI（第5・6章）</li>
+<li><a href="code/macos/UsbStorageViewer/Info.plist">Info.plist</a> — バンドル設定（NSRemovableVolumesUsageDescription を含む）</li>
+</ul>
+<h3>共通</h3>
+<ul>
+<li><a href="code/README.md">code/README.md</a> — 両版の概要・検証状態・使い方</li>
+</ul>
+</section>
+<footer class="doc">外部記憶媒体 識別情報表示ツール 設計書 — 2026-12-17 作成（設計＋実装コード付き・実機未検証）</footer>
 </main>
 </div>
 </div>
