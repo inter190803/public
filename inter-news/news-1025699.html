@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キヴ：「まだ長く監督を務めるとは思えない。変えたいのはここだ」 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025694.html">← 前の記事<span class="pn-title">カウジオ、ユヴェントスについて：「8000万〜9000万ユーロのストライカーが必要だ。ルカク？ 元選手だ」</span></a></div><div class="pn right"><a href="news-1025692.html">次の記事 →<span class="pn-title">CdS - FIGC、ガッリアーニ氏がアボディ大臣と会談：イタリアサッカー再興に向けた政府への要望</span></a></div></nav>
+<h1>キヴ：「まだ長く監督を務めるとは思えない。変えたいのはここだ」</h1>
+<div class="meta"><span class="cat">移籍</span><time>2026-12-17 18:55 JST</time></div>
+<div class="article-body">
+<p>クリスティアン・キヴは、インテルの苦境が表面化するのを今か今かと待ち構えていたイタリア国内の人々からも疑問視されることになるだろうが、それでも個人賞を次々と獲得し続けている。ガゼッタ・スポルト・アワードでの受賞は記憶に新しいが、その一方で、ネラッズーリの指揮官は母国で、ガゼタ・スポルトリロール（ミルチャ・ルチェスクの名を冠した賞）より2年連続で「年間最優秀監督賞」を授与された。同紙はミラノで彼に取材し、あわせてインタビューも行った。</p>
+<p>キヴは、ガゼタ・スポルトリロールの投票により、2年連続で年間最優秀監督の称号を手にした。「この賞をいただけたことは、私にとって誇りであり、光栄です！」</p>
+<p>君より前にこのトロフィーを「守り抜いた」監督は、ダン・ペトレスクとエドワード・ヨルダネスクの2人だけだ。「嬉しいです。大きな責任が伴うことですから。2年連続の受賞であることも嬉しいです。これのために生きているわけではありませんが、自分の仕事を評価してくれる人々から表彰される際、監督が持つ重要性と責任を痛感しています。故ミルチャ・ルチェスクの名を冠していることが、特別な重みを与えてくれます。意義という点では、君が選んだ道は誇りに思うべきことだと思います。なぜなら、それは故郷ルーマニアからのものですから！監督としてこの1年で成し遂げてきたことすべてに対する、温かい抱擁のように感じられます」</p>
+<p>2026年は、ミラノ・コルティナ冬季オリンピックの開会式で聖火が運ばれたことで始まり、続いてUEFAチャンピオンズリーグでのボーデ・グリムト戦やミランとのダービーでの敗戦という失望が続いた。その後、スクデットとコッパ・イタリアを手にした。「1年というのは、特にこの仕事に限らず、山あり谷ありなものです。記憶に残る瞬間だけを選ぶのは、あまりにありきたりすぎるのでできません。私たちが保てたバランスに満足していますし、試合や大会、結果が意味を持つあらゆる場面で、一貫性を持たせようと努められたことを嬉しく思います。また、決して冷静さと自信を失わなかったことも嬉しいです。困難な局面にあってもひるむことなく、適切に対応できたからです」</p>
+<p>このレベルがいかに困難であるかは、誰もが知っている。「私たちは自分たちの仕事を継続し、取り組もうとしていたことすべてに自信を持つことができました。失敗にどう対応したかが非常に重要であり、それが決め手となりました。というのも、年末にトロフィーを手にできたとしても、それは好ましくない局面でどう対応したかという点にも起因するからです。こうしたことこそが重要であり、ある一点だけを切り取って、『勝った』『すべてが順調にいった』と言うのは安易なことです」</p>
+<p>あるいは、決定的な瞬間があったのだろうか……。「決定的な瞬間とは、先ほど挙げたボーデやミラン、ダービーでの敗戦といった失敗にどう対応すべきかが分かっている時のことです。それらを乗り越えたことで、冷静さと一貫性を保つことができました。こうした局面を乗り越えたことで、年末にトロフィーを勝ち取る機会を得られたのです」</p>
+<p>インテル史上、50勝を達成した最年少監督だ。「私は記録や数字、成功に生きがいを感じるタイプではありません。人生で起こるあらゆることに対して、十分な経験を積んできましたが、失敗に打ちのめされることもありません。それは私が見出したバランスであり、日々追い求めているバランスです。最高の状態で臨み、このスポーツへの情熱、そしてインテルを率いるという責任を果たすためです」</p>
+<p>あなたにとって、何が変わったのでしょうか？ 私にとって変わったのは、時間です。担う責任が変わり、それに伴うあらゆることにおいて、うまくいっていないことへの解決策を模索し、うまくいっていることに一貫性を持たせるための時間が必要になりました。</p>
+<p>では、何を変えたいですか？ 「変えたいことか……。最も重要なのは、家族と過ごす時間だと思います。今は、家族に割ける時間がほとんどありません。ですが、機会と可能性があるときは、いわば夫として、そして父親として、必要な時間を家族に捧げるようにしています」</p>
+<p>2026年は、インテルが追撃を振り切り、大差でスクデットを獲得した年となった。昨シーズン、ライバルのミラン、ナポリ、ローマに対して何が決め手となったのだろうか？ 「昨シーズンに成し遂げたことは、もはや終わったことなので、それほど重要ではありません。功績や称賛、そして私たちに起きたすべてのことは認められています。今年はまた別の話であり、異なるものであり、異なるリーグ、異なるシーズンです。期待が高まっているのは、いつだって同じです」</p>
+<p>確かに、だが成功は重要だ。「努力、犠牲、チームスピリット、決意、野心、メンタリティ、そして規律こそが、たとえ3日おきに試合があるとしても、日々のトレーニングや一つひとつのステップ、一試合一試合において、常に中心に据えるべき要素だと信じています。こうした要素があるからこそ競争力を維持でき、希望を持ち、インテルのようなクラブの野心が象徴するものすべてを実現できる可能性が得られるのです」</p>
+<p>今シーズンの対戦相手として誰を想定しているか、またスクデット争いにおいて何が決定的な要因になると考えるか？ 「ライバルは実質的に毎年同じです。彼らは競争力のあるチームを作るために、相当な資金を投じてきました。今年も激しい争いになることは分かっています。シーズン序盤は、首位のチームが驚異的なスタートを切ったため、誰にとっても本当に驚きです。まだ無敗で、ほとんどの試合に勝利しているチームが数チームあります」</p>
+<p>新たな成功への道がどのようなものか、分かっているか？ 「好スタートを切った4、5チームに対し、競争力を維持し続けなければなりません。全方位的に取り組みましょう。シーズン中に起こりうる、いくつかの小さな問題を解決していきましょう。この道を突き進むよう努めます。そうでなければ、競争力のあるシーズンを戦うことは困難だからです」</p>
+<p>どのような指導者やプレースタイルからインスピレーションを受けているか？ 「ネア・ミルチャは、情熱と決意、そして世界のサッカー界のみならず指導者として成し遂げてきたあらゆることの模範です。今となっては、自分に残された時間や、やりたいことすべてに思いを馳せるのは難しいことです。重要なのは、持っている情熱と時間です。長期的な計画を立てることはできないからです。この仕事において重要なのは、どれほどの情熱を持っているか、特定の状況にどれだけ耐えられるか、そして物事にどう対処するかということです」</p>
+<p>何歳まで指導を続けるつもりか？ ミルチャ・ルチェスクのような長寿を目指したいか？ 「まだまだ長く指導を続けるとは思いません！ ただ、一つだけ確かなことがあります。今感じている情熱が、少なくとも短期的には、この仕事を続けたいという原動力になっているということです」</p>
+<p>だが、ここ数年でサッカーはそれほど変わったのだろうか？ 「非常に変わりました！ そして、私はその一つひとつから何かを学ぼうとしてきました。なぜ特定のことが行われていたのかを理解し、誰かの真似をすることなく、自分の視点からそれを実践しようと努めてきました。サッカーは変わりました。システムなど大した意味はありません」</p>
+<p>今、最も重要なことは何か？ 「選手個々の特性が何を意味するのか、それに適応できる能力を持つことです。価値観が表すすべてを失うことなく、彼らを最大限に理解すること。あらゆる指導者が実践しようとする原則やコンセプトのすべてです」</p>
+<p>要するに、ますます複雑になっているということか？ 「これは芸術です！ 戦術的な部分だけでなく、システムや組織化だけでなく、多くのことをこなせなければなりません。それは人間管理であり、人的資源の管理なのです。人それぞれやり方があります……。ある種のことを理解し、ある局面で妥協点を見出し、まずはそれを理解しなければなりません。説明するのは難しく、単にシステムやチームのアイデンティティだけに留まることはできないのです」</p>
+<p>パルマで、あの特別な賞である「トロフェオ・キヴィルタ・スポルト（Trofeo Civiltà Sport）」を授与された際、記憶に残るスピーチをされていたね。父親について語っていたが……。「死の床で父に誓ったことは、単にその時に口にした言葉よりもずっと深い意味を持っています。それは価値観であり、尊厳のことです。勇気であり、良識であり、私を尊重してくれる人々への敬意なのです」</p>
+<p>もし今、ミルチャ・キヴが目の前にいたら、彼なしで過ごしたこれまでの年月について、何を伝えるだろうか？ 「約束について語るのはあまりに複雑です。なぜなら、それは私がした約束だからです。もし彼が目の前にいたら、抱きしめて、ただ『ありがとう』と伝えると思います……（感極まって言葉を切る、編集部注）。それ以外には何も」</p>
+<p>最後に、2027年に向けて3つの願いを聞かせてほしい。「家族と過ごす時間、家族の健康、そしてすべての人の健康です。結局のところ、私たちは人間であり、誰もが最善の状態であってほしいからです。それ以外は？ 2027年はまだ遠すぎます」</p>
+<p>新しい年も成功を収められることを願っている！ 「結局のところ、すべては一人ひとりの気持ちや、それぞれが何を伝えようとしているかにかかっています。これからも健康で、変わらぬ情熱と意欲を持って、自らの責任に伴うすべてを全うできるよう、最善を尽くして仕事を続けていきたいと思っています」</p>
+<p>ガゼタ・スポルトゥリロール（Gazeta Sporturilor）のアンケートで、2度目の年間最優秀監督に選出された方々へメッセージはあるか？ 「私を信頼し、この栄誉を授け、勝利へと投票してくださった方々に感謝します。皆様が幸せで穏やかな新年を迎え、ルーマニアのスポーツが象徴するもの、そしてルーマニアのサッカーが象徴するものすべてを信じてくださることを願っています」</p>
+<p>成功を祈るとともに、掲げた目標をすべて達成できることを願っている。 「お互いにもう少し歩み寄り、現状うまくいっていないあらゆることに対して、より理解し合えるようにしましょう。すべてがうまくいくことを願っています。神の御心のままに！ 今後数年、自信に満ち、より幸せな気持ちでまたお会いできることを願っています」</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Chivu: &quot;Non mi vedo allenare ancora a lungo. Ecco cosa cambierei&quot;</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/chivu-non-vedo-allenare-lungo-cambierei-1025699" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025694.html">← 前の記事<span class="pn-title">カウジオ、ユヴェントスについて：「8000万〜9000万ユーロのストライカーが必要だ。ルカク？ 元選手だ」</span></a></div><div class="pn right"><a href="news-1025692.html">次の記事 →<span class="pn-title">CdS - FIGC、ガッリアーニ氏がアボディ大臣と会談：イタリアサッカー再興に向けた政府への要望</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-18 05:13 更新。</footer>
+</div>
+</div>
+</body>
+</html>
