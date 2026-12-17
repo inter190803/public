@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>なぜ Mac 版は Swift なのか — 外部記憶媒体 識別情報表示ツール 言語選定レポート</title>
+<meta name="description" content="外部記憶媒体 識別情報表示ツールの Mac 版に Swift（SwiftUI/AppKit）を推奨・確定した理由を解説する補足レポート。IOKit / DiskArbitration の直接呼出、候補（Python / Go・Rust / シェルラッパー）との比較、シリアル3層分離との関係、Xcode と Command Line Tools の切り分け（CLT の swiftc でビルド可能）まで。">
+<style>
+
+:root{
+  --ink:#1a2332; --muted:#5a6a7f; --line:#d7dee8; --bg:#f4f6f9;
+  --accent:#0b5cad; --accent-bg:#eaf2fa; --card:#ffffff;
+  --conf:#0d7a43; --conf-bg:#e6f4ec; --prac:#9a6a00; --prac-bg:#fdf3d7;
+  --unconf:#b03a2e; --unconf-bg:#fbeae8; --code-bg:#0f1b2d; --code-ink:#dbe7f5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;
+  line-height:1.85;font-size:16px;-webkit-text-size-adjust:100%}
+.page{max-width:1440px;margin:0 auto;padding:28px 28px 72px}
+.layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:22px;align-items:start}
+.content{min-width:0}
+.content section.card:last-of-type{margin-bottom:0}
+header.doc{background:linear-gradient(135deg,#0b3d6e,#0b5cad);color:#fff;
+  border-radius:14px;padding:34px 30px 26px;margin-bottom:22px}
+header.doc h1{font-size:1.55rem;line-height:1.5;margin:0 0 14px}
+header.doc .meta{font-size:.9rem;color:#d6e6f5}
+header.doc .meta ul{margin:6px 0;padding-left:1.2em}
+header.doc .meta code{background:rgba(255,255,255,.16);color:#fff}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:28px 30px;margin-bottom:22px}
+section.summary{border:2px solid var(--accent);background:var(--accent-bg)}
+section.summary h2{border-bottom-color:#bcd6ef}
+h2{font-size:1.32rem;line-height:1.5;margin:.2em 0 .8em;padding-bottom:.35em;
+  border-bottom:2px solid var(--line)}
+h3{font-size:1.13rem;line-height:1.55;margin:1.5em 0 .55em;padding-left:.55em;
+  border-left:4px solid var(--accent)}
+h4{font-size:1.02rem;margin:1.3em 0 .45em;color:#0b3d6e}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0 .8em;padding-left:1.5em}
+li{margin:.28em 0}
+a{color:var(--accent);word-break:break-all}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  background:#eef2f7;border:1px solid #dde5ee;border-radius:5px;
+  padding:.05em .35em;font-size:.86em;word-break:break-all}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;
+  padding:16px 18px;overflow-x:auto;line-height:1.6;margin:.9em 0}
+pre code{background:none;border:none;color:inherit;padding:0;font-size:.84rem;word-break:normal}
+.table-wrap{overflow-x:auto;margin:.9em 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#eef3f9}
+tr td:last-child,tr th:last-child{border-right:none}
+tbody tr:last-child td{border-bottom:none}
+blockquote{background:#f7f9fc;border-left:4px solid var(--muted);
+  margin:.9em 0;padding:.6em 1em;color:#33475e}
+blockquote p{margin:.3em 0}
+hr{border:none;border-top:1px solid var(--line);margin:1.4em 0}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px 10px;position:sticky;top:20px;
+  max-height:calc(100vh - 40px);overflow-y:auto}
+nav.toc h2{font-size:1.05rem;border-bottom:none;margin-bottom:.3em;padding-bottom:0}
+nav.toc ul{list-style:none;margin:.2em 0 .6em;padding-left:0}
+nav.toc li{margin:.14em 0}
+nav.toc a{display:block;padding:.28em .6em;border-radius:8px;text-decoration:none;
+  color:var(--ink);font-size:.92rem;line-height:1.55;word-break:normal}
+nav.toc a:hover{background:var(--accent-bg);color:var(--accent)}
+footer.doc{color:var(--muted);font-size:.85rem;text-align:center;margin-top:8px}
+/* --- SVG figures --- */
+figure.fig{margin:1.2em 0;padding:18px 18px 10px;background:#fbfcfe;
+  border:1px solid var(--line);border-radius:12px}
+figure.fig svg{width:100%;height:auto;display:block}
+figure.fig figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.55em}
+@media (max-width:1023px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:static;max-height:none;overflow:visible}
+  nav.toc ul{columns:2;column-gap:28px}
+  nav.toc li{break-inside:avoid}
+  nav.toc a{padding:.14em .4em}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .page{padding:16px 10px 48px}
+  header.doc{padding:24px 18px 18px}
+  section.card{padding:20px 16px}
+  nav.toc ul{columns:1}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc">
+<h1>なぜ Mac 版は Swift なのか — 言語選定レポート</h1>
+<div class="meta">
+<p>外部記憶媒体 識別情報表示ツール（接続中の USBメモリ・外付けHDD/SSD 等の VID / PID / シリアル番号と論理ボリュームを対応づけて表示し、許可リスト制御の前提とするツール）の Mac 版について、実装言語に Swift（SwiftUI / AppKit）を推奨・確定した理由をまとめた補足レポート。本編の設計書 第8章（Mac 設計）の言語選定を正とし、その内容を掘り下げて説明する。</p>
+<ul>
+<li>作成: 2026-12-17</li>
+<li>本編: <a href="../" style="color:#cfe4f7">外部記憶媒体 識別情報表示ツール 設計書</a>（第8章 Mac 設計 / 第13章 要実機確認事項）</li>
+<li>凡例: <code>[事実]</code> 一次情報で確認済み / <code>[設計判断]</code> 本設計での決定 / <code>[設計目標]</code> 目標値 / <code>[要実機確認]</code> 実機検証が必須の項目</li>
+<li>注意: Mac 版は<strong>実機未検証</strong>である（詳細は第6章）。本レポートの記述は設計と一次情報に基づくもので、実測結果ではない。</li>
+</ul>
+</div>
+</header>
+<div class="layout">
+<nav class="toc"><h2>目次</h2><ul>
+<li><a href="#summary">要点</a></li>
+<li><a href="#ch1">1. Swift とは何か</a></li>
+<li><a href="#ch2">2. なぜ Swift が推奨なのか — 候補比較</a></li>
+<li><a href="#ch3">3. このツールでの Swift の使われ方</a></li>
+<li><a href="#ch4">4. ビルド環境 — Xcode と Command Line Tools</a></li>
+<li><a href="#ch5">5. 配布時の注意（署名・公証・TCC）</a></li>
+<li><a href="#ch6">6. 注意点・未検証事項</a></li>
+<li><a href="#ch7">7. 出典</a></li>
+</ul></nav>
+<main class="content">
+<section class="card summary" id="summary">
+<h2>要点</h2>
+<ul>
+<li><strong>決め手は「真値を、型のまま、直接取れること」</strong>: 本ツールの中核は、許可リスト照合の正となる USB 記述子シリアル（第1層）をはじめ、VID / PID・ストレージシリアル（第2層）・Volume UUID（第3層）を<strong>取り違えずに</strong>取得することにある。これらの値は macOS の IOKit / DiskArbitration が型付きの値として保持しており、Swift はその C API を標準の相互運用機能で直接呼べる。テキスト出力のパースに依存する方式（シェルラッパー）は、文字列混在や速度の問題で真値取得の経路として成立しない。</li>
+<li><strong>候補比較の結論（設計書 第8.1節）</strong>: Swift は「IOKit / DiskArbitration 直接利用」「GUI 品質・応答性」「配布容易性」「性能・安定性」の4軸すべてで ◎ となる唯一の候補。Python は標準ランタイム同梱終了により配布が成立せず、Go / Rust はバインディング未成熟、Shell / AppleScript ラッパーは真値取得に限界があり検証専用に降格した。</li>
+<li><strong>配布は単一 <code>.app</code> で完結</strong>: Swift はネイティブコンパイルのため追加ランタイムが不要で、Apple Silicon / Intel の Universal Binary を1つのアプリバンドルとして配布できる。</li>
+<li><strong>ビルドに Xcode 本体は必須ではない</strong>: Xcode 本体の入手には公式ルートすべてで Apple アカウントが必要だが、Command Line Tools（アカウント不要）にも Swift コンパイラ（<code>swiftc</code>）と macOS SDK が含まれる。本ツールのビルドスクリプトは <code>swiftc</code> で完結する工程のため、CLT だけでビルド可能である（第4章）。</li>
+<li><strong>ただし実機未検証</strong>: Mac 版のコードは実装済みだが、開発環境に Mac 実機がないため動作確認は行われていない。実機確認項目 V-01〜V-10（特に Mac 関係の V-01 / V-05 / V-06 / V-09 / V-10）は未実施である（第6章）。</li>
+</ul>
+</section>
+
+<section class="card" id="ch1">
+<h2>1. Swift とは何か</h2>
+<p>本章では、本ツールの言語選定を理解するのに必要な範囲で Swift を説明する。一般論ではなく、「なぜこのツールの Mac 版で問題になるのか」という観点で読んでほしい。</p>
+
+<h3>1.1 言語としての Swift</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> Swift は Apple が開発したプログラミング言語で、2014 年の WWDC で発表され、2015 年にオープンソース化された（Apache License 2.0、swift.org で開発継続中）。macOS / iOS など Apple プラットフォームの標準開発言語であり、Objective-C の後継として設計された。</li>
+<li><strong><code>[事実]</code></strong> <strong>ネイティブコンパイル</strong>: Swift のコードは LLVM 基盤のコンパイラによって機械語にコンパイルされる。インタプリタや仮想マシン（VM）を介さないため、起動が速く、実行時に言語ランタイムを別途同梱する必要がない。この性質が「単一 <code>.app</code> バンドル・追加ランタイム不要」という配布容易性に直結する。</li>
+<li><strong><code>[事実]</code></strong> <strong>型安全・メモリ安全</strong>: 静的型付け、Optional による null 安全、値型と参照型の区別などを備える。メモリ管理は ARC（自動参照カウント）で、GC（ガベージコレクション）のような周期的な停止がない。</li>
+<li><strong><code>[事実]</code></strong> <strong>C / Objective-C との相互運用</strong>: Swift は C の関数・構造体・ポインタを標準機能で直接扱え、Objective-C のクラスもそのまま利用できる。macOS のシステムフレームワークの多くは C または Objective-C の API として提供されており、この相互運用性が「システム API を直接呼べるか否か」を左右する。</li>
+<li><strong><code>[事実]</code></strong> <strong>並行処理</strong>: Swift Concurrency（<code>async</code> / <code>await</code>、<code>Task</code>）と GCD（<code>DispatchQueue</code>）を備える。本ツールではデバイス走査を UI スレッドから分離するために使う（設計書 第10.1節）。</li>
+</ul>
+
+<h3>1.2 システムフレームワークとの関係 — 本ツールでの要所</h3>
+<p>本ツールが macOS から取得する情報は、すべて以下のシステムフレームワークの管轄である。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>フレームワーク</th><th>役割</th><th>API の形態</th><th>本ツールでの用途</th></tr></thead>
+<tbody>
+<tr><td><strong>IOKit</strong></td><td>デバイスドライバとハードウェア情報の基盤。I/O Registry に全デバイスの階層構造（親子関係）とプロパティを保持する</td><td>C API（<code>IOServiceGetMatchingServices</code> 等）＋ CoreFoundation 型</td><td>USB デバイス列挙（<code>IOUSBHostDevice</code>）、ディスクの親チェーン辿り（<code>IOMedia</code> → <code>IOBlockStorageDevice</code> → <code>IOUSBHostDevice</code>）、プロパティ取得（VID / PID / シリアル等）</td></tr>
+<tr><td><strong>DiskArbitration</strong></td><td>ディスクのマウント管理とボリューム情報、挿抜イベントの通知</td><td>C API（<code>DADiskCopyDescription</code>、コールバック登録）</td><td>マウント状態・ボリューム名・Volume UUID・内蔵/外付け判定の取得、挿抜イベント検知</td></tr>
+<tr><td><strong>Foundation</strong></td><td>文字列・URL・ファイルシステム等の基本機能</td><td>Objective-C / Swift API</td><td>マウント済みボリュームの総容量・空き容量取得（<code>URL.resourceValues</code> / <code>statfs</code>）</td></tr>
+<tr><td><strong>SwiftUI / AppKit</strong></td><td>GUI フレームワーク</td><td>Swift（SwiftUI）/ Objective-C 起源（AppKit）</td><td>ツリー一覧（親＝物理媒体、子＝ボリューム）、詳細ペイン、ステータスバー等の画面</td></tr>
+</tbody></table></div>
+<p><strong><code>[設計判断]</code></strong> 決定的なのは、IOKit と DiskArbitration が <strong>C API</strong> である点である。Swift は C 相互運用が標準対応のため、これらを「直接呼出可能」だが、C バインディングが未成熟な言語や、外部コマンドの出力解析に頼る方式では同じ真値に到達できないか、到達できても保守コストと脆さが跳ね上がる。これが第2章の候補比較の出発点になる。</p>
+
+<figure class="fig">
+<svg viewBox="0 0 880 452" role="img" aria-label="Swift から IOKit / DiskArbitration への呼び出し構造">
+  <rect x="240" y="8" width="400" height="54" rx="10" fill="#0b5cad"/>
+  <text x="440" y="32" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">UsbStorageViewer.app（Swift）</text>
+  <text x="440" y="52" text-anchor="middle" fill="#d6e6f5" font-size="12">単一 .app バンドル / Universal Binary（arm64 + x86_64）</text>
+  <line x1="150" y1="62" x2="150" y2="90" stroke="#0b5cad" stroke-width="2"/>
+  <line x1="440" y1="62" x2="440" y2="90" stroke="#0b5cad" stroke-width="2"/>
+  <line x1="730" y1="62" x2="730" y2="90" stroke="#0b5cad" stroke-width="2"/>
+  <rect x="20" y="92" width="260" height="88" rx="10" fill="#eaf2fa" stroke="#0b5cad"/>
+  <text x="150" y="118" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0b3d6e">画面</text>
+  <text x="150" y="140" text-anchor="middle" font-size="12" fill="#33475e">SwiftUI / AppKit（ContentView.swift）</text>
+  <text x="150" y="160" text-anchor="middle" font-size="12" fill="#33475e">ツリー一覧 ＋ 詳細ペイン ＋ ステータスバー</text>
+  <rect x="310" y="92" width="260" height="88" rx="10" fill="#eaf2fa" stroke="#0b5cad"/>
+  <text x="440" y="118" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0b3d6e">取得エンジン</text>
+  <text x="440" y="140" text-anchor="middle" font-size="12" fill="#33475e">IOKitScanner.swift</text>
+  <text x="440" y="160" text-anchor="middle" font-size="12" fill="#33475e">USB 列挙 ・ IOMedia 親辿り ・ 容量取得</text>
+  <rect x="600" y="92" width="260" height="88" rx="10" fill="#eaf2fa" stroke="#0b5cad"/>
+  <text x="730" y="118" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0b3d6e">イベント検知</text>
+  <text x="730" y="140" text-anchor="middle" font-size="12" fill="#33475e">DiskArbitrationObserver.swift</text>
+  <text x="730" y="160" text-anchor="middle" font-size="12" fill="#33475e">DA コールバック ＋ IOKit マッチング通知</text>
+  <line x1="150" y1="180" x2="150" y2="208" stroke="#0b5cad" stroke-width="2"/>
+  <line x1="440" y1="180" x2="440" y2="208" stroke="#0b5cad" stroke-width="2"/>
+  <line x1="730" y1="180" x2="730" y2="208" stroke="#0b5cad" stroke-width="2"/>
+  <rect x="20" y="210" width="840" height="96" rx="10" fill="#ffffff" stroke="#0b5cad"/>
+  <text x="440" y="234" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0b3d6e">システムフレームワーク（C API を Swift から直接呼び出し）</text>
+  <text x="150" y="262" text-anchor="middle" font-size="12.5" fill="#33475e">IOKit.framework</text>
+  <text x="150" y="282" text-anchor="middle" font-size="11.5" fill="#5a6a7f">IOServiceGetMatchingServices 等</text>
+  <text x="440" y="262" text-anchor="middle" font-size="12.5" fill="#33475e">DiskArbitration.framework</text>
+  <text x="440" y="282" text-anchor="middle" font-size="11.5" fill="#5a6a7f">DADiskCopyDescription / コールバック</text>
+  <text x="730" y="262" text-anchor="middle" font-size="12.5" fill="#33475e">Foundation</text>
+  <text x="730" y="282" text-anchor="middle" font-size="11.5" fill="#5a6a7f">URL.resourceValues / statfs</text>
+  <line x1="440" y1="306" x2="440" y2="334" stroke="#5a6a7f" stroke-width="2"/>
+  <rect x="140" y="336" width="600" height="56" rx="10" fill="#eef3f9" stroke="#5a6a7f"/>
+  <text x="440" y="360" text-anchor="middle" font-size="14.5" font-weight="700" fill="#20344d">macOS — I/O Registry ／ USB デバイス ／ ディスク（APFS）</text>
+  <text x="440" y="380" text-anchor="middle" font-size="12" fill="#5a6a7f">型付きのプロパティ（UInt16 の idVendor、文字列のシリアル等）を保持</text>
+  <text x="440" y="424" text-anchor="middle" font-size="12.5" fill="#5a6a7f">図1: Swift からシステムフレームワークへの呼び出し構造。外部コマンドを介さず、型付きの値を直接受け取る</text>
+</svg>
+<figcaption>図1: 呼び出し構造（設計書 第8章・実装コードの構成に基づく）</figcaption>
+</figure>
+
+<h3>1.3 GUI は SwiftUI ベース ＋ AppKit 連携</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> SwiftUI は宣言的 UI フレームワークで、macOS 標準の見た目（高 DPI・ダークモード対応を含む）が得られる。従来型の AppKit（<code>NSOutlineView</code> 等）とも相互に取り込み連携ができる。</li>
+<li><strong><code>[設計判断]</code></strong> 本ツールは <strong>SwiftUI ベース＋必要に応じ AppKit 連携</strong>、基準ターゲットは <strong>macOS 13 Ventura 以降</strong>、配布形式は <strong>Universal Binary（arm64 + x86_64）の単一 <code>.app</code></strong> と確定した（設計書 第8.1節）。メイン一覧は SwiftUI <code>OutlineGroup</code> / AppKit <code>NSOutlineView</code> によるツリー表示（親行＝物理媒体、子行＝各ボリューム）で、Windows 版（WinForms）と操作感・情報構造を統一する（設計書 第6章）。</li>
+</ul>
+</section>
+
+<section class="card" id="ch2">
+<h2>2. なぜ Swift が推奨なのか — 候補比較</h2>
+<p>設計書 第8.1節の比較評価を正として転記し、各候補が残った／落ちた理由を掘り下げる。評価軸は4つ: ①IOKit / DiskArbitration を直接利用できるか、②GUI の品質・応答性、③配布容易性（追加ランタイムの要否）、④性能・安定性。</p>
+
+<h3>2.1 比較表（設計書 第8.1節）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>候補</th><th>IOKit / DiskArbitration 直接利用</th><th>GUI 品質・応答性</th><th>配布容易性（追加ランタイム）</th><th>性能・安定性</th><th>総合評価</th></tr></thead>
+<tbody>
+<tr><td><strong>Swift（SwiftUI または AppKit）</strong></td><td><strong>◎ 直接呼出可能</strong>（C ブリッジ標準対応）</td><td><strong>◎ ネイティブ</strong>（macOS 標準 UI、高 DPI・ダークモード対応）</td><td><strong>◎ 単一 <code>.app</code> バンドル</strong>（Apple Silicon / Intel Universal Binary、追加ランタイム不要）</td><td><strong>◎ 最速・最安定</strong>（サブ秒級、外部コマンド出力のパース脆さなし）</td><td><strong>採用（本命）</strong></td></tr>
+<tr><td><strong>Python（PyObjC / Tkinter 等）</strong></td><td>△ PyObjC 経由で煩雑、IOKit 型変換が壊れやすい</td><td>△ ネイティブ感に劣る／バンドル肥大化</td><td><strong>× 不適</strong>（<code>[事実]</code> macOS に Python 標準ランタイムは同梱されなくなっており、PyInstaller 等での梱包・公証が煩雑）</td><td>○〜△ 起動遅延・依存破壊リスク</td><td>不採用</td></tr>
+<tr><td><strong>Go / Rust</strong></td><td><strong>△ バインディング未成熟</strong>（<code>[事実]</code> CGo/FFI で IOKit・DA・AppKit を大量に自前ラップする必要があり保守コスト大）</td><td>△ ネイティブ GUI 統合が弱い（WebView 等は肥大化）</td><td>○ 単一バイナリ可（ただし <code>.app</code> 化・署名が必要）</td><td>◎ バックエンドは高速だが GUI 結合がボトルネック</td><td>不採用</td></tr>
+<tr><td><strong>Shell / AppleScript（<code>system_profiler</code>・<code>diskutil</code> ラッパー）</strong></td><td>× 間接実行のみ</td><td>× 高度な表・詳細ペイン・イベント連動が困難</td><td>◎ 標準コマンドのみ</td><td><strong>× 不適</strong>（<code>[事実]</code> <code>system_profiler SPUSBDataType -json</code> は数秒級で遅く、<code>vendor_id</code> に <code>"0x0781 (Vendor Name)"</code> のような文字列混在があり解析が脆い）</td><td>不採用（検証・フォールバック用途のみ）</td></tr>
+</tbody></table></div>
+<p><strong><code>[設計判断]</code></strong> <strong>Swift（macOS 13 Ventura 以降を基準ターゲット、Universal Binary：arm64 + x86_64、GUI は SwiftUI ベース＋必要に応じ AppKit 連携）</strong>を確定採用する。</p>
+
+<h3>2.2 決め手: 「真値への直接アクセス」</h3>
+<p>4軸のうち決定的なのは①である。本ツールの存在意義は、許可リスト照合に使われる識別子を<strong>正確に</strong>表示することにある。照合の正は USB 記述子シリアル（第1層）であり、ストレージシリアル（第2層）やボリュームの UUID（第3層）と取り違えれば、許可リストに登録しても効かない／別個体を許可する、という事故になる。</p>
+<ul>
+<li>IOKit は <code>idVendor</code> / <code>idProduct</code> を <code>UInt16</code> の数値として、<code>"USB Serial Number"</code> を文字列として、<strong>層ごとに別々のノード・別々のプロパティ</strong>で保持している。Swift から直接呼べば、この区別を型のまま受け取り、層の取り違えを構造的に防げる。</li>
+<li>対して外部コマンドのテキスト／JSON 出力は、値がすべて文字列化されるうえ、<code>vendor_id</code> に <code>"0x0781 (Vendor Name)"</code> のような<strong>数値と名称の混在文字列</strong>が入るなど、解析側の都合で真値が汚染される。macOS のバージョン差やロケール差でも壊れ得る。</li>
+<li>速度も無視できない。<code>system_profiler SPUSBDataType -json</code> は実行に数秒かかり、<code>diskutil info -plist</code> も外部プロセス起動コストと解析の脆さがある。本ツールは挿抜イベントに連動して再スキャンするため、1回の取得が数秒級では体験が成立しない。IOKit / DiskArbitration の直接呼出は外部コマンドに依存せず高速・安定である（<code>[事実]</code>、設計書 第8.2節）。</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 880 318" role="img" aria-label="直接 API 呼出とシェルラッパー方式の比較概念図">
+  <rect x="20" y="14" width="400" height="252" rx="10" fill="#e6f4ec" stroke="#0d7a43"/>
+  <text x="220" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#0d7a43">採用: Swift → IOKit / DiskArbitration 直接呼出</text>
+  <rect x="60" y="58" width="320" height="44" rx="8" fill="#ffffff" stroke="#0d7a43"/>
+  <text x="220" y="85" text-anchor="middle" font-size="13" fill="#1a2332">Swift コード（C 相互運用で直接呼出）</text>
+  <line x1="220" y1="102" x2="220" y2="126" stroke="#0d7a43" stroke-width="2"/>
+  <rect x="60" y="128" width="320" height="44" rx="8" fill="#ffffff" stroke="#0d7a43"/>
+  <text x="220" y="155" text-anchor="middle" font-size="13" fill="#1a2332">IOServiceGetMatchingServices / DADiskCopyDescription</text>
+  <line x1="220" y1="172" x2="220" y2="196" stroke="#0d7a43" stroke-width="2"/>
+  <rect x="60" y="198" width="320" height="52" rx="8" fill="#ffffff" stroke="#0d7a43"/>
+  <text x="220" y="220" text-anchor="middle" font-size="13" fill="#1a2332">型付きの値をそのまま取得</text>
+  <text x="220" y="240" text-anchor="middle" font-size="12" fill="#5a6a7f">idVendor: UInt16 ／ シリアル: String（層ごとに分離）</text>
+  <rect x="460" y="14" width="400" height="252" rx="10" fill="#fbeae8" stroke="#b03a2e"/>
+  <text x="660" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#b03a2e">不採用: シェルラッパー（外部コマンド解析）</text>
+  <rect x="500" y="58" width="320" height="44" rx="8" fill="#ffffff" stroke="#b03a2e"/>
+  <text x="660" y="85" text-anchor="middle" font-size="13" fill="#1a2332">system_profiler / diskutil を外部プロセス実行</text>
+  <line x1="660" y1="102" x2="660" y2="126" stroke="#b03a2e" stroke-width="2"/>
+  <rect x="500" y="128" width="320" height="44" rx="8" fill="#ffffff" stroke="#b03a2e"/>
+  <text x="660" y="155" text-anchor="middle" font-size="13" fill="#1a2332">テキスト / JSON 出力をパース</text>
+  <line x1="660" y1="172" x2="660" y2="196" stroke="#b03a2e" stroke-width="2"/>
+  <rect x="500" y="198" width="320" height="52" rx="8" fill="#ffffff" stroke="#b03a2e"/>
+  <text x="660" y="220" text-anchor="middle" font-size="13" fill="#1a2332">文字列混在・数秒級の遅延・解析の脆さ</text>
+  <text x="660" y="240" text-anchor="middle" font-size="12" fill="#5a6a7f">vendor_id = "0x0781 (Vendor Name)" のような混在値</text>
+  <text x="440" y="296" text-anchor="middle" font-size="12.5" fill="#5a6a7f">図2: 真値取得経路の違い。許可リスト照合の前提ツールでは、値の汚染経路そのものを断つ必要がある</text>
+</svg>
+<figcaption>図2: 直接呼出とラッパー方式の概念比較（設計書 第8.1節・第8.2節に基づく）</figcaption>
+</figure>
+
+<h3>2.3 候補ごとに落ちた／残った理由</h3>
+<h4>Swift — 残った（採用）</h4>
+<ul>
+<li>IOKit / DiskArbitration を C ブリッジ標準対応で<strong>直接呼出可能</strong>。取得経路に外部コマンドもテキスト解析も挟まらない。</li>
+<li>GUI は macOS 標準のネイティブ品質（高 DPI・ダークモード対応）で、Windows 版と情報構造を統一したツリー一覧＋詳細ペインが無理なく作れる。</li>
+<li>配布は単一 <code>.app</code> バンドル（Universal Binary）で完結し、利用者側に追加ランタイムのインストールを求めない。</li>
+<li>性能・安定性は最速・最安定（サブ秒級）。挿抜イベント（DiskArbitration コールバック＋IOKit マッチング通知）との連動も同一言語内で完結する。</li>
+</ul>
+<h4>Python（PyObjC / Tkinter 等）— 落ちた</h4>
+<ul>
+<li><strong><code>[事実]</code></strong> 最大の理由は配布である。macOS には Python の標準ランタイムが同梱されなくなっており、利用者の Mac でそのまま動く前提が置けない。PyInstaller 等で梱包してもバンドルが肥大化し、署名・公証の工程も煩雑になる。</li>
+<li>IOKit には PyObjC 経由で届くものの煩雑で、IOKit の型変換が壊れやすい。GUI もネイティブ感に劣り、起動遅延・依存破壊のリスクが残る。「書く側の手軽さ」では選べても、「配って使ってもらう道具」としては成立しない。</li>
+</ul>
+<h4>Go / Rust — 落ちた</h4>
+<ul>
+<li><strong><code>[事実]</code></strong> IOKit・DiskArbitration・AppKit に対するバインディングが未成熟で、CGo / FFI で大量の API を自前ラップする必要があり、保守コストが大きい。</li>
+<li>バックエンド処理そのものの性能は高いが、本ツールの本体は「システム API と GUI の結合」であり、まさにその結合部がボトルネックになる。単一バイナリ配布は可能でも <code>.app</code> 化・署名は別途必要で、Swift の優位を覆す要素がない。</li>
+</ul>
+<h4>Shell / AppleScript（<code>system_profiler</code>・<code>diskutil</code> ラッパー）— 落ちた（検証専用に降格）</h4>
+<ul>
+<li>IOKit / DiskArbitration へは間接実行しかできず、真値が文字列化と混在値で汚染される（2.2 のとおり）。<code>system_profiler SPUSBDataType -json</code> は数秒級で遅く、<code>diskutil info -plist</code> も外部プロセス起動コストと解析の脆さがある（<code>[事実]</code>、設計書 第8.2節）。</li>
+<li>高度な表・詳細ペイン・イベント連動の GUI は実現困難で、挿抜の即時検知もできない。</li>
+<li><strong><code>[設計判断]</code></strong> これらは<strong>主経路には採用しない</strong>。位置づけは、診断機能（F-09）でサポート用に参照する場合、またはテスト時のクロスチェック（真値照合）用途に限定する「検証・フォールバック専用」である。</li>
+</ul>
+</section>
+
+<section class="card" id="ch3">
+<h2>3. このツールでの Swift の使われ方</h2>
+<p>設計書 第8.2節の取得手順（5ステップ）と第8.3節のイベント検知を、Swift の実装に対応づけて説明する。両 OS とも設計思想は「物理デバイス起点」であり、Mac 版ではそれを IOKit の親チェーンで実現する点が Windows 版（PnP 親チェーン）と対になっている。</p>
+
+<h3>3.1 Step 1: IOUSBHostDevice の列挙</h3>
+<ul>
+<li><code>IOServiceMatching("IOUSBHostDevice")</code> → <code>IOServiceGetMatchingServices</code> で全 USB デバイスノードを走査する。</li>
+<li>各ノードから <code>IORegistryEntryGetRegistryEntryID</code> で 64bit の EntryID を取得し、辞書（<code>usbMap[entryID]</code>）へ登録する。これが後段の結合キーになる。</li>
+<li>取得プロパティ（<code>IORegistryEntryCreateCFProperty</code>）: <code>idVendor</code>（UInt16 → 4桁16進）、<code>idProduct</code>、<code>bcdDevice</code>（REV）、<code>"USB Serial Number"</code>（デバイスシリアル＝許可リストの正値）、<code>"USB Vendor Name"</code>、<code>"USB Product Name"</code>、<code>locationID</code>、<code>bDeviceClass</code> / <code>bDeviceSubClass</code>（非ストレージ USB 分類の補助）。</li>
+</ul>
+
+<h3>3.2 Step 2: IOMedia の親辿りと APFS 解決</h3>
+<ul>
+<li><code>IOServiceMatching("IOMedia")</code> で全 IOMedia（ディスク＆パーティション＆APFS 合成ボリューム）を列挙し、<code>"BSD Name"</code>（例: <code>disk4</code>, <code>disk4s2</code>）、<code>"Whole"</code>、<code>"Leaf"</code>、<code>"Removable"</code>、<code>"Ejectable"</code>、<code>"Size"</code>、<code>"Content"</code>（例: <code>Apple_APFS</code>）を取得する。</li>
+<li>各 IOMedia から <code>IORegistryEntryCreateIterator(..., kIORegistryIterateParents | kIORegistryIterateRecursively)</code> で親チェーンを上位へ遡上し、次を探索・紐づける:
+  <ol>
+  <li><strong><code>IOBlockStorageDevice</code> 発見時</strong>: <code>"Device Characteristics"</code> 辞書から Vendor Name / Product Name / Serial Number（<strong>第2層: ストレージシリアル</strong>）を取得する。</li>
+  <li><strong><code>IOUSBHostDevice</code> 発見時</strong>: EntryID で Step 1 の <code>usbMap</code> と完全結合し、VID / PID / デバイスシリアルを確定する。</li>
+  <li><strong>APFS 合成ディスクの解決</strong>: APFS ボリューム（<code>disk5s1</code>）→ <code>AppleAPFSContainer</code>（<code>disk5</code>）→ <code>AppleAPFSContainerScheme</code> → Physical Store パーティション（<code>disk4s2</code>）→ 物理 Whole IOMedia（<code>disk4</code>）→ <code>IOBlockStorageDevice</code> → <code>IOUSBHostDevice</code> と親チェーンが繋がるため、APFS の複数ボリュームを正確に物理ディスクと親 USB デバイスへ 1:N で紐づけできる。複数 Physical Store に跨る APFS（Fusion 等）も、親イテレータが全親を辿るため関連全物理ストアを検出可能である（<code>[要実機確認]</code> V-06）。</li>
+  </ol></li>
+<li><strong><code>[事実]</code></strong> macOS の APFS は、1物理ディスク上のパーティション（Physical Store）から APFS コンテナ（合成ディスク）と複数の論理ボリュームがぶら下がる、多対多に近い構造をとる。論理ボリューム起点の取得ではこの対応づけが崩れるため、物理起点＋親辿りが必須になる。</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 880 596" role="img" aria-label="APFS を含む IOMedia 親チェーンの図">
+  <defs>
+    <marker id="arrUp" viewBox="0 0 10 10" refX="5" refY="0" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,10 L5,0 L10,10 z" fill="#0b5cad"/></marker>
+  </defs>
+  <rect x="180" y="10" width="520" height="52" rx="9" fill="#eaf2fa" stroke="#0b5cad"/>
+  <text x="440" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#0b3d6e">disk5s1 — APFS ボリューム（論理ボリューム）</text>
+  <text x="440" y="51" text-anchor="middle" font-size="11.5" fill="#5a6a7f">第3層: Volume UUID は DiskArbitration から取得（照合には使用不可）</text>
+  <rect x="716" y="14" width="120" height="26" rx="13" fill="#fdf3d7" stroke="#9a6a00"/>
+  <text x="776" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a6a00">第3層</text>
+  <line x1="440" y1="86" x2="440" y2="64" stroke="#0b5cad" stroke-width="2" marker-end="url(#arrUp)"/>
+  <rect x="180" y="88" width="520" height="52" rx="9" fill="#eaf2fa" stroke="#0b5cad"/>
+  <text x="440" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#0b3d6e">disk5 — AppleAPFSContainer（合成ディスク）</text>
+  <text x="440" y="129" text-anchor="middle" font-size="11.5" fill="#5a6a7f">物理実体のない合成ノード。ここで止めると物理媒体と切り離される</text>
+  <line x1="440" y1="164" x2="440" y2="142" stroke="#0b5cad" stroke-width="2" marker-end="url(#arrUp)"/>
+  <rect x="180" y="166" width="520" height="52" rx="9" fill="#eaf2fa" stroke="#0b5cad"/>
+  <text x="440" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="#0b3d6e">AppleAPFSContainerScheme</text>
+  <text x="440" y="207" text-anchor="middle" font-size="11.5" fill="#5a6a7f">コンテナと Physical Store をつなぐスキームノード</text>
+  <line x1="440" y1="242" x2="440" y2="220" stroke="#0b5cad" stroke-width="2" marker-end="url(#arrUp)"/>
+  <rect x="180" y="244" width="520" height="52" rx="9" fill="#eaf2fa" stroke="#0b5cad"/>
+  <text x="440" y="266" text-anchor="middle" font-size="14" font-weight="700" fill="#0b3d6e">disk4s2 — IOMedia（Physical Store パーティション）</text>
+  <text x="440" y="285" text-anchor="middle" font-size="11.5" fill="#5a6a7f">APFS コンテナの実体が載るパーティション</text>
+  <line x1="440" y1="320" x2="440" y2="298" stroke="#0b5cad" stroke-width="2" marker-end="url(#arrUp)"/>
+  <rect x="180" y="322" width="520" height="52" rx="9" fill="#eaf2fa" stroke="#0b5cad"/>
+  <text x="440" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="#0b3d6e">disk4 — IOMedia（Whole ディスク）</text>
+  <text x="440" y="363" text-anchor="middle" font-size="11.5" fill="#5a6a7f">ストレージユニットの単位。主キーは IORegistryEntryID / WholeBSDName</text>
+  <line x1="440" y1="398" x2="440" y2="376" stroke="#0b5cad" stroke-width="2" marker-end="url(#arrUp)"/>
+  <rect x="180" y="400" width="520" height="52" rx="9" fill="#eaf2fa" stroke="#0b5cad"/>
+  <text x="440" y="422" text-anchor="middle" font-size="14" font-weight="700" fill="#0b3d6e">IOBlockStorageDevice</text>
+  <text x="440" y="441" text-anchor="middle" font-size="11.5" fill="#5a6a7f">"Device Characteristics" の "Serial Number" ＝ 第2層シリアル</text>
+  <rect x="716" y="404" width="120" height="26" rx="13" fill="#fdf3d7" stroke="#9a6a00"/>
+  <text x="776" y="421" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a6a00">第2層</text>
+  <line x1="440" y1="476" x2="440" y2="454" stroke="#0b5cad" stroke-width="2" marker-end="url(#arrUp)"/>
+  <rect x="180" y="478" width="520" height="52" rx="9" fill="#0b5cad"/>
+  <text x="440" y="500" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">IOUSBHostDevice — VID / PID / デバイスシリアル</text>
+  <text x="440" y="519" text-anchor="middle" font-size="11.5" fill="#d6e6f5">"USB Serial Number" ＝ 第1層シリアル（許可リスト照合の正）</text>
+  <rect x="716" y="482" width="120" height="26" rx="13" fill="#0b5cad"/>
+  <text x="776" y="499" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">第1層（正）</text>
+  <text x="440" y="562" text-anchor="middle" font-size="12.5" fill="#5a6a7f">図3: IORegistryEntryCreateIterator（kIORegistryIterateParents | kIORegistryIterateRecursively）による親辿り。</text>
+  <text x="440" y="584" text-anchor="middle" font-size="12.5" fill="#5a6a7f">APFS 合成ボリュームからでも物理ディスクと USB デバイスまで到達し、シリアルの層を取り違えない</text>
+</svg>
+<figcaption>図3: APFS を含む IOMedia 親チェーン（設計書 第8.2節 Step 2 に基づく）</figcaption>
+</figure>
+
+<h3>3.3 Step 3〜5: DiskArbitration 結合・容量・外部媒体判定</h3>
+<ul>
+<li><strong>Step 3（DiskArbitration 結合）</strong>: <code>DASessionCreate</code> でセッションを作り、Step 2 の各 Whole ディスクと Leaf / APFS ボリュームに対し <code>DADiskCreateFromIOMedia</code>（または <code>DADiskCreateFromBSDName</code>）→ <code>DADiskCopyDescription</code> を実行する。取得キーは <code>kDADiskDescriptionDeviceProtocolKey</code>（"USB", "PCI-Express", "Disk Image" 等）、<code>kDADiskDescriptionDeviceInternalKey</code>（内蔵/外付け判定の重要キー）、Vendor / Model、Media の BSD 名・サイズ・Removable / Ejectable、Volume の名前・マウントポイント URL・FS 種別、そして <code>kDADiskDescriptionVolumeUUIDKey</code>（<strong>第3層</strong>）。</li>
+<li><strong>Step 4（容量取得）</strong>: <strong><code>[事実]</code></strong> DiskArbitration の記述辞書には空き容量が含まれない。マウント済みボリュームに対し、バックグラウンドスレッドかつ個別タイムアウト付きで <code>URL.resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityKey])</code> または <code>statfs()</code> により総量・空き容量を取得する。TCC 制限（EPERM / EACCES 等）またはタイムアウト時は容量を空欄とし、状態へ「容量取得不可（権限/応答なし）」を記録して表示全体を止めない。</li>
+<li><strong>Step 5（外部記憶媒体判定）</strong>: Disk Image（Protocol が "Disk Image" / "Virtual Interface"）は <code>VirtualStorage</code> として除外し、親チェーンに <code>IOUSBHostDevice</code> を持つストレージ、または <code>DeviceInternal == false</code> の物理ストレージ（Thunderbolt / SD 等）を <code>ExternalStorage</code> として採用する。全デバイス表示モードでは、内蔵ディスク・Disk Image・ストレージに紐づかなかった USB デバイス（MTP スマホ、ハブ、HID 等）も区分付きで追加する。</li>
+<li><strong>非同期実行</strong>: <strong><code>[設計判断]</code></strong> すべてのデバイス列挙・IOKit 走査・<code>statfs</code> 容量取得は UI スレッドから分離したワーカー（Swift Concurrency の <code>Task.detached</code> / 専用 <code>DispatchQueue</code>）で実行する（設計書 第10.1節）。ボリューム単位 2 秒・全体 8 秒の2段階タイムアウトと部分結果表示（第10.2節、<code>[設計目標]</code>）と組み合わせ、応答しない媒体があっても画面を固めない。</li>
+</ul>
+
+<h3>3.4 イベント検知（挿抜の即時反映）</h3>
+<ul>
+<li><strong><code>[事実]</code></strong> DiskArbitration は <code>DARegisterDiskAppearedCallback</code>、<code>DARegisterDiskDisappearedCallback</code>、<code>DARegisterDiskDescriptionChangedCallback</code> を提供し、ディスクの挿抜だけでなく<strong>マウント状態やボリューム名の変化</strong>も正確に捕捉できる。</li>
+<li><strong><code>[設計判断]</code></strong> 専用バックグラウンド <code>DispatchQueue</code> に <code>DASessionSetDispatchQueue</code> でセッションを接続して上記3コールバックを登録し、さらに全デバイス表示モード（およびストレージ未認識の故障 USB メモリ検知）のため IOKit の <code>IOServiceAddMatchingNotification</code>（<code>kIOMatchedNotification</code> / <code>kIOTerminatedNotification</code>、対象 <code>IOUSBHostDevice</code>）も併用する。</li>
+<li>物理ディスク出現 → APFS コンテナ出現 → ボリュームマウント完了と複数コールバックが連続発火するため、デバウンスタイマー（<code>[設計目標]</code> 400ms）で集約して再スキャン・差分更新する。</li>
+</ul>
+
+<h3>3.5 シリアル3層分離との関係</h3>
+<p>本ツールの精度設計の核である「シリアルの3層分離」（設計書 第2.1節）のうち、macOS 側の取得元はすべて Swift から直接触る API で賄われる。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>層</th><th>用語</th><th>macOS での取得元（Swift から直接呼出）</th><th>許可リスト照合での扱い</th></tr></thead>
+<tbody>
+<tr><td><strong>第1層</strong>: USB バス / デバイス層</td><td><strong>デバイスシリアル</strong>（USB 記述子シリアル）</td><td><code>IOUSBHostDevice</code> の <code>"USB Serial Number"</code> プロパティ（USB ディスクリプタの <code>iSerialNumber</code> 文字列）</td><td><strong>照合の正（必須表示）</strong>。欠落の場合は個体指定不可として警告する</td></tr>
+<tr><td><strong>第2層</strong>: ストレージ / ブロックデバイス層</td><td><strong>ストレージシリアル</strong></td><td><code>IOBlockStorageDevice</code> の <code>"Device Characteristics"</code> 内 <code>"Serial Number"</code>（SCSI INQUIRY 等由来。外付けケースではブリッジチップ側の値が見えることがある）</td><td><strong>切り分け・補助情報（保持）</strong>。第1層との不一致検知やブリッジケース判定に利用する</td></tr>
+<tr><td><strong>第3層</strong>: ファイルシステム / 論理ボリューム層</td><td><strong>ボリュームシリアル / Volume UUID</strong></td><td>DiskArbitration の <code>DAVolumeUUID</code>（<code>kDADiskDescriptionVolumeUUIDKey</code>）。フォーマット時に割り当てられ、再フォーマットで変化し、クローンで複製され得る</td><td><strong>許可リストには使用不可（保持・混同防止）</strong>。詳細ペインと CSV の論理ボリューム列に区別して格納する</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong><code>[設計判断]</code></strong> メイン一覧の「デバイスシリアル」列には<strong>常に第1層のみ</strong>を表示し、第2層・第3層を勝手にフォールバック代入しない（誤登録の最大原因を防ぐため）。両方が取得できた場合は正規化比較を行い、不一致なら <code>W_SERIAL_MISMATCH</code> 警告を付与して詳細ペインで並べて比較表示する（設計書 第9.1節）。この「層ごとに別 API・別ノードから取り、混ぜない」実装は、型付きで値を扱える Swift だからこそ素直に書ける。</li>
+<li><strong>macOS との対称性</strong>: <code>[事実]</code> macOS の <code>IOUSBHostDevice</code> は <code>iSerialNumber</code> が無い場合に <code>"USB Serial Number"</code> プロパティ自体が存在しない（または空文字）ため、Windows のような OS 生成 ID（<code>&amp;</code> 含有の捏造 ID）が割り当てられることはない。この場合は <code>serial_status = Missing</code> として直接検知する（設計書 第9.2節）。</li>
+</ul>
+
+<h3>3.6 実装ファイルとの対応</h3>
+<p>上記の設計は、Mac 版の実装コード（Swift 7ファイル、計 約1,550 行）として実装済みである。ファイルと設計の対応は次のとおり（いずれも実機未検証。第6章参照）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>ファイル</th><th>役割（設計書との対応）</th></tr></thead>
+<tbody>
+<tr><td><code>App.swift</code></td><td>エントリポイント（<code>@main</code> / SwiftUI）</td></tr>
+<tr><td><code>Models.swift</code></td><td>共通データモデル（設計書 第4章）</td></tr>
+<tr><td><code>IOKitScanner.swift</code></td><td>取得経路: IOKit 列挙 ＋ IOMedia 親辿り ＋ DiskArbitration 結合 ＋ 容量取得（第8.2節）</td></tr>
+<tr><td><code>DiskArbitrationObserver.swift</code></td><td>挿抜イベント検知 ＋ 400ms デバウンス（第8.3節 / 第10.3節）</td></tr>
+<tr><td><code>SerialAccuracy.swift</code></td><td>シリアル精度判定・信頼度ランク（第9章）</td></tr>
+<tr><td><code>CSVExporter.swift</code></td><td>CSV 出力: Win/Mac 共通32列スキーマ（第11章）</td></tr>
+<tr><td><code>ContentView.swift</code></td><td>GUI: ツールバー ＋ <code>OutlineGroup</code> 一覧 ＋ 詳細ペイン ＋ ステータスバー（第5・6章）</td></tr>
+<tr><td><code>Info.plist</code></td><td>バンドル設定（<code>NSRemovableVolumesUsageDescription</code> を含む。第8.4節）</td></tr>
+<tr><td><code>build.sh</code></td><td><code>swiftc</code> による Universal Binary ビルド ＋ <code>.app</code> 組み立て（第4章）</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card" id="ch4">
+<h2>4. ビルド環境 — Xcode と Command Line Tools</h2>
+<p>「Mac 版を作るには Xcode が要るのか。Xcode の入手に Apple アカウントは要るのか」という疑問への調査結果（2026-12-17 確認）と、本ツールのビルドが Command Line Tools（CLT）で足りる理由を整理する。</p>
+
+<h3>4.1 Xcode 本体と Command Line Tools の切り分け</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>Xcode 本体</th><th>Command Line Tools（CLT）</th></tr></thead>
+<tbody>
+<tr><td>内容</td><td>統合開発環境（IDE）一式。エディタ、Interface Builder、シミュレータ、Instruments 等を含む</td><td>コマンドラインツールのみのパッケージ</td></tr>
+<tr><td>入手経路</td><td>App Store / developer.apple.com / Xcodes アプリ経由</td><td>ターミナルで <code>xcode-select --install</code> を実行し、表示されるダイアログからインストール</td></tr>
+<tr><td><strong>Apple アカウント</strong></td><td><strong>必須</strong>（公式ルートはすべてアカウントでのサインインが必要。ただし<strong>無料アカウントで足り</strong>、有料の Apple Developer Program は不要）</td><td><strong>不要</strong></td></tr>
+<tr><td>Swift コンパイラ / macOS SDK</td><td>含む</td><td><strong>含む</strong>（<code>swiftc</code>、<code>clang</code>、<code>lipo</code>、<code>codesign</code> 等と macOS SDK）</td></tr>
+<tr><td>本ツールでの要否</td><td>不要（GUI の IDE を使わないため）</td><td><strong>これで足りる</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong><code>[事実]</code></strong> Xcode 本体は、公式ルート（App Store / developer.apple.com / Xcodes 経由）のいずれでも Apple アカウントが必須である。無料アカウントで足り、有料の Developer Program 加入までは要らない。なお、公式以外のミラーサイト等からの入手は出所の検証ができないため採らない。</li>
+<li><strong><code>[事実]</code></strong> Command Line Tools はアカウント不要で導入でき、Swift コンパイラと macOS SDK が含まれる。したがって「Swift で書かれたアプリのビルド」自体は、Xcode 本体なし・アカウントなしで成立する。</li>
+</ul>
+
+<h3>4.2 このツールのビルドが CLT で足りる理由</h3>
+<p>本ツールの Mac 版は Xcode プロジェクト（<code>.xcodeproj</code>）を使わず、シェルスクリプト <code>build.sh</code> がコマンドラインツールだけで <code>.app</code> を組み立てる構成にした。工程は次のとおりで、全ステップが CLT に含まれるツールで完結する。</p>
+<pre><code># 前提: macOS 13 以降 + Command Line Tools（または Xcode）の swiftc
+xcode-select --install   # CLT 未導入の場合のみ（アカウント不要）
+
+cd code/macos
+./build.sh
+# [1/4] swiftc -target arm64-apple-macos13.0  … -framework AppKit -framework IOKit \
+#       -framework DiskArbitration -framework SwiftUI  *.swift
+# [2/4] swiftc -target x86_64-apple-macos13.0 …（同上）
+# [3/4] lipo -create で Universal Binary 化し、.app/Contents/MacOS へ配置
+#       Info.plist を .app/Contents へコピー
+# [4/4] codesign --force --sign - でアドホック署名（開発用）
+# → build/UsbStorageViewer.app が生成される</code></pre>
+<ul>
+<li>フレームワークのリンク（<code>-framework IOKit</code> 等）、アーキテクチャ別コンパイル、Universal Binary 化（<code>lipo</code>）、バンドル組み立て、アドホック署名（<code>codesign</code>）のいずれも、IDE の機能ではなくコマンドラインツールの機能である。</li>
+<li><code>build.sh</code> の前提条件にも「Xcode または Command Line Tools（swiftc）がインストールされた macOS 13 以降」と明記されている。</li>
+<li><strong>ただし <code>build.sh</code> 自体も実機未検証である</strong>（開発環境に Mac 実機がないため。第6章参照）。</li>
+</ul>
+
+<h3>4.3 「ビルド」と「配布」は別レイヤー</h3>
+<p>混同しやすい点を切り分けておく。「CLT で足りる」のは<strong>ビルド工程</strong>についての結論であり、組織へ配布する工程まで不要になるわけではない。</p>
+<ul>
+<li><strong>手元でのビルド・検証</strong>: CLT ＋ アドホック署名で足りる（アカウント不要）。</li>
+<li><strong>組織配布</strong>: macOS Gatekeeper によるブロックを防ぐため、<strong>Developer ID Application 証明書による署名 ＋ Apple Notarization（公証）＋ ステープリング（Staple）</strong>を実施した <code>.app</code>（<code>.dmg</code> または <code>.pkg</code> 配布）を標準とする（設計書 第8.4節）。こちらは Apple Developer Program 側の手続きであり、ビルド環境の話とは別に扱う。</li>
+</ul>
+</section>
+
+<section class="card" id="ch5">
+<h2>5. 配布時の注意（署名・公証・TCC）</h2>
+<p>言語選定と一体で確定した配布上の設計判断（設計書 第8.4節）を再掲する。Swift のネイティブアプリであることが前提の論点である。</p>
+<ul>
+<li><strong>コード署名と公証</strong>: 社内・組織内配布であっても、Developer ID Application 証明書による署名＋公証＋ステープリングを標準とする。MDM 配布時は構成プロファイル連携も考慮する。</li>
+<li><strong>App Sandbox の扱い</strong>: <strong><code>[設計判断]</code></strong> Mac App Store 外での Developer ID 配布とし、<strong>App Sandbox は無効（Non-Sandboxed）</strong>とする。IOKit レジストリ走査、DiskArbitration、<code>statfs</code> による任意マウントポイントの容量確認は Sandbox 下では強い制限を受けるためである。Hardened Runtime は公証要件のため有効化する。</li>
+<li><strong>TCC（リムーバブルボリューム権限）</strong>: <strong><code>[事実]</code></strong> macOS では <code>/Volumes/</code> 配下のリムーバブルボリュームへのアクセス時に TCC（サービス名: <code>SystemPolicyRemovableVolumes</code>）が介入し、許可ダイアログが表示される場合がある。
+  <ul>
+  <li><strong><code>[設計判断]</code></strong> <code>Info.plist</code> に <code>NSRemovableVolumesUsageDescription</code> を必ず記載し、「接続中の外部記憶媒体の空き容量・総容量を表示するために読み取りアクセスを行います（ファイル内容の読み取りや変更は行いません）」と目的を明示する。</li>
+  <li><code>statfs</code> や <code>URL.resourceValues</code> だけで TCC ダイアログが発火するかは macOS バージョン・配布形態に依存する可能性があるため <strong><code>[要実機確認]</code></strong>（V-01）とする。</li>
+  <li>万一ユーザーが TCC 許可を拒否した場合でも、IOKit / DiskArbitration 経由の VID / PID / デバイスシリアル / マウントポイント / ボリューム名 / 物理サイズは取得継続し、空き容量列のみ「（アクセス未許可）」と表示するフォールバック設計とする。</li>
+  </ul></li>
+</ul>
+</section>
+
+<section class="card" id="ch6">
+<h2>6. 注意点・未検証事項</h2>
+<p><strong>Mac 版は実機未検証である。</strong> 開発環境に Mac 実機が存在しないため、実施した検証は「設計書（全14章）との突き合わせによる機能チェックリスト確認」と「構文レベルの静的確認（括弧対応・構造チェック）」の範囲に留まる。<strong>「動作確認済み」ではない。</strong> ビルドスクリプト <code>build.sh</code> 自体も同様に実機未検証である。</p>
+<p>実運用前に、設計書 第13章の要実機確認事項 V-01〜V-10 を実機で確認する必要がある。うち Mac 版に直接関わるものは次のとおり（全件は<a href="../#ch13">設計書 第13章</a>を参照）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>項目</th><th>確認内容（要旨）</th></tr></thead>
+<tbody>
+<tr><td><strong>V-01</strong></td><td>TCC（<code>SystemPolicyRemovableVolumes</code>）の発火条件</td><td>Non-Sandboxed かつ公証済みの Swift アプリから <code>URL.resourceValues</code> / <code>statfs()</code> を呼んだ際に TCC 許可ダイアログが発火するか（macOS 13 / 14 / 15 での挙動差、拒否時のエラーコード）</td></tr>
+<tr><td><strong>V-05</strong></td><td>Thunderbolt / USB4 PCIe トンネリング SSD の実測挙動</td><td>USB4 / Thunderbolt 対応 NVMe エンクロージャ接続時に <code>kDADiskDescriptionDeviceProtocolKey</code>・<code>DeviceInternal</code> がどのような実値を返すか（Win / Mac 共通項目）</td></tr>
+<tr><td><strong>V-06</strong></td><td>APFS 複雑な構成での IOKit 親辿り</td><td>複数ボリュームを持つ APFS コンテナ、FileVault 暗号化ロック中 APFS ボリューム、複数 Physical Store 構成で、親イテレータが確実に物理 IOMedia および IOUSBHostDevice へ到達するか</td></tr>
+<tr><td><strong>V-09</strong></td><td>イベント検知〜マウント完了の遅延実測</td><td>複数台の挿抜で DiskArbitration コールバックから容量取得可能になるまでの所要時間分布を計測し、デバウンス 400ms（設計目標）の妥当性を確定する（Win / Mac 共通項目）</td></tr>
+<tr><td><strong>V-10</strong></td><td>Excel での CSV 開き確認</td><td>UTF-8 BOM＋<code>0x</code> 接頭辞＋インジェクション無害化済み CSV を日本語版 Excel（Mac 版含む）で開いた際に、文字化け・VID/PID 破損・数式誤発火がないこと（Win / Mac 共通項目）</td></tr>
+</tbody></table></div>
+<ul>
+<li>本レポート中の性能値（サブ秒級、デバウンス 400ms、ボリューム 2 秒・全体 8 秒のタイムアウト等）はいずれも <code>[設計目標]</code> であり、実測値ではない。</li>
+<li>言語選定の結論（Swift 採用）自体は一次情報と設計評価に基づく確定事項だが、「Swift で書けば実機でそのまま動く」ことの保証ではない。V-01〜V-10 の実機確認を経て初めて、実装の正しさが裏づけられる。</li>
+</ul>
+</section>
+
+<section class="card" id="ch7">
+<h2>7. 出典</h2>
+<ul>
+<li><strong>本編設計書</strong>: <a href="../">外部記憶媒体 識別情報表示ツール 設計書</a>（第2章 用語と識別子の整理、第8章 Mac 設計、第9章 精度設計、第13章 要実機確認事項、第14章 一次情報の出典一覧）</li>
+<li><strong>Apple Developer Documentation — <code>IOUSBHostDevice</code> / IOKit</strong>（<code>IOServiceGetMatchingServices</code>、<code>IORegistryEntryCreateIterator</code> 等）: <a href="https://developer.apple.com/documentation/iousbhost/iousbhostdevice">developer.apple.com/documentation/iousbhost/iousbhostdevice</a> / <a href="https://developer.apple.com/documentation/iokit">developer.apple.com/documentation/iokit</a></li>
+<li><strong>Apple Developer Documentation — Disk Arbitration Framework</strong>（<code>DADiskCreateFromIOMedia</code>、<code>DADiskCopyDescription</code>、<code>DARegisterDiskAppearedCallback</code> 等）: <a href="https://developer.apple.com/documentation/diskarbitration">developer.apple.com/documentation/diskarbitration</a></li>
+<li><strong>Apple Developer Documentation — <code>URLResourceKey</code> / <code>NSRemovableVolumesUsageDescription</code></strong>: <a href="https://developer.apple.com/documentation/foundation/urlresourcekey">developer.apple.com/documentation/foundation/urlresourcekey</a> / <a href="https://developer.apple.com/documentation/bundleresources/information_property_list/nsremovablevolumesusagedescription">developer.apple.com/documentation/bundleresources/information_property_list/nsremovablevolumesusagedescription</a></li>
+<li><strong>Swift 公式サイト</strong>（言語概要・オープンソース）: <a href="https://www.swift.org">swift.org</a></li>
+<li><strong>実装コード</strong>: 設計書ページ末尾「実装コード」節の macOS 版一式（<code>UsbStorageViewer/*.swift</code>、<code>build.sh</code>、<code>README.md</code>）</li>
+</ul>
+</section>
+</main>
+</div>
+<footer class="doc">外部記憶媒体 識別情報表示ツール — Mac 版 言語選定レポート（Swift 推奨の理由）／ 作成: 2026-12-17 ／ Mac 版は実機未検証</footer>
+</div>
+</body>
+</html>
