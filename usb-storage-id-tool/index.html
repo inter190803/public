@@ -2187,7 +2187,7 @@ table.mock-table tr.group td{background:#f2f7fc}
 </section>
 <section class="card" id="impl">
 <h2>実装コード（Windows / macOS）</h2>
-<p>本設計書に基づく実装コードを、テキストとしてそのまま開ける形で公開する。いずれも本設計書の章立てに対応づけて書かれており、要所のコメントから設計根拠を辿れる。</p>
+<p>本設計書に基づく実装コードを、テキストとしてそのまま開ける形で公開する（ブラウザでテキスト表示されるよう、コードファイルは末尾に .txt を付けた複製へリンクしている。実際に使う際は .txt を外したファイル名で保存すること）。いずれも本設計書の章立てに対応づけて書かれており、要所のコメントから設計根拠を辿れる。</p>
 <h3>検証状態について（重要）</h3>
 <ul>
 <li><strong>両版とも実機未検証</strong>である。開発環境に Windows / Mac 実機が存在しないため、実施した検証は「設計書との突き合わせ（機能チェックリスト）」と「構文レベルの静的確認」（Windows 版は PowerShell パーサーによる構文確認、Mac 版は構造チェック）までに留まる。<strong>動作確認済みではない。</strong></li>
@@ -2195,20 +2195,20 @@ table.mock-table tr.group td{background:#f2f7fc}
 </ul>
 <h3>Windows 版（PowerShell 5.1 + WinForms）</h3>
 <ul>
-<li><a href="code/windows/UsbStorageIdViewer.ps1">UsbStorageIdViewer.ps1</a> — 単一ファイル。起動は <code>powershell.exe -STA -File .\UsbStorageIdViewer.ps1</code>（管理者権限不要）。</li>
+<li><a href="code/windows/UsbStorageIdViewer.ps1.txt">UsbStorageIdViewer.ps1</a> — 単一ファイル。起動は <code>powershell.exe -STA -File .\UsbStorageIdViewer.ps1</code>（管理者権限不要）。</li>
 </ul>
 <h3>Mac 版（Swift / SwiftUI + IOKit + DiskArbitration）</h3>
 <ul>
 <li><a href="code/macos/README.md">macos/README.md</a> — ビルド手順・配布時の注意（署名・公証・Sandbox）</li>
-<li><a href="code/macos/build.sh">macos/build.sh</a> — swiftc による Universal Binary ビルド + .app 組み立て</li>
-<li><a href="code/macos/UsbStorageViewer/App.swift">App.swift</a> — エントリポイント</li>
-<li><a href="code/macos/UsbStorageViewer/Models.swift">Models.swift</a> — 共通データモデル（第4章）</li>
-<li><a href="code/macos/UsbStorageViewer/IOKitScanner.swift">IOKitScanner.swift</a> — IOKit 列挙 + IOMedia 親辿り + DiskArbitration 結合（第8.2節）</li>
-<li><a href="code/macos/UsbStorageViewer/DiskArbitrationObserver.swift">DiskArbitrationObserver.swift</a> — 挿抜イベント検知 + デバウンス（第8.3節）</li>
-<li><a href="code/macos/UsbStorageViewer/SerialAccuracy.swift">SerialAccuracy.swift</a> — シリアル精度判定・信頼度ランク（第9章）</li>
-<li><a href="code/macos/UsbStorageViewer/CSVExporter.swift">CSVExporter.swift</a> — CSV 出力・共通32列スキーマ（第11章）</li>
-<li><a href="code/macos/UsbStorageViewer/ContentView.swift">ContentView.swift</a> — GUI（第5・6章）</li>
-<li><a href="code/macos/UsbStorageViewer/Info.plist">Info.plist</a> — バンドル設定（NSRemovableVolumesUsageDescription を含む）</li>
+<li><a href="code/macos/build.sh.txt">macos/build.sh</a> — swiftc による Universal Binary ビルド + .app 組み立て</li>
+<li><a href="code/macos/UsbStorageViewer/App.swift.txt">App.swift</a> — エントリポイント</li>
+<li><a href="code/macos/UsbStorageViewer/Models.swift.txt">Models.swift</a> — 共通データモデル（第4章）</li>
+<li><a href="code/macos/UsbStorageViewer/IOKitScanner.swift.txt">IOKitScanner.swift</a> — IOKit 列挙 + IOMedia 親辿り + DiskArbitration 結合（第8.2節）</li>
+<li><a href="code/macos/UsbStorageViewer/DiskArbitrationObserver.swift.txt">DiskArbitrationObserver.swift</a> — 挿抜イベント検知 + デバウンス（第8.3節）</li>
+<li><a href="code/macos/UsbStorageViewer/SerialAccuracy.swift.txt">SerialAccuracy.swift</a> — シリアル精度判定・信頼度ランク（第9章）</li>
+<li><a href="code/macos/UsbStorageViewer/CSVExporter.swift.txt">CSVExporter.swift</a> — CSV 出力・共通32列スキーマ（第11章）</li>
+<li><a href="code/macos/UsbStorageViewer/ContentView.swift.txt">ContentView.swift</a> — GUI（第5・6章）</li>
+<li><a href="code/macos/UsbStorageViewer/Info.plist.txt">Info.plist</a> — バンドル設定（NSRemovableVolumesUsageDescription を含む）</li>
 </ul>
 <h3>共通</h3>
 <ul>
