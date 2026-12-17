@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Copilot 説明資料 — 位置づけ・機能・料金・ガバナンス</title>
+<meta name="description" content="GitHub Copilot の実務判断用説明資料。Microsoft 365 Copilot との違い、機能ラインナップ（補完・Chat・エージェントモード・コードレビュー・CLI・Spaces）、プランと料金（AI クレジット制）、対応環境とモデル選択、企業利用の管理・ガバナンス（ポリシー、IP 補償、データの学習利用、監査、コンテンツ除外）、M365 管理者の視点での論点を、GitHub 公式ドキュメント・公式料金ページ（2026-12-17 確認）に基づいて整理する。">
+<style>
+
+:root{
+  --ink:#1a2332; --muted:#5a6a7f; --line:#d7dee8; --bg:#f4f6f9;
+  --accent:#0b5cad; --accent-bg:#eaf2fa; --card:#ffffff;
+  --conf:#0d7a43; --conf-bg:#e6f4ec; --prac:#9a6a00; --prac-bg:#fdf3d7;
+  --unconf:#b03a2e; --unconf-bg:#fbeae8; --code-bg:#0f1b2d; --code-ink:#dbe7f5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;
+  line-height:1.85;font-size:16px;-webkit-text-size-adjust:100%}
+.page{max-width:1440px;margin:0 auto;padding:28px 28px 72px}
+.layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:22px;align-items:start}
+.content{min-width:0}
+.content section.card:last-of-type{margin-bottom:0}
+header.doc{background:linear-gradient(135deg,#0b3d6e,#0b5cad);color:#fff;
+  border-radius:14px;padding:34px 30px 26px;margin-bottom:22px}
+header.doc h1{font-size:1.55rem;line-height:1.5;margin:0 0 14px}
+header.doc .meta{font-size:.9rem;color:#d6e6f5}
+header.doc .meta ul{margin:6px 0;padding-left:1.2em}
+header.doc .meta code{background:rgba(255,255,255,.16);color:#fff}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:28px 30px;margin-bottom:22px}
+section.summary{border:2px solid var(--accent);background:var(--accent-bg)}
+section.summary h2{border-bottom-color:#bcd6ef}
+h2{font-size:1.32rem;line-height:1.5;margin:.2em 0 .8em;padding-bottom:.35em;
+  border-bottom:2px solid var(--line)}
+h3{font-size:1.13rem;line-height:1.55;margin:1.5em 0 .55em;padding-left:.55em;
+  border-left:4px solid var(--accent)}
+h4{font-size:1.02rem;margin:1.3em 0 .45em;color:#0b3d6e}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0 .8em;padding-left:1.5em}
+li{margin:.28em 0}
+a{color:var(--accent);word-break:break-all}
+code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  background:#eef2f7;border:1px solid #dde5ee;border-radius:5px;
+  padding:.05em .35em;font-size:.86em;word-break:break-all}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;
+  padding:16px 18px;overflow-x:auto;line-height:1.6;margin:.9em 0}
+pre code{background:none;border:none;color:inherit;padding:0;font-size:.84rem;word-break:normal}
+.table-wrap{overflow-x:auto;margin:.9em 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#eef3f9}
+tr td:last-child,tr th:last-child{border-right:none}
+tbody tr:last-child td{border-bottom:none}
+blockquote{background:#f7f9fc;border-left:4px solid var(--muted);
+  margin:.9em 0;padding:.6em 1em;color:#33475e}
+blockquote p{margin:.3em 0}
+hr{border:none;border-top:1px solid var(--line);margin:1.4em 0}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px 10px;position:sticky;top:20px;
+  max-height:calc(100vh - 40px);overflow-y:auto}
+nav.toc h2{font-size:1.05rem;border-bottom:none;margin-bottom:.3em;padding-bottom:0}
+nav.toc ul{list-style:none;margin:.2em 0 .6em;padding-left:0}
+nav.toc li{margin:.14em 0}
+nav.toc a{display:block;padding:.28em .6em;border-radius:8px;text-decoration:none;
+  color:var(--ink);font-size:.92rem;line-height:1.55;word-break:normal}
+nav.toc a:hover{background:var(--accent-bg);color:var(--accent)}
+footer.doc{color:var(--muted);font-size:.85rem;text-align:center;margin-top:8px}
+/* --- SVG figures --- */
+figure.fig{margin:1.2em 0;padding:18px 18px 10px;background:#fbfcfe;
+  border:1px solid var(--line);border-radius:12px}
+figure.fig svg{width:100%;height:auto;display:block}
+figure.fig figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.55em}
+@media (max-width:1023px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:static;max-height:none;overflow:visible}
+  nav.toc ul{columns:2;column-gap:28px}
+  nav.toc li{break-inside:avoid}
+  nav.toc a{padding:.14em .4em}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .page{padding:16px 10px 48px}
+  header.doc{padding:24px 18px 18px}
+  section.card{padding:20px 16px}
+  nav.toc ul{columns:1}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc">
+<h1>GitHub Copilot 説明資料 — 位置づけ・機能・料金・ガバナンス</h1>
+<div class="meta">
+<p>GitHub Copilot について、実務判断に使える形で整理した説明資料。Microsoft 365 Copilot との違い、機能の現行ラインナップ、プランと料金（AI クレジット制）、対応環境とモデル選択、企業利用の管理・ガバナンス（ポリシー管理、IP 補償、学習へのデータ利用、監査、コンテンツ除外）、そして Microsoft 365 管理者の視点での論点を扱う。料金・プラン・機能は GitHub 公式ドキュメントと公式料金ページの現行値に基づく。</p>
+<ul>
+<li>作成: 2026-12-17（情報の確認日も同日）</li>
+<li>一次情報: GitHub Docs（docs.github.com）、公式料金ページ（github.com/features/copilot/plans）、GitHub Copilot Trust Center</li>
+<li>凡例: <code>[公式確認]</code> 一次情報で確認済み / <code>[未確認]</code> 本レポートでは一次確認できておらず、導入時に公式での確認が必要な項目</li>
+<li>注意: 料金はすべて USD 建て・税別の公式表示価格。Copilot のプラン体系と課金方式は変更頻度が高いため、契約判断の直前には必ず公式料金ページで再確認すること。</li>
+</ul>
+</div>
+</header>
+<div class="layout">
+<nav class="toc"><h2>目次</h2><ul>
+<li><a href="#summary">要点</a></li>
+<li><a href="#ch1">1. GitHub Copilot とは何か</a></li>
+<li><a href="#ch2">2. 機能ラインナップ</a></li>
+<li><a href="#ch3">3. プランと料金（AI クレジット制）</a></li>
+<li><a href="#ch4">4. 対応環境とモデル選択</a></li>
+<li><a href="#ch5">5. 企業利用の管理・ガバナンス</a></li>
+<li><a href="#ch6">6. M365 管理者の視点での論点・注意点</a></li>
+<li><a href="#ch7">7. 未確認事項</a></li>
+<li><a href="#ch8">8. 出典</a></li>
+</ul></nav>
+<main class="content">
+<section class="card summary" id="summary">
+<h2>要点</h2>
+<ul>
+<li><strong>GitHub Copilot は「開発のための AI」であって、Microsoft 365 Copilot とは別製品</strong>: 対象はコードと GitHub 上の開発ワークフロー（リポジトリ、Issue、Pull Request）。契約・請求・アカウント・管理画面はすべて GitHub 側にあり、M365 管理センターでは管理しない。名前と Microsoft グループという点だけが共通である。</li>
+<li><strong>現在の Copilot は「補完ツール」ではなく「エージェント基盤」</strong>: コード補完に加え、Chat、エージェントモード、クラウド上で Issue から Pull Request までを自律的に進めるコーディングエージェント、コードレビュー、CLI、Spaces までが一体になっている。公式は能力を Assistive（補助）/ Agentic（自律実行）/ Customizations（カスタマイズ）/ External agents &amp; models（外部連携）の4分類で説明する。</li>
+<li><strong>課金は AI クレジット制が中心</strong>: コード補完と Next Edit Suggestions は有料プランで無制限・クレジット消費なし。一方、Chat・エージェント・コードレビュー・CLI 等は <strong>GitHub AI Credits</strong>（1クレジット = $0.01）を消費し、消費量はモデルとタスクの複雑さで変わる。プランはこの「月間クレジット量」と「使えるモデル」で主に差別化される。</li>
+<li><strong>個人プラン</strong>: Free（$0、補完 月2,000回まで）/ Pro（$10、計1,500クレジット）/ Pro+（$39、計7,000クレジット）/ Max（$100、計20,000クレジット）。<strong>組織プラン</strong>: Business（$19/席/月、1,900クレジット/席を組織で共有プール）/ Enterprise（$39/席/月、3,900クレジット/席、GitHub Enterprise Cloud 前提）。超過分は $0.01/クレジット。</li>
+<li><strong>企業利用の分かれ目は「個人プランか、組織プランか」</strong>: 組織プランでは顧客データを AI モデルの学習に使わない。個人プラン（Free / Pro / Pro+ / Max）では、オプトアウトしない限り入出力データが学習・改善に使われうる。IP 補償（著作権侵害請求への補償）も Business / Enterprise のみ。社員が個人契約の Pro を業務利用する形は、データ面でも補償面でも組織プランの代替にならない。</li>
+<li><strong>管理は GitHub の enterprise → organization の階層で一元化できる</strong>: シート割当、機能・モデルのポリシー、公開コード一致フィルタ、コンテンツ除外、予算と上限、監査ログ・利用メトリクスが管理対象。新しい GA モデルは既定で有効化されうる「デフォルト可用性ポリシー」があるため、モデル統制は能動的に設定する必要がある。</li>
+</ul>
+</section>
+
+<section class="card" id="ch1">
+<h2>1. GitHub Copilot とは何か</h2>
+
+<h3>1.1 位置づけ</h3>
+<p><strong><code>[公式確認]</code></strong> GitHub の公式定義では、GitHub Copilot は「ソフトウェアを書く、理解する、出荷するのを助ける AI アシスタント（AI coding agent）」である。入力中のコード提案、コードベースへの質問への回答、変更のレビュー、割り当てたタスクの実行を行う。最大の特徴は <strong>GitHub に組み込まれている</strong>ことで、コードと履歴、Issue と Pull Request、リポジトリの自動化（GitHub Actions 等）という既存の開発ワークフローの中で動く。変更は Issue から始まり、エージェントが拾い、Pull Request として戻り、品質・セキュリティのレビューを経てマージされる、という一連の流れを同じ場所・同じ文脈で回せる、というのが公式の打ち出しである。</p>
+<p>提供主体は GitHub（Microsoft の子会社）であり、アカウント体系は GitHub アカウント、課金は GitHub の課金体系に乗る。Microsoft 365 のテナントやライセンスとは連動しない（SSO 連携については第5章・第6章で扱う）。</p>
+
+<h3>1.2 Microsoft 365 Copilot との違い・関係</h3>
+<p>両者は「Copilot」というブランドを共有するが、<strong>製品・契約・データ・管理はすべて別</strong>である。混同したまま導入判断をすると、ライセンスの二重購入や管理主体の取り違えが起きる。違いを整理すると次のとおり。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>観点</th><th>GitHub Copilot</th><th>Microsoft 365 Copilot</th></tr></thead>
+<tbody>
+<tr><td><strong>対象業務</strong></td><td>ソフトウェア開発（コード作成・理解・レビュー・テスト・運用の自動化）</td><td>オフィス業務全般（文書作成、会議、メール、表計算、チャット）</td></tr>
+<tr><td><strong>主な利用場所</strong></td><td>IDE（VS Code 等）、GitHub.com、CLI、GitHub Mobile</td><td>Word / Excel / PowerPoint / Outlook / Teams 等の M365 アプリと Copilot チャット</td></tr>
+<tr><td><strong>根拠データ（グラウンディング）</strong></td><td>リポジトリのコード、Issue、Pull Request、開発ドキュメント</td><td>Microsoft Graph 経由の自組織データ（メール、ファイル、会議、チャット）</td></tr>
+<tr><td><strong>アカウント・ID</strong></td><td>GitHub アカウント（organization / enterprise が管理。SSO は GitHub Enterprise 側の SAML 等）</td><td>Microsoft Entra ID（M365 テナント）</td></tr>
+<tr><td><strong>ライセンス・請求</strong></td><td>GitHub のプラン（本レポート第3章）。GitHub の課金に乗る</td><td>M365 のアドオンライセンス。Microsoft の課金に乗る</td></tr>
+<tr><td><strong>管理画面</strong></td><td>GitHub の organization / enterprise 設定（Copilot ポリシー、シート、予算）</td><td>Microsoft 365 管理センター / Copilot コントロールシステム</td></tr>
+<tr><td><strong>関係</strong></td><td colspan="2">どちらも Microsoft グループの製品で、ブランドと一部技術基盤（Azure 上のモデル基盤等）を共有するが、相互にライセンスは含まれず、片方の契約でもう片方は使えない。業務利用では「開発は GitHub Copilot、オフィス業務は M365 Copilot」と担当が分かれる。</td></tr>
+</tbody></table></div>
+
+<figure class="fig">
+<svg viewBox="0 0 880 340" role="img" aria-label="GitHub Copilot と Microsoft 365 Copilot の位置づけ図">
+  <rect x="20" y="8" width="840" height="52" rx="10" fill="#0b3d6e"/>
+  <text x="440" y="32" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="700">Microsoft グループ（ブランド「Copilot」を共有）</text>
+  <text x="440" y="51" text-anchor="middle" fill="#d6e6f5" font-size="12">製品・契約・請求・管理は別々。ライセンスの相互包含はない</text>
+  <line x1="225" y1="60" x2="225" y2="86" stroke="#0b5cad" stroke-width="2"/>
+  <line x1="655" y1="60" x2="655" y2="86" stroke="#5a6a7f" stroke-width="2"/>
+  <rect x="20" y="88" width="410" height="196" rx="10" fill="#eaf2fa" stroke="#0b5cad"/>
+  <text x="225" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#0b3d6e">GitHub Copilot（GitHub が提供）</text>
+  <text x="225" y="140" text-anchor="middle" font-size="12.5" fill="#33475e">対象: ソフトウェア開発</text>
+  <text x="225" y="162" text-anchor="middle" font-size="12.5" fill="#33475e">場所: IDE / GitHub.com / CLI / Mobile</text>
+  <text x="225" y="184" text-anchor="middle" font-size="12.5" fill="#33475e">文脈: コード、Issue、Pull Request</text>
+  <text x="225" y="206" text-anchor="middle" font-size="12.5" fill="#33475e">ID: GitHub アカウント</text>
+  <text x="225" y="228" text-anchor="middle" font-size="12.5" fill="#33475e">管理: GitHub org / enterprise 設定</text>
+  <text x="225" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b3d6e">課金: AI クレジット制（第3章）</text>
+  <rect x="450" y="88" width="410" height="196" rx="10" fill="#ffffff" stroke="#5a6a7f"/>
+  <text x="655" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#20344d">Microsoft 365 Copilot（Microsoft が提供）</text>
+  <text x="655" y="140" text-anchor="middle" font-size="12.5" fill="#33475e">対象: オフィス業務全般</text>
+  <text x="655" y="162" text-anchor="middle" font-size="12.5" fill="#33475e">場所: Word / Excel / Teams / Outlook 等</text>
+  <text x="655" y="184" text-anchor="middle" font-size="12.5" fill="#33475e">文脈: Microsoft Graph の組織データ</text>
+  <text x="655" y="206" text-anchor="middle" font-size="12.5" fill="#33475e">ID: Microsoft Entra ID</text>
+  <text x="655" y="228" text-anchor="middle" font-size="12.5" fill="#33475e">管理: M365 管理センター</text>
+  <text x="655" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#20344d">課金: M365 アドオンライセンス</text>
+  <text x="440" y="318" text-anchor="middle" font-size="12.5" fill="#5a6a7f">図1: 2つの Copilot の位置づけ。名前が同じでも、導入・管理の窓口はまったく別になる</text>
+</svg>
+<figcaption>図1: GitHub Copilot と Microsoft 365 Copilot の位置づけ</figcaption>
+</figure>
+
+<h3>1.3 能力の4分類（公式の整理）</h3>
+<p><strong><code>[公式確認]</code></strong> 公式ドキュメントは Copilot の能力を次の4つに分類する。この分類が現在の製品像をよく表す。</p>
+<ul>
+<li><strong>Assistive（補助）</strong>: 作業中に応答し、コード提案・質問回答・コード説明を行う。提案は人がレビューして適用する。</li>
+<li><strong>Agentic（自律実行）</strong>: 目標を渡すと複数ステップを自律的に進める。リポジトリ調査、計画立案、ファイル編集、Pull Request のレビュー、ツール実行、レビュー用タスクの準備までを行う。承認と最終責任は人に残る。</li>
+<li><strong>Customizations（カスタマイズ）</strong>: カスタム指示（instructions）、再利用可能なプロンプト、リポジトリ文脈、外部ツール、エージェントスキル、カスタムエージェントで応答を自組織向けに調整する。</li>
+<li><strong>External AI agents, models, and tools（外部連携）</strong>: 他社プロバイダのコーディングエージェント、モデル、MCP サーバーが Copilot と並んで動作する。サードパーティのエージェントも同じセキュリティ保護の下で非同期にタスクをこなし、Pull Request を作る。</li>
+</ul>
+<p>つまり現行の GitHub Copilot は「エディタの補完機能」の名前を引き継いだ、GitHub 上の開発エージェント基盤である。以後の章はこの前提で読んでほしい。</p>
+</section>
+
+<section class="card" id="ch2">
+<h2>2. 機能ラインナップ</h2>
+<p><strong><code>[公式確認]</code></strong> 現行の主な機能は以下のとおり。利用できる機能はプラン、利用クライアント、組織ポリシーによって変わる。また Chat・エージェント系の多くは AI クレジットを消費し、補完系は消費しない（第3章）。</p>
+
+<h3>2.1 コード補完（Inline suggestions）</h3>
+<ul>
+<li>入力中のリアルタイム提案（インライン補完）と、<strong>Next Edit Suggestions</strong>（次の編集箇所の予測提案）。</li>
+<li>有料プランでは<strong>無制限で、AI クレジットを消費しない</strong>。予算が $0 に設定されていても、消費上限に達していても止まらない（公式明記）。Free では月2,000回まで。</li>
+<li>対応言語は「公開リポジトリに現れるすべての言語」が学習対象とされる。PowerShell を含むスクリプト言語でも提案は得られるが、品質は言語ごとの公開コード量に左右される。</li>
+</ul>
+
+<h3>2.2 Copilot Chat</h3>
+<ul>
+<li>コードベースへの質問、コード説明、修正依頼に応答する対話機能。IDE 内チャット、インラインチャット、スラッシュコマンド、GitHub.com 上のチャット、GitHub Mobile、Windows Terminal 内のチャットが用意される。</li>
+<li>IDE では <strong>Copilot Skills</strong>（チャットから呼び出せるスキル）も利用できる（Free では不可）。</li>
+<li>Chat の利用は AI クレジットを消費する。消費量は選択モデルとやり取りの規模で変わる。</li>
+</ul>
+
+<h3>2.3 エージェントモード（Agent mode）</h3>
+<ul>
+<li>IDE 上で目標を渡すと、調査→計画→複数ファイルの編集→ツール実行までを自律的に進めるモード。対応クライアントは VS Code、Visual Studio、JetBrains、Eclipse、Xcode（公式料金ページの比較表）。</li>
+<li>MCP サーバーと連携し、外部ツールをエージェントの道具として使える。カスタム指示とカスタムエージェントで振る舞いを調整する。</li>
+<li>利用は AI クレジットを消費する。長時間・大規模なセッションほど消費が増える。</li>
+</ul>
+
+<h3>2.4 Copilot in the cloud（クラウドのコーディングエージェント）</h3>
+<ul>
+<li>Issue や指示を割り当てると、クラウド側のエージェントがリポジトリを調査し、計画し、コードを書いて <strong>Pull Request を作成</strong>する（PR なしの調査・計画だけも可能）。全プランで利用可能とされ、組織ポリシーの対象になる。</li>
+<li>サードパーティのコーディングエージェント（Anthropic の Claude、OpenAI Codex）へのタスク委任もプレビューとして提供される。</li>
+<li>エージェントの作業開始・追跡は GitHub の agents 画面／パネルや、対応するコードエディタ、サードパーティのプロジェクト管理ツールから行える。</li>
+</ul>
+
+<h3>2.5 コードレビュー（Code review）</h3>
+<ul>
+<li>GitHub 上での Pull Request レビュー（要約と改善提案）と、コードエディタ内でのファイル差分レビュー。</li>
+<li>人がレビュアーとして割り当てる運用に加え、自動レビューの設定もポリシー側の管理対象になる。利用は AI クレジットを消費する。</li>
+</ul>
+
+<h3>2.6 Copilot CLI</h3>
+<ul>
+<li>ターミナルから Copilot を使う公式 CLI。全プランに含まれ、エージェントへのタスク委任、ローカル／GitHub 上でのコード変更とコミットが行える。</li>
+<li><strong>Programmatic mode</strong>（プログラムからの実行）があり、スクリプトや自動化パイプラインに組み込める。PowerShell や API を日常的に扱う運用者にとっては、IDE よりこちらが主戦場になりうる。</li>
+<li>モデル選択には <strong>Copilot Fusion</strong> という枠組みがあり、Standard（日常作業。タスクごとに1モデルを自動選択）/ High（複雑なバグ修正や複数ファイル変更など、追加のモデル呼び出しに見合う作業）/ Max（最も深い推論）/ Fast（VS Code インラインチャット専用でユーザーは選択不可）の段階がある。</li>
+</ul>
+
+<h3>2.7 Copilot Spaces</h3>
+<ul>
+<li>リポジトリ、Issue、Pull Request、ファイル、メモなどの文脈を「Space」として束ね、その文脈に接地したチャットや作業を行うための仕組み。全プランで利用可能（公式料金ページの比較表）。</li>
+<li>「特定のコードベースや案件について、毎回文脈を説明し直さずに質問する」ための器であり、チームでの文脈共有にも使う。</li>
+</ul>
+
+<h3>2.8 その他</h3>
+<ul>
+<li><strong>Copilot アプリ</strong>（デスクトップアプリ）: 全プランに含まれると公式ドキュメントに明記。セッションはサーフェスをまたいで継続できる（IDE で始めて Web やモバイルで続ける、等）。</li>
+<li><strong>App modernization for Java and .NET</strong>: Java / .NET アプリのモダナイズ支援。全プランの比較表に掲載される現行機能。</li>
+<li><strong>カスタマイズ基盤</strong>: リポジトリ単位のカスタム指示（<code>instructions.md</code> 等）、再利用プロンプト、カスタムエージェント、エージェントスキル、MCP 連携。コミュニティの「Awesome GitHub Copilot」には再利用可能なエージェントやスキルが集約されている。</li>
+<li><strong>Slack / Teams 連携</strong>: 公式 FAQ では、Copilot は Slack や Teams でも利用できるとされる。ただし業務チャット側の Copilot（M365 Copilot）とは別物である点に注意（第1.2節）。</li>
+</ul>
+</section>
+
+<section class="card" id="ch3">
+<h2>3. プランと料金（AI クレジット制）</h2>
+<p><strong><code>[公式確認]</code></strong> 本章の数値はすべて 2026-12-17 時点の GitHub 公式ドキュメント（Plans for GitHub Copilot）および公式料金ページの値である。</p>
+
+<h3>3.1 課金の仕組み: GitHub AI Credits</h3>
+<ul>
+<li><strong>1 AI クレジット = $0.01 USD</strong>。Chat、エージェントモード、コードレビュー、クラウドの Copilot、CLI、Copilot アプリの利用でクレジットを消費する。消費量は「選んだモデル」と「タスクの複雑さ（トークン量）」で決まる。軽いモデルへの短い質問は1クレジット未満、大規模リポジトリをまたぐ長時間のエージェント作業は高くなる。</li>
+<li><strong>コード補完と Next Edit Suggestions はクレジットを消費せず</strong>、有料プランでは無制限。</li>
+<li>各プランには月間のクレジット枠（allowance）が含まれ、個人プランは「Base credits + Flex allotment（変動しうる追加枠）」、組織プランは「席ごとにプールされる共有枠」という形を取る。枠を超えた分は <strong>$0.01/クレジット</strong> で追加購入・従量課金される（組織では管理者が上限と許可可否を設定する）。</li>
+<li>使用量とリセット日は Copilot 設定で確認でき、設定した予算に対して 75% / 90% / 100% でアラートが出る。</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 880 300" role="img" aria-label="AI クレジットの消費と非消費の概念図">
+  <rect x="20" y="8" width="400" height="118" rx="10" fill="#e6f4ec" stroke="#0d7a43"/>
+  <text x="220" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0d7a43">クレジットを消費しない</text>
+  <text x="220" y="62" text-anchor="middle" font-size="12.5" fill="#33475e">コード補完（インライン提案）</text>
+  <text x="220" y="84" text-anchor="middle" font-size="12.5" fill="#33475e">Next Edit Suggestions</text>
+  <text x="220" y="106" text-anchor="middle" font-size="12" fill="#5a6a7f">有料プランでは無制限。予算 $0 でも止まらない</text>
+  <rect x="460" y="8" width="400" height="118" rx="10" fill="#fdf3d7" stroke="#9a6a00"/>
+  <text x="660" y="36" text-anchor="middle" font-size="14.5" font-weight="700" fill="#9a6a00">クレジットを消費する（1クレジット = $0.01）</text>
+  <text x="660" y="62" text-anchor="middle" font-size="12.5" fill="#33475e">Copilot Chat / エージェントモード</text>
+  <text x="660" y="84" text-anchor="middle" font-size="12.5" fill="#33475e">コードレビュー / クラウドの Copilot / CLI / アプリ</text>
+  <text x="660" y="106" text-anchor="middle" font-size="12" fill="#5a6a7f">消費量はモデルとタスクの複雑さで変動</text>
+  <line x1="440" y1="126" x2="440" y2="152" stroke="#0b5cad" stroke-width="2"/>
+  <rect x="190" y="154" width="500" height="62" rx="10" fill="#eaf2fa" stroke="#0b5cad"/>
+  <text x="440" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="#0b3d6e">プランの月間クレジット枠</text>
+  <text x="440" y="202" text-anchor="middle" font-size="12" fill="#33475e">個人: Base + Flex / 組織: 席ごとの枠を共有プール化</text>
+  <line x1="440" y1="216" x2="440" y2="240" stroke="#0b5cad" stroke-width="2"/>
+  <text x="440" y="262" text-anchor="middle" font-size="12.5" fill="#33475e">枠を超えた分は $0.01/クレジットで従量課金（組織は管理者が上限・許可を設定。不可なら次サイクルまで一時停止）</text>
+  <text x="440" y="286" text-anchor="middle" font-size="12" fill="#5a6a7f">図2: GitHub AI Credits の考え方。補完の「使い放題」と、エージェント系の「従量」を分けて予算設計する</text>
+</svg>
+<figcaption>図2: AI クレジット制の概念図（公式ドキュメントの記述に基づく）</figcaption>
+</figure>
+
+<h3>3.2 個人プラン</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>プラン</th><th>月額（USD）</th><th>月間 AI クレジット</th><th>位置づけ・主な差分</th></tr></thead>
+<tbody>
+<tr><td><strong>Copilot Free</strong></td><td>$0</td><td>制限付き（Chat / エージェントは限定的な利用枠）</td><td>試用向け。補完は月2,000回まで。モデルは自動選択のみ。組織から Copilot を付与されている人は対象外</td></tr>
+<tr><td><strong>Copilot Student</strong></td><td>$0（認証済み学生）</td><td>クレジット枠あり（Free と同枠とされる）</td><td>学生認証が条件。機能面は有料個人プランに近い入口</td></tr>
+<tr><td><strong>Copilot Pro</strong></td><td><strong>$10</strong></td><td><strong>計1,500</strong>（Base 1,000 + Flex 500）</td><td>日常的な開発向け。補完は無制限。モデル選択が可能になる</td></tr>
+<tr><td><strong>Copilot Pro+</strong></td><td><strong>$39</strong></td><td><strong>計7,000</strong>（Base 3,900 + Flex 3,100）</td><td>Pro の全機能 + より高度なモデル・機能へのアクセスと大きなクレジット枠</td></tr>
+<tr><td><strong>Copilot Max</strong></td><td><strong>$100</strong></td><td><strong>計20,000</strong>（Base 10,000 + Flex 10,000）</td><td>高頻度・長時間のエージェント利用を続けるパワーユーザー向け。個人プランで最大の枠</td></tr>
+</tbody></table></div>
+<p>なお、認証済みの教員と人気オープンソースプロジェクトのメンテナは、Copilot Pro を無償で利用できる場合がある（公式ドキュメント）。Flex allotment は「時間とともに変動しうる」枠と公式に注記されており、固定値として予算化しない方がよい。</p>
+
+<h3>3.3 組織・エンタープライズプラン</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>プラン</th><th>月額（USD）</th><th>クレジット</th><th>位置づけ・主な差分</th></tr></thead>
+<tbody>
+<tr><td><strong>Copilot Business</strong></td><td><strong>$19 / 席</strong></td><td><strong>1,900 / 席 / 月</strong>（組織の共有プールに拠出）</td><td>組織向け。集中管理とポリシー制御が付く。GitHub Free / Team の organization でも購入可能</td></tr>
+<tr><td><strong>Copilot Enterprise</strong></td><td><strong>$39 / 席</strong></td><td><strong>3,900 / 席 / 月</strong>（共有プール）</td><td>GitHub Enterprise Cloud 利用企業向け。Business の全機能 + 大きなプール + 新モデル・新機能への優先アクセス等のエンタープライズ機能</td></tr>
+<tr><td><strong>Copilot access</strong>（対象 enterprise のみ）</td><td>席料 <strong>$0</strong>（GitHub Enterprise Cloud ライセンス保持者）または <strong>$10 / 人 / 月</strong>（Standalone）</td><td><strong>含まない</strong>（初回利用から従量課金）</td><td>機能・モデルの適格性は Enterprise と同等だが、込みのクレジット枠を持たない課金モデル。同一 enterprise 内で Business / Enterprise 席とは併存できない（enterprise はどちらか一方の課金モデルを選ぶ）</td></tr>
+</tbody></table></div>
+<ul>
+<li>共有プールを超えた利用は <strong>$0.01/クレジット</strong> で別途請求される。管理者は支出上限と予算を設定でき、上限に達した場合は次サイクルまで Copilot が一時停止する運用も可能。</li>
+<li><strong><code>[公式確認]</code></strong> Copilot は現在、<strong>GitHub Enterprise Server では利用できない</strong>（公式ドキュメントの注記）。オンプレミスの GHES を主軸にする組織ではこの点が導入可否に直結する。</li>
+<li>Copilot Enterprise は GitHub Enterprise Cloud の利用が前提である。GitHub Enterprise Cloud 自体のライセンス費用は Copilot の席料とは別に発生する（本レポートでは GHEC 単体の現行価格は一次確認していない。第7章）。</li>
+</ul>
+
+<h3>3.4 プラン選びの実務的な見方</h3>
+<ul>
+<li><strong>個人の試用・軽い利用</strong>: Free で補完と入口のモデルを試し、エージェント利用が日常化したら Pro。クレジット枠の差がそのまま「エージェントをどれだけ回せるか」の差になるため、Pro+ / Max はモデル単価ではなく総量で選ぶ。</li>
+<li><strong>組織での業務利用</strong>: 後述のデータ・補償の理由から Business 以上が前提（第5章）。席数 × 席料に加え、プール超過の従量分を見込む。エージェント利用の多いチームでは「席料より従量分」が予算の主変動要因になる。</li>
+</ul>
+</section>
+
+<section class="card" id="ch4">
+<h2>4. 対応環境とモデル選択</h2>
+
+<h3>4.1 対応環境（サーフェス）</h3>
+<p><strong><code>[公式確認]</code></strong> 公式 FAQ とドキュメントに基づく対応先は次のとおり。サーフェスをまたいで同じセッションを継続できることが、現行 Copilot の特徴とされる。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>区分</th><th>対応先</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td><strong>IDE / エディタ</strong></td><td>Visual Studio Code、Visual Studio、JetBrains IDEs、Xcode、Eclipse、Vim / Neovim、Zed</td><td>エージェントモードは VS Code / Visual Studio / JetBrains / Eclipse / Xcode。機能の対応範囲は IDE ごとに異なり、公式の feature matrix で比較できる</td></tr>
+<tr><td><strong>Web</strong></td><td>GitHub.com（チャット、クラウドの Copilot、コードレビュー、Spaces）</td><td>リポジトリ文脈の作業は Web が中心</td></tr>
+<tr><td><strong>ターミナル</strong></td><td>Copilot CLI、Windows Terminal 内の Copilot Chat</td><td>CLI は全プランに含まれる。自動化組み込みは Programmatic mode</td></tr>
+<tr><td><strong>モバイル</strong></td><td>GitHub Mobile（Copilot Chat）</td><td></td></tr>
+<tr><td><strong>アプリ</strong></td><td>Copilot デスクトップアプリ</td><td>全プランに含まれる（公式ドキュメント）</td></tr>
+<tr><td><strong>チャットツール</strong></td><td>Slack、Microsoft Teams</td><td>公式 FAQ に記載。M365 Copilot とは別機能</td></tr>
+</tbody></table></div>
+<p>対応プログラミング言語は「公開リポジトリに現れるすべての言語」が学習対象とされる。実務上は、言語ごとの公開コード量が多い言語ほど提案品質が安定する。</p>
+
+<h3>4.2 選べるモデルと「自動選択」</h3>
+<ul>
+<li><strong><code>[公式確認]</code></strong> Copilot は複数ベンダーのモデルを横断して提供する。モデルごとに速度・コスト効率、正確性、推論、マルチモーダルの強みが異なり、利用できるモデルはプランと利用場所（GitHub.com か IDE か等）で変わる。提供元には OpenAI、Anthropic、Google、Microsoft 等が含まれ、オープンウェイトモデル（DeepSeek、Kimi 系）や評価モデル（Evaluation models）も枠組みに含まれる。</li>
+<li>長期サポート（LTS）のベースモデルとして <strong>GPT-5.3-Codex</strong> が位置づけられ、他モデルが使えない場合のフォールバックになる（公式ドキュメント）。モデル一覧は入れ替わりが速いため、個別モデルの現行ラインナップは公式の「Supported AI models in GitHub Copilot」が正である。</li>
+<li><strong>自動モデル選択（Auto model selection）</strong>: タスクに応じてモデルを自動で選ぶ仕組み。Free と Student はこの自動選択のみで、モデルを自分で選べない。有料プランでは手動選択も可能。</li>
+<li><strong>Copilot Fusion</strong>（CLI 等）: Standard / High / Max の段階で「どれだけモデルを回すか」を選ぶ考え方（第2.6節）。モデル名ではなく作業の深さで選ばせる設計である。</li>
+<li><strong>拡張能力</strong>: 一部モデルでは <strong>100万トークンのコンテキストウィンドウ</strong>（VS Code と Copilot CLI のみ）と、<strong>推論レベルの調整</strong>（VS Code、Copilot CLI、クラウドエージェント）が選べる。どちらもクレジット消費が増えるため、公式は「通常は標準、複雑なタスクでのみ拡張」を推奨する。</li>
+</ul>
+
+<h3>4.3 モデル選択の考え方（実務）</h3>
+<ul>
+<li><strong>日常作業は自動選択／Fusion Standard を既定</strong>にし、複数ファイルにまたがる複雑な変更や難易度の高い調査でのみ上位モデル・高い推論レベル・拡張コンテキストを使う。クレジット制では、この切り替えがそのままコスト管理になる。</li>
+<li><strong>組織では管理者がモデルの可用性を制御できる</strong>。特定モデルの有効化・制限に加え、「未設定の GA モデルの既定の扱い」を決めるデフォルト可用性ポリシーがある。プレ GA モデルや、GitHub のデータ保持契約の対象外モデル等は、ポリシーによらず既定で無効とされる（公式ドキュメント）。新モデルが自動で有効化されることを避けたい組織は、この既定ポリシーを明示的に設定しておく必要がある。</li>
+<li>評価モデルはセキュリティ系などのカテゴリで性能が劣る場合があると公式が注意喚起しており、本番コードへの適用時は人手レビューが前提になる。</li>
+</ul>
+</section>
+
+<section class="card" id="ch5">
+<h2>5. 企業利用の管理・ガバナンス</h2>
+
+<h3>5.1 ポリシー管理（enterprise → organization）</h3>
+<ul>
+<li><strong><code>[公式確認]</code></strong> Copilot のポリシーは enterprise レベルと organization レベルの両方で管理され、enterprise 側で「全社有効」「全社無効」「特定 organization のみ有効」を決めた設定は organization 側で上書きできない、という階層で合成される。</li>
+<li>organization の設定画面（Settings → Copilot）には <strong>Policies</strong>（プライバシーと機能の可用性を制御）と <strong>Models</strong>（基本モデル以外の高コストになりうるモデルの可用性を制御）の2系統がある。</li>
+<li>管理対象にはこのほか、シートの割当、MCP サーバーの利用ポリシー、プレビュー機能へのオプトイン、ユーザーフィードバック収集へのオプトイン等が含まれる。管理者は「誰が使えるか」「どの機能・モデルが使えるか」「どのファイルを Copilot に見せないか」を決め、利用データと監査ログで利用状況を把握する、というのが公式の描く管理像である。</li>
+</ul>
+
+<h3>5.2 学習へのデータ利用（最重要の分かれ目）</h3>
+<ul>
+<li><strong><code>[公式確認]</code></strong> <strong>Copilot Business / Enterprise の顧客データは、AI モデルの学習に使われない</strong>（Copilot Trust Center の明記として広く案内され、データの取り扱いは GitHub の Data Protection Agreement（DPA）の枠組みに従う）。</li>
+<li><strong><code>[公式確認]</code></strong> <strong>個人プラン（Free / Pro / Pro+ / Max）では扱いが異なる</strong>。公式料金ページの FAQ によれば、個人契約者については、プロンプト（入力）、提案（出力）、セッション中のコードスニペットを含むやり取りのデータが、AI モデルの学習と改善に使われうる。利用者は Copilot の機能設定（github.com/settings/copilot/features）からいつでもオプトアウトでき、オプトアウトしても機能利用に影響はない。</li>
+<li>したがって、従業員が個人の Pro 契約を業務コードに使う運用は、組織のデータ統制の外にコードが流れる構造になる。業務利用は組織プランのシートで使うことが前提になる（第6章）。</li>
+<li>データ保持期間の細部（サーフェスごとのプロンプト保持の有無・期間など）は Trust Center および製品 FAQ の領域であり、本レポートでは一次確認をしていない（第7章）。導入時は Trust Center の最新記述を確認すること。</li>
+</ul>
+
+<h3>5.3 IP 補償と公開コード一致フィルタ</h3>
+<ul>
+<li><strong>公開コード一致（重複検出）フィルタ</strong> <strong><code>[公式確認]</code></strong>: Copilot の提案が GitHub 上の公開コードと一致／近似する場合に、その提案を抑制するフィルタが用意されている。判定の目安は <strong>65 lexeme 以上（平均 約150文字）</strong>の一致で、管理者が enterprise 全体に適用するか、organization ごとの判断に委ねるかを選べる。フィルタを無効化して一致提案を許可する場合は、一致したコードの参照情報（コードリファレンス）を表示させることもできる。公開コードと一致する提案が出る頻度は、GitHub の調査では提案の1%未満とされる。</li>
+<li><strong>IP 補償</strong>: Copilot Business / Enterprise の顧客には、Copilot の生成物に起因する第三者の著作権侵害請求に対する <strong>IP 補償（防御と補償）が用意される</strong>（Microsoft の Copilot Copyright Commitment の枠組みを含む）。<strong>個人プランには IP 補償は含まれない</strong>。補償の適用条件は契約条項と Trust Center の記述が正であり、過去には重複検出フィルタの設定が条件と関係した時期もあるため、導入時点の最新条件を必ず契約・Trust Center で確認すること（本レポートでは補償の上限額や「未改変の出力」等の条件細部は一次確認していない。第7章）。</li>
+<li>あわせて Copilot には、不適切な表現のフィルタや、ハードコードされた認証情報・SQL インジェクション・パスインジェクション等の代表的な脆弱パターンを検出してブロック／通知するフィルタが組み込まれている（公式 FAQ）。ただしこれは安全を保証するものではなく、公式自身が「通常のテスト、コードスキャン、セキュリティレビューと併用すること」を求めている。</li>
+</ul>
+
+<h3>5.4 コンテンツ除外（Content exclusions）</h3>
+<ul>
+<li><strong><code>[公式確認]</code></strong> 管理者は、特定のリポジトリやファイルを Copilot の文脈から除外する設定（コンテンツ除外）ができる。「Copilot に見せないファイル」を組織として指定する仕組みであり、機密性の高いコードや生成物へのアクセスを抑える目的で使う。</li>
+<li>除外の効き方はサーフェスや機能によって差がありうるため、導入時は対象リポジトリで実際に効くかを検証してから全社展開すること。なお、コンテンツ除外は「AI への文脈提供を止める」仕組みであり、リポジトリ自体のアクセス制御（権限管理）の代替ではない点にも注意が要る。</li>
+</ul>
+
+<h3>5.5 監査・利用状況の把握</h3>
+<ul>
+<li><strong><code>[公式確認]</code></strong> 管理者は利用データ（usage metrics）と監査ログで Copilot の利用状況を確認できる。利用メトリクスは席の稼働状況や機能別の利用傾向の把握に、監査ログは「誰が・いつ・何をしたか」の追跡に使う。</li>
+<li>予算面では、クレジットの消費状況とリセット日を Copilot 設定で追跡でき、設定予算に対する 75% / 90% / 100% のアラートが用意されている（第3.1節）。組織では支出上限を強制でき、上限到達時は次サイクルまで Copilot が一時停止する。</li>
+<li>コンプライアンス面では、GitHub Copilot は Trust Center 上で SOC 1 / SOC 2 / SOC 3、ISO/IEC 27001、ISO/IEC 42001、CSA STAR Level 2、TISAX 等の認証・報告書の対象として案内されている <strong><code>[公式確認]</code></strong>。</li>
+</ul>
+</section>
+
+<section class="card" id="ch6">
+<h2>6. M365 管理者の視点での論点・注意点</h2>
+<p>本章は、Windows / Microsoft 365 の管理を本業とする技術者が GitHub Copilot を評価・導入する際に押さえるべき論点を、前章までの公式情報に基づいて整理したものである。</p>
+
+<h3>6.1 「M365 の契約に含まれている」は誤り、という前提から始める</h3>
+<ul>
+<li>Microsoft 365 Copilot のライセンスを持っていても GitHub Copilot は使えず、逆も同じである。両者は別契約・別請求・別管理（第1.2節）。社内説明では「開発者向けは GitHub 側の製品」と最初に線を引くことが、後の混乱（窓口・請求・問い合わせ先の取り違え）を防ぐ。</li>
+<li>管理主体も分かれる。M365 側の管理者権限では GitHub Copilot のシートもポリシーも触れない。GitHub の organization / enterprise の所有者権限を持つ担当を別途決める必要がある。</li>
+</ul>
+
+<h3>6.2 ID・SSO は GitHub Enterprise 側の設計になる</h3>
+<ul>
+<li>GitHub Copilot の利用者は GitHub アカウントでサインインする。組織利用では GitHub Enterprise の SAML SSO 等と Entra ID を連携させる設計が一般的であり、M365 側の条件付きアクセスの発想をそのまま持ち込めるわけではない。「どの ID で、どの認証経路で入るか」は GitHub Enterprise 側の設計課題として扱うこと。</li>
+<li>退職・異動時のシート回収は GitHub organization のメンバー管理と連動させる必要があり、M365 のライセンス自動付与・剥奪の仕組みとは別に運用を組む。</li>
+</ul>
+
+<h3>6.3 コスト管理: 席料より「クレジットの従量分」が論点</h3>
+<ul>
+<li>予算構造は「席料（固定）＋ クレジット枠（込み）＋ 超過分（$0.01/クレジットの従量）」。エージェント系機能の利用が広がるほど従量分が膨らむため、導入時は <strong>管理者側で支出上限と予算アラートを必ず設定</strong>し、「上限到達時は一時停止するのか、追加課金を許すのか」を先に決めておく。</li>
+<li>個人プランの Flex allotment は変動しうる枠であり、固定費として見積もらない。組織プランは席ごとの枠がプールされるため、ヘビーユーザーとライトユーザーの平準化が効く。</li>
+<li>モデルのデフォルト可用性ポリシー（第4.3節）はコストにも直結する。新モデルが既定で有効化される設定のままでは、高コストモデルの利用が知らないうちに広がりうる。</li>
+</ul>
+
+<h3>6.4 データと補償: 組織プラン以外を業務利用させない</h3>
+<ul>
+<li>個人プランでは入出力が学習に使われうる（オプトアウト可）こと、IP 補償がないことから、<strong>業務コードに使うなら Business / Enterprise のシートで使わせる</strong>のが原則になる（第5.2節・第5.3節）。個人契約の利用実態がある場合は、契約の切り替えとオプトアウト設定の周知が先決である。</li>
+<li>機密リポジトリにはコンテンツ除外（第5.4節）を設定し、公開コード一致フィルタの方針（抑制するか、参照表示で許可するか）を組織として決めておく。この2つは導入初期に決めるべき統制項目である。</li>
+</ul>
+
+<h3>6.5 既存の Microsoft 契約との関係</h3>
+<ul>
+<li>GitHub Copilot の契約・請求は原則として GitHub の体系に乗る。既存の Microsoft 365 や Azure の契約・請求と自動的に統合されるものではない、という前提で調達手続きを組むこと。GitHub Enterprise の調達チャネル（Microsoft 経由の調達を含む）の可否や、請求統合の扱いは契約形態によって異なりうるため、本レポートでは断定しない（第7章）。調達時は GitHub の営業／契約窓口で自社の契約形態に即して確認すること。</li>
+<li>GitHub Enterprise Cloud を使っていない組織が Copilot Enterprise を採る場合は、GHEC 自体のライセンス費用と移行が別途論点になる。Copilot Business は GitHub Free / Team の organization でも購入できるため、「まず Business で始める」は現実的な選択肢である。</li>
+</ul>
+
+<h3>6.6 運用ツールとしての相性（PowerShell / API / 自動化の観点）</h3>
+<ul>
+<li>Windows 管理の文脈では、IDE の補完より <strong>Copilot CLI と Windows Terminal のチャット</strong>の方が日常業務に近い。PowerShell スクリプトの作成・改修、Graph API 呼び出しの組み立て、ログ解析の補助といった用途が想定される。CLI の Programmatic mode は既存の自動化パイプラインへの組み込み口になる。</li>
+<li>ただしエージェントに端末操作やコード変更を委ねる場合は、生成物のレビューと実行前確認を運用ルールとして先に決めること。公式も「エディタが生成コードをレビュー前に自動コンパイル・実行しないようにすること」を注意点として挙げている。</li>
+<li>GitHub Enterprise Server では Copilot が利用できない（第3.3節）。オンプレミス中心の開発基盤では、クラウド側（GitHub.com / GHEC）に寄せる範囲を先に決める必要がある。</li>
+</ul>
+</section>
+
+<section class="card" id="ch7">
+<h2>7. 未確認事項</h2>
+<p>以下は本レポート作成時点で一次情報（GitHub 公式ドキュメント／公式料金ページ／Trust Center）による確認が取れていない項目である。推測では書いていない。導入判断の際は各項目の公式情報を直接確認すること。</p>
+<ul>
+<li><strong>IP 補償の条件細部</strong>: 補償の上限額の有無、「未改変の出力」といった適用範囲の定義、重複検出フィルタ設定との現在の関係。Trust Center と契約条項（Copilot の製品固有条項／Microsoft 製品条項）での確認が必要。</li>
+<li><strong>データ保持期間の細部</strong>: サーフェスごと（IDE / GitHub.com / モバイル / CLI）のプロンプト保持の有無と期間、利用データの保持期間。Trust Center FAQ と製品ドキュメントでの確認が必要。</li>
+<li><strong>GitHub Enterprise Cloud 単体の現行価格</strong>: Copilot Enterprise の前提となる GHEC の席単価は、本レポートでは公式料金ページで一次確認していない。</li>
+<li><strong>調達チャネルと請求統合の扱い</strong>: Microsoft 経由の調達可否、既存の Microsoft 契約（EA / CSP 等）との請求統合の可否は、契約形態依存のため未確認。</li>
+<li><strong>データレジデンシー</strong>: 推論処理の地域固定（データレジデンシー）の提供条件・対象プラン・コストへの影響は未確認。</li>
+<li><strong>個別モデルの現行ラインナップとモデル別クレジット単価</strong>: 入れ替わりが速いため本レポートでは列挙していない。公式の「Supported AI models in GitHub Copilot」と「Models and pricing for GitHub Copilot」が正。</li>
+</ul>
+</section>
+
+<section class="card" id="ch8">
+<h2>8. 出典</h2>
+<p>すべて GitHub 公式（2026-12-17 アクセス）。</p>
+<ul>
+<li>About GitHub Copilot（GitHub Docs）: <a href="https://docs.github.com/en/copilot/about-github-copilot/what-is-github-copilot">https://docs.github.com/en/copilot/about-github-copilot/what-is-github-copilot</a></li>
+<li>Plans for GitHub Copilot（GitHub Docs）: <a href="https://docs.github.com/en/copilot/get-started/plans-for-github-copilot">https://docs.github.com/en/copilot/get-started/plans-for-github-copilot</a></li>
+<li>GitHub Copilot Plans &amp; Pricing（公式料金ページ）: <a href="https://github.com/features/copilot/plans">https://github.com/features/copilot/plans</a></li>
+<li>Supported AI models in GitHub Copilot（GitHub Docs）: <a href="https://docs.github.com/en/copilot/reference/ai-models/supported-models">https://docs.github.com/en/copilot/reference/ai-models/supported-models</a></li>
+<li>Managing policies and features for GitHub Copilot in your organization（GitHub Docs）: <a href="https://docs.github.com/en/copilot/managing-copilot/managing-github-copilot-in-your-organization/managing-policies-for-copilot-in-your-organization">https://docs.github.com/en/copilot/managing-copilot/managing-github-copilot-in-your-organization/managing-policies-for-copilot-in-your-organization</a></li>
+<li>GitHub Copilot Trust Center: <a href="https://copilot.github.trust.page/">https://copilot.github.trust.page/</a></li>
+</ul>
+<p>本資料は上記の公式情報を基に作成した解説であり、GitHub / Microsoft の公式資料ではない。契約・料金・法務に関わる判断は、必ず最新の公式ドキュメントと契約条項で確認すること。</p>
+</section>
+</main>
+</div>
+<footer class="doc">GitHub Copilot 説明資料 — 作成: 2026-12-17 / 一次情報: GitHub Docs・公式料金ページ・Copilot Trust Center（いずれも 2026-12-17 確認）</footer>
+</div>
+</body>
+</html>
