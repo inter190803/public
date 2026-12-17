@@ -17,7 +17,10 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;
   line-height:1.85;font-size:16px;-webkit-text-size-adjust:100%}
-.page{max-width:920px;margin:0 auto;padding:32px 20px 72px}
+.page{max-width:1440px;margin:0 auto;padding:28px 28px 72px}
+.layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:22px;align-items:start}
+.content{min-width:0}
+.content section.card:last-of-type{margin-bottom:0}
 header.doc{background:linear-gradient(135deg,#0b3d6e,#0b5cad);color:#fff;
   border-radius:14px;padding:34px 30px 26px;margin-bottom:22px}
 header.doc h1{font-size:1.55rem;line-height:1.5;margin:0 0 14px}
@@ -44,7 +47,7 @@ pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;
   padding:16px 18px;overflow-x:auto;line-height:1.6;margin:.9em 0}
 pre code{background:none;border:none;color:inherit;padding:0;font-size:.84rem;word-break:normal}
 .table-wrap{overflow-x:auto;margin:.9em 0;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.65;min-width:560px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
 th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);
   padding:8px 10px;vertical-align:top;text-align:left}
 th{background:#eef3f9}
@@ -55,14 +58,23 @@ blockquote{background:#f7f9fc;border-left:4px solid var(--muted);
 blockquote p{margin:.3em 0}
 hr{border:none;border-top:1px solid var(--line);margin:1.4em 0}
 nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:20px 30px 12px;margin-bottom:22px}
+  padding:18px 20px 10px;position:sticky;top:20px;
+  max-height:calc(100vh - 40px);overflow-y:auto}
 nav.toc h2{font-size:1.05rem;border-bottom:none;margin-bottom:.3em;padding-bottom:0}
-nav.toc ul{columns:2;column-gap:36px;margin:.2em 0 .6em}
-nav.toc li{margin:.32em 0;break-inside:avoid}
+nav.toc ul{list-style:none;margin:.2em 0 .6em;padding-left:0}
+nav.toc li{margin:.14em 0}
+nav.toc a{display:block;padding:.28em .6em;border-radius:8px;text-decoration:none;
+  color:var(--ink);font-size:.92rem;line-height:1.55;word-break:normal}
+nav.toc a:hover{background:var(--accent-bg);color:var(--accent)}
 footer.doc{color:var(--muted);font-size:.85rem;text-align:center;margin-top:8px}
+/* --- SVG figures --- */
+figure.fig{margin:1.2em 0;padding:18px 18px 10px;background:#fbfcfe;
+  border:1px solid var(--line);border-radius:12px}
+figure.fig svg{width:100%;height:auto;display:block}
+figure.fig figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.55em}
 /* --- GUI mock --- */
 .mock-note{font-size:.82rem;color:var(--muted);margin:1em 0 .4em}
-.mock-window{border:1px solid #b9c4d2;border-radius:10px;overflow:hidden;
+.mock-window{border:1px solid #b9c4d2;border-radius:10px;overflow-x:auto;overflow-y:hidden;
   background:#fdfdfe;font-size:.8rem;line-height:1.55;margin:.4em 0 1.2em;
   box-shadow:0 4px 18px rgba(20,40,70,.12)}
 .mock-titlebar{background:linear-gradient(180deg,#eef3f9,#dde7f2);padding:7px 12px;
@@ -101,6 +113,13 @@ table.mock-table tr.group td{background:#f2f7fc}
   border-radius:8px;padding:6px 10px;color:#6b5200}
 .mock-statusbar{display:flex;flex-wrap:wrap;gap:6px 22px;background:#eef3f9;
   border-top:1px solid #c3cfdd;padding:6px 12px;color:#43536a;font-size:.76rem}
+@media (max-width:1023px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:static;max-height:none;overflow:visible}
+  nav.toc ul{columns:2;column-gap:28px}
+  nav.toc li{break-inside:avoid}
+  nav.toc a{padding:.14em .4em}
+}
 @media (max-width:640px){
   body{font-size:15px}
   .page{padding:16px 10px 48px}
@@ -124,6 +143,9 @@ table.mock-table tr.group td{background:#f2f7fc}
 </ul>
 </div>
 </header>
+<div class="layout">
+<nav class="toc"><h2>目次</h2><ul><li><a href="#ch1">1. 目的と位置づけ</a></li><li><a href="#ch2">2. 用語と識別子の整理</a></li><li><a href="#ch3">3. 対象範囲</a></li><li><a href="#ch4">4. 共通データモデル</a></li><li><a href="#ch5">5. 機能設計</a></li><li><a href="#ch6">6. 画面設計</a></li><li><a href="#ch7">7. Windows 設計</a></li><li><a href="#ch8">8. Mac 設計</a></li><li><a href="#ch9">9. 精度設計</a></li><li><a href="#ch10">10. 性能・安定性設計</a></li><li><a href="#ch11">11. CSV 仕様</a></li><li><a href="#ch12">12. エッジケース対応表</a></li><li><a href="#ch13">13. 要実機確認事項（[要実機確認]）</a></li><li><a href="#ch14">14. 一次情報の出典一覧</a></li></ul></nav>
+<main class="content">
 <section class="card summary">
 <h2>要点</h2>
 <h3>設計の結論</h3>
@@ -139,7 +161,6 @@ table.mock-table tr.group td{background:#f2f7fc}
 <h3>未確定事項</h3>
 <p>実装着手前に実機で確認すべき10件（Mac の TCC 発火条件、企業端末の CLM/AppLocker 制約、Storage モジュールの権限差、Thunderbolt 直結 SSD の実値 等）を第13章に集約した。本書の数値目標はいずれも設計目標であり、実測値ではない。</p>
 </section>
-<nav class="toc"><h2>目次</h2><ul><li><a href="#ch1">1. 目的と位置づけ</a></li><li><a href="#ch2">2. 用語と識別子の整理</a></li><li><a href="#ch3">3. 対象範囲</a></li><li><a href="#ch4">4. 共通データモデル</a></li><li><a href="#ch5">5. 機能設計</a></li><li><a href="#ch6">6. 画面設計</a></li><li><a href="#ch7">7. Windows 設計</a></li><li><a href="#ch8">8. Mac 設計</a></li><li><a href="#ch9">9. 精度設計</a></li><li><a href="#ch10">10. 性能・安定性設計</a></li><li><a href="#ch11">11. CSV 仕様</a></li><li><a href="#ch12">12. エッジケース対応表</a></li><li><a href="#ch13">13. 要実機確認事項（[要実機確認]）</a></li><li><a href="#ch14">14. 一次情報の出典一覧</a></li></ul></nav>
 <section class="card legend"><blockquote>
 <p><strong>凡例（情報の性質の区別）</strong>
 本設計書では、記述の根拠を明確にするため以下のラベルを付与する。
@@ -218,6 +239,34 @@ table.mock-table tr.group td{background:#f2f7fc}
 </tr>
 </tbody>
 </table></div>
+<figure class="fig">
+<svg viewBox="0 0 960 302" role="img" aria-label="シリアル番号の3層構造の図">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6a7f"/></marker></defs>
+<g font-size="14" fill="#1a2332">
+<rect x="20" y="16" width="650" height="78" rx="10" fill="#eaf2fa" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="40" y="44" font-weight="700" font-size="15">第1層: USB バス / デバイス層 — デバイスシリアル</text>
+<text x="40" y="68" fill="#5a6a7f">USB 記述子 iSerialNumber 由来（任意項目・未実装の製品あり）</text>
+<text x="40" y="86" fill="#5a6a7f" font-family="Consolas,Menlo,monospace" font-size="12.5">USB\VID_090C&amp;PID_1000\&lt;serial&gt; / IOUSBHostDevice "USB Serial Number"</text>
+<rect x="692" y="34" width="248" height="42" rx="21" fill="#e6f4ec" stroke="#0d7a43"/>
+<text x="816" y="61" text-anchor="middle" font-weight="700" fill="#0d7a43">照合の正（必須表示）</text>
+<line x1="345" y1="94" x2="345" y2="110" stroke="#5a6a7f" stroke-width="1.5" marker-end="url(#ar2)"/>
+<rect x="20" y="112" width="650" height="78" rx="10" fill="#ffffff" stroke="#5a6a7f" stroke-width="1.5"/>
+<text x="40" y="140" font-weight="700" font-size="15">第2層: ストレージ / ブロックデバイス層 — ストレージシリアル</text>
+<text x="40" y="164" fill="#5a6a7f">SCSI INQUIRY / ATA・NVMe 経由。外付けケースではブリッジ側の値が見えることがある</text>
+<text x="40" y="182" fill="#5a6a7f" font-family="Consolas,Menlo,monospace" font-size="12.5">Win32_DiskDrive.SerialNumber / IOBlockStorageDevice "Serial Number"</text>
+<rect x="692" y="130" width="248" height="42" rx="21" fill="#fdf3d7" stroke="#9a6a00"/>
+<text x="816" y="157" text-anchor="middle" font-weight="700" fill="#9a6a00">補助（不一致・ブリッジ検知）</text>
+<line x1="345" y1="190" x2="345" y2="206" stroke="#5a6a7f" stroke-width="1.5" marker-end="url(#ar2)"/>
+<rect x="20" y="208" width="650" height="78" rx="10" fill="#ffffff" stroke="#5a6a7f" stroke-width="1.5"/>
+<text x="40" y="236" font-weight="700" font-size="15">第3層: ファイルシステム / 論理ボリューム層 — ボリュームシリアル / UUID</text>
+<text x="40" y="260" fill="#5a6a7f">フォーマット時に割当。再フォーマットで変化し、クローンで複製され得る</text>
+<text x="40" y="278" fill="#5a6a7f" font-family="Consolas,Menlo,monospace" font-size="12.5">Win32_LogicalDisk.VolumeSerialNumber / DAVolumeUUID</text>
+<rect x="692" y="226" width="248" height="42" rx="21" fill="#fbeae8" stroke="#b03a2e"/>
+<text x="816" y="253" text-anchor="middle" font-weight="700" fill="#b03a2e">許可リストには使用不可</text>
+</g>
+</svg>
+<figcaption>図: シリアル番号の3層構造 — 似た名前でも由来と役割が異なるため、厳密に分離して表示する</figcaption>
+</figure>
 <h3>2.2 その他の主要用語</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -372,14 +421,36 @@ table.mock-table tr.group td{background:#f2f7fc}
 <li><strong>GUI 表示</strong>: 親行（物理媒体：VID / PID / シリアル等）の下に子行（論理ボリューム：ドライブレター / マウントポイント、ラベル、容量等）をネスト展開、または 1 ボリューム時は1行集約表示（詳細は第6章）。</li>
 <li><strong>CSV 出力</strong>: <strong>「1論理ボリューム = 1行」</strong>のフラット構造（親の物理デバイス情報を各行に重複出力）。論理ボリュームが 0 件の物理媒体も、論理ボリューム列を空欄として <strong>必ず 1 行出力</strong>する（詳細は第11章）。</li>
 </ul>
-<pre><code class="language-text">[PhysicalDevice (storage_unit_key)]  ── 1 : 0..N (LEFT JOIN) ──&gt; [LogicalVolume (volume_key)]
-  ├── 親USB/バス識別情報 (VID, PID, DeviceSerial, UsbInstanceId / IORegistryID ...)
-  ├── ストレージ層情報 (StorageSerial, DiskPath, PhysicalSize, BusType ...)
-  ├── 判定・信頼度情報 (TargetCategory, SerialStatus, WarningCodes ...)
-  └── Volumes[]
-        ├── Volume 1 (DriveLetter / MountPoint, Label, FS, Total, Free, VolumeSerial/UUID ...)
-        └── Volume 2 (...)
-</code></pre>
+<figure class="fig">
+<svg viewBox="0 0 960 330" role="img" aria-label="物理デバイス起点LEFT JOINのデータモデル図">
+<defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/></marker></defs>
+<g font-size="14" fill="#1a2332">
+<rect x="20" y="30" width="400" height="240" rx="12" fill="#eaf2fa" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="40" y="60" font-weight="700" font-size="16">PhysicalDevice（物理デバイス = 親）</text>
+<text x="40" y="82" fill="#5a6a7f" font-family="Consolas,Menlo,monospace" font-size="12.5">storage_unit_key</text>
+<rect x="40" y="98" width="360" height="44" rx="8" fill="#ffffff" stroke="#bcd6ef"/>
+<text x="56" y="126">親 USB / バス識別情報（VID, PID, DeviceSerial …）</text>
+<rect x="40" y="152" width="360" height="44" rx="8" fill="#ffffff" stroke="#bcd6ef"/>
+<text x="56" y="180">ストレージ層情報（StorageSerial, DiskPath, 容量 …）</text>
+<rect x="40" y="206" width="360" height="44" rx="8" fill="#ffffff" stroke="#bcd6ef"/>
+<text x="56" y="234">判定・信頼度情報（TargetCategory, WarningCodes …）</text>
+<line x1="420" y1="150" x2="540" y2="150" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar4)"/>
+<text x="480" y="132" text-anchor="middle" font-weight="700" fill="#0b5cad">1 : 0..N</text>
+<text x="480" y="176" text-anchor="middle" fill="#5a6a7f" font-size="13">LEFT JOIN</text>
+<rect x="544" y="30" width="396" height="64" rx="10" fill="#ffffff" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="564" y="58" font-weight="700">LogicalVolume 1（子）</text>
+<text x="564" y="80" fill="#5a6a7f" font-size="13">DriveLetter / MountPoint, Label, FS, Total, Free …</text>
+<rect x="544" y="106" width="396" height="64" rx="10" fill="#ffffff" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="564" y="134" font-weight="700">LogicalVolume 2（子）</text>
+<text x="564" y="156" fill="#5a6a7f" font-size="13">複数パーティション / APFS 複数ボリュームに対応</text>
+<rect x="544" y="182" width="396" height="64" rx="10" fill="#f7f9fc" stroke="#5a6a7f" stroke-dasharray="5 4"/>
+<text x="564" y="210" font-weight="700" fill="#5a6a7f">ボリューム 0 件でも親は欠落させない</text>
+<text x="564" y="232" fill="#5a6a7f" font-size="13">未フォーマット / ロック中 / レター未割当 / 未挿入</text>
+<text x="20" y="300" fill="#5a6a7f">GUI: 親行の下に子行をネスト表示 ／ CSV: 1ボリューム1行でフラット出力（0件の媒体も必ず1行）</text>
+</g>
+</svg>
+<figcaption>図: データモデル — 物理デバイス起点で列挙し、論理ボリュームを LEFT JOIN する</figcaption>
+</figure>
 <h3>4.2 フィールド定義表</h3>
 <p>区分凡例: <strong>必須</strong>＝要件の必須表示項目、<strong>付随</strong>＝要件の付随表示項目、<strong>保持</strong>＝切り分け用保持情報（詳細ペイン・CSV 出力対象）、<strong>判定</strong>＝ツール内部判定・精度表示用項目。</p>
 <h4>A. 物理デバイス・識別子グループ（親エンティティ）</h4>
@@ -1006,6 +1077,44 @@ table.mock-table tr.group td{background:#f2f7fc}
   - Step 2 で既に紐づいた USB InstanceId 以外の USB デバイス（MI_xx の子ノードや Root Hub を除く、VID/PID を持つエンドデバイス）を抽出
   - 対象区分を &quot;NonStorageUSB&quot;（WPD/MTP、HID、カメラ等）として一覧に追加
 </code></pre>
+<figure class="fig">
+<svg viewBox="0 0 960 392" role="img" aria-label="WindowsのPnP親チェーンとボリューム結合の図">
+<defs><marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/></marker></defs>
+<g font-size="14" fill="#1a2332">
+<text x="20" y="26" font-weight="700" font-size="15" fill="#0b5cad">識別子の解決: PnP 親チェーン遡上（DEVPKEY_Device_Parent、最大深さ10・キャッシュ併用）</text>
+<rect x="20" y="40" width="240" height="52" rx="9" fill="#ffffff" stroke="#5a6a7f"/>
+<text x="140" y="72" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="13">USBSTOR\DISK&amp;…（BOT）</text>
+<rect x="20" y="102" width="240" height="52" rx="9" fill="#ffffff" stroke="#5a6a7f"/>
+<text x="140" y="134" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="13">SCSI\DISK&amp;…（UAS）</text>
+<line x1="260" y1="66" x2="330" y2="92" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar7)"/>
+<line x1="260" y1="128" x2="330" y2="102" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar7)"/>
+<rect x="334" y="66" width="250" height="62" rx="9" fill="#eaf2fa" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="459" y="92" text-anchor="middle" font-weight="700">親を辿る</text>
+<text x="459" y="114" text-anchor="middle" fill="#5a6a7f" font-size="13">MI_xx 層は止めずに更に上へ</text>
+<line x1="584" y1="97" x2="654" y2="97" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar7)"/>
+<rect x="658" y="52" width="282" height="90" rx="9" fill="#eaf2fa" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="674" y="80" font-weight="700" font-size="13.5">USB デバイスノードに到達</text>
+<text x="674" y="104" font-family="Consolas,Menlo,monospace" font-size="12">USB\VID_vvvv&amp;PID_pppp\&lt;serial&gt;</text>
+<text x="674" y="126" fill="#0d7a43" font-weight="700" font-size="13">→ VID / PID / デバイスシリアルを抽出</text>
+<text x="20" y="196" font-weight="700" font-size="15" fill="#0b5cad">ボリューム結合: WMI 関連付けによる LEFT JOIN</text>
+<rect x="20" y="212" width="270" height="58" rx="9" fill="#ffffff" stroke="#5a6a7f"/>
+<text x="155" y="240" text-anchor="middle" font-weight="700">Win32_DiskDrive</text>
+<text x="155" y="260" text-anchor="middle" fill="#5a6a7f" font-size="12.5">物理ディスク（起点）</text>
+<line x1="290" y1="241" x2="360" y2="241" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar7)"/>
+<rect x="364" y="212" width="250" height="58" rx="9" fill="#ffffff" stroke="#5a6a7f"/>
+<text x="489" y="240" text-anchor="middle" font-weight="700">Win32_DiskPartition</text>
+<text x="489" y="260" text-anchor="middle" fill="#5a6a7f" font-size="12.5">DiskDriveToDiskPartition</text>
+<line x1="614" y1="241" x2="684" y2="241" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar7)"/>
+<rect x="688" y="212" width="252" height="58" rx="9" fill="#eaf2fa" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="814" y="240" text-anchor="middle" font-weight="700">Win32_LogicalDisk</text>
+<text x="814" y="260" text-anchor="middle" fill="#5a6a7f" font-size="12.5">LogicalDiskToPartition</text>
+<text x="20" y="306" fill="#5a6a7f">LogicalDisk から: ドライブレター / ボリューム名 / ファイルシステム / 総容量・空き容量 / 第3層ボリュームシリアル</text>
+<text x="20" y="332" fill="#5a6a7f">補完経路: Storage モジュール（Get-Disk → Get-Partition → Get-Volume）でフォルダマウントや RAW パーティションを補う</text>
+<text x="20" y="358" fill="#5a6a7f">親がルート到達・親なしの場合は非 USB（内蔵 SATA/NVMe、Thunderbolt PCIe 直結 等）として確定する</text>
+</g>
+</svg>
+<figcaption>図: Windows の取得経路 — PnP 親チェーンで USB ノードを解決し、WMI 関連付けでボリュームを結合する</figcaption>
+</figure>
 <h3>7.3 外部記憶媒体の判定ロジック（Windows）</h3>
 <ul>
 <li><strong><code>[事実]</code></strong> <code>Win32_LogicalDisk.DriveType == 2</code> のみでの判定は外付け固定ディスク（USB HDD/SSD）を取りこぼすため不適切である。</li>
@@ -1219,6 +1328,46 @@ table.mock-table tr.group td{background:#f2f7fc}
 <li><strong><code>[事実]</code></strong> <code>system_profiler SPUSBDataType -json</code> は実行に数秒かかり、出力形式に文字列混在がある。<code>diskutil info -plist</code> も外部プロセス起動コストと解析の脆さがある。</li>
 <li><strong><code>[設計判断]</code></strong> これらは<strong>主経路には採用しない</strong>。診断機能（F-09）でサポート用に参照する場合、またはテスト時のクロスチェック用途に限定する。</li>
 </ul>
+<figure class="fig">
+<svg viewBox="0 0 960 380" role="img" aria-label="macOSのIOKit親チェーンとDiskArbitration結合の図">
+<defs><marker id="ar8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/></marker></defs>
+<g font-size="14" fill="#1a2332">
+<text x="20" y="26" font-weight="700" font-size="15" fill="#0b5cad">IOMedia から親チェーンを遡上し、USB デバイスへ 1:N で紐づける（APFS 合成ディスクを含む）</text>
+<rect x="20" y="44" width="252" height="64" rx="9" fill="#ffffff" stroke="#5a6a7f"/>
+<text x="36" y="72" font-weight="700" font-size="13.5">APFS ボリューム IOMedia</text>
+<text x="36" y="94" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#5a6a7f">disk5s1 / disk5s2 …</text>
+<line x1="272" y1="76" x2="312" y2="76" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar8)"/>
+<rect x="316" y="44" width="232" height="64" rx="9" fill="#ffffff" stroke="#5a6a7f"/>
+<text x="332" y="72" font-weight="700" font-size="13.5">APFS コンテナ（合成）</text>
+<text x="332" y="94" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#5a6a7f">disk5 / AppleAPFSContainer</text>
+<line x1="548" y1="76" x2="588" y2="76" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar8)"/>
+<rect x="592" y="44" width="160" height="64" rx="9" fill="#ffffff" stroke="#5a6a7f"/>
+<text x="608" y="72" font-weight="700" font-size="13.5">Physical Store</text>
+<text x="608" y="94" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#5a6a7f">disk4s2</text>
+<line x1="752" y1="76" x2="792" y2="76" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar8)"/>
+<rect x="796" y="44" width="144" height="64" rx="9" fill="#ffffff" stroke="#5a6a7f"/>
+<text x="812" y="72" font-weight="700" font-size="13.5">Whole IOMedia</text>
+<text x="812" y="94" font-family="Consolas,Menlo,monospace" font-size="12.5" fill="#5a6a7f">disk4</text>
+<line x1="868" y1="108" x2="868" y2="148" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar8)"/>
+<rect x="592" y="152" width="348" height="64" rx="9" fill="#ffffff" stroke="#5a6a7f"/>
+<text x="608" y="180" font-weight="700" font-size="13.5">IOBlockStorageDevice</text>
+<text x="608" y="202" fill="#5a6a7f" font-size="13">Device Characteristics → 第2層ストレージシリアル</text>
+<line x1="592" y1="184" x2="552" y2="184" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar8)"/>
+<rect x="204" y="152" width="344" height="64" rx="9" fill="#eaf2fa" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="220" y="180" font-weight="700" font-size="13.5">IOUSBHostDevice（Step 1 の usbMap と EntryID で結合）</text>
+<text x="220" y="202" fill="#0d7a43" font-weight="700" font-size="13">→ VID / PID / デバイスシリアル（第1層）を確定</text>
+<rect x="20" y="248" width="452" height="104" rx="10" fill="#f7f9fc" stroke="#5a6a7f"/>
+<text x="36" y="276" font-weight="700">DiskArbitration で結合（DADiskCopyDescription）</text>
+<text x="36" y="300" fill="#5a6a7f" font-size="13">プロトコル / 内蔵・外付け / ベンダー・モデル / マウント状態</text>
+<text x="36" y="322" fill="#5a6a7f" font-size="13">ボリューム名・マウントポイント・FS 種別 / 第3層 Volume UUID</text>
+<rect x="488" y="248" width="452" height="104" rx="10" fill="#f7f9fc" stroke="#5a6a7f"/>
+<text x="504" y="276" font-weight="700">容量は別経路で取得</text>
+<text x="504" y="300" fill="#5a6a7f" font-size="13">DiskArbitration の記述には空き容量が含まれないため、</text>
+<text x="504" y="322" fill="#5a6a7f" font-size="13">NSURL.resourceValues / statfs を個別タイムアウト付きで実行</text>
+</g>
+</svg>
+<figcaption>図: macOS の取得経路 — IOKit 親チェーンで物理ディスクと USB デバイスを結合し、DiskArbitration と容量 API を補う</figcaption>
+</figure>
 <h3>8.3 イベント検知（macOS）</h3>
 <ul>
 <li><strong><code>[事実]</code></strong> DiskArbitration は <code>DARegisterDiskAppearedCallback</code>、<code>DARegisterDiskDisappearedCallback</code>、<code>DARegisterDiskDescriptionChangedCallback</code> を提供し、ディスクの挿抜だけでなく<strong>マウント状態やボリューム名の変化</strong>も正確に捕捉できる。</li>
@@ -1365,7 +1514,50 @@ table.mock-table tr.group td{background:#f2f7fc}
 </tbody>
 </table></div>
 <hr />
-
+<figure class="fig">
+<svg viewBox="0 0 960 356" role="img" aria-label="信頼度ランクの判定フロー図">
+<defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6a7f"/></marker></defs>
+<g font-size="14" fill="#1a2332">
+<rect x="20" y="20" width="300" height="56" rx="10" fill="#eaf2fa" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="170" y="54" text-anchor="middle" font-weight="700">USB 接続で VID / PID を取得できたか</text>
+<line x1="320" y1="48" x2="386" y2="48" stroke="#5a6a7f" stroke-width="1.5"/>
+<text x="353" y="38" text-anchor="middle" fill="#5a6a7f" font-size="13">No</text>
+<line x1="386" y1="48" x2="430" y2="48" stroke="#5a6a7f" stroke-width="1.5" marker-end="url(#ar9)"/>
+<rect x="434" y="20" width="506" height="56" rx="10" fill="#f7f9fc" stroke="#5a6a7f"/>
+<text x="454" y="46" font-weight="700">None — 対象外 / 非 USB</text>
+<text x="454" y="68" fill="#5a6a7f" font-size="13">内蔵・仮想・PCIe 直結等は VID/PID/Serial スキーマで直接照合できない</text>
+<line x1="170" y1="76" x2="170" y2="104" stroke="#5a6a7f" stroke-width="1.5"/>
+<text x="182" y="96" fill="#5a6a7f" font-size="13">Yes</text>
+<line x1="170" y1="104" x2="170" y2="112" stroke="#5a6a7f" stroke-width="1.5" marker-end="url(#ar9)"/>
+<rect x="20" y="116" width="300" height="56" rx="10" fill="#eaf2fa" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="170" y="150" text-anchor="middle" font-weight="700">デバイスシリアルは Valid か</text>
+<line x1="320" y1="144" x2="386" y2="144" stroke="#5a6a7f" stroke-width="1.5"/>
+<text x="353" y="134" text-anchor="middle" fill="#5a6a7f" font-size="13">No</text>
+<line x1="386" y1="144" x2="430" y2="144" stroke="#5a6a7f" stroke-width="1.5" marker-end="url(#ar9)"/>
+<rect x="434" y="116" width="506" height="56" rx="10" fill="#fbeae8" stroke="#b03a2e"/>
+<text x="454" y="142" font-weight="700" fill="#b03a2e">■ Low — 個体指定不可</text>
+<text x="454" y="164" fill="#5a6a7f" font-size="13">生成 ID 疑い / 固定・重複 / 欠落 → VID/PID 単位の制御か媒体交換を推奨</text>
+<line x1="170" y1="172" x2="170" y2="200" stroke="#5a6a7f" stroke-width="1.5"/>
+<text x="182" y="192" fill="#5a6a7f" font-size="13">Yes</text>
+<line x1="170" y1="200" x2="170" y2="208" stroke="#5a6a7f" stroke-width="1.5" marker-end="url(#ar9)"/>
+<rect x="20" y="212" width="300" height="56" rx="10" fill="#eaf2fa" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="170" y="246" text-anchor="middle" font-weight="700">重大警告があるか</text>
+<line x1="320" y1="240" x2="386" y2="240" stroke="#5a6a7f" stroke-width="1.5"/>
+<text x="353" y="230" text-anchor="middle" fill="#5a6a7f" font-size="13">Yes</text>
+<line x1="386" y1="240" x2="430" y2="240" stroke="#5a6a7f" stroke-width="1.5" marker-end="url(#ar9)"/>
+<rect x="434" y="212" width="506" height="56" rx="10" fill="#fdf3d7" stroke="#9a6a00"/>
+<text x="454" y="238" font-weight="700" fill="#9a6a00">▲ Medium — 要確認</text>
+<text x="454" y="260" fill="#5a6a7f" font-size="13">第1層・第2層の不一致 / ブリッジ疑い / カードリーダー疑い</text>
+<line x1="170" y1="268" x2="170" y2="296" stroke="#5a6a7f" stroke-width="1.5"/>
+<text x="182" y="288" fill="#5a6a7f" font-size="13">No</text>
+<line x1="170" y1="296" x2="170" y2="304" stroke="#5a6a7f" stroke-width="1.5" marker-end="url(#ar9)"/>
+<rect x="20" y="308" width="300" height="40" rx="10" fill="#e6f4ec" stroke="#0d7a43"/>
+<text x="170" y="334" text-anchor="middle" font-weight="700" fill="#0d7a43">● High — そのまま登録可</text>
+<text x="340" y="334" fill="#5a6a7f" font-size="13">許可リストの個体指定（VID + PID + SerialNumberId）候補として利用可能</text>
+</g>
+</svg>
+<figcaption>図: 信頼度ランクの判定フロー — 個体指定で登録してよいかを4段階で明示する</figcaption>
+</figure>
 </section><section class="card" id="ch10">
 <h2>10. 性能・安定性設計</h2>
 <h3>10.1 非同期実行アーキテクチャ</h3>
@@ -1388,6 +1580,40 @@ table.mock-table tr.group td{background:#f2f7fc}
 <li><strong>デバウンス窓</strong>: <code>[設計目標]</code> <strong>Windows: 500ms / macOS: 400ms</strong>。連続イベントを1回のスキャンに集約する。</li>
 <li><strong>遅延補完再読込（Windows 主軸）</strong>: デバイス到着（<code>DBT_DEVICEARRIVAL</code> / <code>DBT_DEVNODES_CHANGED</code>）直後のスキャンで「USB 物理ディスクはあるが論理ドライブ未割当」の媒体を検出した場合、<code>[設計目標]</code> <strong>1,500ms 後</strong>に1回だけ自動補完スキャンを実行し、マウント完了後のドライブレター・容量を反映する（無限ループしないよう1回の到着サイクルにつき最大1回）。</li>
 </ul>
+<figure class="fig">
+<svg viewBox="0 0 960 318" role="img" aria-label="スキャン処理フローと2段階タイムアウトの図">
+<defs><marker id="ar10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b5cad"/></marker></defs>
+<g font-size="14" fill="#1a2332">
+<rect x="20" y="20" width="290" height="72" rx="10" fill="#ffffff" stroke="#5a6a7f"/>
+<text x="36" y="48" font-weight="700">トリガー</text>
+<text x="36" y="72" fill="#5a6a7f" font-size="13">起動 / 手動再検出 / 挿抜イベント</text>
+<text x="36" y="88" fill="#5a6a7f" font-size="13">＋デバウンス（Win 500ms / Mac 400ms）</text>
+<line x1="310" y1="56" x2="360" y2="56" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar10)"/>
+<rect x="364" y="20" width="270" height="72" rx="10" fill="#eaf2fa" stroke="#0b5cad" stroke-width="1.5"/>
+<text x="380" y="48" font-weight="700">ワーカースレッドで列挙</text>
+<text x="380" y="72" fill="#5a6a7f" font-size="13">UI スレッドを塞がない（非同期）</text>
+<text x="380" y="88" fill="#5a6a7f" font-size="13">世代番号で古い結果の上書きを防止</text>
+<line x1="634" y1="56" x2="684" y2="56" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar10)"/>
+<rect x="688" y="20" width="252" height="72" rx="10" fill="#ffffff" stroke="#5a6a7f"/>
+<text x="704" y="48" font-weight="700">媒体ごとに分離タスク</text>
+<text x="704" y="72" fill="#5a6a7f" font-size="13">容量取得など FS I/O を個別実行</text>
+<line x1="814" y1="92" x2="814" y2="130" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar10)"/>
+<rect x="540" y="134" width="400" height="76" rx="10" fill="#fdf3d7" stroke="#9a6a00"/>
+<text x="556" y="162" font-weight="700" fill="#9a6a00">個別タイムアウト 2.0 秒 / ボリューム（設計目標）</text>
+<text x="556" y="186" fill="#5a6a7f" font-size="13">超えた媒体は Timeout とマークし、取得済みの</text>
+<text x="556" y="204" fill="#5a6a7f" font-size="13">VID / PID / シリアルを部分結果として表示する</text>
+<line x1="540" y1="172" x2="490" y2="172" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar10)"/>
+<rect x="20" y="134" width="466" height="76" rx="10" fill="#fdf3d7" stroke="#9a6a00"/>
+<text x="36" y="162" font-weight="700" fill="#9a6a00">全体タイムアウト 8.0 秒（設計目標）</text>
+<text x="36" y="186" fill="#5a6a7f" font-size="13">WMI / CIM / IOKit 全体が遅延しても打ち切り、収集済みの結果を表示。</text>
+<text x="36" y="204" fill="#5a6a7f" font-size="13">ステータスバーに再検出を案内する</text>
+<line x1="253" y1="210" x2="253" y2="248" stroke="#0b5cad" stroke-width="2" marker-end="url(#ar10)"/>
+<rect x="20" y="252" width="920" height="48" rx="10" fill="#e6f4ec" stroke="#0d7a43"/>
+<text x="480" y="282" text-anchor="middle" font-weight="700" fill="#0d7a43">一覧へ即時反映 — 応答しない媒体が1台あっても画面全体は固まらない</text>
+</g>
+</svg>
+<figcaption>図: スキャン処理フローと2段階タイムアウト — 部分結果表示で可用性を保つ</figcaption>
+</figure>
 <h3>10.4 性能目標（<code>[設計目標]</code>）</h3>
 <p>以下は実機検証で検証・調整すべき<strong>設計目標値</strong>である（一次情報の実測値ではない）。</p>
 <div class="table-wrap"><table>
@@ -1960,6 +2186,8 @@ table.mock-table tr.group td{background:#f2f7fc}
 </ol>
 </section>
 <footer class="doc">外部記憶媒体 識別情報表示ツール 設計書 — 2026-12-17 作成（設計のみ・実装未着手）</footer>
+</main>
+</div>
 </div>
 </body>
 </html>
