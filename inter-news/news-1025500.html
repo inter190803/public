@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>試合開始15分間を乗り切る：ネラッズーリの新たな指針 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025758.html">← 前の記事<span class="pn-title">TS - 負傷者情報。キヴ、レッチェで確信を取り戻す狙い</span></a></div><div class="pn right"><a href="news-1025757.html">次の記事 →<span class="pn-title">TS - ビセックへの処分が解除、ここ数日の強い兆候：アッピアーノからの舞台裏</span></a></div></nav>
+<h1>試合開始15分間を乗り切る：ネラッズーリの新たな指針</h1>
+<div class="meta"><span class="cat">クラブ</span><time>2026-12-18 18:30 JST</time></div>
+<div class="article-body">
+<p>現代においても通用する古くからの格言に、レアル・マドリードやバルセロナといったスペインの強豪、あるいは近年ではイングランドのトップチームとの極めて困難なアウェイ戦において、欧州カップ戦に臨むイタリア勢の第一の目標は「開始15分を乗り切ること」だというものがある。そうすれば、予想通り序盤は後手に回るであろうホームチームに、早々に体力を消耗させることができるからだ。要するに、嵐に耐えてから、勝負に挑むということだ。この助言は、少なくとも形式面においては、今シーズンのインテルにも当てはまるだろう。現状を見る限り、クリスティアン・キヴにとっては、失点せずに最初の15分を乗り切り、PKを献上することなく自分たちのサッカーを展開し始めることが有益だろう。</p>
+<p>ネラッズーリが巻き返しを図り、あらゆる相手を恐怖させるあのほぼ乗り越えがたい壁へと返り咲こうとするなら、この提案は重要な指針となる。それは、明らかな戦術的不均衡によって失われてしまったオーラであり、それが守備面に影響を及ぼし、結果として膨大な失点数につながっている。</p>
+<p>数字で見る</p>
+<p>数字で見ると、レッチェ対インテル戦が行われた2026年12月18日時点で、22試合を消化したネラッズーリは、前回の合計わずか4失点に対し、開始15分間で実に8失点を喫している。具体的には、リーグ戦で7失点（セリエAで最悪の数値であるモンツァと同数）、UEFAチャンピオンズリーグのベルナベウでの初戦では、あの名高いキリアン・エムバペに1失点を許した。欧州では幸いにもこの傾向は止まったが、イタリアでは懸念すべき形で続いており、現王者の精彩を欠いたアプローチに対する有効な対抗策を見いだせていない。おそらくその点において、ネラッズーリはダービー戦で最悪の姿を見せ、後半の時計がまだ600回転を終える前に、2度もゴールネットを揺らされた。試合の重要性と、ロッソネーリに対する過去の劣勢な戦績を考えれば、極めて深刻な状況である。</p>
+<p>「2失点」という記録がかすめたのは、わずか数週間前、メアッツァでのウディネーゼ戦だった。ジェームズ・アバンクワに続き、ユルゲン・エッケレンカンプが0-2とするゴールを決めたが、彼は「アディショナルタイム」（16分）に投入されたため、今回の統計には含まれていない。とはいえ、失点した8点のうち5点が15分以降に記録されたとはいえ、ローマやフロジノーネ、そして直近のトリノ戦のように勝ち点を取りこぼした試合であり、いずれも順位表に響いた引き分けだったため、ある程度は救いとなった。一方、ウディネーゼ戦とボローニャ戦では、序盤の集中力を欠いた展開を力強い巻き返しで挽回し、最終的に勝利を収めた。以下に、これまでの全対戦成績を記す。</p>
+<p>レアル・マドリード-インテル 2-1：キリアン・エムバペ 14&#x27;</p>
+<p>インテル-ウディネーゼ 5-2：ジェームズ・アバンクワ 9&#x27;</p>
+<p>ローマ-インテル 2-2：マヌ・コネ 6&#x27;</p>
+<p>ボローニャ-インテル 1-3：トマッソ・ポベガ 10&#x27;</p>
+<p>ミラン-インテル 3-1：クリスティアン・プリシッチ 4&#x27;, アドリアン・ラビオ 10&#x27;</p>
+<p>フロジノーネ-インテル 4-4：ファレス・ゲジェミエス 2&#x27;</p>
+<p>インテル-トリノ 3-3：チェ・アダムス 8&#x27;</p>
+<p>追走を強いられる</p>
+<p>今シーズンの失点数それ自体が深い省察を促し、騒々しい警鐘として鳴り響いているが、それ以上に困惑させられるのは、インテルが得点を追いかける展開に追い込まれ、逆転のために全力を尽くさざるを得ない場面があまりに多いことだ。こうした大きな文脈の中で際立っているのが、試合へのアプローチが裏目に出るケースであり、昨シーズンまではインテルが相手の守備ラインを突破しようとしていたのに対し、現在は開始15分以内に失点しすぎる傾向にある。外部から見れば、幸先の良いスタートを切ることはネラッズーリにとって裏目に出る可能性があり、ミランからトリノに至るまで、いかなるチームにも迅速に突破口を開かせることになりかねない。当然ながら、今夜からでもこの傾向は一刻も早く断ち切られるべきである。なぜなら、長期的にこのような状況が続けば、チームは本来ふさわしくない順位に甘んじることになるからだ。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Resistere il primo quarto d&#x27;ora di gioco: il nuovo input nerazzurro</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/resistere-gioco-i-input-i-nerazzurro-1025500" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025758.html">← 前の記事<span class="pn-title">TS - 負傷者情報。キヴ、レッチェで確信を取り戻す狙い</span></a></div><div class="pn right"><a href="news-1025757.html">次の記事 →<span class="pn-title">TS - ビセックへの処分が解除、ここ数日の強い兆候：アッピアーノからの舞台裏</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-18 18:40 更新。</footer>
+</div>
+</div>
+</body>
+</html>
