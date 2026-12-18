@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レッチェ対インテル、採点：プロヴェデルは救世主、ディマルコは神がかったプレー | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025818.html">← 前の記事<span class="pn-title">バストーニがDAZNに語る：「我々は健全なグループだ。腐ったリンゴはいない」</span></a></div><div class="pn right"><a href="news-1025765.html">次の記事 →<span class="pn-title">レッチェ対インテルのLIVE・試合後レポートを再びチェック：解説、採点、分析</span></a></div></nav>
+<h1>レッチェ対インテル、採点：プロヴェデルは救世主、ディマルコは神がかったプレー</h1>
+<div class="meta"><span class="cat">試合</span><time>2026-12-19 06:43 JST</time></div>
+<div class="article-body">
+<p>プロヴェデル 7 - 静かな夜を望んでいただろうが、ンゴムは数センチの差で、日曜日のゴールではなく（金曜日の）クロスバーを叩く結果となった。その直後、単純なコーナーキックから、わずか2センチの差でファタのシュートを本能的にセーブした。さらに、別のこぼれ球ではゲウベルスを阻止しようと必死に飛び出したが（結果的にゲウベルスにフリーで得点を許した）、その後クーリバリとンドリのシュートもセーブした。いつものことながら、チームメイトが火遊びをし、彼が火消し役に回らされる形となった。</p>
+<p>パヴァール 5.5 - インテルが前半を3-0でリードして終えたが、それは決して守備陣の功績ではない。守備陣はプロヴェデルの反応力に運命を委ねており、GKを助ける役割をほとんど果たしていない。フランス人GK自身も、決定力を欠き、単に経験に頼っているように見える。うまくいく時もあるが、ゲウベルスのゴールシーンで中途半端な位置に取り残された時のように、そうでない時もある。</p>
+<p>アカンジ 5.5 - 前半にレッチェが頻繁にペナルティエリアに侵入できたのは、このスイス人GKが、特にルーズボールへの対応において記憶喪失のようなミスを繰り返し、積極性に欠け、1-3となった場面でのンドリへの寄せのように甘すぎたためでもある。彼は、自分を追い詰めるようなバロンドール候補たちと対峙する必要はない。だからこそ、彼のような選手にはより細心の注意を払うべきであり、GKが試合の流れを変えることを期待すべきではない。</p>
+<p>ビセック 6 - 他の選手に比べればプレーに常に輝きがあるわけではないが、少なくとも、出場停止期間中に培ったある種の気概は見せている。依然として左センターでプレーすることを強いられ、おそらく反対側のサイドよりも居心地が悪いためか、前進は最低限に留めている。そのフィジカルは有用だが、ゲウベルスへのアシストを狙ったンドリに簡単に跳ばれてしまう。 76分より バストーニ 6 - スーペルコッパ決勝を前に、貴重な出場時間を得た。彼がいれば、インテルがサレント勢のプレスを回避するのは間違いなく容易になる。そして今回は、現場において彼に笛が吹かれることはなかった。</p>
+<p>スペンス 6 - 足元のプレーにもいくつか興味深い場面があった。静止した状態で受けるよりも、もっと走りながらボールを受けようと試みるべき（そして求められるべき）だろう。適切なタイミングでボールを出すためのチームメイトとのやり取りも的確だった。決して個人プレーに走りすぎず、パヴァールを助けるために貢献しようと努めていた。後半には精彩を欠く場面が何度かあり、不本意な内容となった。85分より ボヴィオ SV。</p>
+<p>バレッラ 8 - 前半だけで2ゴールを挙げたという驚くべき満足感はさておき、2点目はラウタロのクロスのおかげであまりに容易すぎたが、1点目は10番らしい繊細なプレーだった。2枚の警告に加え、いつものようにピッチ全域をカバーするパフォーマンスを見せたが、そこには本来チームメイトが担うべき役割も含まれていた。中盤において不可欠な存在である。</p>
+<p>スタンコヴィッチ 6 - トリノ戦での記憶に残らないパフォーマンスを経て、再び守備陣の前に戻ってきた。今回はより余裕を持って、自身の能力に自信を持ってプレーしている。多少の無理があり（その結果、精度を欠く場面も何度かあったが）、結局のところそれは彼の天性の資質である。そして、ジャッロロッソのセンターバックを翻弄する絶妙なクロスで、先制ゴールを決定づける重要な役割を果たした。</p>
+<p>ムヒタリアン 6 - 常に必要とされる場面で貢献する、不動の主力だ。スピードを活かして存在感を示し、数多くの相手選手をなぎ倒しながらも、チームに必要なバランスを崩さないよう、賢明にも3/4ラインで相手を突破することを避けている。惜しむらくは、特に後半に技術的なミスを連発したことで、これはキヴに休息を与えるサインとなった。 62分より ジョーンズ 6 - 投入後間もなく、テュラムがレッチェの攻勢を封じ、中盤でのボール回しもよりスムーズになった。もはや必要のない局面で違いを作るには理想的な状況ではないが、このイングランド人選手は試合のリズムに適応している。</p>
+<p>ディマルコ 7 - レッチェの空の下でその魔法のような足さばきは冴え渡り、時折気品あるプレーを見せる。ペナルティエリア付近からのフリーキックは不正確だったが、その後調子を上げ、バレッラへ絶妙なパスを供給。バレッラはその寛大さに応える見事なチップシュートを決めた。その数分後にはボールを奪い、ミリ単位の鋭いカットでラウタロへ繋ぎ、3点目の起点となった。後半にはボニーへのクリスマスプレゼントを先取りして見せた。彼が顔を上げれば、ジャッロロッソは危機に陥る。</p>
+<p>ラウタロ 6.5 - 最終的にアシスト1本にとどまったが、前半はほぼ完璧なパフォーマンスだった。中盤から前方（そして後方）に至るまで、インテルの攻撃の魂となった。低い位置まで降り、深い位置へ攻め込み、幅を取り、常に理想的な形でボールを解放した。カードこそ受けなかったが、非常に質が高く効果的な1時間だった。 62分より テュラム 6.5 - エスポージトの親切なパスから、自身が主役となった最初のプレーで事実上ゴールを決めた。次の試合に備えるための、30分間の定番のリフレッシュとしては上出来であり、相手のレッチェよりも間違いなく厳しい戦いになるだろう。</p>
+<p>エスポージト 7 - 絶好のチャンスを逃さずゴールを決め、ヒールパスでアシストも記録。彼にとって興味深いプレーに満ちた夜となった。ゴール前でボールを受ける機会は通常より多かったが、相手センターバックと駆け引きしてサイドへ展開し、スペースを切り開く姿勢は崩さなかった。ラウタロとの息も合っており、献身的な姿勢も光った。 67分より ボニー 6.5 - ついに得点。自分がここにいることを思い出させ、シーズンの実績に彩りを添える数分間となった。</p>
+<p>キヴ監督 6.5 - 極めて苦戦していた相手に対し4得点を挙げ、歴史的な一夜を演出するには完璧な内容だった。前半の守備は彼を大いに助けるものであり、ハーフタイム時点で3点のリードを築けたのは、中盤以降の圧倒的なクオリティ（1試合平均3得点）と、レッチェ守備陣に生じた同様に甚大な穴というプロヴェデルの機敏な対応のおかげである。完勝と言える結果だが、苦笑いを禁じ得ない。真の堅実さは、また別の次元にあるからだ。</p>
+<p>レッチェ：ファルコーネ 5.5、デンベレ 5.5（46分よりティアゴ・ガブリエル 6）、ヴェイガ 5.5、ガスパール 5.5、ジーベルト 5.5、ガッロ 6、ガスパール 5、クーリバリ 6（66分よりゴルター 5.5）、ンゴム 5、マレ 5.5（76分よりモンテイロ 5.5）、ゲウベルス 6、ファタ 5.5（46分よりンドリ 6.5）。ディ・フランチェスコ監督 5.5</p>
+<p>主審：サッキ 5.5 - 序盤、ガスパールがラウタロに激しく当たりすぎる場面を多く許し、その後、サイドライン際のスローイン処理でキヴを激怒させるミスを含む、一連の小さなミスを重ねた。大きな衝突なく試合を裁くには、決して容易ではない試合だった。副審：コスタンツォ 5.5、ロッシ 6 VAR：ゲルシーニ 6</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Lecce-Inter, le pagelle: Provedel pompiere, Dimarco piede fatato</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/pagelle/lecce-inter-pagelle-1025772" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025818.html">← 前の記事<span class="pn-title">バストーニがDAZNに語る：「我々は健全なグループだ。腐ったリンゴはいない」</span></a></div><div class="pn right"><a href="news-1025765.html">次の記事 →<span class="pn-title">レッチェ対インテルのLIVE・試合後レポートを再びチェック：解説、採点、分析</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-19 08:26 更新。</footer>
+</div>
+</div>
+</body>
+</html>
