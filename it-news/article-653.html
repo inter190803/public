@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ローカルAI完全入門と複数生成AIのハイブリッド使い分け・共通メモリ運用術<span class="newbadge">NEW</span> | ITニュース</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; max-width: 1440px; margin: 0 auto; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 960px; }
+  .body p { margin: 0 0 12px; }
+  .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: #8a6414; color: #fff; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 14.5px; font-weight: 700; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 14px 0 8px; }
+  .body .tblwrap { overflow-x: auto; margin: 12px 0 18px; }
+  .body table.tbl { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.6; }
+  .body table.tbl th { background: #17375e; color: #fff; font-weight: 700; text-align: left; padding: 8px 10px; }
+  .body table.tbl td { border: 1px solid #d5dde6; padding: 8px 10px; vertical-align: top; }
+  .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 960px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
+  .related { margin-top: 18px; }
+  .related h4 { color: #17375e; font-size: 14px; margin: 0 0 6px; }
+  .related ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
+  .related a { color: #2f6fb2; text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+  .related .rdate { color: #777; font-size: 12px; margin-left: 6px; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; border-top: 1px solid #e1e7ee; padding-top: 14px; }
+  .pn a { color: #17375e; font-size: 13.5px; text-decoration: none; max-width: 48%; line-height: 1.5; }
+  .pn a:hover { text-decoration: underline; }
+  .pn a.next { margin-left: auto; text-align: right; }
+  @media print { header, .controls, nav, .back, .toc, .pn, .totop { display: none !important; } .wrap, main { max-width: none; } article { border: none; } body { background: #fff; } }
+  .totop { position: fixed; right: 18px; bottom: 18px; background: #17375e; color: #fff; border-radius: 999px; width: 42px; height: 42px; line-height: 42px; text-align: center; text-decoration: none; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 50; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind news">ニュース</span>ローカルAI完全入門と複数生成AIのハイブリッド使い分け・共通メモリ運用術<span class="newbadge">NEW</span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年12月20日（日）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#AI関連</span></dd>
+    </dl>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">今回のハイライト</a></li><li><a href="#sec2">ニュース</a></li><li><a href="#sec3">ノウハウ</a></li><li><a href="#sec4">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">今回のハイライト</h3>
+<p class="li">・<strong>セキュリティ（機密データの外部送信回避）</strong>・<strong>小型モデルの高性能化</strong>・<strong>専用ハードウェア普及</strong>・<strong>AIエージェントによる従量課金高騰</strong> の 4要因から、クラウド AI とローカル AI を組み合わせる <strong>ハイブリッド運用</strong> が実務の主流になりつつある</p>
+<p class="li">・ローカル AI は汎用チャットでクラウドに挑むよりも、<strong>文字起こし（Whisper）・個人情報3段チェック・大量判定（Nemotron）・探索（Dr.TRU2）・音声合成（彩どり）</strong> といった <strong>用途特化＋判断ログ蓄積によるファインチューニング</strong> で高い費用対効果を発揮する</p>
+<p class="li">・複数生成 AI をヘビーに併用する現場では、<strong>Claude（日常用＋遠隔操作用の 2アカウント分離）・ChatGPT（検索・動画分析・定期タスク）・Gemini（Workspace 統合・Antigravity 分散）</strong> を使い分けつつ、<strong>Orca／T3 Code</strong> によるエージェント連携と <strong>Notion Memories／Obsidian</strong> による共通メモリ基盤の整備が進んでいる</p>
+<h3 class="sec" id="sec2">ニュース</h3>
+<p class="itemhead">・<strong>ローカル AI が 2026年末〜2027年に急注目される 4つの背景</strong></p>
+<p class="desc">- 個人情報や未公開の機密データをクラウドへ送れない規定を抱える組織で、端末内完結の需要が根強い</p>
+<p class="desc">- 従来のチャット型と異なり、複数回推論を繰り返す <strong>AI エージェント</strong> の普及でトークン消費が 10倍〜100倍へ膨らみ、ある調査では上位 1% 企業で 1人あたり月 100万円超、急成長企業でも月数千万円規模の従量課金が発生する事例が出ている</p>
+<p class="desc">- 50万〜100万円規模の <strong>Mac mini／Mac Studio／GPU 搭載 Windows PC</strong> や専用デスクトップ（NVIDIA DGX Spark 等）で実用速度が出る環境が整い、月 100万円分の処理をローカルへ逃がすだけでハードウェア投資を回収できる計算が成り立つ</p>
+<p class="desc">- クラウド AI でパソコン業務の約 7割を代替できる現在、ローカル LLM はまだ約 4割水準だが、1〜2年後には現行クラウド水準へ迫ると見込まれており、ネット非接続アプリへの移行検証が始まっている</p>
+<p class="itemhead">・<strong>オープンウェイト（ローカル）モデルの最新勢力図</strong></p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>地域・陣営</th><th>代表モデル・展開</th><th>特徴・実務上の位置づけ</th></tr></thead><tbody><tr><td><strong>中国勢（シェア圧倒的）</strong></td><td><strong>Qwen</strong>（Alibaba）、DeepSeek（約700B）、GLM（5.3 等）、Kimi（K3 約1兆）</td><td>オープンウェイト戦略で先行。手元 PC 用では <strong>Qwen</strong> が最定番で日本語性能・派生モデル数が突出（ただし中国系モデル利用不可の組織規定に注意）</td></tr><tr><td><strong>米国勢</strong></td><td><strong>Gemma</strong>（Google）、<strong>Muse</strong>（Meta）、<strong>GPT-OSS</strong>（OpenAI・20B 等）、<strong>Nemotron</strong>（NVIDIA）</td><td><strong>Gemma</strong> は定期更新と軽量・医療特化展開が充実。<strong>Nemotron</strong> は判断特化など専門モデルを積極投入。NVIDIA は Hugging Face を買収し独自エコシステムを強化</td></tr><tr><td><strong>欧州・日本勢</strong></td><td><strong>Mistral</strong>（バージョン 5 公開）、<strong>Swallow</strong>（Qwen／GPT-OSS ベース日本語強化）、<strong>Sarashina</strong>（独自）</td><td>欧州第 3極の Mistral や、中国系回避時の選択肢となる GPT-OSS ベース日本語カスタマイズ（Swallow 等）が注目される</td></tr></tbody></table></div>
+<p class="itemhead">・<strong>複数 AI エージェントのオーケストレーションと共通メモリ潮流</strong></p>
+<p class="desc">- <strong>T3 Code</strong> や <strong>Orca</strong> といったオープンソースのオーケストレーションツールが普及し、Claude Code・Antigravity・Codex・Muse Code・OpenCode・ローカル LLM を並列接続して視覚的にタスクを受け渡しできるようになった</p>
+<p class="desc">- <strong>Notion</strong> に追加された <strong>Memories</strong> 機能を用い、複数 AI とのチャット履歴・議事録・オフライン録音を一元集約して「横断メモリ」として再利用する設計が広がっている</p>
+<h3 class="sec" id="sec3">ノウハウ</h3>
+<p class="itemhead">・<strong>1. ローカル AI の最小導入ステップとパーツ構成（非エンジニアでも再現可能）</strong></p>
+<p class="desc">- <strong>基本の 4層構造</strong>：配布場所（<strong>Hugging Face</strong>）→ モデル本体（例：Qwen／Gemma）→ 実行エンジン（<strong>Ollama</strong>／Strata 等）→ 利用アプリ（<strong>LM Studio</strong>／Open WebUI 等）</p>
+<p class="desc">- <strong>PC で最短開始する手順（LM Studio）</strong>：</p>
+<p class="desc">① <strong>LM Studio</strong>（実行エンジン同梱）をインストールして起動する</p>
+<p class="desc">② 左メニューの <strong>モデルサーチ</strong> で `Qwen` や `Gemma` を検索し、まずは軽量な <strong>4B〜10B 以下</strong>（例：Qwen 3.5 4B や Gemma 4 12B 等）をダウンロードする</p>
+<p class="desc">③ 画面上部の <strong>Select Model</strong> から対象モデルをロードし、チャットで応答速度と日本語品質を確認する</p>
+<p class="desc">- <strong>スマホで試す手順</strong>：<strong>PocketPal</strong> や Google の関連アプリを導入し、<strong>1.7B〜4B</strong> クラス（例：LFM 1.7B 等）の超軽量モデルをダウンロードしてオフライン応答を確認する</p>
+<p class="desc">- <strong>他エージェントのパーツとして組み込む手順</strong>：実行エンジンとして <strong>Ollama</strong> を導入し、<strong>Orca</strong> や <strong>OpenCode</strong>、あるいは Claude Code／Codex 経由で呼び出せるように接続する（環境構築コマンドや最適モデル判定自体を Claude Code／Codex に PC スペックを調べさせて代行させるとつまずきにくい）</p>
+<p class="itemhead">・<strong>2. モデル選定で押さえるべき 4つの基礎指標と PC 規模目安</strong></p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>規模（パラメータ数）</th><th>動作ハードウェアの目安</th><th>代表モデル例・実務用途</th></tr></thead><tbody><tr><td><strong>数億〜4B</strong></td><td>スマートフォン</td><td>LFM 1.7B、Qwen 3.5 4B、Gemma 4 E4B 等（オフライン簡易応答）</td></tr><tr><td><strong>10B 前後</strong></td><td>一般ノート PC／デスクトップ</td><td>Qwen 3.5 9B、Gemma 4 12B 等（軽量な要約・補助）</td></tr><tr><td><strong>20B〜30B（実務本命）</strong></td><td><strong>Mac mini／Mac Studio／高性能 GPU 搭載 Windows</strong></td><td>Qwen 4 35B-A3B 等。コストと賢さのバランスが最良で最初に検討すべき帯域</td></tr><tr><td><strong>50B〜100B 以上</strong></td><td>業務サーバー（700B〜1兆規模は 1億円級サーバー）</td><td>DeepSeek・Kimi K3 等。個人・一般 PC では非現実的</td></tr></tbody></table></div>
+<p>- <strong>量子化（Q4／Q6／Q8 等）</strong>：数値の桁を丸めて軽量化する技術。Q 値が小さいほど軽いが精度が落ちやすく、PC メモリに収まる範囲でバランスを選ぶ</p>
+<p>- <strong>メモリ容量と帯域幅</strong>：メモリ容量は「モデルを広げる場所の広さ」、帯域幅は「計算部へデータを運ぶ道路の広さ」。Windows 標準メモリは帯域が狭いため <strong>GPU 専用メモリ（VRAM）</strong> または広帯域な <strong>Apple Silicon（Mac mini／Mac Studio）</strong> が有利</p>
+<p>- <strong>MoE（Mixture of Experts）の注意点</strong>：例として `Qwen 4 35B-A3B` は総容量 350億（35B）のうち推論時に稼働（Active）するのは 30億（3B）のみのため高速だが、<strong>展開用のメモリ容量自体は 35B 分すべて必要</strong> になる点に注意する</p>
+<p class="itemhead">・<strong>3. 用途特化ローカル AI の実践パターン 6選とデータ資産化（ループウェア）</strong></p>
+<p class="desc">- <strong>① 文字起こし＋要約（鉄板構成）</strong>：<strong>Whisper</strong> をローカル常時稼働機へ入れてリアルタイム文字起こしを行い、要約を <strong>Qwen</strong> 等の汎用ローカルモデルで処理する（機密会議でも一切外部送信しない）</p>
+<p class="desc">- <strong>② 個人情報の 3段ローカルチェック</strong>：アンケート公開前や外部送信前に、`OpenAI プライバシーフィルター`（メールアドレス・電話番号等の明示情報除去）→ `Qwen`（氏名・所属の文脈チェック）→ `Gemma`（最終ダブルチェック）の 3段階を通すことで、「経理部で唯一の課長」のような文脈特定リスクも高精度に検知できる</p>
+<p class="desc">- <strong>③ 大量リストの判定特化</strong>：文章を生成せず Yes/No や選択番号のみを返す判定専用モデル（<strong>Nemotron</strong> 判定モデル等）を使い、2万〜3万件の顧客・登録リストから対象外をローカル一括除外する（実測 90% 超の精度でトークン費ゼロ）</p>
+<p class="desc">- <strong>④ 過去データ探索特化</strong>：4B の超軽量探索モデル <strong>Dr.TRU2</strong> を専用機上で <strong>10並列稼働</strong> させ、大量の過去データベースから関連情報をローカル収集したうえで最終構成だけクラウド AI へ渡す</p>
+<p class="desc">- <strong>⑤ 画像・動画・音楽・日本語音声合成</strong>：内部理解用の簡易イラスト（Moss Image 5B／FLUX）、音声同時生成動画（LTX）、歌詞付き音楽（ACE）、30秒録音から無料で日本語ナレーションを量産できるローカル音声合成（<strong>彩どり</strong>）を用途別に組み合わせる</p>
+<p class="desc">- <strong>⑥ 判断ログ蓄積とファインチューニング</strong>：業務の「入力」「最終出力」だけでなく <strong>「なぜその判断・選択をしたか」という途中理由ログ</strong> を継続保存する設計（ループウェア発想）にしておくと、後から軽量ローカルモデルをファインチューニング（Claude Code／Codex へ手順実行を委任可能）することで、特定業務ではクラウド上位モデルを超える精度を狙える</p>
+<p class="itemhead">・<strong>4. 専用機ハードウェアと複数クラウド AI の実戦的な役割分担</strong></p>
+<p class="desc">- <strong>ローカル専用機ネットワーク構成</strong>：メイン作業 PC で重いモデルを動かすと普段の業務が圧迫されるため、<strong>Mac mini を 24時間稼働ハブ</strong> としてローカル LLM と <strong>Orca</strong> を常駐させ、<strong>Tailscale</strong> でスマホ・ノート PC・空き Windows デスクトップを安全接続し、Mac mini が高負荷な時だけ空き Windows 側へ処理を逃がす</p>
+<p class="desc">- <strong>複数生成 AI の役割分担とコスト最適化（実践モデル）</strong>：</p>
+<p class="desc">① <strong>Claude（2アカウント分離）</strong>：資料叩き台・図解・ショート動画の AI 編集・LP 制作・設計壁打ちの主軸。目の前の PC 作業用アカウントと、Mac mini／DGX Spark 上でスマホから音声遠隔操作する雑務用アカウントを分けることで、雑な検証タスクによるトークン上限枯渇を防ぐ</p>
+<p class="desc">② <strong>ChatGPT（検索・分析・定期実行）</strong>：日常の調べ物（高価な Claude 枠を節約）、動画分析・文字コンテンツ化、カレンダー連携の毎日タスク自動通知（Dots／定期機能）を担当。画像生成（GPT Image 2.5 等）が必要な場面は Claude Code から Codex を呼び出して連携する</p>
+<p class="desc">③ <strong>Gemini（Workspace 横断・タスク分散）</strong>：Gmail・スプレッドシート・ドライブのサイドパネル連携を軸にしつつ、Claude Code 経由で得意タスクを <strong>Antigravity</strong> へ振り分けて利用枠を分散する</p>
+<p class="desc">④ <strong>Grok Bot／Muse（SNS・情報収集の自動化）</strong>：X プレミアム付属の Grok Bot で毎朝 8時に X 情報収集→Discord 自動通知と投稿下書き生成を実行。Threads 等の連携が詰まりやすい媒体は Google ドライブ経由で Muse（無料枠）へ渡す</p>
+<p class="desc">⑤ <strong>共通メモリと能動メモの二層管理</strong>：会議議事録（<strong>Notta</strong> 自動要約→Notion DB 連携）、各種 AI チャット履歴、オフラインの AI ボイスレコーダー録音をすべて <strong>Notion（Memories）</strong> へ自動吸い上げして共通メモリ化する一方、スキル一覧など意識的に構造化したい知識は <strong>Obsidian</strong> へ能動記録して役割を分離する</p>
+<p class="desc">⑥ <strong>Discord API ボット</strong>：OpenAI／Anthropic API で用途別ボットを独自サーバーへ常駐させ、普段見るチャット画面から即時呼び出せる導線を作る</p>
+<div class="impact">
+<h3 class="sec" id="sec4">実務への影響と確認ポイント</h3>
+<p class="li">・生成 AI の実務活用は「単一クラウドを契約して終わり」の段階を超え、<strong>機密性・コスト・処理難度に応じたハイブリッド分担</strong> と <strong>判断ログ・共通メモリの蓄積設計</strong> が競争力を左右するフェーズに入っている</p>
+<p class="itemhead">・IT 管理者・DX 推進担当者は、以下の 3点から段階的に着手したい：</p>
+<p class="desc">① まずは検証用 PC（または空き Mac mini／GPU PC）へ <strong>LM Studio</strong> または <strong>Ollama</strong> を導入し、<strong>10B〜30B 帯のモデル（Qwen／Gemma 等）</strong> や <strong>Whisper 文字起こし・個人情報 3段チェック</strong> が実務要件を満たすか小さく試算・検証する</p>
+<p class="desc">② すでに複数 AI ツールや従量課金エージェントを利用しているチームでは、トークン消費が膨らみやすい定型判定・過去データ検索・下書き作業を抽出し、ローカル処理や別プランへの振り分けでコスト上限を管理する</p>
+<p class="desc">③ 将来の軽量モデル特化（ファインチューニング）やツール乗り換えに備え、単なる最終成果物だけでなく <strong>「判断の根拠ログ」や「会議・チャット知見」を組織の共通データ基盤へ残すルール</strong> を今から整えておく</p>
+</div></div>
+    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-label="クラウドAIとローカルAIを組み合わせたハイブリッド運用と共通メモリ構成" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="760" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">ハイブリッドAI実践構成：クラウドAI×ローカルAI×共通メモリ・統制</text>
+  <rect x="24" y="48" width="220" height="146" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
+  <rect x="24" y="48" width="220" height="26" rx="8" fill="#17375e" />
+  <text x="36" y="66" font-size="12" font-weight="bold" fill="#ffffff">クラウドAI（高難度・企画）</text>
+  <text x="36" y="92" font-size="11" fill="#1e293b">・Claude：資料/図解/コード主軸</text>
+  <text x="36" y="110" font-size="11" fill="#1e293b">  （日常用＋遠隔用2アカウント）</text>
+  <text x="36" y="128" font-size="11" fill="#1e293b">・ChatGPT：検索・動画分析・定期</text>
+  <text x="36" y="146" font-size="11" fill="#1e293b">・Gemini：Workspace統合/分散</text>
+  <text x="36" y="166" font-size="11" fill="#17375e">・複雑な計画立案・最終判断を担当</text>
+  <line x1="244" y1="121" x2="270" y2="121" stroke="#64748b" stroke-width="2" />
+  <polygon points="272,121 264,116 264,126" fill="#64748b" />
+  <rect x="274" y="48" width="212" height="146" rx="8" fill="#eefaf3" stroke="#1e6b45" stroke-width="1.5" />
+  <rect x="274" y="48" width="212" height="26" rx="8" fill="#1e6b45" />
+  <text x="286" y="66" font-size="12" font-weight="bold" fill="#ffffff">連携ハブ・共通メモリ</text>
+  <text x="286" y="92" font-size="11" font-weight="bold" fill="#1e6b45">ツール横断で文脈と処理を統合</text>
+  <text x="286" y="112" font-size="11" fill="#1e293b">・Orca / T3 Code：並列オーケスト</text>
+  <text x="286" y="130" font-size="11" fill="#1e293b">・Tailscale：端末間を安全接続</text>
+  <text x="286" y="148" font-size="11" fill="#1e293b">・Notion Memories：自動蓄積</text>
+  <text x="286" y="166" font-size="11" fill="#1e293b">・Obsidian：能動的な知識記録</text>
+  <line x1="486" y1="121" x2="512" y2="121" stroke="#64748b" stroke-width="2" />
+  <polygon points="514,121 506,116 506,126" fill="#64748b" />
+  <rect x="516" y="48" width="220" height="146" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5" />
+  <rect x="516" y="48" width="220" height="26" rx="8" fill="#c2410c" />
+  <text x="528" y="66" font-size="12" font-weight="bold" fill="#ffffff">ローカルAI（機密・大量定型）</text>
+  <text x="528" y="92" font-size="11" fill="#1e293b">・汎用：Qwen / Gemma（10〜30B）</text>
+  <text x="528" y="110" font-size="11" fill="#1e293b">・実行：LM Studio / Ollama</text>
+  <text x="528" y="128" font-size="11" fill="#1e293b">・特化：Whisper・3段個人情報除去</text>
+  <text x="528" y="146" font-size="11" fill="#1e293b">  判断(Nemotron)・探索(Dr.TRU2)</text>
+  <text x="528" y="166" font-size="11" fill="#c2410c">・Mac mini等専用機で24時間稼働</text>
+  <rect x="24" y="206" width="712" height="32" rx="6" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
+  <text x="36" y="226" font-size="11" font-weight="bold" fill="#17375e">実務方針：設計・高難度はクラウド、機密・大量判定・文字起こしはローカルへ振り分け、判断ログを学習資産化する。</text>
+</svg></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.youtube.com/watch?v=A6o0niy6l0Q" target="_blank" rel="noopener">【完全入門】ローカルAIの教科書｜仕組み・始め方・モデル選び・組織内AIまで徹底解説</a></li><li><a href="https://www.youtube.com/watch?v=MmEP2sRb9cM" target="_blank" rel="noopener">AIガチ勢は何のAIをどのように、どのくらい使っているの？</a></li></ul></div>
+    <div class="related"><h4>関連記事</h4><ul><li><a href="article-630.html">Google Workspace BusinessでGeminiエージェントが追加費用なしで利用可能に、管理者有効化と上限仕様を徹底整理</a><span class="rdate">2026-12-19</span></li><li><a href="article-576.html">OpenAI「Skydive」がもたらす働き方の革命と3つの変化</a><span class="rdate">2026-12-17</span></li><li><a href="article-575.html">高性能動画生成AIモデル「HappyWan(ハッピーワン)」の特徴と使い方を解説</a><span class="rdate">2026-12-17</span></li></ul></div>
+    <div class="pn"><a href="article-652.html">← 前の記事：Microsoft公式ブログの更新まとめ（12月20日）: Microsoft Power Platform Blog が更新</a><a class="next" href="article-654.html">次の記事：Teams・Planner・Copilotで漏れをゼロにするタスク管理＆朝夕リマインド術5選 →</a></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-12-20", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-20", "subcategory": "ai-related", "related": []}, {"date": "2026-12-20", "subcategory": "microsoft", "related": []}, {"date": "2026-12-20", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-20", "subcategory": "codex", "related": []}, {"date": "2026-12-20", "subcategory": "claude", "related": []}, {"date": "2026-12-20", "subcategory": "android", "related": []}, {"date": "2026-12-20", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-20", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-20", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-20", "subcategory": "workspace", "related": []}, {"date": "2026-12-20", "subcategory": "m365-other", "related": []}, {"date": "2026-12-20", "subcategory": "m365-other", "related": []}, {"date": "2026-12-20", "subcategory": "apple", "related": []}, {"date": "2026-12-20", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-20", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-20", "subcategory": "defender", "related": []}, {"date": "2026-12-20", "subcategory": "defender", "related": []}, {"date": "2026-12-20", "subcategory": "defender", "related": []}, {"date": "2026-12-20", "subcategory": "intune", "related": []}, {"date": "2026-12-20", "subcategory": "wsus", "related": []}, {"date": "2026-12-20", "subcategory": "windows", "related": []}, {"date": "2026-12-20", "subcategory": "windows", "related": []}, {"date": "2026-12-19", "subcategory": "antigravity-video", "related": []}, {"date": "2026-12-19", "subcategory": "ai-related", "related": []}, {"date": "2026-12-19", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-19", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-19", "subcategory": "claude-code", "related": []}, {"date": "2026-12-19", "subcategory": "claude", "related": []}, {"date": "2026-12-19", "subcategory": "gemini", "related": []}, {"date": "2026-12-19", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-19", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-19", "subcategory": "workspace", "related": []}, {"date": "2026-12-19", "subcategory": "power-platform", "related": []}, {"date": "2026-12-19", "subcategory": "m365-other", "related": []}, {"date": "2026-12-19", "subcategory": "entra", "related": []}, {"date": "2026-12-19", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-19", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-19", "subcategory": "defender", "related": []}, {"date": "2026-12-19", "subcategory": "defender", "related": []}, {"date": "2026-12-19", "subcategory": "intune", "related": []}, {"date": "2026-12-19", "subcategory": "wsus", "related": []}, {"date": "2026-12-19", "subcategory": "windows", "related": []}, {"date": "2026-12-19", "subcategory": "windows", "related": []}, {"date": "2026-12-18", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-18", "subcategory": "muse", "related": []}, {"date": "2026-12-18", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-18", "subcategory": "claude-code", "related": []}, {"date": "2026-12-18", "subcategory": "gemini", "related": []}, {"date": "2026-12-18", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-18", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-18", "subcategory": "workspace", "related": []}, {"date": "2026-12-18", "subcategory": "power-platform", "related": []}, {"date": "2026-12-18", "subcategory": "power-platform", "related": []}, {"date": "2026-12-18", "subcategory": "m365-other", "related": []}, {"date": "2026-12-18", "subcategory": "m365-other", "related": []}, {"date": "2026-12-18", "subcategory": "graph", "related": []}, {"date": "2026-12-18", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-18", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-18", "subcategory": "defender", "related": []}, {"date": "2026-12-18", "subcategory": "defender", "related": []}, {"date": "2026-12-18", "subcategory": "intune", "related": []}, {"date": "2026-12-18", "subcategory": "intune", "related": []}, {"date": "2026-12-18", "subcategory": "wsus", "related": []}, {"date": "2026-12-18", "subcategory": "windows", "related": []}, {"date": "2026-12-18", "subcategory": "windows", "related": []}, {"date": "2026-12-17", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-17", "subcategory": "ai-related", "related": []}, {"date": "2026-12-17", "subcategory": "ai-related", "related": []}, {"date": "2026-12-17", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-17", "subcategory": "claude-code", "related": []}, {"date": "2026-12-17", "subcategory": "antigravity", "related": []}, {"date": "2026-12-17", "subcategory": "gemini", "related": []}, {"date": "2026-12-17", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-17", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-17", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-17", "subcategory": "workspace", "related": []}, {"date": "2026-12-17", "subcategory": "workspace", "related": []}, {"date": "2026-12-17", "subcategory": "power-platform", "related": []}, {"date": "2026-12-17", "subcategory": "power-platform", "related": []}, {"date": "2026-12-17", "subcategory": "m365-other", "related": []}, {"date": "2026-12-17", "subcategory": "m365-other", "related": []}, {"date": "2026-12-17", "subcategory": "entra", "related": []}, {"date": "2026-12-17", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-17", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-17", "subcategory": "defender", "related": []}, {"date": "2026-12-17", "subcategory": "defender", "related": []}, {"date": "2026-12-17", "subcategory": "intune", "related": []}, {"date": "2026-12-17", "subcategory": "windows", "related": []}, {"date": "2026-12-16", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-16", "subcategory": "ai-related", "related": []}, {"date": "2026-12-16", "subcategory": "gemini", "related": []}, {"date": "2026-12-16", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-16", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-16", "subcategory": "workspace", "related": []}, {"date": "2026-12-16", "subcategory": "power-platform", "related": []}, {"date": "2026-12-16", "subcategory": "m365-other", "related": []}, {"date": "2026-12-16", "subcategory": "m365-other", "related": []}, {"date": "2026-12-16", "subcategory": "apple", "related": []}, {"date": "2026-12-16", "subcategory": "entra", "related": []}, {"date": "2026-12-16", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-16", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-16", "subcategory": "defender", "related": []}, {"date": "2026-12-16", "subcategory": "defender", "related": []}, {"date": "2026-12-16", "subcategory": "defender", "related": []}, {"date": "2026-12-16", "subcategory": "intune", "related": []}, {"date": "2026-12-16", "subcategory": "intune", "related": []}, {"date": "2026-12-16", "subcategory": "wsus", "related": []}, {"date": "2026-12-16", "subcategory": "wsus", "related": []}, {"date": "2026-12-16", "subcategory": "windows", "related": []}, {"date": "2026-12-16", "subcategory": "windows", "related": []}, {"date": "2026-12-15", "subcategory": "defender", "related": []}, {"date": "2026-12-15", "subcategory": "defender", "related": []}, {"date": "2026-12-15", "subcategory": "defender", "related": []}, {"date": "2026-12-15", "subcategory": "defender", "related": []}, {"date": "2026-12-15", "subcategory": "wsus", "related": []}, {"date": "2026-12-15", "subcategory": "ai-related", "related": []}, {"date": "2026-12-15", "subcategory": "claude-code", "related": []}, {"date": "2026-12-15", "subcategory": "gemini", "related": []}, {"date": "2026-12-15", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-15", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-15", "subcategory": "workspace", "related": []}, {"date": "2026-12-15", "subcategory": "power-platform", "related": []}, {"date": "2026-12-15", "subcategory": "m365-other", "related": []}, {"date": "2026-12-15", "subcategory": "m365-other", "related": []}, {"date": "2026-12-15", "subcategory": "m365-other", "related": []}, {"date": "2026-12-15", "subcategory": "m365-other", "related": []}, {"date": "2026-12-15", "subcategory": "apple", "related": []}, {"date": "2026-12-15", "subcategory": "entra", "related": []}, {"date": "2026-12-15", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-15", "subcategory": "windows", "related": []}, {"date": "2026-12-15", "subcategory": "windows", "related": []}, {"date": "2026-12-14", "subcategory": "antigravity-video", "related": []}, {"date": "2026-12-14", "subcategory": "ai-related", "related": []}, {"date": "2026-12-14", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-14", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-14", "subcategory": "claude", "related": []}, {"date": "2026-12-14", "subcategory": "power-platform", "related": []}, {"date": "2026-12-14", "subcategory": "m365-other", "related": []}, {"date": "2026-12-14", "subcategory": "entra", "related": []}, {"date": "2026-12-14", "subcategory": "defender", "related": []}, {"date": "2026-12-14", "subcategory": "defender", "related": []}, {"date": "2026-12-14", "subcategory": "windows", "related": []}, {"date": "2026-12-13", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-13", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-13", "subcategory": "ai-related", "related": []}, {"date": "2026-12-13", "subcategory": "codex", "related": []}, {"date": "2026-12-13", "subcategory": "claude", "related": []}, {"date": "2026-12-13", "subcategory": "google-other", "related": []}, {"date": "2026-12-13", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-13", "subcategory": "power-platform", "related": []}, {"date": "2026-12-13", "subcategory": "m365-other", "related": []}, {"date": "2026-12-13", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-13", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-13", "subcategory": "defender", "related": []}, {"date": "2026-12-13", "subcategory": "defender", "related": []}, {"date": "2026-12-13", "subcategory": "wsus", "related": []}, {"date": "2026-12-13", "subcategory": "wsus", "related": []}, {"date": "2026-12-13", "subcategory": "windows", "related": []}, {"date": "2026-12-12", "subcategory": "ai-related", "related": []}, {"date": "2026-12-12", "subcategory": "claude-code", "related": []}, {"date": "2026-12-12", "subcategory": "gemini", "related": []}, {"date": "2026-12-12", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-12", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-12", "subcategory": "workspace", "related": []}, {"date": "2026-12-12", "subcategory": "power-platform", "related": []}, {"date": "2026-12-12", "subcategory": "m365-other", "related": []}, {"date": "2026-12-12", "subcategory": "entra", "related": []}, {"date": "2026-12-12", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-12", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-12", "subcategory": "defender", "related": []}, {"date": "2026-12-12", "subcategory": "defender", "related": []}, {"date": "2026-12-12", "subcategory": "defender", "related": []}, {"date": "2026-12-12", "subcategory": "defender", "related": []}, {"date": "2026-12-12", "subcategory": "intune", "related": []}, {"date": "2026-12-12", "subcategory": "wsus", "related": []}, {"date": "2026-12-12", "subcategory": "wsus", "related": []}, {"date": "2026-12-12", "subcategory": "windows", "related": []}, {"date": "2026-12-11", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-11", "subcategory": "ai-related", "related": []}, {"date": "2026-12-11", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-11", "subcategory": "antigravity", "related": []}, {"date": "2026-12-11", "subcategory": "gemini", "related": []}, {"date": "2026-12-11", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-11", "subcategory": "workspace", "related": []}, {"date": "2026-12-11", "subcategory": "power-platform", "related": []}, {"date": "2026-12-11", "subcategory": "m365-other", "related": []}, {"date": "2026-12-11", "subcategory": "apple", "related": []}, {"date": "2026-12-11", "subcategory": "entra", "related": []}, {"date": "2026-12-11", "subcategory": "graph", "related": []}, {"date": "2026-12-11", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-11", "subcategory": "defender", "related": []}, {"date": "2026-12-11", "subcategory": "defender", "related": []}, {"date": "2026-12-11", "subcategory": "defender", "related": []}, {"date": "2026-12-11", "subcategory": "defender", "related": []}, {"date": "2026-12-11", "subcategory": "intune", "related": []}, {"date": "2026-12-11", "subcategory": "wsus", "related": []}, {"date": "2026-12-11", "subcategory": "wsus", "related": []}, {"date": "2026-12-11", "subcategory": "windows", "related": []}, {"date": "2026-12-11", "subcategory": "windows", "related": []}, {"date": "2026-12-10", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-10", "subcategory": "ai-related", "related": []}, {"date": "2026-12-10", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-10", "subcategory": "claude", "related": []}, {"date": "2026-12-10", "subcategory": "google-other", "related": []}, {"date": "2026-12-10", "subcategory": "gemini", "related": []}, {"date": "2026-12-10", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-10", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-10", "subcategory": "workspace", "related": []}, {"date": "2026-12-10", "subcategory": "m365-other", "related": []}, {"date": "2026-12-10", "subcategory": "entra", "related": []}, {"date": "2026-12-10", "subcategory": "graph", "related": []}, {"date": "2026-12-10", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-10", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-10", "subcategory": "defender", "related": []}, {"date": "2026-12-10", "subcategory": "defender", "related": []}, {"date": "2026-12-10", "subcategory": "defender", "related": []}, {"date": "2026-12-10", "subcategory": "defender", "related": []}, {"date": "2026-12-10", "subcategory": "intune", "related": []}, {"date": "2026-12-10", "subcategory": "wsus", "related": []}, {"date": "2026-12-10", "subcategory": "windows", "related": []}, {"date": "2026-12-10", "subcategory": "windows", "related": []}, {"date": "2026-12-09", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-09", "subcategory": "ai-related", "related": []}, {"date": "2026-12-09", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-09", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-09", "subcategory": "claude", "related": []}, {"date": "2026-12-09", "subcategory": "android", "related": []}, {"date": "2026-12-09", "subcategory": "gemini", "related": []}, {"date": "2026-12-09", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-09", "subcategory": "workspace", "related": []}, {"date": "2026-12-09", "subcategory": "m365-other", "related": []}, {"date": "2026-12-09", "subcategory": "m365-other", "related": []}, {"date": "2026-12-09", "subcategory": "apple", "related": []}, {"date": "2026-12-09", "subcategory": "entra", "related": []}, {"date": "2026-12-09", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-09", "subcategory": "defender", "related": []}, {"date": "2026-12-09", "subcategory": "defender", "related": []}, {"date": "2026-12-09", "subcategory": "defender", "related": []}, {"date": "2026-12-09", "subcategory": "defender", "related": []}, {"date": "2026-12-09", "subcategory": "intune", "related": []}, {"date": "2026-12-09", "subcategory": "wsus", "related": []}, {"date": "2026-12-09", "subcategory": "windows", "related": []}, {"date": "2026-12-09", "subcategory": "windows", "related": []}, {"date": "2026-12-08", "subcategory": "ai-related", "related": []}, {"date": "2026-12-08", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-08", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-08", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-08", "subcategory": "claude-code", "related": []}, {"date": "2026-12-08", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-08", "subcategory": "workspace", "related": []}, {"date": "2026-12-08", "subcategory": "power-platform", "related": []}, {"date": "2026-12-08", "subcategory": "m365-other", "related": []}, {"date": "2026-12-08", "subcategory": "entra", "related": []}, {"date": "2026-12-08", "subcategory": "graph", "related": []}, {"date": "2026-12-08", "subcategory": "defender", "related": []}, {"date": "2026-12-08", "subcategory": "defender", "related": []}, {"date": "2026-12-08", "subcategory": "defender", "related": []}, {"date": "2026-12-08", "subcategory": "defender", "related": []}, {"date": "2026-12-08", "subcategory": "defender", "related": []}, {"date": "2026-12-08", "subcategory": "intune", "related": []}, {"date": "2026-12-08", "subcategory": "wsus", "related": []}, {"date": "2026-12-08", "subcategory": "windows", "related": []}, {"date": "2026-12-08", "subcategory": "windows", "related": []}, {"date": "2026-12-08", "subcategory": "windows", "related": []}, {"date": "2026-12-07", "subcategory": "ai-related", "related": []}, {"date": "2026-12-07", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-07", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-07", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-07", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-07", "subcategory": "claude-code", "related": []}, {"date": "2026-12-07", "subcategory": "claude-code", "related": []}, {"date": "2026-12-07", "subcategory": "m365-other", "related": []}, {"date": "2026-12-07", "subcategory": "m365-other", "related": []}, {"date": "2026-12-07", "subcategory": "apple", "related": []}, {"date": "2026-12-07", "subcategory": "apple", "related": []}, {"date": "2026-12-07", "subcategory": "entra", "related": []}, {"date": "2026-12-07", "subcategory": "entra", "related": []}, {"date": "2026-12-07", "subcategory": "defender", "related": []}, {"date": "2026-12-07", "subcategory": "defender", "related": []}, {"date": "2026-12-07", "subcategory": "defender", "related": []}, {"date": "2026-12-07", "subcategory": "defender", "related": []}, {"date": "2026-12-07", "subcategory": "windows", "related": []}, {"date": "2026-12-07", "subcategory": "windows", "related": []}, {"date": "2026-12-07", "subcategory": "windows", "related": []}, {"date": "2026-12-07", "subcategory": "windows", "related": []}, {"date": "2026-12-06", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-06", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-06", "subcategory": "ai-related", "related": []}, {"date": "2026-12-06", "subcategory": "android", "related": []}, {"date": "2026-12-06", "subcategory": "gemini", "related": []}, {"date": "2026-12-06", "subcategory": "antigravity", "related": []}, {"date": "2026-12-06", "subcategory": "claude-code", "related": []}, {"date": "2026-12-06", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-06", "subcategory": "m365-other", "related": []}, {"date": "2026-12-06", "subcategory": "apple", "related": []}, {"date": "2026-12-06", "subcategory": "apple", "related": []}, {"date": "2026-12-06", "subcategory": "apple", "related": []}, {"date": "2026-12-06", "subcategory": "apple", "related": []}, {"date": "2026-12-06", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-06", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-06", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-06", "subcategory": "defender", "related": []}, {"date": "2026-12-06", "subcategory": "defender", "related": []}, {"date": "2026-12-06", "subcategory": "windows", "related": []}, {"date": "2026-12-06", "subcategory": "windows", "related": []}, {"date": "2026-12-06", "subcategory": "windows", "related": []}, {"date": "2026-12-06", "subcategory": "windows", "related": []}, {"date": "2026-12-05", "subcategory": "claude-code", "related": []}, {"date": "2026-12-05", "subcategory": "claude", "related": []}, {"date": "2026-12-05", "subcategory": "google-other", "related": []}, {"date": "2026-12-05", "subcategory": "android", "related": []}, {"date": "2026-12-05", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-05", "subcategory": "workspace", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "apple", "related": []}, {"date": "2026-12-05", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-04", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-04", "subcategory": "claude-code", "related": []}, {"date": "2026-12-04", "subcategory": "gemini", "related": []}, {"date": "2026-12-04", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-04", "subcategory": "workspace", "related": []}, {"date": "2026-12-04", "subcategory": "power-platform", "related": []}, {"date": "2026-12-04", "subcategory": "m365-other", "related": []}, {"date": "2026-12-04", "subcategory": "m365-other", "related": []}, {"date": "2026-12-04", "subcategory": "m365-other", "related": []}, {"date": "2026-12-04", "subcategory": "apple", "related": []}, {"date": "2026-12-04", "subcategory": "entra", "related": []}, {"date": "2026-12-04", "subcategory": "entra", "related": []}, {"date": "2026-12-04", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "windows", "related": []}, {"date": "2026-12-04", "subcategory": "windows", "related": []}, {"date": "2026-12-04", "subcategory": "windows", "related": []}, {"date": "2026-12-03", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-03", "subcategory": "ai-related", "related": []}, {"date": "2026-12-03", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-03", "subcategory": "claude", "related": []}, {"date": "2026-12-03", "subcategory": "android", "related": []}, {"date": "2026-12-03", "subcategory": "antigravity", "related": []}, {"date": "2026-12-03", "subcategory": "gemini", "related": []}, {"date": "2026-12-03", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-03", "subcategory": "workspace", "related": []}, {"date": "2026-12-03", "subcategory": "power-platform", "related": []}, {"date": "2026-12-03", "subcategory": "m365-other", "related": []}, {"date": "2026-12-03", "subcategory": "apple", "related": []}, {"date": "2026-12-03", "subcategory": "entra", "related": []}, {"date": "2026-12-03", "subcategory": "graph", "related": []}, {"date": "2026-12-03", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-03", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-03", "subcategory": "defender", "related": []}, {"date": "2026-12-03", "subcategory": "defender", "related": []}, {"date": "2026-12-03", "subcategory": "intune", "related": []}, {"date": "2026-12-03", "subcategory": "wsus", "related": []}, {"date": "2026-12-03", "subcategory": "windows", "related": []}, {"date": "2026-12-03", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-02", "subcategory": "apple", "related": []}, {"date": "2026-12-02", "subcategory": "power-platform", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "intune", "related": []}, {"date": "2026-12-02", "subcategory": "entra", "related": []}, {"date": "2026-12-02", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "apple", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "windows", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "claude", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理", "intune": "Intune", "defender": "Defender", "entra": "Entra", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "microsoft": "Microsoft", "power-platform": "Power Platform", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const GROUPS = [
+  ["仕事に直結", ["microsoft","windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
+];
+const CH_LINKS = {};
+const ARCHIVES = [{"ym": "2026-12", "count": 401, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
+const PAGE_MONTH = "2026-12";
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory].filter(Boolean);
+const params = new URLSearchParams(location.search);
+const newOnlyMode = params.get("new") === "1";
+const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
+const c = {}, nt = new Set();
+base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
+SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  h += archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+  nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
+document.getElementById("newOnly").checked = newOnlyMode;
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<a class="totop" href="#" title="トップへ戻る">↑</a>
+</body>
+</html>
