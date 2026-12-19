@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teams・Planner・Copilotで漏れをゼロにするタスク管理＆朝夕リマインド術5選<span class="newbadge">NEW</span> | ITニュース</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; max-width: 1440px; margin: 0 auto; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 960px; }
+  .body p { margin: 0 0 12px; }
+  .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: #8a6414; color: #fff; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 14.5px; font-weight: 700; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 14px 0 8px; }
+  .body .tblwrap { overflow-x: auto; margin: 12px 0 18px; }
+  .body table.tbl { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.6; }
+  .body table.tbl th { background: #17375e; color: #fff; font-weight: 700; text-align: left; padding: 8px 10px; }
+  .body table.tbl td { border: 1px solid #d5dde6; padding: 8px 10px; vertical-align: top; }
+  .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 960px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
+  .related { margin-top: 18px; }
+  .related h4 { color: #17375e; font-size: 14px; margin: 0 0 6px; }
+  .related ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
+  .related a { color: #2f6fb2; text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+  .related .rdate { color: #777; font-size: 12px; margin-left: 6px; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; border-top: 1px solid #e1e7ee; padding-top: 14px; }
+  .pn a { color: #17375e; font-size: 13.5px; text-decoration: none; max-width: 48%; line-height: 1.5; }
+  .pn a:hover { text-decoration: underline; }
+  .pn a.next { margin-left: auto; text-align: right; }
+  @media print { header, .controls, nav, .back, .toc, .pn, .totop { display: none !important; } .wrap, main { max-width: none; } article { border: none; } body { background: #fff; } }
+  .totop { position: fixed; right: 18px; bottom: 18px; background: #17375e; color: #fff; border-radius: 999px; width: 42px; height: 42px; line-height: 42px; text-align: center; text-decoration: none; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 50; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind news">ニュース</span>Teams・Planner・Copilotで漏れをゼロにするタスク管理＆朝夕リマインド術5選<span class="newbadge">NEW</span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年12月20日（日）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#実務関連</span></dd>
+    </dl>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">今回のハイライト</a></li><li><a href="#sec2">ニュース</a></li><li><a href="#sec3">ノウハウ</a></li><li><a href="#sec4">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">今回のハイライト</h3>
+<p class="li">・タスク管理は <strong>「発生時に漏らさない 3手法（ルール徹底・Planner 一元化・Teams リマインダー）」</strong> と <strong>「漏れたタスクを Copilot で自動救出する 2手法（夕方17時・翌朝9時の定期実行）」</strong> の二段構えにすると破綻しにくい</p>
+<p class="li">・<strong>Microsoft To Do は 2027年6月に提供終了予定</strong> のため、Microsoft 365 環境で個人・チームのタスク置き場を一元化するなら <strong>Microsoft Planner</strong> を軸に据えるのが安全策となる</p>
+<p class="li">・従来は Copilot Cowork 限定だった <strong>プロンプトのスケジュール自動実行機能</strong> が通常の <strong>Microsoft 365 Copilot</strong> でも使えるようになり、毎日の返信漏れ・未完了タスク抽出を自動化できるようになった</p>
+<h3 class="sec" id="sec2">ニュース</h3>
+<p class="itemhead">・<strong>Microsoft To Do の提供終了予定と Planner への集約</strong></p>
+<p class="desc">- <strong>Microsoft To Do</strong> は <strong>2027年6月</strong> に提供が終了する旨が発表されており、今後 Microsoft 365 内で個人・プロジェクト双方のタスクを長期運用する場合は <strong>Microsoft Planner</strong> への移行・統一が推奨される</p>
+<p class="itemhead">・<strong>Teams メッセージの「リマインダー」機能追加</strong></p>
+<p class="desc">- Teams のチャット・チャネル投稿の <strong>三点リーダー（…）メニュー</strong> に <strong>「リマインダー」</strong> 機能が新たに追加され、日時指定によるアクティビティ通知とクイックビューでの一覧・完了管理が可能になった</p>
+<p class="itemhead">・<strong>標準 Microsoft 365 Copilot でのスケジュール実行対応</strong></p>
+<p class="desc">- 送信済みプロンプトに対して「指定時刻・曜日で自動再実行する」<strong>プロンプトのスケジュール機能</strong> が標準 Copilot 上でも利用可能となり、朝夕の定例振り返り自動化が手軽になった</p>
+<h3 class="sec" id="sec3">ノウハウ</h3>
+<p class="itemhead">・<strong>タスク管理 5選の比較マップ（向き・不向きで 1つから選ぶ）</strong></p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>段階</th><th>手法</th><th>向いている人・現場</th><th>核心テクニック</th></tr></thead><tbody><tr><td><strong>発生時 ①</strong></td><td><strong>ツールを増やさない 3ルール</strong></td><td>専用ツール運用が続かない人</td><td>即終わる依頼はその場対応／時間要は予定表／忘れそうな依頼はリンクを自分宛 DM</td></tr><tr><td><strong>発生時 ②</strong></td><td><strong>Planner への一元化</strong></td><td>複数ツールに散らばり漏れるチーム</td><td>個人もチームも <strong>Planner</strong> へ集約（Teams 保存済みは一時付箋止まりのため）</td></tr><tr><td><strong>発生時 ③</strong></td><td><strong>Teams リマインダー機能</strong></td><td>Teams 上で仕事が完結する人</td><td>メッセージの `…` ＞ <strong>リマインダー</strong> で日時通知＆クイックビュー管理</td></tr><tr><td><strong>救出 ④</strong></td><td><strong>Copilot 17時振り返り</strong></td><td>会議やメンションが多く返信漏れしやすい人</td><td>平日 <strong>17時</strong> のスケジュールプロンプトで会議タスク＆未返信メンションを自動抽出</td></tr><tr><td><strong>救出 ⑤</strong></td><td><strong>Copilot 翌朝9時引き継ぎ</strong></td><td>チャット日報や複数ツールを併用せざるを得ない人</td><td>平日 <strong>朝9時</strong> に前日の未完了投稿（取り消し線なし項目）を自動検出</td></tr></tbody></table></div>
+<p class="itemhead">・<strong>1. ツールを増やさない 3つのルール（タスク管理のための仕事を減らす）</strong></p>
+<p class="desc">- ① <strong>すぐ終わるものはその場で完了させる</strong>：サムネイル確認や一言回答など即答できる依頼をタスク登録せずその場で片付け、「登録・管理の手間」自体を削る</p>
+<p class="desc">- ② <strong>時間がかかる依頼は予定表へブロックする</strong>：後でじっくり取り組む作業は、実施する日時をカレンダー（予定表）の枠として確保する</p>
+<p class="desc">- ③ <strong>忘れそうな依頼はリンクを自分宛 DM へ送る</strong>：該当メッセージのリンクをコピーして自分宛てチャットへ送り、「未来の自分が見ても一目で元の依頼へ戻れる設計」にする</p>
+<p class="itemhead">・<strong>2. タスクの置き場を 1つにまとめる（Teams 保存済みの限界と Planner 活用）</strong></p>
+<p class="desc">- Teams の <strong>「保存済み」</strong> 機能は一時的な付箋としては便利だが、繰り返しタスク設定ができず見に行くこと自体を忘れやすい</p>
+<p class="desc">- 個人・チーム共通の置き場として <strong>Microsoft Planner</strong> へ統一するのが基本（どうしても Teams 保存済みを使いたい場合は、ブラウザ操作対応の生成 AI ツールで保存済み項目を管理ツールへ自動転記する工夫も実例として挙げられている）</p>
+<p class="itemhead">・<strong>3. Teams メッセージのリマインダー機能の設定・運用手順</strong></p>
+<p class="desc">- ① 後で対応したい Teams メッセージにカーソルを合わせ、<strong>三点マーク（…）</strong> ＞ <strong>「リマインダー」</strong> をクリックする</p>
+<p class="desc">- ② 「後でやる」対象として通知したい <strong>日付・時刻</strong> を指定する（設定するとメッセージに <strong>紫色の時計マーク</strong> が付く）</p>
+<p class="desc">- ③ 指定時刻になると <strong>アクティビティ</strong> へ「リマインダー期限」通知が届くため、クリックして元のメッセージへ直接ジャンプし対応を完了させる</p>
+<p class="desc">- ④ 一覧でまとめて管理したい場合は、チャット画面の <strong>クイックビュー</strong> 内に生成される <strong>「リマインダー」</strong> 箱を開き、完了時に <strong>「完了済みとしてマーク」</strong> でステータス更新する。後から再参照したい重要メッセージは、リマインダー一覧から <strong>「メッセージを保存」</strong> へ送り分けて併用する</p>
+<p class="itemhead">・<strong>4. 毎日 17時に Copilot で会議アクションと返信漏れを自動チェックする手順</strong></p>
+<p class="desc">- <strong>前提条件</strong>：Microsoft 365 Copilot の利用ライセンスを持ち、Teams 会議・チャット履歴へアクセスできること</p>
+<p class="desc">- <strong>設定ステップ</strong>：</p>
+<p class="desc">① Microsoft 365 Copilot のチャット欄で、以下の内容を含むプロンプトを一度送信して出力を確認する</p>
+<p class="desc">&gt; <strong>プロンプト例（夕方 17時用）</strong></p>
+<p class="desc">&gt; 本日出席した会議について、私に割り当てられたアクションアイテムを案件ごとに一覧化してください。あわせて、本日 Teams 上で私宛にあったメンションのうち、まだ返信できていないやり取りがあれば教えてください。</p>
+<p class="desc">② 送信した自分のプロンプトにカーソルを合わせ、編集・コピーアイコンの横に表示される <strong>「このプロンプトをスケジュールする」</strong> ボタンをクリックする</p>
+<p class="desc">③ 実行タイミングを <strong>「土日を除く平日」「毎日 17:00」</strong>、終了日を指定して保存する</p>
+<p class="desc">④ 以後、毎日 17時になると裏側で自動実行され、Copilot 画面の <strong>「最近使用した項目」</strong> に当日分のタスクチェック結果が生成される</p>
+<p class="itemhead">・<strong>5. 翌朝 9時に前日のやり残しを自動救出する手順</strong></p>
+<p class="desc">- チームの日報投稿（例：毎朝の「今日やること（Must／Next）」宣言で完了項目に取り消し線を引く運用）など、メインのタスク管理ツール以外にタスクが分散せざるを得ない環境で特に有効</p>
+<p class="desc">- <strong>設定ステップ</strong>：</p>
+<p class="desc">① 以下のプロンプトを Copilot へ送信し、前日投稿から取り消し線の付いていない未完了タスクを正しく拾えるか確認する</p>
+<p class="desc">&gt; <strong>プロンプト例（朝 9時用）</strong></p>
+<p class="desc">&gt; Teams で毎日投稿している本日の予定（Must／Next）について、前日の投稿の中で完了の取り消し線が付いておらず終わっていないタスクがあればすべて拾い上げてください。</p>
+<p class="desc">② 同様に <strong>「このプロンプトをスケジュールする」</strong> から <strong>「平日 毎朝 9:00」</strong> に登録する</p>
+<p class="desc">③ 「朝 9時に前日残タスクを引き継ぎ、夕方 17時に当日メンション・会議漏れを回収する」日次サイクルを回す</p>
+<p class="itemhead">・<strong>運用時のつまずきポイントと注意点</strong></p>
+<p class="desc">- <strong>通知慣れ（スルー癖）に注意</strong>：スケジュールプロンプトは自動実行されるため、数日経つと「また 17時の通知だな、後で見よう」と見落とすパターンが起きやすい。<strong>「始業 9時と終業前 17時に必ず Copilot の最近使用した項目を開く」</strong> という閲覧ルーティンとセットで定着させる必要がある</p>
+<p class="desc">- <strong>全部を一気に導入しない</strong>：人によって向き・不向きがあるため、まずは 5つのうち負荷の低い 1手法（例：Teams リマインダーまたは 17時 Copilot チェック）だけ選んで試すのが継続のコツ</p>
+<div class="impact">
+<h3 class="sec" id="sec4">実務への影響と確認ポイント</h3>
+<p class="li">・Teams のリマインダー機能と標準 Copilot のスケジュール実行を組み合わせることで、高価な外部タスク管理ツールを追加契約せずとも <strong>Microsoft 365 標準機能だけで抜け漏れ防止の仕組み</strong> を構築できる</p>
+<p class="itemhead">・Microsoft 365 推進担当者・チームリーダーは、以下の 3点を確認・展開したい：</p>
+<p class="desc">① <strong>Microsoft To Do（2027年6月終了予定）</strong> を個人・部署のタスク管理に使い続けているユーザーを把握し、段階的な <strong>Microsoft Planner</strong> への移行案内を準備する</p>
+<p class="desc">② 現場メンバー向けに <strong>Teams リマインダー機能（`…` ＞ リマインダー＆クイックビュー）</strong> の存在を共有し、「保存済みに入れっぱなしで忘れる」定番の課題を解消する</p>
+<p class="desc">③ Microsoft 365 Copilot 利用者向けに、<strong>朝 9時（前日未完了救出）と夕方 17時（会議アクション・未返信メンション検出）のスケジュールプロンプトテンプレート</strong> を社内配布し、定例業務の抜け漏れ削減と Copilot 定着率向上を同時に図る</p>
+</div></div>
+    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 244" role="img" aria-label="TeamsとPlannerとMicrosoft 365 Copilotによるタスク漏れ防止と朝夕リマインド5選の全体像" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="760" height="244" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">Teams × Planner × Copilot：タスク発生から漏れ救出までの5段階設計</text>
+  <rect x="24" y="48" width="346" height="140" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
+  <rect x="24" y="48" width="346" height="26" rx="8" fill="#17375e" />
+  <text x="36" y="66" font-size="12" font-weight="bold" fill="#ffffff">前半：発生時に漏らさない（3つの仕組み）</text>
+  <text x="36" y="92" font-size="11" font-weight="bold" fill="#17375e">1. ツールを増やさない3ルール</text>
+  <text x="36" y="109" font-size="11" fill="#1e293b">   即対応／時間要は予定表／忘れそうな依頼は自分宛DM</text>
+  <text x="36" y="130" font-size="11" font-weight="bold" fill="#17375e">2. タスク置き場を Planner へ一元化</text>
+  <text x="36" y="147" font-size="11" fill="#1e293b">   To Doは2027年6月終了予定→個人・チームともPlanner推奨</text>
+  <text x="36" y="168" font-size="11" font-weight="bold" fill="#17375e">3. Teams メッセージのリマインダー機能</text>
+  <text x="36" y="182" font-size="11" fill="#1e293b">   3点メニュー→期限指定→アクティビティ通知＆一覧管理</text>
+  <line x1="370" y1="118" x2="394" y2="118" stroke="#1e6b45" stroke-width="2" />
+  <polygon points="396,118 388,113 388,123" fill="#1e6b45" />
+  <rect x="398" y="48" width="338" height="140" rx="8" fill="#eefaf3" stroke="#1e6b45" stroke-width="1.5" />
+  <rect x="398" y="48" width="338" height="26" rx="8" fill="#1e6b45" />
+  <text x="410" y="66" font-size="12" font-weight="bold" fill="#ffffff">後半：漏れたタスクをCopilotで救出（2つの定期実行）</text>
+  <text x="410" y="94" font-size="11" font-weight="bold" fill="#1e6b45">4. 毎日17時（夕方）の振り返りスケジュール</text>
+  <text x="410" y="112" font-size="11" fill="#1e293b">   ・出席会議の自分アクションを一覧抽出</text>
+  <text x="410" y="128" font-size="11" fill="#1e293b">   ・当日Teams自分宛メンションの返信漏れを検出</text>
+  <text x="410" y="150" font-size="11" font-weight="bold" fill="#1e6b45">5. 毎朝9時（翌朝）の引き継ぎスケジュール</text>
+  <text x="410" y="168" font-size="11" fill="#1e293b">   ・前日投稿の未完了項目（取り消し線なし）を自動抽出</text>
+  <text x="410" y="182" font-size="11" fill="#1e293b">   ※標準Copilotの「プロンプトをスケジュール」で設定可</text>
+  <rect x="24" y="200" width="712" height="32" rx="6" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
+  <text x="36" y="220" font-size="11" font-weight="bold" fill="#17375e">定着のコツ：全部一度に導入せず1つから着手。定期プロンプトは「通知慣れ」を防ぐ閲覧習慣とセットで回す。</text>
+</svg></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.youtube.com/watch?v=iw80df5di-Y" target="_blank" rel="noopener">【タスク管理】Teams・Copilotを使って漏れ防止＆リマインド術5選</a></li></ul></div>
+    <div class="related"><h4>関連記事</h4><ul><li><a href="article-610.html">オフィスで活躍するスノーピーク製品4選を紹介</a><span class="rdate">2026-12-18</span></li><li><a href="article-549.html">M365 Copilot時短術、日常4実務の3段階自動化手順</a><span class="rdate">2026-12-16</span></li><li><a href="article-511.html">Excel Power Query で在庫の二重管理を脱却――出荷実績 CSV・在庫マスター・取引先キープ情報を統合しワンクリックで自動更新する構築手順</a><span class="rdate">2026-12-13</span></li></ul></div>
+    <div class="pn"><a href="article-653.html">← 前の記事：ローカルAI完全入門と複数生成AIのハイブリッド使い分け・共通メモリ運用術</a></div>
+  </article>
+  </div>
+</div>
+<script>
+const SLIM = [{"date": "2026-12-20", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-20", "subcategory": "ai-related", "related": []}, {"date": "2026-12-20", "subcategory": "microsoft", "related": []}, {"date": "2026-12-20", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-20", "subcategory": "codex", "related": []}, {"date": "2026-12-20", "subcategory": "claude", "related": []}, {"date": "2026-12-20", "subcategory": "android", "related": []}, {"date": "2026-12-20", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-20", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-20", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-20", "subcategory": "workspace", "related": []}, {"date": "2026-12-20", "subcategory": "m365-other", "related": []}, {"date": "2026-12-20", "subcategory": "m365-other", "related": []}, {"date": "2026-12-20", "subcategory": "apple", "related": []}, {"date": "2026-12-20", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-20", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-20", "subcategory": "defender", "related": []}, {"date": "2026-12-20", "subcategory": "defender", "related": []}, {"date": "2026-12-20", "subcategory": "defender", "related": []}, {"date": "2026-12-20", "subcategory": "intune", "related": []}, {"date": "2026-12-20", "subcategory": "wsus", "related": []}, {"date": "2026-12-20", "subcategory": "windows", "related": []}, {"date": "2026-12-20", "subcategory": "windows", "related": []}, {"date": "2026-12-19", "subcategory": "antigravity-video", "related": []}, {"date": "2026-12-19", "subcategory": "ai-related", "related": []}, {"date": "2026-12-19", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-19", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-19", "subcategory": "claude-code", "related": []}, {"date": "2026-12-19", "subcategory": "claude", "related": []}, {"date": "2026-12-19", "subcategory": "gemini", "related": []}, {"date": "2026-12-19", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-19", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-19", "subcategory": "workspace", "related": []}, {"date": "2026-12-19", "subcategory": "power-platform", "related": []}, {"date": "2026-12-19", "subcategory": "m365-other", "related": []}, {"date": "2026-12-19", "subcategory": "entra", "related": []}, {"date": "2026-12-19", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-19", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-19", "subcategory": "defender", "related": []}, {"date": "2026-12-19", "subcategory": "defender", "related": []}, {"date": "2026-12-19", "subcategory": "intune", "related": []}, {"date": "2026-12-19", "subcategory": "wsus", "related": []}, {"date": "2026-12-19", "subcategory": "windows", "related": []}, {"date": "2026-12-19", "subcategory": "windows", "related": []}, {"date": "2026-12-18", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-18", "subcategory": "muse", "related": []}, {"date": "2026-12-18", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-18", "subcategory": "claude-code", "related": []}, {"date": "2026-12-18", "subcategory": "gemini", "related": []}, {"date": "2026-12-18", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-18", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-18", "subcategory": "workspace", "related": []}, {"date": "2026-12-18", "subcategory": "power-platform", "related": []}, {"date": "2026-12-18", "subcategory": "power-platform", "related": []}, {"date": "2026-12-18", "subcategory": "m365-other", "related": []}, {"date": "2026-12-18", "subcategory": "m365-other", "related": []}, {"date": "2026-12-18", "subcategory": "graph", "related": []}, {"date": "2026-12-18", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-18", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-18", "subcategory": "defender", "related": []}, {"date": "2026-12-18", "subcategory": "defender", "related": []}, {"date": "2026-12-18", "subcategory": "intune", "related": []}, {"date": "2026-12-18", "subcategory": "intune", "related": []}, {"date": "2026-12-18", "subcategory": "wsus", "related": []}, {"date": "2026-12-18", "subcategory": "windows", "related": []}, {"date": "2026-12-18", "subcategory": "windows", "related": []}, {"date": "2026-12-17", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-17", "subcategory": "ai-related", "related": []}, {"date": "2026-12-17", "subcategory": "ai-related", "related": []}, {"date": "2026-12-17", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-17", "subcategory": "claude-code", "related": []}, {"date": "2026-12-17", "subcategory": "antigravity", "related": []}, {"date": "2026-12-17", "subcategory": "gemini", "related": []}, {"date": "2026-12-17", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-17", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-17", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-17", "subcategory": "workspace", "related": []}, {"date": "2026-12-17", "subcategory": "workspace", "related": []}, {"date": "2026-12-17", "subcategory": "power-platform", "related": []}, {"date": "2026-12-17", "subcategory": "power-platform", "related": []}, {"date": "2026-12-17", "subcategory": "m365-other", "related": []}, {"date": "2026-12-17", "subcategory": "m365-other", "related": []}, {"date": "2026-12-17", "subcategory": "entra", "related": []}, {"date": "2026-12-17", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-17", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-17", "subcategory": "defender", "related": []}, {"date": "2026-12-17", "subcategory": "defender", "related": []}, {"date": "2026-12-17", "subcategory": "intune", "related": []}, {"date": "2026-12-17", "subcategory": "windows", "related": []}, {"date": "2026-12-16", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-16", "subcategory": "ai-related", "related": []}, {"date": "2026-12-16", "subcategory": "gemini", "related": []}, {"date": "2026-12-16", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-16", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-16", "subcategory": "workspace", "related": []}, {"date": "2026-12-16", "subcategory": "power-platform", "related": []}, {"date": "2026-12-16", "subcategory": "m365-other", "related": []}, {"date": "2026-12-16", "subcategory": "m365-other", "related": []}, {"date": "2026-12-16", "subcategory": "apple", "related": []}, {"date": "2026-12-16", "subcategory": "entra", "related": []}, {"date": "2026-12-16", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-16", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-16", "subcategory": "defender", "related": []}, {"date": "2026-12-16", "subcategory": "defender", "related": []}, {"date": "2026-12-16", "subcategory": "defender", "related": []}, {"date": "2026-12-16", "subcategory": "intune", "related": []}, {"date": "2026-12-16", "subcategory": "intune", "related": []}, {"date": "2026-12-16", "subcategory": "wsus", "related": []}, {"date": "2026-12-16", "subcategory": "wsus", "related": []}, {"date": "2026-12-16", "subcategory": "windows", "related": []}, {"date": "2026-12-16", "subcategory": "windows", "related": []}, {"date": "2026-12-15", "subcategory": "defender", "related": []}, {"date": "2026-12-15", "subcategory": "defender", "related": []}, {"date": "2026-12-15", "subcategory": "defender", "related": []}, {"date": "2026-12-15", "subcategory": "defender", "related": []}, {"date": "2026-12-15", "subcategory": "wsus", "related": []}, {"date": "2026-12-15", "subcategory": "ai-related", "related": []}, {"date": "2026-12-15", "subcategory": "claude-code", "related": []}, {"date": "2026-12-15", "subcategory": "gemini", "related": []}, {"date": "2026-12-15", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-15", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-15", "subcategory": "workspace", "related": []}, {"date": "2026-12-15", "subcategory": "power-platform", "related": []}, {"date": "2026-12-15", "subcategory": "m365-other", "related": []}, {"date": "2026-12-15", "subcategory": "m365-other", "related": []}, {"date": "2026-12-15", "subcategory": "m365-other", "related": []}, {"date": "2026-12-15", "subcategory": "m365-other", "related": []}, {"date": "2026-12-15", "subcategory": "apple", "related": []}, {"date": "2026-12-15", "subcategory": "entra", "related": []}, {"date": "2026-12-15", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-15", "subcategory": "windows", "related": []}, {"date": "2026-12-15", "subcategory": "windows", "related": []}, {"date": "2026-12-14", "subcategory": "antigravity-video", "related": []}, {"date": "2026-12-14", "subcategory": "ai-related", "related": []}, {"date": "2026-12-14", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-14", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-14", "subcategory": "claude", "related": []}, {"date": "2026-12-14", "subcategory": "power-platform", "related": []}, {"date": "2026-12-14", "subcategory": "m365-other", "related": []}, {"date": "2026-12-14", "subcategory": "entra", "related": []}, {"date": "2026-12-14", "subcategory": "defender", "related": []}, {"date": "2026-12-14", "subcategory": "defender", "related": []}, {"date": "2026-12-14", "subcategory": "windows", "related": []}, {"date": "2026-12-13", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-13", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-13", "subcategory": "ai-related", "related": []}, {"date": "2026-12-13", "subcategory": "codex", "related": []}, {"date": "2026-12-13", "subcategory": "claude", "related": []}, {"date": "2026-12-13", "subcategory": "google-other", "related": []}, {"date": "2026-12-13", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-13", "subcategory": "power-platform", "related": []}, {"date": "2026-12-13", "subcategory": "m365-other", "related": []}, {"date": "2026-12-13", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-13", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-13", "subcategory": "defender", "related": []}, {"date": "2026-12-13", "subcategory": "defender", "related": []}, {"date": "2026-12-13", "subcategory": "wsus", "related": []}, {"date": "2026-12-13", "subcategory": "wsus", "related": []}, {"date": "2026-12-13", "subcategory": "windows", "related": []}, {"date": "2026-12-12", "subcategory": "ai-related", "related": []}, {"date": "2026-12-12", "subcategory": "claude-code", "related": []}, {"date": "2026-12-12", "subcategory": "gemini", "related": []}, {"date": "2026-12-12", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-12", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-12", "subcategory": "workspace", "related": []}, {"date": "2026-12-12", "subcategory": "power-platform", "related": []}, {"date": "2026-12-12", "subcategory": "m365-other", "related": []}, {"date": "2026-12-12", "subcategory": "entra", "related": []}, {"date": "2026-12-12", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-12", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-12", "subcategory": "defender", "related": []}, {"date": "2026-12-12", "subcategory": "defender", "related": []}, {"date": "2026-12-12", "subcategory": "defender", "related": []}, {"date": "2026-12-12", "subcategory": "defender", "related": []}, {"date": "2026-12-12", "subcategory": "intune", "related": []}, {"date": "2026-12-12", "subcategory": "wsus", "related": []}, {"date": "2026-12-12", "subcategory": "wsus", "related": []}, {"date": "2026-12-12", "subcategory": "windows", "related": []}, {"date": "2026-12-11", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-11", "subcategory": "ai-related", "related": []}, {"date": "2026-12-11", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-11", "subcategory": "antigravity", "related": []}, {"date": "2026-12-11", "subcategory": "gemini", "related": []}, {"date": "2026-12-11", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-11", "subcategory": "workspace", "related": []}, {"date": "2026-12-11", "subcategory": "power-platform", "related": []}, {"date": "2026-12-11", "subcategory": "m365-other", "related": []}, {"date": "2026-12-11", "subcategory": "apple", "related": []}, {"date": "2026-12-11", "subcategory": "entra", "related": []}, {"date": "2026-12-11", "subcategory": "graph", "related": []}, {"date": "2026-12-11", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-11", "subcategory": "defender", "related": []}, {"date": "2026-12-11", "subcategory": "defender", "related": []}, {"date": "2026-12-11", "subcategory": "defender", "related": []}, {"date": "2026-12-11", "subcategory": "defender", "related": []}, {"date": "2026-12-11", "subcategory": "intune", "related": []}, {"date": "2026-12-11", "subcategory": "wsus", "related": []}, {"date": "2026-12-11", "subcategory": "wsus", "related": []}, {"date": "2026-12-11", "subcategory": "windows", "related": []}, {"date": "2026-12-11", "subcategory": "windows", "related": []}, {"date": "2026-12-10", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-10", "subcategory": "ai-related", "related": []}, {"date": "2026-12-10", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-10", "subcategory": "claude", "related": []}, {"date": "2026-12-10", "subcategory": "google-other", "related": []}, {"date": "2026-12-10", "subcategory": "gemini", "related": []}, {"date": "2026-12-10", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-10", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-10", "subcategory": "workspace", "related": []}, {"date": "2026-12-10", "subcategory": "m365-other", "related": []}, {"date": "2026-12-10", "subcategory": "entra", "related": []}, {"date": "2026-12-10", "subcategory": "graph", "related": []}, {"date": "2026-12-10", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-10", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-10", "subcategory": "defender", "related": []}, {"date": "2026-12-10", "subcategory": "defender", "related": []}, {"date": "2026-12-10", "subcategory": "defender", "related": []}, {"date": "2026-12-10", "subcategory": "defender", "related": []}, {"date": "2026-12-10", "subcategory": "intune", "related": []}, {"date": "2026-12-10", "subcategory": "wsus", "related": []}, {"date": "2026-12-10", "subcategory": "windows", "related": []}, {"date": "2026-12-10", "subcategory": "windows", "related": []}, {"date": "2026-12-09", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-09", "subcategory": "ai-related", "related": []}, {"date": "2026-12-09", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-09", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-09", "subcategory": "claude", "related": []}, {"date": "2026-12-09", "subcategory": "android", "related": []}, {"date": "2026-12-09", "subcategory": "gemini", "related": []}, {"date": "2026-12-09", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-09", "subcategory": "workspace", "related": []}, {"date": "2026-12-09", "subcategory": "m365-other", "related": []}, {"date": "2026-12-09", "subcategory": "m365-other", "related": []}, {"date": "2026-12-09", "subcategory": "apple", "related": []}, {"date": "2026-12-09", "subcategory": "entra", "related": []}, {"date": "2026-12-09", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-09", "subcategory": "defender", "related": []}, {"date": "2026-12-09", "subcategory": "defender", "related": []}, {"date": "2026-12-09", "subcategory": "defender", "related": []}, {"date": "2026-12-09", "subcategory": "defender", "related": []}, {"date": "2026-12-09", "subcategory": "intune", "related": []}, {"date": "2026-12-09", "subcategory": "wsus", "related": []}, {"date": "2026-12-09", "subcategory": "windows", "related": []}, {"date": "2026-12-09", "subcategory": "windows", "related": []}, {"date": "2026-12-08", "subcategory": "ai-related", "related": []}, {"date": "2026-12-08", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-08", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-08", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-08", "subcategory": "claude-code", "related": []}, {"date": "2026-12-08", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-08", "subcategory": "workspace", "related": []}, {"date": "2026-12-08", "subcategory": "power-platform", "related": []}, {"date": "2026-12-08", "subcategory": "m365-other", "related": []}, {"date": "2026-12-08", "subcategory": "entra", "related": []}, {"date": "2026-12-08", "subcategory": "graph", "related": []}, {"date": "2026-12-08", "subcategory": "defender", "related": []}, {"date": "2026-12-08", "subcategory": "defender", "related": []}, {"date": "2026-12-08", "subcategory": "defender", "related": []}, {"date": "2026-12-08", "subcategory": "defender", "related": []}, {"date": "2026-12-08", "subcategory": "defender", "related": []}, {"date": "2026-12-08", "subcategory": "intune", "related": []}, {"date": "2026-12-08", "subcategory": "wsus", "related": []}, {"date": "2026-12-08", "subcategory": "windows", "related": []}, {"date": "2026-12-08", "subcategory": "windows", "related": []}, {"date": "2026-12-08", "subcategory": "windows", "related": []}, {"date": "2026-12-07", "subcategory": "ai-related", "related": []}, {"date": "2026-12-07", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-07", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-07", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-07", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-07", "subcategory": "claude-code", "related": []}, {"date": "2026-12-07", "subcategory": "claude-code", "related": []}, {"date": "2026-12-07", "subcategory": "m365-other", "related": []}, {"date": "2026-12-07", "subcategory": "m365-other", "related": []}, {"date": "2026-12-07", "subcategory": "apple", "related": []}, {"date": "2026-12-07", "subcategory": "apple", "related": []}, {"date": "2026-12-07", "subcategory": "entra", "related": []}, {"date": "2026-12-07", "subcategory": "entra", "related": []}, {"date": "2026-12-07", "subcategory": "defender", "related": []}, {"date": "2026-12-07", "subcategory": "defender", "related": []}, {"date": "2026-12-07", "subcategory": "defender", "related": []}, {"date": "2026-12-07", "subcategory": "defender", "related": []}, {"date": "2026-12-07", "subcategory": "windows", "related": []}, {"date": "2026-12-07", "subcategory": "windows", "related": []}, {"date": "2026-12-07", "subcategory": "windows", "related": []}, {"date": "2026-12-07", "subcategory": "windows", "related": []}, {"date": "2026-12-06", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-06", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-06", "subcategory": "ai-related", "related": []}, {"date": "2026-12-06", "subcategory": "android", "related": []}, {"date": "2026-12-06", "subcategory": "gemini", "related": []}, {"date": "2026-12-06", "subcategory": "antigravity", "related": []}, {"date": "2026-12-06", "subcategory": "claude-code", "related": []}, {"date": "2026-12-06", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-06", "subcategory": "m365-other", "related": []}, {"date": "2026-12-06", "subcategory": "apple", "related": []}, {"date": "2026-12-06", "subcategory": "apple", "related": []}, {"date": "2026-12-06", "subcategory": "apple", "related": []}, {"date": "2026-12-06", "subcategory": "apple", "related": []}, {"date": "2026-12-06", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-06", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-06", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-06", "subcategory": "defender", "related": []}, {"date": "2026-12-06", "subcategory": "defender", "related": []}, {"date": "2026-12-06", "subcategory": "windows", "related": []}, {"date": "2026-12-06", "subcategory": "windows", "related": []}, {"date": "2026-12-06", "subcategory": "windows", "related": []}, {"date": "2026-12-06", "subcategory": "windows", "related": []}, {"date": "2026-12-05", "subcategory": "claude-code", "related": []}, {"date": "2026-12-05", "subcategory": "claude", "related": []}, {"date": "2026-12-05", "subcategory": "google-other", "related": []}, {"date": "2026-12-05", "subcategory": "android", "related": []}, {"date": "2026-12-05", "subcategory": "gemini-enterprise", "related": []}, {"date": "2026-12-05", "subcategory": "workspace", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "m365-other", "related": []}, {"date": "2026-12-05", "subcategory": "apple", "related": []}, {"date": "2026-12-05", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "defender", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-05", "subcategory": "windows", "related": []}, {"date": "2026-12-04", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-04", "subcategory": "claude-code", "related": []}, {"date": "2026-12-04", "subcategory": "gemini", "related": []}, {"date": "2026-12-04", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-04", "subcategory": "workspace", "related": []}, {"date": "2026-12-04", "subcategory": "power-platform", "related": []}, {"date": "2026-12-04", "subcategory": "m365-other", "related": []}, {"date": "2026-12-04", "subcategory": "m365-other", "related": []}, {"date": "2026-12-04", "subcategory": "m365-other", "related": []}, {"date": "2026-12-04", "subcategory": "apple", "related": []}, {"date": "2026-12-04", "subcategory": "entra", "related": []}, {"date": "2026-12-04", "subcategory": "entra", "related": []}, {"date": "2026-12-04", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "defender", "related": []}, {"date": "2026-12-04", "subcategory": "windows", "related": []}, {"date": "2026-12-04", "subcategory": "windows", "related": []}, {"date": "2026-12-04", "subcategory": "windows", "related": []}, {"date": "2026-12-03", "subcategory": "shigodeki", "related": []}, {"date": "2026-12-03", "subcategory": "ai-related", "related": []}, {"date": "2026-12-03", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-03", "subcategory": "claude", "related": []}, {"date": "2026-12-03", "subcategory": "android", "related": []}, {"date": "2026-12-03", "subcategory": "antigravity", "related": []}, {"date": "2026-12-03", "subcategory": "gemini", "related": []}, {"date": "2026-12-03", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-03", "subcategory": "workspace", "related": []}, {"date": "2026-12-03", "subcategory": "power-platform", "related": []}, {"date": "2026-12-03", "subcategory": "m365-other", "related": []}, {"date": "2026-12-03", "subcategory": "apple", "related": []}, {"date": "2026-12-03", "subcategory": "entra", "related": []}, {"date": "2026-12-03", "subcategory": "graph", "related": []}, {"date": "2026-12-03", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-03", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-03", "subcategory": "defender", "related": []}, {"date": "2026-12-03", "subcategory": "defender", "related": []}, {"date": "2026-12-03", "subcategory": "intune", "related": []}, {"date": "2026-12-03", "subcategory": "wsus", "related": []}, {"date": "2026-12-03", "subcategory": "windows", "related": []}, {"date": "2026-12-03", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "jitsumu-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-related", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "android", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "gemini", "related": []}, {"date": "2026-12-02", "subcategory": "claude", "related": []}, {"date": "2026-12-02", "subcategory": "chatgpt-enterprise", "related": []}, {"date": "2026-12-02", "subcategory": "apple", "related": []}, {"date": "2026-12-02", "subcategory": "power-platform", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "m365-other", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "windows", "related": []}, {"date": "2026-12-02", "subcategory": "intune", "related": []}, {"date": "2026-12-02", "subcategory": "entra", "related": []}, {"date": "2026-12-02", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "apple", "related": []}, {"date": "2026-12-01", "subcategory": "m365-copilot", "related": []}, {"date": "2026-12-01", "subcategory": "windows", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "ai-industry", "related": []}, {"date": "2026-12-01", "subcategory": "google-other", "related": []}, {"date": "2026-12-01", "subcategory": "antigravity", "related": []}, {"date": "2026-12-01", "subcategory": "chatgpt", "related": []}, {"date": "2026-12-01", "subcategory": "claude", "related": []}];
+const TAG_LABELS = {"windows": "Windows", "wsus": "更新管理", "intune": "Intune", "defender": "Defender", "entra": "Entra", "m365-copilot": "Microsoft 365 Copilot", "graph": "Microsoft Graph API", "m365-other": "Microsoft 365 その他", "microsoft": "Microsoft", "power-platform": "Power Platform", "apple": "Apple（Mac・iPhone）", "gemini-enterprise": "Gemini Enterprise", "chatgpt-enterprise": "ChatGPT Enterprise", "gemini": "Gemini", "antigravity": "Antigravity", "workspace": "Google Workspace", "android": "Android", "google-other": "Google その他", "claude": "Claude", "claude-code": "Claude Code", "chatgpt": "ChatGPT", "codex": "Codex", "meta": "Meta", "ai-industry": "AI業界・政策", "buzz": "バズ・トレンド", "video-news": "動画ニュース", "ai-related": "AI関連", "antigravity-video": "Antigravity", "muse": "muse", "shigodeki": "しごでき", "jitsumu-related": "実務関連"};
+const GROUPS = [
+  ["仕事に直結", ["microsoft","windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
+];
+const CH_LINKS = {};
+const ARCHIVES = [{"ym": "2026-12", "count": 401, "current": true}, {"ym": "2026-11", "count": 33, "current": false}];
+const PAGE_MONTH = "2026-12";
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory].filter(Boolean);
+const params = new URLSearchParams(location.search);
+const newOnlyMode = params.get("new") === "1";
+const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
+const c = {}, nt = new Set();
+base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
+SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  h += archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+  nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
+document.getElementById("newOnly").checked = newOnlyMode;
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<a class="totop" href="#" title="トップへ戻る">↑</a>
+</body>
+</html>
