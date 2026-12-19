@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レッチェ対インテル、「コンフォタブリー・ナム」風の感情麻痺 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025831.html">← 前の記事<span class="pn-title">GdSの採点表 ― バレッラは8点、プロヴェデルは好印象。2点の課題あり。</span></a></div><div class="pn right"><a href="news-1024506.html">次の記事 →<span class="pn-title">キヴの怒りは強烈なメッセージだ。</span></a></div></nav>
+<h1>レッチェ対インテル、「コンフォタブリー・ナム」風の感情麻痺</h1>
+<div class="meta"><span class="cat">クラブ</span><time>2026-12-19 16:00 JST</time></div>
+<div class="article-body">
+<p>勝利は必然であり、そして実際に勝利を収めた。したがって、2026年のサッカー界における直近の激動の中で、インテルのスケジュールにおける最初の突破口が開かれたと断言しても、差し支えないだろう。勝ち星に恵まれず低迷するトリノにホームで大敗し、依然として明らかな傷を負い動揺しているチームは、順位の危うさという重荷を背負い、観客が騒々しく不満を漏らすレッチェのアウェイ戦に乗り込んだ。ミラノ勢が挙げた1-5というスコアは、セリエAとUEFAチャンピオンズリーグを合わせて3試合続いていた無勝の連鎖を断ち切るとともに、わずか数時間前に同地域のフロジノーネに驚異的な番狂わせを演じたラツィオとの勝ち点差5を維持することとなった。通常、これほど一方的で、少なくとも統計上は議論の余地のない結果を分析する際、真っ先に湧き上がるのは、心身を酔わせるような全体的な安堵感である。</p>
+<p>考えてみれば当然のことだ。ミラノのチームはさらに5得点を重ね、わずか16試合でリーグ戦48ゴールに到達し、得点面での歴史的記録に肉薄した（この時点で、セリエAで同数以上の得点（この場合は50ゴール）を挙げていた最後のチームは、1958/59シーズンのフィオレンティーナであった――注）。こうした一連の要素を切り離して見れば、容赦なく、不屈で、止まることを知らず、ほぼ欠点のないチームという構図が浮かび上がるだろう。残念ながら、今この瞬間のこの爆発的な攻撃力は、ピンク・フロイド風の一種の「感情麻酔」のような役割しか果たせない。</p>
+<p>「ほんの小さな針刺し傷。だが、少し気分が悪くなるかもしれない」</p>
+<p>1979年当時の音楽ファンは、ピンク・フロイドの『ザ・ウォール』のようなアルバムを受け入れる準備ができていなかった。1973年の傑作『狂気』が70年代初頭のポップカルチャーや音楽シーンを揺るがしたが、このイギリスのカルテットによる11作目の作品は、さらに状況を一変させようとした。この傑作の原動力となったのは、ベーシスト兼ヴォーカリストのロジャー・ウォーターズである。彼は、幼少期から思春期にかけて数え切れないほどの心理的トラウマを経験したロックスター、ピンクというキャラクターに基づいたロック・オペラを創り出すという構想を打ち出した。ピンクは外界から自分を隔離するため、周囲に精神的な「壁」を築き始める。実際、アルバムに収録された26曲のすべてが、主人公が外界に対して抱く孤立感や抵抗感を軸に展開している。その中でも、グループを代表する楽曲の一つである「Comfortably Numb」（イタリア語で「心地よく麻痺して」）が際立っている。</p>
+<p>この曲は、ピンクと、彼を絶えず苛む精神的な苦痛に対して一時的に「無感覚」にするための鎮静剤を投与しに来た医師との対話を描いている。それは、束の間の安らぎを与えるためである。予想通り、その効果はキャラクターがコンサートでパフォーマンスを行うのに必要な時間だけ持続し、その後は再び彼を自らの悪夢へと突き落とす。したがって、我らがピンクが味わう束の間の平穏と、サレントでの勝利後にインテルが味わった安堵感との間には、ある種の類似性がある。</p>
+<p>数字にも裏付けられたネラッズーリの攻撃力が盤石であることは明白だが、その一方で、もはや使い古された（そして何度も、何度も、何度も繰り返された）「失点の多さ」というテーマが決定的な役割を果たしている。この試合では、バレッラのセリエA初の2得点、安定感を増し続けるエスポージトのリーグ戦9点目、テュラムの2桁得点、そしてボニーのダメ押しゴールが記憶に残るだろう。しかし、レッチェ側の不手際と、依然として好調なプロヴェデルの反応の速さによって潰された数多くのチャンスを無視することは、ミラノのクラブにとって非難されるべき自己批判の欠如と言わざるを得ない。前半の開始直後は、「まさにパニック」という言葉で要約できるだろう。開始5分も経たないうちに、ンゴムがクロスバーを直撃し、イタリアリーグでの初ゴールを目前にした。ここからして、出だしは決して好調とは言えない。10分弱が経過した頃、ネラッズーリはファタによる決定的なタップインを免れた。彼は次々と繰り出される巧みなパスに気を取られ、コーナーキックからの展開で至近距離からシュートを打つことができなかった。これがこの夜、2度目のヒヤリとする場面となった。</p>
+<p>しかし、ここでエスポージトとバレッラが得点を挙げ、キヴ率いる選手たちに息を吹き込んだかに見えた。とはいえ、プーリア勢はひるむことなく、グエッベルス（ネラッズーリのGKが低い姿勢で飛び出して阻止）、そしてファタによって、2度にわたって点差を縮めるチャンスを迎えた。そして、試合の行方を事実上決定づけたのは、サルデーニャ出身のミッドフィルダーによる2点目のゴールだった。だが、ミラノの面々にとって、打ちのめされた相手を完封するのはあまりに不作法に思えたのだろう、案の定、失点を喫した。右サイドからの攻撃でビセックが呆然とする中、ムヒタリアンの極めて稚拙なボール処理からグエッベルスにボールを奪われ、そのままゴールに叩き込まれた。これがホームチームにとって最後の輝きとなり、その後はテュラムとボニーの得点によって完全に突き放された。こうして、わずか16節で25失点という数字に達した。あまりにも多すぎる数字である。</p>
+<p>攻撃が機能していることは周知の通りだが、このあまりにお粗末な守備は依然として現実であり、麻酔の効果が切れるにつれ、我々は自らの「亡霊」に立ち向かわざるを得なくなる。またしてもだ。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Lecce-Inter, l&#x27;anestesia emotiva in stile &quot;Comfortably Numb&quot;</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/lecce-inter-anestesia-emotiva-stile-comfortably-numb-1025823" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025831.html">← 前の記事<span class="pn-title">GdSの採点表 ― バレッラは8点、プロヴェデルは好印象。2点の課題あり。</span></a></div><div class="pn right"><a href="news-1024506.html">次の記事 →<span class="pn-title">キヴの怒りは強烈なメッセージだ。</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-19 18:14 更新。</footer>
+</div>
+</div>
+</body>
+</html>
