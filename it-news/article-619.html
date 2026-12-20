@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -133,7 +141,7 @@
 <p>② 運用自動化や社内業務向けに導入・検証している <strong>AI エージェントの権限設計</strong> を見直し、永続的な高権限を排除して JIT 時限特権＋機密操作の人間承認ゲートを組み込む。</p>
 <p>③ 既存の特権運用者に対し、必要最小限の下位ロールのみを有効化する運用手順と、PIM カスタム拡張（チケット番号照合や外部通知連携等）の活用可否を検討する。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-label="Microsoft Entra PIM による人間とAIエージェント向け Just-in-Time 特権アクセス制御の全体像" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" role="img" aria-label="Microsoft Entra PIM による人間とAIエージェント向け Just-in-Time 特権アクセス制御の全体像" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="240" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">Microsoft Entra PIM：人間・AIエージェント共通の JIT 特権制御</text>
   <rect x="24" y="48" width="218" height="136" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
@@ -166,7 +174,7 @@
   <text x="530" y="168" font-size="11" fill="#1e6b45">・アプリ・AI操作の被害極小化</text>
   <rect x="24" y="196" width="712" height="30" rx="6" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="215" font-size="11" font-weight="bold" fill="#17375e">設計要点：常時特権（Standing Access）を廃止し、AIエージェントにも人間と同等の時限特権と承認統制を適用する。</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://petri.com/microsoft-entra-pim-azure-vms-ai-agents/" target="_blank" rel="noopener">Petri IT Knowledgebase — Microsoft Expands Entra PIM With Just-in-Time Access for Azure VMs and AI Agents</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-556.html">Microsoft Entra agent と Dataverse の連携機能が追加（2026年12月）</a><span class="rdate">2026-12-17</span></li><li><a href="article-539.html">Entra PIM刷新、開発・本番VMへJIT特権を拡大</a><span class="rdate">2026-12-16</span></li><li><a href="article-515.html">【続報】Entra.News 深掘り解説：Microsoft Entra Dynamic Permissions――AI エージェントへの常時権限を廃しタスク単位の一時権限で最小権限を実現</a><span class="rdate">2026-12-15</span></li></ul></div>
     <div class="pn"><a href="article-618.html">← 前の記事：MC1518034：Clipchamp AI動画作成に管理者制御追加</a><a class="next" href="article-620.html">次の記事：Exchange Online SMTP基本認証廃止、50件一時例外追加 →</a></div>
@@ -237,6 +245,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
