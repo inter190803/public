@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -131,7 +139,7 @@
 <p class="desc">② GitHub EMU を Entra ID と SCIM 連携している組織では、同姓同名や異動時のアカウント競合手順を運用マニュアルへ組み込んでおく。</p>
 <p class="desc">③ APIM で外部 Redis キャッシュを利用している場合は、アクセスキーのローテーション負担と漏洩リスクを断つため、マネージド ID 認証への切り替えを検証する。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 225" role="img" aria-label="Microsoft MCP Server for IT Admins の人間承認付き書き込みと Entra ID 動的権限の仕組み" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 225" role="img" aria-label="Microsoft MCP Server for IT Admins の人間承認付き書き込みと Entra ID 動的権限の仕組み" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="225" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">Microsoft MCP Server for IT Admins と Entra ID 動的権限の制御フロー</text>
   <rect x="24" y="54" width="176" height="108" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
@@ -155,7 +163,7 @@
   <text x="630" y="136" font-size="10.5" fill="#475569" text-anchor="middle">（操作履歴・権限境界を監査可能）</text>
   <rect x="24" y="176" width="712" height="32" rx="6" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="196" font-size="11" font-weight="bold" fill="#17375e">あわせて確認：Entra ID × GitHub EMU ユーザー名衝突解消手順 ＆ APIM 外部 Redis のキーレス認証対応も公開</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://entra.news/p/microsofts-mcp-server-for-it-admins" target="_blank" rel="noopener">Entra.News — Microsoft’s MCP Server for IT Admins: Write Actions, CIMD and Dynamic Permissions</a></li><li><a href="https://techcommunity.microsoft.com/t5/microsoft-developer-community/resolve-github-emu-username-conflicts-with-microsoft-entra-id/ba-p/4576284" target="_blank" rel="noopener">Microsoft Tech Community — Resolve GitHub EMU Username Conflicts with Microsoft Entra ID</a></li><li><a href="https://techcommunity.microsoft.com/t5/azure-integration-services-blog/announcing-managed-identity-authentication-for-external-redis/ba-p/4580414" target="_blank" rel="noopener">Microsoft Tech Community — Announcing managed identity authentication for external Redis cache in Azure API Management</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-619.html">Entra PIMが拡張、Azure VMとAIエージェントへJIT適用</a><span class="rdate">2026-12-19</span></li><li><a href="article-556.html">Microsoft Entra agent と Dataverse の連携機能が追加（2026年12月）</a><span class="rdate">2026-12-17</span></li><li><a href="article-539.html">Entra PIM刷新、開発・本番VMへJIT特権を拡大</a><span class="rdate">2026-12-16</span></li></ul></div>
     <div class="pn"><a href="article-417.html">← 前の記事：Microsoft Graph 仕様変更＆対応クライアント更新――新規 Teams チャネルの既定レイアウトが「Threads」へ変更（MC1530957）＆ Thunderbird v162.0 が Graph 共有メールボックス対応</a><a class="next" href="article-419.html">次の記事：Microsoft 365 運用・移行アップデート3選――Exchange Online SMTP AUTH の OAuth 2.0 移行手順、M365 Apps 全チャネル更新（Version 2611）、Teams 共有／プライベートチャネルの自動アーカイブ（MC1584665） →</a></div>
@@ -226,6 +234,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
