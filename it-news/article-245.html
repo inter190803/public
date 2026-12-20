@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -129,7 +137,7 @@
 <p class="li">・侵入から横展開までの時間が数時間単位へ圧縮されている現在、人手による日次ログ確認や翌営業日対応では間に合わない。Microsoft Defender や Sentinel 等の <strong>EDR／SIEM における自動攻撃中断（Automatic Attack Disruption）と即時アカウント隔離ルール</strong>が有効化されているか確認すること。</p>
 <p class="li">・FBI「Countershift」が強調する3原則（①管理権限の最小化、②防御アクションの自動化、③重要設定変更・特権操作への人間承認ゲート）を、自組織の SOC・インシデント対応計画へ落とし込みたい。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-label="AI駆動サイバー攻撃の政府機関波及と各国当局の防御アクション" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-label="AI駆動サイバー攻撃の政府機関波及と各国当局の防御アクション" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="270" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">AI 駆動サイバー攻撃の高速化（3時間未満侵入）と北米・欧州の対応</text>
   <rect x="24" y="50" width="224" height="154" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5" />
@@ -162,7 +170,7 @@
   <text x="564" y="178" font-size="11" fill="#14532d" font-weight="bold">③特権操作の人間承認</text>
   <rect x="24" y="218" width="712" height="36" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="241" font-size="11.5" fill="#17375e" font-weight="bold">最優先点検：人手の日次監視に依存せず、Defender等の自動攻撃中断と即時隔離設定を確認</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/" target="_blank" rel="noopener">BleepingComputer — Canada says AI-driven attack breached its export permit system</a></li><li><a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/" target="_blank" rel="noopener">BleepingComputer — CISA warns of hackers using AI tools to target federal agencies</a></li><li><a href="https://www.neowin.net/news/fbi-launches-countershift-campaign-as-ai-driven-attackers-gain-access-in-under-three-hours/?utm_source=rss" target="_blank" rel="noopener">Neowin — FBI launches Countershift campaign as AI-driven attackers gain access in under three hours</a></li><li><a href="https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html" target="_blank" rel="noopener">The Hacker News — Hackers Breach Canada&#x27;s Military Export Permit System Using AI Tools</a></li><li><a href="https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/" target="_blank" rel="noopener">BleepingComputer — UK probes suspected AI-powered cyberattack on pensions department</a></li><li><a href="https://www.darkreading.com/cyber-risk/canada-ai-threats-government-networks" target="_blank" rel="noopener">Dark Reading — Canada AI Threats Target Government Networks</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-651.html">米FTC・DOJ、AI人材囲い込み「リバース・アクハイヤー」を審査対象に</a><span class="rdate">2026-12-20</span></li><li><a href="article-629.html">LiteLLMプロキシに重大脆弱性2件、管理者奪取とAPI鍵窃取</a><span class="rdate">2026-12-19</span></li><li><a href="article-603.html">AIエージェントを介したサプライチェーン攻撃手法が明らかに</a><span class="rdate">2026-12-18</span></li></ul></div>
     <div class="pn"><a href="article-244.html">← 前の記事：Android 向け高度マルウェア2件に警戒――Chrome 偽装の画面盗撮型と、AI で資産評価し182銀行を狙う「Godfather Tech」</a><a class="next" href="article-246.html">次の記事：AI コーディングツール「Cursor」が「Grok Build」へ改称・全面刷新――12月7日から `@Build` 移行必須、Claude Code 設定取込にも対応 →</a></div>
@@ -233,6 +241,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
