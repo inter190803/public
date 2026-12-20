@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -134,7 +142,7 @@
 <p class="desc">③ 自動アップグレード機能を利用している場合でも、対象サーバーが正常に最新ビルドへ更新完了したかイベントログ・管理画面で実確認する。</p>
 <p class="note">※出典注記: 現時点で確認できた主要出典は単一（MSRC 公式アドバイザリ）です。修正対象バージョン番号とアップグレード前提条件は MSRC 公式ページおよび Microsoft Learn の最新情報をご確認ください。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Microsoft Entra Connect Sync 権限昇格脆弱性 CVE-2026-20961 のハイブリッドID影響経路と対策" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Microsoft Entra Connect Sync 権限昇格脆弱性 CVE-2026-20961 のハイブリッドID影響経路と対策" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="245" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">Microsoft Entra Connect Sync 権限昇格（CVE-2026-20961）の影響と防御ポイント</text>
   <rect x="24" y="54" width="200" height="124" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
@@ -162,7 +170,7 @@
   <text x="548" y="144" font-size="11" font-weight="bold" fill="#14532d">Tier 0 隔離・管理通信制限</text>
   <rect x="24" y="194" width="712" height="36" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="216" font-size="11.5" fill="#17375e" font-weight="bold">運用ポイント：修正前公開済みゼロデイのため、Entra Connect 稼働サーバー（ステージング機含む）を最優先で更新・隔離確認</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20961" target="_blank" rel="noopener">MSRC Blog — CVE-2026-20961 Microsoft Entra Connect Elevation of Privilege Vulnerability</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-619.html">Entra PIMが拡張、Azure VMとAIエージェントへJIT適用</a><span class="rdate">2026-12-19</span></li><li><a href="article-556.html">Microsoft Entra agent と Dataverse の連携機能が追加（2026年12月）</a><span class="rdate">2026-12-17</span></li><li><a href="article-539.html">Entra PIM刷新、開発・本番VMへJIT特権を拡大</a><span class="rdate">2026-12-16</span></li></ul></div>
     <div class="pn"><a href="article-389.html">← 前の記事：Microsoft 365 Copilot 管理・開発アップデート4選――Copilot Cowork 外部メール送信制限（MC1583195）、Agent Builder の Dataverse 対応（573289）、People コネクタ検証改善、Teams Q4 AI 総括</a><a class="next" href="article-391.html">次の記事：macOS 向け新 Rust 製マルウェア「LawfulRAT」を確認――仮想ディスプレイ背後にリモート操作を隠蔽しブラウザ情報を窃取 →</a></div>
@@ -233,6 +241,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
