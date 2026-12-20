@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -147,7 +155,7 @@
 <p class="li">・保守点検・設備工事・フィールドサービス・店舗巡回など <strong>外出先での入力・顧客署名・写真付き報告</strong> が発生する業務では、Google Workspace 環境に標準付帯する <strong>AppSheet</strong> を使うことで高額な専用 SaaS を導入せずに内製 DX を進められる</p>
 <p class="li">・導入検討時は、まず ① <strong>既存書式（見積・承諾・報告）と料金計算ルールの棚卸し</strong>、② <strong>Google スプレッドシートのマスター設計（顧客・商品単価・オプション）</strong>、③ <strong>最小構成での現場トライアル</strong> の3段階から着手したい</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" role="img" aria-label="AppSheet による訪問サービス業務の一気通貫フロー" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" role="img" aria-label="AppSheet による訪問サービス業務の一気通貫フロー" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="235" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">Google AppSheet 訪問サービス一気通貫アプリ：4段階の自動連携</text>
   <rect x="24" y="48" width="166" height="132" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
@@ -186,7 +194,7 @@
   <text x="586" y="148" font-size="10.5" fill="#7e22ce">→ 粗利/生産性を可視化</text>
   <rect x="24" y="192" width="712" height="30" rx="6" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="211" font-size="11" font-weight="bold" fill="#17375e">効果：帰社後30分〜1時間の報告書作成を削減し、Google スプレッドシートへ経営指標データを自動集約。</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://www.youtube.com/watch?v=F0SA4sCk5Os" target="_blank" rel="noopener">【現場アプリ公開】見積もりから報告書までほぼ自動！？牛乳屋のハウスクリーニングをAppSheetで仕組み化。</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-577.html">Google Workspaceで情報漏洩や送信ミスを防ぐ9つの設定</a><span class="rdate">2026-12-17</span></li><li><a href="article-432.html">「遠慮」が将来の自分の首を絞める理由――若手の“無料失敗期間”を活かして「なんだ、大したことない」領域を広げる行動力トレーニング</a><span class="rdate">2026-12-10</span></li><li><a href="article-334.html">ショート動画編集の工数を3時間から30分（80%以上削減）へ短縮した AI 自動化ワークフローと品質担保・ルール蓄積の実践手順</a><span class="rdate">2026-12-06</span></li></ul></div>
     <div class="pn"><a href="article-509.html">← 前の記事：GPT-6.3 Astra の実力・利用枠3倍＆Claude Code × Nano Banana 3 × Blender で構築する次世代インタラクティブ Web 制作ワークフロー</a><a class="next" href="article-511.html">次の記事：Excel Power Query で在庫の二重管理を脱却――出荷実績 CSV・在庫マスター・取引先キープ情報を統合しワンクリックで自動更新する構築手順 →</a></div>
@@ -257,6 +265,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
