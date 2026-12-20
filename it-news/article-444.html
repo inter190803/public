@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -132,7 +140,7 @@
 <p class="desc">① 現在の Entra ID バックアップ・復旧手順（RPO／RTO 要件）と、<strong>Entra Backup and Recovery Premium</strong> の保護対象（Agent ID 含む）・ライセンス要件を比較評価する。</p>
 <p class="desc">② 複数テナント（グループ会社・M&amp;A 先・検証テナント等）を運用している組織は、<strong>Role-Enabled Group Synchronization</strong> の権限境界と承認フローを確認し、手動メンテナンス削減の可能性を検証する。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Microsoft Entra ID 保護（Backup and Recovery Premium）とクロステナント同期の2大強化" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Microsoft Entra ID 保護（Backup and Recovery Premium）とクロステナント同期の2大強化" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="245" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">Microsoft Entra 2026年12月強化：ID 復旧レジリエンス ＆ マルチテナント権限同期</text>
   <rect x="24" y="50" width="348" height="136" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
@@ -153,7 +161,7 @@
   <text x="402" y="170" font-size="11" fill="#1e293b">・グループ会社間の管理権限運用ミスを低減</text>
   <rect x="24" y="200" width="712" height="32" rx="6" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="220" font-size="11" font-weight="bold" fill="#17375e">確認ポイント：ID 誤削除・攻撃時復旧の RPO/RTO 要件と、複数テナント間の特権グループ運用を見直す契機に。</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://learn.microsoft.com/en-us/entra/fundamentals/whats-new" target="_blank" rel="noopener">Microsoft Learn — What&#x27;s new in Microsoft Entra（Backup and Recovery Premium / Role-Enabled Group Synchronization）</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-619.html">Entra PIMが拡張、Azure VMとAIエージェントへJIT適用</a><span class="rdate">2026-12-19</span></li><li><a href="article-556.html">Microsoft Entra agent と Dataverse の連携機能が追加（2026年12月）</a><span class="rdate">2026-12-17</span></li><li><a href="article-539.html">Entra PIM刷新、開発・本番VMへJIT特権を拡大</a><span class="rdate">2026-12-16</span></li></ul></div>
     <div class="pn"><a href="article-443.html">← 前の記事：Microsoft Graph 2026年12月更新（Cloud Printing API GA・IT 管理者向け MCP Server の CIMD 対応＆権限簡素化）＆ PowerShell＋Graph によるコンパニオンアプリ自作実践</a><a class="next" href="article-445.html">次の記事：Apple「HomeView Software Version 27.3」公開――ChatGPT・Gemini・Claude などサードパーティ AI アシスタント連携に対応 →</a></div>
@@ -224,6 +232,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
