@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -166,7 +174,7 @@
 <p class="desc">② <strong>ローカルエージェント（第3段階）の試用は検証端末・専用フォルダに限定し、削除・外部通信・機密ファイル参照の禁止ルールを明文化する</strong></p>
 <p class="desc">③ <strong>よく使う成果物フォーマット（WBS・手順書・提案書）をスキルとして資産化する</strong></p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" role="img" aria-label="AI 活用の3段階比較（チャット・クラウド作業場・ローカル作業場 Antigravity）" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" role="img" aria-label="AI 活用の3段階比較（チャット・クラウド作業場・ローカル作業場 Antigravity）" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="235" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">AI 活用の3段階進化：チャット → クラウド作業場 → ローカル作業場（Antigravity）</text>
   <rect x="24" y="48" width="218" height="132" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
@@ -196,7 +204,7 @@
   <text x="530" y="152" font-size="11" fill="#c2410c">→ 動画手順書/編集・要統制</text>
   <rect x="24" y="192" width="712" height="30" rx="6" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="211" font-size="11" font-weight="bold" fill="#17375e">導入指針：全社展開は安全な第2段階を基本とし、第3段階は隔離フォルダ・検証端末から段階的に評価する。</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://www.youtube.com/watch?v=IqxUXCm0Mb8" target="_blank" rel="noopener">【追いついた！】Gemini 4でAntigravityがとうとう覚醒！｜PCを作業場にすればエージェントは別次元へ【Gemini/Google Workspace】</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-631.html">Antigravity企業アカウント仕様変更、AI学習強制オフ化とGemini Teamサブスク利用枠の仕組み</a><span class="rdate">2026-12-19</span></li></ul></div>
     <div class="pn"><a href="article-512.html">← 前の記事：企業版「Gemini エージェント」＆「GPT-6.3 Astra」動画・音声ネイティブ検証、Nano Banana 3 SVG 分解と常駐 AI 実用ワークフロー総まとめ</a><a class="next" href="article-507.html">次の記事：Windows 11／Server 2025「Cloud rebuild」に高度なデータ消去機能（MC1592118）＆ Intune「Remote Help」Windows 有人版 v5.2.1284.0 公開 →</a></div>
@@ -267,6 +275,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
