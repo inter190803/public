@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -138,7 +146,7 @@
 <p class="li">・<span class="mitate">見立て</span>既存の Windows Autopatch や更新リングから即時全社展開するのではなく、まずは「24H2 以降かつ 2026年2月以降の累積更新適用済み」の前提を満たすパイロットグループで、メンテナンスウィンドウ時間内に更新が完了するか（電源オフ端末の取りこぼしが起きないか）を検証したい。</p>
 <p class="li">・Edge for Business の OneDrive 直接保存は、BYOD や非管理 PC からのローカル情報持ち出し防止策として有効であり、既存の DLP／アプリ保護ポリシーとの整合を確認する価値がある。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2026/svg" viewBox="0 0 760 250" role="img" aria-label="Intune Maintenance Windows による更新制御の仕組み" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2026/svg" viewBox="0 0 760 250" role="img" aria-label="Intune Maintenance Windows による更新制御の仕組み" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">Intune SR 2611：Maintenance Windows と既存ポリシーの役割分担</text>
   <rect x="24" y="52" width="216" height="124" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.2" />
@@ -162,7 +170,7 @@
   <text x="598" y="140" font-size="11.5" fill="#1e293b">・無人稼働端末</text>
   <rect x="24" y="192" width="712" height="42" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1" />
   <text x="40" y="218" font-size="11.5" font-weight="bold" fill="#7f1d1d" textLength="676" lengthAdjust="spacingAndGlyphs">前提要件：Windows 11 24H2 以降 ＋ 2026年2月以降のセキュリティ更新適用済み端末のみ対象</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/whats-new" target="_blank" rel="noopener">Microsoft Learn — What&#x27;s new in Microsoft Intune (2611)</a></li><li><a href="https://redmondmag.com/articles/2026/11/23/microsoft-intune-adds-maintenance-window-controls-for-windows-11.aspx" target="_blank" rel="noopener">Redmondmag — Microsoft Intune Adds Maintenance Window Controls for Windows 11</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-635.html">Intune Expediteが更新遅延を回避する内部仕組みと一時停止の罠</a><span class="rdate">2026-12-20</span></li><li><a href="article-614.html">Intune年末週報、Cloud Rebuildデータ消去やVBScript廃止</a><span class="rdate">2026-12-19</span></li><li><a href="article-588.html">Outlook iOS/iPadOSでロックスクリーンカレンダーウィジェットが導入（KB番号なし）</a><span class="rdate">2026-12-18</span></li></ul></div>
     <div class="pn"><a href="article-101.html">← 前の記事：Microsoft Entra Connect Health API に情報漏洩脆弱性（11月19日修正済）――テナントメタデータと管理者連絡先の露出とフィッシング警戒</a><a class="next" href="article-106.html">次の記事：Google Cloud Run が Python 3.15・Node.js 26 に GA 対応（11/23）＆ Gemini 4 高速モデルのエージェント開発展開が拡大 →</a></div>
@@ -233,6 +241,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
