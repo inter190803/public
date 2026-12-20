@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -140,7 +148,7 @@
 <p class="li">・<span class="mitate">見立て</span>最大の二次リスクは、露出した「管理者・技術連絡先のメールアドレス」と「テナント構成情報（ライセンス種別や同期状態）」を悪用した極めて精度の高いスピアフィッシング（Microsoft サポートやセキュリティ警告を装った誘導）である。</p>
 <p class="li">・影響通知の有無にかかわらず、グローバル管理者やセキュリティ管理者など特権アカウントに対し、フィッシング耐性 MFA（FIDO2 / パスキーや証明書ベース認証）が例外なく適用されているか再点検したい。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2026/svg" viewBox="0 0 760 280" role="img" aria-label="Entra Connect Health API 脆弱性のタイムラインと露出範囲・対策" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2026/svg" viewBox="0 0 760 280" role="img" aria-label="Entra Connect Health API 脆弱性のタイムラインと露出範囲・対策" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="280" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">Entra Connect Health API 脆弱性：経緯と影響範囲の切り分け</text>
   <rect x="24" y="48" width="712" height="56" rx="8" fill="#eef2f7" stroke="#b9c8dc" stroke-width="1" />
@@ -160,7 +168,7 @@
   <text x="406" y="192" font-size="11.5" fill="#1e293b">・オンプレミス AD 構成・設定改ざん</text>
   <text x="406" y="216" font-size="11.5" font-weight="bold" fill="#14532d">【現場での確認】Service Health 確認と</text>
   <text x="406" y="236" font-size="11.5" font-weight="bold" fill="#14532d">特権アカウントのフィッシング耐性MFA点検</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://www.helpnetsecurity.com/2026/11/23/entra-connect-health-vulnerability/" target="_blank" rel="noopener">Help Net Security — Microsoft fixes Entra Connect Health API vulnerability</a></li><li><a href="https://www.scworld.com/brief/microsoft-discloses-data-breach-involving-entra-connect-health-service" target="_blank" rel="noopener">SC Media — Microsoft discloses data breach involving Entra Connect Health service</a></li><li><a href="https://www.fieldeffect.com/blog/microsoft-reports-entra-connect-health-metadata-exposure" target="_blank" rel="noopener">Field Effect — Microsoft reports Entra Connect Health metadata exposure</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-619.html">Entra PIMが拡張、Azure VMとAIエージェントへJIT適用</a><span class="rdate">2026-12-19</span></li><li><a href="article-556.html">Microsoft Entra agent と Dataverse の連携機能が追加（2026年12月）</a><span class="rdate">2026-12-17</span></li><li><a href="article-539.html">Entra PIM刷新、開発・本番VMへJIT特権を拡大</a><span class="rdate">2026-12-16</span></li></ul></div>
     <div class="pn"><a class="next" href="article-102.html">次の記事：Microsoft Intune SR 2611：Windows 更新の「メンテナンスウィンドウ」制御が本格展開――共有端末・業務時間外の再起動制御をクラウド完結で実現 →</a></div>
@@ -231,6 +239,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
