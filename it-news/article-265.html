@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -134,7 +142,7 @@
 <p class="li">・Intune 等の MDM で管理している Android 端末について、<strong>セキュリティパッチレベル `2026-12-01` 以降</strong> の適用状況をコンプライアンスポリシーで確認し、早急なアップデートを推進すること。</p>
 <p class="li">・「TZRat」は Google Play 外からの導入と開発者オプション／ADB・ユーザー補助機能の悪用が起点となるため、MDM ポリシーで <strong>提供元不明アプリのインストール（サイドロード）禁止</strong> および <strong>開発者オプション／USB・ワイヤレスデバッグの無効化</strong> が確実に強制されているか点検しておきたい。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 265" role="img" aria-label="Android 17 QPR2 セキュリティ修正85件と新型マルウェア TZRat の攻撃連鎖" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 265" role="img" aria-label="Android 17 QPR2 セキュリティ修正85件と新型マルウェア TZRat の攻撃連鎖" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="265" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">Android セキュリティ最新動向：QPR2 85件修正 ＆ 無音画面配信 RAT「TZRat」</text>
   <rect x="24" y="50" width="344" height="150" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
@@ -156,7 +164,7 @@
   <text x="406" y="176" font-size="10.5" fill="#1e293b">⑤ 100超のコマンド（PIN/パスワード窃取・削除妨害）</text>
   <rect x="24" y="214" width="712" height="36" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="237" font-size="11.5" fill="#17375e" font-weight="bold">MDM 対策：パッチレベル 2026-12-01 適用徹底 ＋ サイドロード禁止・開発者オプション/ADB 制御</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://source.android.com/docs/security/bulletin/android-17-qpr2" target="_blank" rel="noopener">Android Open Source Project — Android 17 QPR2 Security Release Notes</a></li><li><a href="https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html" target="_blank" rel="noopener">The Hacker News — Google Fixes Android Video Decoder and IMS Flaws That Could Allow RCE Without User Interaction</a></li><li><a href="https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/" target="_blank" rel="noopener">BleepingComputer — New TZRat Android malware silently livestreams victims&#x27; screens</a></li><li><a href="https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html" target="_blank" rel="noopener">The Hacker News — New TZRat Android Malware Silently Livestreams Screens</a></li><li><a href="https://www.bleepingcomputer.com/news/google/google-upgrades-android-security-and-scam-protection-features/" target="_blank" rel="noopener">BleepingComputer — Google upgrades Android security and scam protection features</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-648.html">Googlebook（Aluminium OS）初大型更新、Linux版Chrome実行に対応</a><span class="rdate">2026-12-20</span></li><li><a href="article-397.html">Android セキュリティ動向2選――Google「Android 18 Beta 1」で NFC リレー攻撃防御・Rust 製 PNG コーデック搭載 ＆ Lenovo タブレット AVB テスト鍵問題（JVN33436631）</a><span class="rdate">2026-12-09</span></li><li><a href="article-326.html">Android 18 Beta 1 続報――ロック画面ショートカット・番号付き通知バッジは既定オフ、段階的ソフトメモリ制限の除外対象も判明</a><span class="rdate">2026-12-06</span></li></ul></div>
     <div class="pn"><a href="article-264.html">← 前の記事：Google Antigravity（デスクトップ＆CLI）に「Gemini 4 Live」ネイティブ音声モードを統合</a><a class="next" href="article-266.html">次の記事：Anthropic、「Skills over MCP（β）」と「Tasks」「Elicitation」正式版を公開――Claude Code v2.1.334 は Windows Arm 版 /desktop に対応 →</a></div>
@@ -227,6 +235,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
