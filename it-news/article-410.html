@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -132,7 +140,7 @@
 <p class="desc">① 現行のアプリ棚卸しリストを「厳格な検証・リング展開が必要な基幹系アプリ」と「WinGet 自動更新へ任せられる一般ユーティリティ」へ仕分けし、EAM／サードパーティツールとの併用方針を整理する。</p>
 <p class="desc">② 端末側で WinGet（Microsoft Store／App Installer）の動作やプロキシ・ファイアウォール通信がポリシーで制限されていないか事前確認しておく。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-label="Intune の自動アプリ更新（WinGet 連携）と Enterprise App Management の役割分担" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-label="Intune の自動アプリ更新（WinGet 連携）と Enterprise App Management の役割分担" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="230" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">Microsoft Intune におけるサードパーティアプリ更新アプローチの比較</text>
   <rect x="24" y="50" width="346" height="126" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
@@ -151,7 +159,7 @@
   <text x="402" y="156" font-size="10.5" fill="#475569">※Patch My PC Publisher Preview 3.26.12032 も継続更新中</text>
   <rect x="24" y="188" width="712" height="28" rx="6" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="206" font-size="11" font-weight="bold" fill="#17375e">運用設計：業務基幹アプリは厳格なカタログ配布、一般ユーティリティは WinGet 自動更新へ棲み分ける構成を検討</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://patchmypc.com/blog/automatic-app-updates-in-intune/" target="_blank" rel="noopener">Patch My PC Blog — How Automatic App Updates in Microsoft Intune Work</a></li><li><a href="https://patchmypc.com/release-notes/preview-release/patch-my-pc-publisher-preview-version-3-26-12032-released/" target="_blank" rel="noopener">Patch My PC Blog — Patch My PC Publisher Preview Version 3.26.12032 Released</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-635.html">Intune Expediteが更新遅延を回避する内部仕組みと一時停止の罠</a><span class="rdate">2026-12-20</span></li><li><a href="article-614.html">Intune年末週報、Cloud Rebuildデータ消去やVBScript廃止</a><span class="rdate">2026-12-19</span></li><li><a href="article-588.html">Outlook iOS/iPadOSでロックスクリーンカレンダーウィジェットが導入（KB番号なし）</a><span class="rdate">2026-12-18</span></li></ul></div>
     <div class="pn"><a href="article-409.html">← 前の記事：更新管理の緊急確認3点――Windows Server 2025 帯域外ホットパッチ「KB5143439」、12月 Scan Cab（MC1584763）公開、JPCERT/CC 注意喚起と Patch Tuesday 続報</a><a class="next" href="article-411.html">次の記事：.NET Framework／ASP.NET 緊急脆弱性「NemesIIS」（CVE-2026-142748、CVSS 9.8）――公開数時間後に悪用試行確認、CISA KEV 追加（期限 12/12）＆ ISC Infocon 引き上げ →</a></div>
@@ -222,6 +230,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
