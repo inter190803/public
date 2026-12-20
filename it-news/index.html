@@ -26,6 +26,13 @@
   nav button.active .count { background: #fff; color: #17375e; }
   nav button.active .newbadge { background: #fff; color: #c00; }
   nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chips button.chip { width: auto; border: 1px solid #b9c8dc; background: #eef2f7; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; text-align: center; }
+  .chips button.chip.active { background: #17375e; color: #fff; }
+  .chips button.chip.active .count { background: #fff; color: #17375e; }
+  nav details.allcats { border-top: 1px solid #ddd; padding-top: 8px; }
+  nav details.allcats > summary { cursor: pointer; font-weight: bold; color: #17375e; padding: 4px 0; }
+
   nav details { margin: 2px 0; }
   nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
   nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
@@ -120,6 +127,11 @@ function newTags() {
   ARTICLES.filter(isNew).forEach(a => tagsOf(a).forEach(t => s.add(t)));
   return s;
 }
+function buildChips(c, nt, total) {
+  let h = '<div class="chips"><button data-tag="" class="chip' + (selectedTag===null?" active":"") + '">すべて<span class="count">' + total + '</span></button>';
+  GROUPS.forEach(([g, tags]) => { tags.filter(t => c[t]).forEach(t => { h += '<button data-tag="' + t + '" class="chip' + (selectedTag===t?" active":"") + '">' + (TAG_LABELS[t]||t) + '<span class="count">' + c[t] + '</span>' + (nt.has(t)?'<span class="newbadge">NEW</span>':"") + '</button>'; }); });
+  return h + '</div>';
+}
 function renderNav() {
   const c = counts(), nt = newTags(), nav = document.getElementById("nav"), base = baseArticles();
   let h = "";
@@ -134,7 +146,8 @@ function renderNav() {
     if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
     h += "</ul>";
   });
-  h += archiveHtml(PAGE_MONTH);
+  const groupsH = h;
+  h = buildChips(c, nt, base.length) + '<details class="allcats"><summary>カテゴリ一覧（グループ別）</summary>' + groupsH + '</details>' + archiveHtml(PAGE_MONTH);
   nav.innerHTML = h;
   nav.querySelectorAll("button").forEach(b => b.onclick = () => { selectedTag = b.dataset.tag || null; renderList(); renderNav(); });
   nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
