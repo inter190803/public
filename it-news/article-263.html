@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -131,7 +139,7 @@
 <p class="li">・音声対話アプリや社内問い合わせボットを Gemini API で検証・開発している場合は、Gemini Live API の変更履歴を確認し、`gemini-4-live` の `thinking_level` 設定と `Proactive Video` の応答精度・コストを評価したい。</p>
 <p class="li">・法人向け <strong>Gemini for business</strong> への展開は「近日提供（coming soon）」とされているため、企業テナントでの正式利用開始時期とデータ処理規約の続報を注視すること。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 265" role="img" aria-label="Gemini 4 Live と Gemini 4 Live Translate の主要進化と展開先" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 265" role="img" aria-label="Gemini 4 Live と Gemini 4 Live Translate の主要進化と展開先" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="265" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">Gemini 4 Live ＆ Gemini 4 Live Translate の中核仕様と展開先</text>
   <rect x="24" y="50" width="344" height="150" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
@@ -153,7 +161,7 @@
   <text x="406" y="176" font-size="10.5" fill="#1e293b">・今後：Gemini for business / 12/10発売アイウェア</text>
   <rect x="24" y="214" width="712" height="36" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="237" font-size="11.5" fill="#17375e" font-weight="bold">実務インパクト：音声エージェントの「速さ vs 賢さ」ジレンマを緩和し、国際会議・開発体験へ直結</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">Google Blog — Introducing Gemini 4 Live and Gemini 4 Live Translate</a></li><li><a href="https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate" target="_blank" rel="noopener">Google DeepMind Blog — Gemini 4 Live &amp; Gemini 4 Live Translate: Real-time AI</a></li><li><a href="https://deepmind.google/models/evals-methodology/gemini-4-live" target="_blank" rel="noopener">Google DeepMind — Gemini 4 Live Evaluation Report</a></li><li><a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">Gemini API Changelog — Gemini 4 Live / Gemini 4 Live Translate</a></li><li><a href="https://www.theverge.com/tech/1048977/google-gemini-4-live-launch" target="_blank" rel="noopener">The Verge — Google says its new Gemini 4 voice model is faster — and can speak before you do</a></li><li><a href="https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/" target="_blank" rel="noopener">Ars Technica — Google reveals Gemini 4 Live and Gemini 4 Live Translate with a major speed boost</a></li><li><a href="https://www.thurrott.com/a-i/344437/google-releases-gemini-4-live-and-gemini-4-live-translate" target="_blank" rel="noopener">Thurrott.com — Google Releases Gemini 4 Live and Gemini 4 Live Translate</a></li><li><a href="https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x" target="_blank" rel="noopener">VentureBeat — Google unveils Gemini 4 Live and Live Translate</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-625.html">Google「Gemini Helium」投入、料金据え置きで出力4割減</a><span class="rdate">2026-12-19</span></li><li><a href="article-601.html">GoogleがGemini Live Duplex 1を発表：リアルタイム音声対話モデルの進化</a><span class="rdate">2026-12-18</span></li><li><a href="article-566.html">Gemini Live 1 &amp; Gemini Live Duplex 1発表：リアルタイム会話モデルの進化</a><span class="rdate">2026-12-17</span></li></ul></div>
     <div class="pn"><a href="article-262.html">← 前の記事：ChatGPT Enterprise &amp; Edu ヘルプ更新（旧 Agent mode 終了と ChatGPT Work 移行）と OpenAI×Salesforce 提携拡大</a><a class="next" href="article-264.html">次の記事：Google Antigravity（デスクトップ＆CLI）に「Gemini 4 Live」ネイティブ音声モードを統合 →</a></div>
@@ -224,6 +232,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
