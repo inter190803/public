@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -133,7 +141,7 @@
 <p class="desc">② 該当する証明書チェーンを利用している場合は、利用中の認証局（CA）またはホスティング／CDN ベンダーの移行アナウンスを確認し、2027年3月15日までに代替証明書へ差し替える計画を立てる。</p>
 <p class="desc">③ サーバー側 TLS 設定についても、ECDSA P-256 サーバー鍵の見直しとハイブリッド ML-KEM 鍵交換への対応可否を併せて確認する。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Google Chrome ECDSA P-256 CA 証明書信頼停止の期限と対応ステップ" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Google Chrome ECDSA P-256 CA 証明書信頼停止の期限と対応ステップ" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="245" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">Chrome「ECDSA P-256（secp256r1）CA 証明書」信頼停止と対応ステップ</text>
   <rect x="24" y="52" width="218" height="130" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
@@ -159,7 +167,7 @@
   <text x="530" y="158" font-size="10.5" fill="#1e293b">・来年初頭 MTCs 導入推進</text>
   <rect x="24" y="196" width="712" height="34" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="217" font-size="11.5" fill="#17375e" font-weight="bold">注意：猶予は約3か月。証明書ピンニングや手動更新サーバーの見落としが接続障害に直結</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/" target="_blank" rel="noopener">BleepingComputer — Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings</a></li><li><a href="https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/" target="_blank" rel="noopener">Ars Technica — Chrome will stop trusting popular HTTPS certificates in March</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-495.html">Google「SynthID Detector」が C2PA コンテンツクレデンシャル検査に対応――AI 生成・編集メディアの真贋検証範囲を拡大</a><span class="rdate">2026-12-13</span></li><li><a href="article-424.html">「Google Chrome 159」安定版公開――AI による詐欺サイト視覚判定を搭載、致命的6件を含む計273件の脆弱性を修正</a><span class="rdate">2026-12-10</span></li><li><a href="article-222.html">Google、検索履歴の保持と生成 AI 学習のオプトアウトを分離――「Search Services History」新設定で全オフ強制を撤回</a><span class="rdate">2026-12-01</span></li></ul></div>
     <div class="pn"><a href="article-304.html">← 前の記事：Google、「Android 18」（API レベル 38）初回ベータ版を公開――バックグラウンドサービスのソフトメモリ制限と隔週ベータサイクル開始</a><a class="next" href="article-306.html">次の記事：Anthropic 公式 Terraform provider（anthropics/anthropic v0.1.0）パブリックベータ公開――Claude Platform／Enterprise／Managed Agents を IaC 管理 →</a></div>
@@ -230,6 +238,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
