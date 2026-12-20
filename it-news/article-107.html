@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -135,7 +143,7 @@
 <p class="li">・<span class="mitate">見立て</span>自律型エージェントを業務 PC や社内サーバーで動かす際、「モデルの賢さ・安全性」に期待してホスト権限のまま実行するのはリスクが高い。</p>
 <p class="li">・開発端末での検証や自律ループ運用では、MicroVM サンドボックス、最小権限の専用ワークスペース、Git による変更差分監視（いつでもロールバック可能な状態の維持）を組み合わせ、「エージェントが誤動作しても被害が隔離枠内に収まる」インフラ設計を前提にしたい。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2026/svg" viewBox="0 0 760 240" role="img" aria-label="自律型 AI エージェントのモデル内ガードレールと MicroVM 隔離の多層防御" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2026/svg" viewBox="0 0 760 240" role="img" aria-label="自律型 AI エージェントのモデル内ガードレールと MicroVM 隔離の多層防御" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="240" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15.5" font-weight="bold" fill="#17375e">AI エージェント運用の多層防御：モデル内制御から環境レベル隔離へ</text>
   <rect x="24" y="52" width="344" height="124" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.2" />
@@ -152,7 +160,7 @@
   <text x="442" y="140" font-size="11.5" fill="#1e293b">・Docker Sandboxes 等で安全に自律実行</text>
   <rect x="24" y="192" width="712" height="34" rx="8" fill="#eef2f7" stroke="#b9c8dc" stroke-width="1" />
   <text x="40" y="214" font-size="11.5" font-weight="bold" fill="#17375e" textLength="676" lengthAdjust="spacingAndGlyphs">原則：モデルの自律性が高まるほど「インフラ側の物理・論理隔離」と「変更差分の人間承認」が不可欠</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://www.windowslatest.com/2026/11/26/we-are-crossing-a-threshold-microsofts-ai-boss-warns-after-an-unreleased-ai-produced-a-proof-for-a-150-year-old-math-problem-and-lab-staff-say-such-models-cant-be-safely-released/" target="_blank" rel="noopener">Windows Latest — Microsoft AI boss warns &#x27;We are crossing a threshold&#x27; on unreleased AI safety</a></li><li><a href="https://docs.docker.com/get-started/get-started-with-docker-sandboxes/" target="_blank" rel="noopener">Docker Docs — Get started with Docker Sandboxes</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-217.html">米 College Board サイバー攻撃、AI ツール悪用の疑いで奨学金基盤「CSS Profile」を一時停止――11月29日続報で強制リセット・MFA 強化</a><span class="rdate">2026-11-30</span></li><li><a href="article-216.html">ニューバランス ジャパン最大約374万件の情報流出（PLAID「KARTE」侵害）が海外主要媒体でも報道――国内約570社波及のサードパーティ教訓</a><span class="rdate">2026-11-30</span></li><li><a href="article-215.html">Linux カーネル、セキュリティバグ報告指針を全面刷新――AI 支援による低品質・大量報告の制限と責任ある開示を明文化</a><span class="rdate">2026-11-30</span></li></ul></div>
     <div class="pn"><a href="article-105.html">← 前の記事：Power BI 2026年11月機能更新 ＆ Power Platform の新機能――スタイルプリセット GA・SharePoint アプリ埋め込み・Dataverse.Unmask</a><a class="next" href="article-1.html">次の記事：Power Automate デザイナー内 Copilot が11月30日で廃止――Power Platform 管理エクスポート終了と Power BI Copilot 再編への移行整理 →</a></div>
@@ -223,6 +231,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
