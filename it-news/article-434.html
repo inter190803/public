@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -131,7 +139,7 @@
 <p class="desc">② <strong>MC1585913</strong> を踏まえ、Microsoft Edge で業務利用している拡張機能に Manifest V2 残存がないか棚卸しし、MV3 対応版への移行または代替手段の手配を完了させる。</p>
 <p class="desc">③ 検証環境やエンジニア端末で WinGet／UniGetUI を併用している場合は、競合プロセス検知機能を含む更新挙動と社内アプリ配布ポリシーとの整合性を確認する。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Sysinternals 一斉アップデートと Windows 運用ツール刷新の3本柱" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Sysinternals 一斉アップデートと Windows 運用ツール刷新の3本柱" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="245" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">Sysinternals 一斉アップデート：Windows／macOS 運用・監視の3大強化</text>
   <rect x="24" y="48" width="224" height="140" rx="8" fill="#eef2f7" stroke="#17375e" stroke-width="1.5" />
@@ -160,7 +168,7 @@
   <text x="524" y="172" font-size="10.5" fill="#475569">情シス標準ツール集の刷新機会</text>
   <rect x="24" y="200" width="712" height="32" rx="6" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="220" font-size="11" font-weight="bold" fill="#17375e">あわせて確認：Edge MV2 拡張機能廃止リマインド（MC1585913）と UniGetUI の Store アプリ更新対応も運用棚卸し対象。</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://techcommunity.microsoft.com/t5/sysinternals-blog/process-monitor-v4-2-sysmon-v15-3-process-explorer-process/ba-p/4580802" target="_blank" rel="noopener">Microsoft Tech Community — Process Monitor v4.2, Sysmon v15.3, Process Explorer for macOS</a></li><li><a href="https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/" target="_blank" rel="noopener">Windows Blog — Making the web a better place to discover and install apps</a></li><li><a href="https://mc.merill.net/message/MC1585913" target="_blank" rel="noopener">Microsoft 365 Message Center Archive — MC1585913 (Edge MV2 拡張機能廃止リマインダー)</a></li><li><a href="https://www.microsoft.com/en-us/microsoft-365/roadmap?filters=&amp;searchterms=582978" target="_blank" rel="noopener">Microsoft 365 Roadmap — 582978 (Microsoft Edge Skills Recorder)</a></li><li><a href="https://techcommunity.microsoft.com/t5/mixed-reality-link/mixed-reality-link-26-12010-1111-1-release-notes/ba-p/4580786" target="_blank" rel="noopener">Microsoft Tech Community — Mixed Reality Link 26.12010.1111.1 release notes</a></li><li><a href="https://www.neowin.net/news/unigetui-can-now-install-and-update-microsoft-store-apps-that-winget-misses/?utm_source=rss" target="_blank" rel="noopener">Neowin — UniGetUI can now install and update Microsoft Store apps that WinGet misses</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-633.html">.NET 11のCPU要件引き上げ、Win11 24H2〜26H2水準へ統一</a><span class="rdate">2026-12-20</span></li><li><a href="article-632.html">Windows 11 27H2でドライバ品質厳格化、WHCP認証を強化</a><span class="rdate">2026-12-20</span></li><li><a href="article-612.html">Windowsのポスト量子暗号移行、ML-KEM/ML-DSA対応</a><span class="rdate">2026-12-19</span></li></ul></div>
     <div class="pn"><a href="article-433.html">← 前の記事：Windows 11 運用・更新トピック3選――OOBE 管理者制御強化、12月更新「KB5135566」Bluetooth 通話不具合確認、11月更新の印刷不具合修正完了</a><a class="next" href="article-435.html">次の記事：Windows 11／10／Server 向け緊急帯域外（OOB）更新「KB5143579／KB5143578」公開――悪用済み IIS RCE 脆弱性「CVE-2026-105519」修正＆CISA KEV 追加（対応期限 12月13日） →</a></div>
@@ -231,6 +239,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
