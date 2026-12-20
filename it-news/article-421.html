@@ -22,6 +22,13 @@
   nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
   nav button:hover { background: #eef2f7; }
   nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chips button.chip { width: auto; border: 1px solid #b9c8dc; background: #eef2f7; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; text-align: center; }
+  .chips button.chip.active { background: #17375e; color: #fff; }
+  .chips button.chip.active .count { background: #fff; color: #17375e; }
+  nav details.allcats { border-top: 1px solid #ddd; padding-top: 8px; }
+  nav details.allcats > summary { cursor: pointer; font-weight: bold; color: #17375e; padding: 4px 0; }
+
   nav details { margin: 2px 0; }
   nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
   nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
@@ -196,6 +203,11 @@ const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
 const c = {}, nt = new Set();
 base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
 SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+function buildChips(c, nt, total) {
+  let h = '<div class="chips"><button data-tag="" class="chip">すべて<span class="count">' + total + '</span></button>';
+  GROUPS.forEach(([g, tags]) => { tags.filter(tg => c[tg]).forEach(tg => { h += '<button data-tag="' + tg + '" class="chip">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg)?'<span class="newbadge">NEW</span>':"") + '</button>'; }); });
+  return h + '</div>';
+}
 function buildNav() {
   const showZero = document.getElementById("showZero").checked;
   let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
@@ -207,7 +219,8 @@ function buildNav() {
     if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
     h += "</ul>";
   });
-  h += archiveHtml(PAGE_MONTH);
+  const groupsH = h;
+  h = buildChips(c, nt, base.length) + '<details class="allcats"><summary>カテゴリ一覧（グループ別）</summary>' + groupsH + '</details>' + archiveHtml(PAGE_MONTH);
   const nav = document.getElementById("nav");
   nav.innerHTML = h;
   nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
