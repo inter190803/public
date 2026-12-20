@@ -75,6 +75,14 @@
   .body p.note { font-size: 12.5px; color: #666; }
   .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
   .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
   .sources li { margin-bottom: 4px; }
@@ -140,7 +148,7 @@
 <p class="desc">② ネットワーク内で自律動作するエージェントごとに「管理者・利用目的・権限範囲・緊急停止手順」を台帳で管理する。</p>
 <p class="desc">③ 自動化 AI 攻撃による高速侵害に備え、EDR／SIEM の自動隔離ルールと認証情報の監視体制を見直す。</p>
 </div></div>
-    <div class="figures"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-label="AI エージェントを巡る脅威（外部応答インジェクションと自動化攻撃）と防御統制" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-label="AI エージェントを巡る脅威（外部応答インジェクションと自動化攻撃）と防御統制" style="width:100%;max-width:760px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
   <rect x="0" y="0" width="760" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="24" y="32" font-size="15" font-weight="bold" fill="#17375e">AI エージェント運用で直面する2つの脅威面と統治ポイント</text>
   <rect x="24" y="50" width="344" height="136" rx="8" fill="#fdf2f2" stroke="#c0392b" stroke-width="1.5" />
@@ -159,7 +167,7 @@
   <text x="406" y="164" font-size="11" fill="#17375e" font-weight="bold">対策：エージェント台帳・緊急停止・EDR 自動隔離</text>
   <rect x="24" y="200" width="712" height="36" rx="8" fill="#ffffff" stroke="#b9c8dc" stroke-width="1" />
   <text x="38" y="222" font-size="11.5" fill="#17375e" font-weight="bold">原則：エージェントは「誰が承認・何を変更可・どう止めるか」を定義し、実行前監視を前提に配備する</text>
-</svg></div>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
     <div class="sources"><h4>出典</h4><ul><li><a href="https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html" target="_blank" rel="noopener">The Hacker News — Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data</a></li><li><a href="https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach" target="_blank" rel="noopener">The Verge — DoorDash systems were hacked using ‘automated AI tools’</a></li><li><a href="https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/" target="_blank" rel="noopener">BleepingComputer — Vibe hacking: AI lowers the bar for tinkerers and attackers</a></li><li><a href="https://www.darkreading.com/vulnerabilities-threats/who-is-accountable-ai-agents-running-your-network" target="_blank" rel="noopener">Dark Reading — Who&#x27;s Responsible for the AI Agents Running in Your Network?</a></li></ul></div>
     <div class="related"><h4>関連記事</h4><ul><li><a href="article-638.html">Linuxカーネル重大脆弱性CVE-2026-98432、通常TCP単独で発火実証</a><span class="rdate">2026-12-20</span></li><li><a href="article-637.html">MSRC、Edge関連Chromium脆弱性3件（CVE-2026-153128等）公開</a><span class="rdate">2026-12-20</span></li><li><a href="article-636.html">Codex・Claude CodeのGitHub Issuesに偽修正手順、マルウェア配布</a><span class="rdate">2026-12-20</span></li></ul></div>
     <div class="pn"><a href="article-294.html">← 前の記事：Microsoft Purview 強化2件――機密情報タイプ（SIT）で Microsoft Cowork 参照を制限（582559）＆定期的分類更新の同意フロー追加（582702）</a><a class="next" href="article-296.html">次の記事：Microsoft Agent 365、Bedrock・Vertex AI・Claude など他社製エージェントへ可観測性を拡張（MC1480873）＆ M365 Copilot「Business Skill learning」 →</a></div>
@@ -230,6 +238,33 @@ document.getElementById("showZero").onchange = () => buildNav();
 document.getElementById("newOnly").checked = newOnlyMode;
 document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
 document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
 </script>
 <a class="totop" href="#" title="トップへ戻る">↑</a>
 </body>
