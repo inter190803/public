@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コルセラ ― サン・シーロ、ブリュッセルがVASに疑問を呈す | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1025992.html">← 前の記事<span class="pn-title">イル・メッセッジャーロ ― フラッテージ、偉大なる元選手の復帰</span></a></div><div class="pn right"><a href="news-1026010.html">次の記事 →<span class="pn-title">ラツィオとモンツァの移籍市場が停止：フラッテージの買い取りは白紙に？</span></a></div></nav>
+<h1>コルセラ ― サン・シーロ、ブリュッセルがVASに疑問を呈す</h1>
+<div class="meta"><span class="cat">クラブ</span><time>2026-12-21 20:30 JST</time></div>
+<div class="article-body">
+<p>欧州委員会は、サン・シーロ新スタジアムに関する戦略的環境アセスメント（VAS）を「EU法の不適切な適用の可能性がある事例」と見なしている。コリエーレ・デッラ・セラ紙が強調したところによれば、これは環境担当総局長のエリック・マメール氏が、エンリコ・フェドリギーニ市議会議員からの指摘を受けて署名した書簡から明らかになった。ブリュッセル側は違反を認定せず、制裁手続きも発表していないが、当局に対し、環境アセスメントに関する2001年の欧州指令を遵守するよう促した。</p>
+<p>総合評価をめぐる懸念</p>
+<p>問題の核心は3つの点にある。プロジェクトを2段階に分けたこと、事業による累積的な影響の評価、そして市民の健康への影響である。欧州委員会は、都市計画上の決定を下す前に、環境面および健康面での総合的な影響を考慮する必要性を強調しており、あらゆる検証を、新スタジアムの建設、メアッツァの解体、およびオフィスやホテルの整備に関する後続の認可手続きに委ねるべきではないとしている。</p>
+<p>ミラノにおける政治的対立</p>
+<p>この問題は、行政手続きの過程ですでに浮上していた。2022年、市は当該エリアの改変による累積的影響の評価を、スタジアムに関する後続の手続きへと先送りした。しかし2025年4月、州は、工事が異なる時期に実施されるか否かにかかわらず、事業全体を精査する必要性を改めて強調した。11月9日、市議会はVASの一時停止と、健康影響評価による補完を求める議題を承認した。その4日後、ジュゼッペ・サラ市長はこの可能性を否定し、健康上の検証は後続の環境影響評価（VIA）において行われると主張した。</p>
+<p>フェドリギーニ氏：「政治的な問題」</p>
+<p>11月22日にジェシカ・ロスウォール欧州委員に書簡を送ったフェドリギーニ氏は、ブリュッセル側の回答を重要な一歩と捉え、引き続き手続きに関する書類を欧州委員会に提出していく意向を表明した。同議員によれば、問題は技術的な専門知識の範囲ではなく、医師や市議会からの要請があるにもかかわらず、事前の健康影響評価を行わずに進めるという政治的な判断にある。しかし、ブリュッセル側はVASの一時停止を求めておらず、特定の健康手続きを課してもいない。その代わりに、現在進行中の都市計画段階において、健康への影響を含む事業全体の影響を適切に評価する必要性を各行政当局に改めて促している。この指摘により、市は今、微妙な局面に立たされている。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Corsera  - San Siro, Bruxelles solleva dubbi sulla VAS</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/rassegna/san-siro-bruxelles-solleva-dubbi-sulla-valutazione-ambientale-1025989" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1025992.html">← 前の記事<span class="pn-title">イル・メッセッジャーロ ― フラッテージ、偉大なる元選手の復帰</span></a></div><div class="pn right"><a href="news-1026010.html">次の記事 →<span class="pn-title">ラツィオとモンツァの移籍市場が停止：フラッテージの買い取りは白紙に？</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-22 05:15 更新。</footer>
+</div>
+</div>
+</body>
+</html>
