@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ラウタロ：「インテルは、見かけほど悪い状況ではない。ピオのおかげでレベルを引き上げられる」 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026004.html">← 前の記事<span class="pn-title">キヴ：「スーペルコッパは目標だ。これまでの実績を考えれば、我々にふさわしい」</span></a></div><div class="pn right"><a href="news-1026029.html">次の記事 →<span class="pn-title">ダブル達成のトロフィーが明日までインテル・ストア・カステッロに展示されている。</span></a></div></nav>
+<h1>ラウタロ：「インテルは、見かけほど悪い状況ではない。ピオのおかげでレベルを引き上げられる」</h1>
+<div class="meta"><span class="cat">チーム</span><time>2026-12-22 01:42 JST</time></div>
+<div class="article-body">
+<p>2026年を、今年3つ目のトロフィーを掲げて締めくくる。それが、インテルのキャプテン、ラウタロ・マルティネスの目標だ。ミラノの「アンブロジアヌム文化財団」ファルクホールで開催されたスーペルコッパ・イタリアーナ決勝を翌日に控え、彼はクリスティアン・キヴと共に恒例の記者会見に臨んだ。「闘牛士」の言葉は以下の通りだ。</p>
+<p>インテルで歩んできた道のりにおいて、この試合はどのような意味を持つのか？ これで10個目のトロフィーとなる。「個人的には、最高の瞬間であり、重要なことです。決勝に出場することは常に目標です。明日はホームスタジアムで、たとえ中立地での試合になったとしても、最善の形で戦いたいと思います。一年を通して素晴らしい取り組みをしてきた結果、この決勝に進む資格を得られたことを嬉しく思います。重要なトロフィーをかけて戦うことになります。今は最後の準備を整え、ピッチに立って自分たちの仕事を果たすだけです」</p>
+<p>インテル対トリノ戦の後、苛立ちを見せていたが、明日に向けてチームメイトに何を求めているか？「ここ数年やってきた、いつものことだ。数多くの決勝を戦ってきたから、それがどういう意味かは分かっている。明日、何がかかっているかは全員が自覚している。ラツィオが今絶好調であることは分かっているが、我々にも武器はある。100%ふさわしい決勝だ。トロフィーを勝ち取りにピッチに立つ」</p>
+<p>個人としてのコンディションはどうか？サン・シーロのピッチはプレー上の問題になり得るか？「サン・シーロのピッチコンディションは芳しくなく、状態が良くない。それは我々のプレーにとって好ましくないが、適応しなければならないし、それを言い訳にしてはいけない。自分に関しては調子は良く、出場時間も増えている。重要なのは、3日おきに試合がある中でうまくリカバリーすることだ。力になる準備はできている」</p>
+<p>FcIN - ロッカールームにバレッラのような副キャプテンがいてくれることは、どれほど重要か？ また、自分たちの発言後、チームからどのような反応があったか？ 「私たちが話したことは真実であり、私たちの考えだ。重要なメッセージを伝える必要があるため、私は口を開いた。伝えるべきことはすべて伝える。それこそがこのスポーツにおいて最も素晴らしく、健全なことだ。監督も繰り返し言っている。私たちは選手である前に、人間なのだ。人間同士、対話があってこそ、同じ方向へ進むことができる。今年はインテルにとってすべてがネガティブに見えるが、実際にはリーグ戦で昨年より勝ち点を1つ上回っている。2026年は2試合しか落としていない。つまり、うまくやれたということだ。とはいえ、改善の余地は常にあり、それを実現する唯一の方法は努力だ。苦しみを減らし、絶好調のラツィオに落とす勝ち点を最小限に抑えたい」</p>
+<p>3人のイングランド人選手はうまく馴染んでいるか？ 「監督はグループのリーダーであり、私はここに非常に長くいる。だが、決定を下すのは監督だ。私は監督やチームメイトをサポートしようとしている。あの時（インテル対トリノ戦後、注）はいくつか言葉を発したが、選手たちは常に正しい方法でトレーニングに取り組んでいる。時にはさらなる後押しが必要なこともある。それが私の伝えたかったことだ。今日は活気と喜びを持って最終調整を行った。その点については安心している。3人のイングランド人選手に関しては、彼らはいつでも貢献できる状態にある。チャンピオンズリーグを制し、ワールドカップにも出場した。彼らは我々に大きな力を与えてくれるし、実際に与えてくれた」</p>
+<p>フランチェスコ・ピオ・エスポージトは、インテルであなたの遺志を継ぐことができるだろうか？ あなたと彼、そしてテュラムが一緒にプレーすることは可能か？ 「それは監督に聞いてほしい（笑）。ピオについては、最初から同じことを言っている。彼は聡明な若者で、常に向上心を持っている。カリアリ戦で初ゴールを決めた後、彼をそっとしておいてやればいい、イタリア代表で結果を残してくれるだろうと言ったが、実際にそうしてくれている。彼のことは嬉しい。彼のような選手が選手層にいてくれることで、私自身のレベルも引き上げられる。彼は諦めないし、若い。彼と同じロッカールームを共有できることを嬉しく思う」</p>
+<p>1勝することは、スクデット争いにも影響するだろうか？ 「私の考えではそうではない。今回の決勝は単発の試合だからだ。リーグ戦はまだ多くの試合が残っており、それはまた別の話だ。そうは思わないが、他の試合と同様に重要な一戦だ」</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Lautaro: &quot;Inter, non è tutto negativo come sembra. Grazie a Pio alzo il livello&quot;</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/focus/lautaro-inter-negativo-sembra-pio-alzo-livello-1026023" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026004.html">← 前の記事<span class="pn-title">キヴ：「スーペルコッパは目標だ。これまでの実績を考えれば、我々にふさわしい」</span></a></div><div class="pn right"><a href="news-1026029.html">次の記事 →<span class="pn-title">ダブル達成のトロフィーが明日までインテル・ストア・カステッロに展示されている。</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-22 05:15 更新。</footer>
+</div>
+</div>
+</body>
+</html>
