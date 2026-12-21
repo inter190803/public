@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サレントで48年が起きた！ | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026005.html">← 前の記事<span class="pn-title">ラツィオ、ガットゥーゾ：「インテルはマグロ漁のようなやり方だ。キヴ？ 答えない」</span></a></div><div class="pn right"><a href="news-1026013.html">次の記事 →<span class="pn-title">ジョルダーノ：「明日はゴールの多い試合になると予想している」</span></a></div></nav>
+<h1>サレントで48年が起きた！</h1>
+<div class="meta"><span class="cat">クラブ</span><time>2026-12-22 02:30 JST</time></div>
+<div class="article-body">
+<p>間違いなく金曜の夜――レッチェの「ヴィア・デル・マーレ」スタジアムでは――、件名にあるような1848年当時の革命的な動乱などは一切起きなかった。ならば、公共の秩序維持と（既存あるいは架空の）インフラ保全を担う大臣たち――それぞれピアンテドージとサルヴィーニ――は、ひとまず安心してもいいだろう。彼らの悩みの種は――まさに今この時――、別のことに向けられるべきなのだから……。</p>
+<p>だが、いわゆる「諸国民の春」が、気象的な意味での「将軍たちの冬」の到来に屈したのではなく、むしろその逆の擬人化に屈したというわけでもなかった……。もっとも、黄赤の色彩を纏った比類なき策士、「イル・ロマーニスタ」の面々は、12月17日（木）の幕開けに、自分たちの小さなボックス席で「土曜日から、リ・ヴォルタ（再始動）」と題し、密かに火に油を注いではいたが。しかし、どうやら彼ら自身こそ散々な目に遭ったようだ……。したがって、大臣としてのしかるべき敬意を払いつつ、「二人のマッテオは安心せよ！」。レッチェでの出来事は、「アラブの春」とは何ら関係がなく、ましてやあの元軍人の年齢や、さらに悪いことに、政治の世界に転身したあの星付きの男が、つい先日IVECO Lince 4x4から降りてきたという転身とも無関係である……。</p>
+<p>サレントでは、より端的に言えば、ネラッズーリ色の「48」が起きた。つまり、地球上で最もメディアに叩かれた守備陣を誇るチームが、攻撃陣をリーグ戦48得点まで押し上げるのに十分な5ゴールを積み上げたということだ。全16節で1試合平均3ゴールという、驚異的な数字である。欧州でこれを上回るのはバルサのみであり、18節で71ゴールという桁外れの記録を打ち立てている。ほぼ1試合平均4ゴールという計算だ。</p>
+<p>したがって、カペラン＝アレグリアン流の堅固な守備を称賛する声や、ゼマニアン流の超攻撃的な攻撃陣を批判する声が、自然と沸き起こるのは当然だった。それにもかかわらず、至る所で、相手より1点少ない失点で勝ち点3を得たことは善いことであり、むしろ1点多く決めた場合の勝ち点3よりも価値があるという理屈を、頑なに押し付けようとしている。正当にこの理屈を鵜呑みにしている熱心なアレッサンドロ・カヴァッシーニを除けば、「得失点差」を根拠に主張する者はほとんどいない。</p>
+<p>ところが、日曜日の「慰め」として、『トゥットスポルト』紙までもが、自称アナリストの大多数があからさまに無視、あるいは完全にスルーしてきた結果を伴う表彰台について読者に報告した。さて、単一リーグという今や2世紀を超える歴史（1929-30年）において、スクデットを勝ち取ったのは、得失点差が最も優れていたクラブが実に69回、最も失点の少なかったチームが51回、そして最後に、最も得点力の高い攻撃陣を擁したチームが46回に及ぶ。当然ながら、前述の結果の多くは重なり合うほかなく、その事実は誰の目にも明らかである！</p>
+<p>だが、もしどこかの愚か者が、失点の多さに加えて「得点数が多すぎる」ことまで理由にネラッズーリを批判し始めた場合に備えて――例えば、パンデミック後に元プレミアリーグ選手がブリュッセルからあまりに多くの欧州資金を持ち帰ったと非難したあの愚か者たちのように。つまり、彼らの言い分では支出が困難だという、例の議論を呼んでいるPNRR基金の2,090億ユーロのことだ――、審判的な観点からの大胆な一言を添えておくことにしよう。</p>
+<p>「熟練の錬金術師」である主審が、使い古されたバイアルや埃をかぶったフラスコの間をやりくりすることに、ひょっとすると飽き飽きしてしまったのではないか、とさえ考えたくなる。ダニエレ・オルサトが、インテルに（自称？）「不人気な審判」を割り当てることで引き続き嫌われ続けたいと考え――そもそも彼には、ドヴェリ、キッフィ、マレスカ、マリアーニという、審判界という氷山の最も鋭い先端をなす面々の中から、選び放題の状況にあるのだが――、毒々しい酔いの煙に酔いしれていたのではないだろうか。部下たちを通じて、異なる形で不利に働く新たな「手法」を試行してみたいという、あの酔いに。</p>
+<p>それに、他者のスポーツ上の成り行きを露骨に「漁る」人物という彼のこれまでの悪名が、少しでも傷つけられるリスクは冒せないだろう……。だからこそ、ナポリ時代の皮肉屋だったサッリを引き合いに出し、AdLの陣営が、せめてもの仕返しに、2018年4月にスクデットを逃した後、ピッチ上で決着をつけるのではなく、ナポリが滞在していたあのホテルの勘定を放置したのだと考えてみたいものだ。ちなみに、その際、ネラッズーリは付随的な被害に遭っていたのだが……。</p>
+<p>では、勇敢なるオルサトの頭に浮かんだ最悪のアイデアとは、最も顕著な統計から何らかのインスピレーションを得ようということ――まるで、ぜひとも味わいたい旬の逸品であるかのように！？ いや、そうではない。最新の数字によれば、サッキ審判が――リーグ戦のわずか数節（第4節から第9節まで）の間に――強豪チームと地方の弱小チーム、あるいはそれに近い相手との試合を担当した際、最も名門のクラブですら勝ち点1すら得られなかったからだ。実際、今シーズン、ユヴェントス、ナポリ、ミランの3チームが、それぞれアウェーでのサッスオーロ戦（3-2）とヴェネツィア戦（1-0）、そしてホームでのボローニャ戦（2-4）で敗れるという結果に終わっている。</p>
+<p>実を言えば、前述の3試合のいずれにおいても、マルケ州出身の主審の采配に対する不満の声は上がっていなかった。とはいえ、彼は知らぬ間に、名門チームにスポーツ上の大番狂わせをもたらす名人となっていた。いずれにせよ、偶然か否か、「すでに3回も起きた」のであれば――オルサトはそう「企んだ」のだろう――、前回の対戦から実に27ヶ月（つまりほぼ2年半）もの時を経て、忘れ去られた記憶の帽子からサッキを再び引っ張り出してくるべきではないだろうか。ダメ元でやってみる価値はある。ズッフェッリに続き、サッキが就任すれば、少なくともこの主審に付随する（不健全な）「哲学」に照らせば、それは至極当然のことなのだから。</p>
+<p>さて、先日インテル対トリノ戦を担当したウディネ出身の主審についてだが、サッキの件よりも間違いなく、より厳格な、迅速かつさらなる審判員の振り返りが必要だと思われる。というのも、ズッフェッリのような若手主審――ネラッズーリでの起用はキャリアわずか3回目であり、間違いなくオルサトによる「甘い指導」を受けたばかりの状態だった――が、ラウタロ主将をはじめとする選手たちに対し、これほどまでに傲慢で不遜な態度を取った前例は記憶にないからである。</p>
+<p>いわゆる「畏敬の念」や心理的な服従心の欠如を指摘したいわけではないが、フリウリ出身のこの主審が犯したファウルへの規律管理や、選手への口実ばかりの口頭注意、そしてうんざりするほどのポジション修正によって生じた時間の浪費を、正当化して見過ごすわけにはいかない。とりわけ、試合終了後の適切なリカバリーによってそれが補われたわけではなく、わずか5分という、取るに足らない時間に過ぎなかったからだ。</p>
+<p>したがって、レッチェでのサッキの振る舞いが、少なくともオルサトの「口外できない」意図に照らせば、ある意味で不手際だったことは、ネラッズーリにとって幸いだったと言えるだろう。だが、もしインテルから再び審判員が流出することになれば、この主審は――今度は歓迎すべきことに――一体何をするだろうか。単に、ネラッズーリのサポーターが、審判の味気ない笛一本でキヴがスタンドから追い出される光景に全く慣れていないからだけではない――1対5の判定となったスローインの際、サッキの時に起こったように――。それ以上に、そしてとりわけ、二つ目の理由がある。予防こそが常に最善の策なのだ。最近になってグアルディオラやガットゥーゾといった同類の面々までもが「倣った」歯科医の勧め通りである。</p>
+<p>さて、スーペルコッパ決勝の主審は誰になるのだろうか。グイダか、それともマッサか。</p>
+<p>コルスポートの面々は、すでに前者に傾いている。</p>
+<p>オルランド・パン</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">In Salento è successo un 48!</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/calci-parole/salento-successo-48-1026006" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026005.html">← 前の記事<span class="pn-title">ラツィオ、ガットゥーゾ：「インテルはマグロ漁のようなやり方だ。キヴ？ 答えない」</span></a></div><div class="pn right"><a href="news-1026013.html">次の記事 →<span class="pn-title">ジョルダーノ：「明日はゴールの多い試合になると予想している」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-22 05:15 更新。</footer>
+</div>
+</div>
+</body>
+</html>
