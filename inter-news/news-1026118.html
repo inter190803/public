@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インテル対ラツィオ、採点：テュラムは口枷をはめられた状態、ディウフは幻に消えた | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026100.html">← 前の記事<span class="pn-title">インテル対ラツィオ、最高の選手は誰だったか？クリックして投票しよう。</span></a></div><div class="pn right"><a href="news-1026149.html">次の記事 →<span class="pn-title">インテル対ラツィオ、試合終了のホイッスル ― スーペルコッパ制覇と+5：ガットゥーゾ、侵入者を装う。キヴ、単なる「小さな欠点」どころではない。</span></a></div></nav>
+<h1>インテル対ラツィオ、採点：テュラムは口枷をはめられた状態、ディウフは幻に消えた</h1>
+<div class="meta"><span class="cat">試合</span><time>2026-12-23 07:00 JST</time></div>
+<div class="article-body">
+<p>プロヴェデル 6.5 - イサクセンは2ゴールとも文字通り外科手術のような精度で、なすすべがなかった。序盤はベラヒヤネが彼を揺さぶろうとしたが、彼は完璧にポジションを取っていた。フラッテージへの見事な反射神経で決定的な崩壊を回避し、チームを繋ぎ止めた。</p>
+<p>パヴァール 6 - 相応の闘志は見せたが、ディオゴ・レイテのフェイントに引っかかって警告を受けたことを考えれば、おそらくやりすぎだっただろう。ネイマールのフェイントではない。左サイドではヌーノ・タヴァレスに突破されすぎ、最悪の事態を避けるため、必死の後退を強いられた。ラツィオが主に自陣で攻勢に出たことに加え、スペンスが常にチームのために献身したわけではなかったため、簡単な夜ではなかった。自らも遠距離からの右足シュートとヘディングを放ったが、いずれもマンダスに阻まれた。</p>
+<p>アカンジ 5 - ノスリンとの個人的な攻防を繰り広げ、数多くの高いボールを奪い合い、概ね優位に立っている。マークに関しては特筆すべきミスはないが、ポジショニングで後手に回っている場面が何度か見られた。むしろ、足元にボールがある状態で明らかに戸惑いを見せており、サポートすべき相手がいないとき、どう対処すべきか分かっていない様子だ。不安の表れと言える。</p>
+<p>バストーニ 5.5 - 3週間ぶりに先発復帰。特にチームの守備の安定感やビルドアップの精度に欠ける局面において、彼のパーソナリティや資質には大きな信頼が寄せられている。しかし、ラツィオは彼を熟知しており、攻撃的な意欲をほぼ芽のうちに摘み取っている。また、イサクセンは抜け目のない選手であり、不運なこぼれ球からデンマーク人選手がゴールを決めるまで、彼は対抗し続けた。ピッチコンディションが彼に味方しているとは言い難いが、彼自身もそれほど多くのことをしようとはしていない。</p>
+<p>スペンス 5.5 - 人生で初めての大舞台に、12歳のような臆病さを見せている。観客に後押しされなければ、相手に挑むことさえ考えなかっただろう。さらに、ヌーノ・タヴァレスにスペースを与えすぎ、列車がすでに走り出した後にようやく追いつくという場面が多すぎた。時折見せるテクニックも、不適切なタイミングで不動の壁となって立ちはだかる性格的な欠陥を埋めるには至っていない。左サイドでも同様の苦戦を強いられているが、それでもインテルの決勝にふさわしい（見事な）ゴールを決めることができた。</p>
+<p>バレッラ 5.5 - レッチェ戦での2得点から、それなりに重要な一戦となったラツィオ戦での雑で混沌としたパフォーマンスまで。いくつかの技術的なミスはさておき、相手選手ばかりの密集した中盤の中で、包囲されたかのような状況が露呈していた。前半終了間際にはミスからビアンコチェレステの4%の得点を誘発し、その後も総じて、自力で切り抜けられると確信して困難な状況に飛び込み、十分な連携も得られなかった。83分にジョーンズと交代。</p>
+<p>ジエリンスキ 6 - 中盤で唯一、自身の基準を維持しようと努めた選手。周囲の選手にひるむことなく前だけを見据え、ビアンコチェレステの選手たちに囲まれ孤立しても、ほとんど方向を見失わない。全体的に精彩を欠く展開の中、帽子からウサギを取り出すような奇策こそ見せなかったし、フィルター処理にも苦戦したが（追加点の場面ではどうだったか）、少なくとも決勝戦をどう捉えるべきかを示してはいた。77分から チャルハノール 6 - おそらく最も責任が少ない選手であり、少なくともすぐに試合に馴染んだ。</p>
+<p>スチッチ 5 - トリノ戦と同様に、全く不必要で致命的なボールロストを犯し、インテルは先制を許した。スピードと闘志は出せるが、ある種の判断を下すとチーム全体に悪影響を及ぼす。幸い精神的に立て直して復帰したが、プレッシャーを受けた際にパスミスが散見された。62分から ボニー 6 - 左サイドで混乱を巻き起こす役割を担い、概ねそれを遂行した。特筆すべき点はないが、自身のプレーでチームの攻勢を再活性化させた。</p>
+<p>ディマルコ 5.5 - スタートは快調で、2度ほど走りながらシュートを打てる状況を作ったが、精度に欠けた。意欲はあるものの具体性に欠け、スペースのなさに耐えかね、ビアンコチェレステのユニフォームを着ても自分の居場所が見つからないという印象を与える。底からクロスを上げる連携は幻想に過ぎず、一度も許されなかった。46分から ディウフ 5.5 - すぐにドリブルを交えた加速を数回見せ、戦術的に停滞しているチームにとって、彼のような存在がいかに不可欠であるかを証明した。惜しかったのは、誰もが取り戻したいと願うボールを、空門に飛ばしてしまったことだ。時間が経つにつれ相手のペースに飲み込まれ、彼は姿を消した。幻だった。</p>
+<p>ラウタロ 5.5 - 他の選手に比べて決して劣っているわけではなく、少なくとも精神面では試合に絡んでいたが、実際にプレーに結びついた場面は極めて少なかった。ラツィオの守備に高く詰め寄られ、身を翻すことすら困難な状況に追い込まれ、ラスト25メートルでのボール回しにおけるいつもの貢献ができなかった。運にも見放され、見事なヘディングシュートを放った後は痛恨のポスト直撃。チームが必死の反撃を試みた終盤には、存在感を消していた。</p>
+<p>テュラム 5 - ディオゴ・レイテとプロヴスタールに文字通り圧倒され、ビアンコチェレステのラインの中で全く役に立たなかった。ドリブルも効果的なパス交換もできず、ボール保持時の守備さえも問題となった。グイダがマークマンに自由を与えすぎたため、ハンドや押し出しによって口を封じられたからだ。62分から エスポージト 5.5 - クリーンなパスをほとんど受けられず、自身のクオリティを発揮できなかった。汚点となったのは、2-2となるはずのボールに対し、マンダスの至近距離で犯したミスである。</p>
+<p>キヴ監督 5 - 90分余りの時間の中で、セリエAの順位表が示す格差が如実に浮き彫りとなった。序盤からアグレッシブに攻め、完璧に機能していた意欲あふれるラツィオを相手に、戦術、フィジカル、精神面におけるチームのあらゆる欠点が露呈し、終盤のアドレナリン全開の猛攻も無意味に終わった。スペンスのゴールまでは、何をすべきか熟知している11人に対し、手探りで戦っている11人が対峙しているかのように見えた。そしてピッチ上の要因は、決定的に封じられた。終盤に巻き返しは見せたものの、妥当な敗戦である。今こそ真剣な決断を下すべき時かもしれない。今のインテルは、最高の状態とは程遠いからだ。</p>
+<p>ラツィオ：マンダス 7.5、フロリアーニ 6（85分 ラッツァーリ 交代出場）、ディオゴ・レイテ 7、プロヴスタール 7、ヌーノ・タヴァレス 6.5、フラッテージ 6（69分 ロヴェッラ 6）、ベルハイアン 7、テイラー 6.5（69分 デレ＝バシル 6）、イサクセン 8、ノスリン 6（85分 ピナモンティ 交代出場）、ザッカーニ 6（79分 グドムンドソン 交代出場）。ガットゥーゾ監督 7.5</p>
+<p>主審：グイダ 6 - 今シーズンの審判基準に比べれば、笛を吹くタイミングがギリギリになりがちだが、典型的な揉み合いは見逃している。そして、それが最善の判断ではない場面があまりに多い。前半にスペンスにイエローカードを提示し、その後はカードの提示や終盤の乱闘の兆候に対して慎重な対応を見せた。アディショナルタイムはわずか4分だったが、それでも十分だった。副審：ペロッティ 6 - ロッシ 6 VAR：マッツォレーニ 6</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Inter-Lazio, le pagelle: Thuram con la museruola, Diouf illusorio</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/pagelle/inter-lazio-pagelle-thuram-museruola-diouf-illusorio-1026118" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026100.html">← 前の記事<span class="pn-title">インテル対ラツィオ、最高の選手は誰だったか？クリックして投票しよう。</span></a></div><div class="pn right"><a href="news-1026149.html">次の記事 →<span class="pn-title">インテル対ラツィオ、試合終了のホイッスル ― スーペルコッパ制覇と+5：ガットゥーゾ、侵入者を装う。キヴ、単なる「小さな欠点」どころではない。</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-23 08:14 更新。</footer>
+</div>
+</div>
+</body>
+</html>
