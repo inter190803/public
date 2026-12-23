@@ -82,6 +82,8 @@
   #figzoom-overlay.open { display: flex; }
   #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
   #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-stage.fit { overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  #figzoom-stage.fit svg { margin: auto; }
   #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
   .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
   .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
@@ -289,11 +291,25 @@ document.getElementById("newOnly").onchange = e => { location.href = e.target.ch
     if (!svg) return;
     var clone = svg.cloneNode(true);
     var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
-    if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
     stage.innerHTML = "";
     stage.appendChild(clone);
     ov.classList.add("open");
     document.body.style.overflow = "hidden";
+    if (vb.length === 4 && vb[2] > 0 && vb[3] > vb[2]) {
+      // 縦長図（2026-12-23 仕様）: ビューポート内に全体が収まる contain 表示にする（パンなしで全部読める）
+      stage.classList.add("fit");
+      var availW = stage.clientWidth - 24;
+      var availH = stage.clientHeight - 24;
+      var scale = Math.min(availW / vb[2], availH / vb[3]);
+      clone.style.width = Math.floor(vb[2] * scale) + "px";
+      clone.style.height = Math.floor(vb[3] * scale) + "px";
+      clone.style.maxWidth = "none";
+      clone.style.maxHeight = "none";
+    } else {
+      // 従来の横長図: viewBox の自然幅で表示し、はみ出しはパンで読む（従来動作を維持）
+      stage.classList.remove("fit");
+      if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    }
     document.getElementById("figzoom-close").focus();
   }
   function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
