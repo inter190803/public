@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「ママ、スーペルコッパ・イタリアーナに負けちゃった」。そして、クリスマスの陽気な気分。 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026163.html">← 前の記事<span class="pn-title">GdS採点表 - キヴ 5：彼のインテルは相手のなすがままとなった。生き残ったのはわずか数名だ。</span></a></div><div class="pn right"><a href="news-1026116.html">次の記事 →<span class="pn-title">ガットゥーゾが記者会見で語った：「すべては運だった。僕にとってダービーではなかった」</span></a></div></nav>
+<h1>「ママ、スーペルコッパ・イタリアーナに負けちゃった」。そして、クリスマスの陽気な気分。</h1>
+<div class="meta"><span class="cat">クラブ</span><time>2026-12-23 16:15 JST</time></div>
+<div class="article-body">
+<p>おそらく、心の奥底では、何が待ち受けているか十分に分かっていたのだろう。嫌な予感が現実になる前に、それが覆されることを願うのはサポーターとしての本質的な感情だ。だが、一度不穏な考えが現実味を帯びてくると、潜在意識の中で甲高い囁きが忍び寄り、この世のあらゆる軽やかさをもって「だから言ったじゃないか」と大声で叫び始める。そして案の定、罠は発動し、そこから受けた打撃は骨組み全体をへし折るほどだった。ラツィオがスーペルコッパ・イタリアーナを制し、インテルから穏やかなクリスマスを過ごし、年内の活躍を考えれば十分に値する国内「トリプリティーノ」を飾る機会を奪い去った。ビアンコチェレステについて語るならもはや論外と言えるシーズンの局面で、ネラッズーリは本拠地サン・シーロで敗れ、今シーズン最初の目標が、ウルベ方面へ向かうA1への障壁に連なるのを目の当たりにせざるを得なくなった。</p>
+<p>両チームの実力が正当に評価される通常の状況であれば、プロディ・アクィロッティにとって、おそらく苦い、あるいは極めて苦い夜となったことだろう。しかし、実際にその苦味を味わったのは、イサクセンらに70分間にわたって翻弄されたクリスティアン・キヴだった。前提として言っておくが、今のローマ勢にはすべてがうまくいっており、熱狂に満ち、そして何よりプレッシャーがない。好むと好まざるとにかかわらず、勝利が連鎖すれば、実力が平凡なチームであっても不意に首位に躍り出ることができ、今夜の結果次第では7年ぶりのトロフィーを手にすることさえあり得る。覆される恐れはないとして、ネラッズーリとラツィオの技術的な格差は、圧倒的に前者に傾いているというのが揺るぎない前提だ。とはいえ、ピッチ上の展開が別の筋書きになれば、そうした前提などほとんど意味をなさない。というのも、今日のシナリオでは、ローマのクラブは追撃する多くのチームに劣りながらも、他チームを見下しているからだ。結局のところ、最終的な決定権を持つのはピッチ上であるため、こうした立派な前提を立てたところで、ただ鼻で笑うことしかできない。</p>
+<p>残念ながら、今回はそうだった。</p>
+<p>キヴ、ガットゥーゾの罠に陥る</p>
+<p>メッツァでの波乱に満ちた夜、ガットゥーゾの試合プランは、ケビン・マカリスター風の、複雑ながらも効果的な仕掛けであることが証明された。『ホーム・アローン』のストーリーは誰もが知っている。パリへのクリスマス旅行に出発した家族に家に置き去りにされた、わがままな金髪の少年が、即席のコメディアン泥棒二人の侵入から自宅を守ろうとヘルメットを被るという物語だ。少年自身は機転が利き想像力豊かだが、対する二人は決して機知や積極性に長けているわけではない。結局、二人の小泥棒は若き指揮官が仕掛けたあらゆる罠に嵌まり、司法の裁きを受けて、惨めに舞台から退場することになる。今回の「反・クリスマスイブ」に起こった状況はまさにそれと同じだったが、異なるのは、実際にピッチを支配していたとは言い難いミラノ勢こそが、完膚なきまでに嘲笑されて退場したということだ。</p>
+<p>そもそも、ローマのゲームプランは「シンプル」であると同時に致命的だった。ボール保持者への極めて高いプレッシャー、スピード感あふれるプレー、猛烈なリズム、パスコースを遮断する圧倒的な速さ、そしてオリンピコ・スタジアムのクルヴァ・ノルドの下では久しく見られなかった繊細なタッチ。そして、二つの決定打となったのは、偶然ではなく、彼らを打ちのめしたもう一人のプラチナ級の選手、イサクセンだった。ラツィオで最も嫌われていた選手の一人から、突如としてサラーのデンマーク版とも言える存在へと変貌を遂げた男である。</p>
+<p>試合の主役となった2001年生まれの彼は、スタッフが緻密に練り上げた罠の恩恵を受け、まずは中盤でのスチッチの繊細さ――スカラ座のプリマバレリーナさえもぎこちなく見せてしまうほどの繊細さ――を突き、柔らかくエレガントなチップシュートでプロヴェデルを破った。続いて、インテルの守備陣が残したレッドカーペットのようなスペースを突き、エリア外から左足の鋭いシュートを放って、事実上、イタリア王者に決定的な打撃を与えた。試合終盤の20分間は、ネラッズーリによる虚しいあがきに終わり、プレーを活かすどころか、相手の後退といつもの「セットプレー」に乗じた形となった。スペンスによるミラノ勢への最初の得点も、結局は統計上の記録に留まった。試合終了後、タイトル獲得と、ロンバルディア勢に対して完全に功を奏した戦略を祝ったのは、ローマの人々だった。</p>
+<p>というのも、身体的な造りや骨格がより優れ、個々の能力が格段に高く、ベンチメンバーの層もはるかに厚かったとしても、プレーの構想が欠けてはならないからだ。さもなければ、目の前にタランチュラが現れ、手に火傷を負い、頭が焼けるといった事態に陥る現実的なリスクが生じる。間違いなく、目前に迫ったクリスマス休暇のどんよりとした気分こそが、現実のものとなるだろう。本当に、やっとか。それでは、皆さん、良い休日を。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">&quot;Mamma, ho perso la Supercoppa italiana&quot;. E il buon umore a Natale</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/mamma-perso-supercoppa-italiana-buon-umore-natale-1026162" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026163.html">← 前の記事<span class="pn-title">GdS採点表 - キヴ 5：彼のインテルは相手のなすがままとなった。生き残ったのはわずか数名だ。</span></a></div><div class="pn right"><a href="news-1026116.html">次の記事 →<span class="pn-title">ガットゥーゾが記者会見で語った：「すべては運だった。僕にとってダービーではなかった」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-24 05:39 更新。</footer>
+</div>
+</div>
+</body>
+</html>
