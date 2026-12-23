@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戦術コーナー - ヌノとザッカーニが連携、カルハが均衡をもたらす | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026194.html">← 前の記事<span class="pn-title">クラニョッティ：「昨日のラツィオは、いかなる相手も恐れないことを証明した」</span></a></div><div class="pn right"><a href="news-1026187.html">次の記事 →<span class="pn-title">ラツィオ、マンダス：「貢献できて嬉しい。ゼロからのスタートだった」</span></a></div></nav>
+<h1>戦術コーナー - ヌノとザッカーニが連携、カルハが均衡をもたらす</h1>
+<div class="meta"><span class="cat">チーム</span><time>2026-12-23 22:10 JST</time></div>
+<div class="article-body">
+<p>ラツィオがサン・シーロでインテルを2-1で下し、スーペルコッパ・イタリアーナを制した。強度、組織力、そして試合の局面を読み切る能力が勝敗を分けた一戦となった。ガットゥーゾ率いるチームは明確なアイデンティティを備えていることを証明し、動きの流動性に欠けたネラッズーリを苦しめた。</p>
+<p>リズムを欠いて</p>
+<p>ラツィオは極めてアグレッシブな姿勢で試合に臨み、序盤からインテルがビルドアップを展開するために必要な時間とスペースを奪おうとした。ビアンコチェレステのハイプレスは組織立っており、攻撃陣全体が連動していた。ノスリンが最初のパスコースを遮断し、ザッカーニとイサクセンがそれぞれネラッズーリのサイドバックへのプレスに加わる準備を整えていた。この姿勢に一貫性をもたらしていたのは、とりわけフラッテージの働きであり、彼はディマルコへの寄せや前線のパスコースを乱す動きにおいて非常にダイナミックだった。ラツィオは単にボール保持者にプレッシャーをかけるだけでなく、内側のラインを未然に封じようとし、インテルに不格好な選択肢を強いたり、しばしば無理なプレーを強いたりした。実際、キヴ率いるチームは後方からのビルドアップでリズムを掴むのに苦労していた。ボール回しはかなり緩慢で、パスタイミングも必ずしも適切ではなく、ミッドフィールダー陣はゴール前で安定してボールを受けることができていなかった。</p>
+<p>ジエリンスキ、バレッラ、スチッチはしばしば相手にマンマークされる形となり、一方でバストーニ、アカンジ、パヴァールは、ネラッズーリが通常、素早い連携によってプレスを引き寄せ、それを突破するために用いるような機動力を十分に発揮できていない。インテルが前進できたとしても、それは主に左サイドのディマルコを狙う形であり、ラウタロとテュラムが厚みを出し、エリアを占拠しようと試みる。しかし、攻撃の生産性はムラがあり、ライン間での効果的な存在感が常に伴っているわけではない。対照的にラツィオは、相手サイドバックの背後に開いたスペースを非常にうまく活用している。レーンでの動きはこの試合で最も興味深い側面の一つだ。ヌーノ・タヴァレスは絶えずプレスをかけ、背後へ攻め込み、インテルに主に自陣の守備への対応を強いている。一方、ザッカーニは知的に動き、幅の活用、内側への運び、そしてスペンスの背後への攻撃を使い分けている。</p>
+<p>対するイスアクセンは、相手選手への寄せと、ネラッズーリのディフェンスラインが空けたスペースを突く能力により、絶えず脅威となっている。テイラーもボール保持の管理に大きく貢献し、相手のプレスを突破する積極性を見せている一方、ベラヤネはビルドアップにおいてバランスとクリーンさをもたらしている。</p>
+<p>集団的な犠牲</p>
+<p>後半、ラツィオは当初のスタイルを貫き、インテルがペースを上げ、相手陣内で人数を増やそうとしても、攻勢をかける姿勢を崩さなかった。追加点は、まさにビアンコチェレステがトランジションの局面を巧みに活用したことと、攻撃陣の質の高さによってもたらされた。このプレーは、ラツィオの効率的な試合運びにおいて、サイドプレーヤーの働きがいかに決定的であるかを改めて浮き彫りにした。イスアクセンは引き続き1対1で優位に立ち、ザッカーニはボールコントロールの質の高さに加え、いつ加速し、いつ味方と連携すべきかを見極める能力を発揮した。またタヴァレスも引き続き前線へ駆け上がる重要な戦力となり、インテルにその動きへの警戒を強いた。</p>
+<p>ガットゥーゾ率いるチームは、各ポジション間で良好な連携を維持しており、ベラヤネとテイラーが中央エリアの守備で貴重な役割を果たし、フラッテージはプレス、飛び出し、縦への攻撃を織り交ぜながら、引き続き非常に意欲的に試合を展開している。これにより、ラツィオの中盤はボールを持っていない局面でアグレッシブに動き、カウンター時にはダイナミックな動きを見せることができている。対するインテルは、選手交代と攻撃的な姿勢を強めることで均衡を崩そうとしており、ビアンコチェレステ陣内での存在感を次第に高めている。ディウフ、続いてフランチェスコ・ピオ・エスポージトとボニーの投入は、より予測不能な動き、そして何より最終局面でのより強力な存在感を確保する必要性によるものだ。ネラッズーリはエリア内をより効果的に占拠し始め、より頻繁に縦への突破を試みるとともに、バレッラやジエリンスキの仕掛けを通じてテンポを上げようとしている。</p>
+<p>しかし、試合の後半になっても、前半から見られた課題が露呈する。インテルはビルドアップの継続性に欠け、相手の守備組織を十分に崩せないままラスト30メートルに到達することが多い。ラツィオが立て直すと、レイテとプロヴストガードが鋭い読みを維持し、的確なプリベンティブ・プレスを展開する。だが、時間が経つにつれてネラッズーリのプレッシャーは強まり、ラツィオは次第に重心を下げ、高い位置からの攻撃からよりポジショナルな守備へと移行せざるを得なくなる。スペンスのゴールで試合は再び動き出し、ビアンコチェレステは極めて繊細な終盤戦の対応を迫られる。ここでガットゥーゾ率いるチームのもう一つの強み、すなわち「集団的な犠牲精神」が際立つ。ザッカーニとイスアクセンが行動範囲を狭め、サイドの選手がカバーリングに徹し、ミッドフィールダーたちが中央エリアの保護を担うことで、インテルがライン間でクリーンなパスを受けるのを阻止する。</p>
+<p>その後、マンダスがリードを守る上で決定的な役割を果たし、相手にスペースとポゼッションを許しながらも、プレッシャー下でも良好な組織力を維持できるチームの堅実さを裏付けた。</p>
+<p>ガットゥーゾは特に強度とスペースの使い方で勝っているが、一方でキヴは、ネラッズーリの攻撃にスピードと予測不能な動きをもたらすために必要な対策を見出せずにいる。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Angolo Tattico - Nuno e Zaccagni in sincro, Calha equilibratore</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/angolo-tattico-nuno-zaccagni-sincro-i-calha-i-equilibratore-1026168" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026194.html">← 前の記事<span class="pn-title">クラニョッティ：「昨日のラツィオは、いかなる相手も恐れないことを証明した」</span></a></div><div class="pn right"><a href="news-1026187.html">次の記事 →<span class="pn-title">ラツィオ、マンダス：「貢献できて嬉しい。ゼロからのスタートだった」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-24 05:39 更新。</footer>
+</div>
+</div>
+</body>
+</html>
