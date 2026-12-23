@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インテルの衰退。アウジリオは間違っていた。メリークリスマスどころではない。 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026158.html">← 前の記事<span class="pn-title">キヴがインテルTVに語る：「かなりのプレッシャーをかけられた。悔しさは残るが、再スタートを切る」</span></a></div><div class="pn right"><a href="news-1026157.html">次の記事 →<span class="pn-title">キヴがSMに語る：「言い訳はしない。切り替えよう。ディマルコ？残念ながら逃してしまった」</span></a></div></nav>
+<h1>インテルの衰退。アウジリオは間違っていた。メリークリスマスどころではない。</h1>
+<div class="meta"><span class="cat">チーム</span><time>2026-12-23 08:00 JST</time></div>
+<div class="article-body">
+<p>スーペルコッパ・イタリアーナを正当に制したラツィオに、心からの賛辞を。だが、インテルに対する評価は不十分だ。対戦相手と同等の勝利への渇望を持ちながら、口先だけで臨んだこの一戦においても、また、もはやイタリアの大会を支配し圧倒するチームではなくなったネラッズーリの明らかな衰退においてもだ。問題は、トロフィーを逃したこと――とはいえ、インテル内部ではそれが非常に悔しがられており、そう主張する者は嘘をついている――でも、セリエAで1位になれなかったことでも、チャンピオンズリーグのグループステージで1位になれなかったことでもない。むしろ、懸念すべきは特定のパフォーマンスや細部にある。当然のことながら、これまで誰もが失点の多さを指摘してきた。それもそのはずだ。これは否定しようのない事実である。確かに、1部リーグ16試合で48失点という数字は称賛に値する。しかし、今シーズンの前半、インテルは懸念すべき記憶喪失のような場面を何度も見せた。個人としてもチームとしても、期待を下回る内容だった。だからこそ、さまざまな大会において、望んでいた、あるいは本来あるべきだった順位に届かなかったのである。</p>
+<p>スーペルコッパでは誇りある巻き返しを見せ、0-2の状況から本当に試合に戻ろうと試みた。だが、トロフィーを天に掲げるには、まだ不十分だ。</p>
+<p>具体的に指摘するなら、ラツィオに1-0の先制点を献上したスチッチや、ゴール前でシュートを外して1-1のチャンスを逃したディウフが挙げられるだろう。だが、それは単なるスケープゴート探し（あるいはそれ以上）に過ぎず、ネラッズーリの今シーズンの残りの戦いにおいて、実質的には何の役にも立たない。もちろん、二度とこのようなことがあってはならないが、問題はそれよりもずっと根深い。チーム全体の不調――大部分の時間、本来の姿とは程遠く、ここ数年誰もが慣れ親しんできた水準に見合うアイデアも欠けていたこと――を指摘することを恐れてはならない。終盤に精神的な動揺があったのは否定できないが、インテルとして振る舞う前に、なぜ1回、2回、あるいはそれ以上の平手打ちを食らう必要があるのか。もしこれが心理的な問題であるなら、キヴが喝を入れて状況を打開すべきだ。それも、真の意味での喝を。そして、選手たち自身も現状を自覚すべきだ。自分が強いと自覚しているか？ それはいい。構わない。だが、それをピッチ上で毎回証明しなければならない。</p>
+<p>7ヶ月前のローマで、インテルはサッリ率いるラツィオを圧倒していた。サン・シーロでは、マンダスの奇跡を除けば、スーペルコッパを掲げる資格などなかっただろう。チームの慢性的な問題（これは全般的な話であり、全員に当てはまる）を軽視するのはやめよう。もしそれがプレーの内容や選手層の強さの問題であるなら、話は別だ。元スポーツディレクターのアウジリオ（本日、あるいは極めて近いうちにトッテナムと契約する）によれば、今のインテルは近年で最も完成度の高いチームだという。彼が間違っていたと言えるだろうか。あるいは、少なくとも現時点では補強の成果が現れていないだけなのだろうか。スペンスはラツィオ戦で見事なゴールを決めた。だが、特に前半のパフォーマンスは散々なものだった。ジョーンズは絶好のタイミングで投入され、ゴールを目前まで追い詰めたが、今のところ期待に応えられていない。むしろその逆だ。昨シーズンのネラッズーリでは謎に包まれた存在だったフラッテージが、今はラツィオの主役となっており（イサクセンの1-0となるアシストを記録している）、一方でこのイングランド人選手はネラッズーリではまだ一度も得点していない。ストーンズに至っては、単なるコピー＆ペースト、あるいはそれ以上にひどい有様だ。</p>
+<p>プロヴェデルは優れた控えになり得るが、インテルの正選手であるためには、単純にそれ以上の実力が必要だ。注意してほしい。環境に慣れ、ネラッズーリの戦術的な指針を体得するには時間がかかると、真っ先に言うのは私だ。</p>
+<p>これは決定的な評価ではなく、最終的な判断は6月に下される。だが、現在という現実があり、直近の過去もある以上、2026年後半の歩みをある程度評価するのは当然のことだ。勝ち進むには、さらなる向上が必要だ。残念ながら、今のインテルは後退期にある。アウジリオが間違っていたからといって、すべてを投げ出すべきだということではなく、改善が必要だということだ。選手たちが衰えたわけではないが、レベルを上げる必要がある。ネラッズーリにとって、良いクリスマスにはならないだろう。そう否定するのは、現実から目を背けるようなものだ。そして、インテルには2027年にトロフィーを掲げるための時間と資質が十分にある。まずは対策を講じるべきだ――騒ぎ立てるのではなく、さらなる努力が必要だという認識を持って――そうすれば、ネラッズーリは再び称賛と賛辞に値する存在になれるはずだ。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Involuzione Inter, Ausilio aveva torto. Altro che buon Natale</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/editoriale/involuzione-inter-ausilio-torto-buon-natale-1026119" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026158.html">← 前の記事<span class="pn-title">キヴがインテルTVに語る：「かなりのプレッシャーをかけられた。悔しさは残るが、再スタートを切る」</span></a></div><div class="pn right"><a href="news-1026157.html">次の記事 →<span class="pn-title">キヴがSMに語る：「言い訳はしない。切り替えよう。ディマルコ？残念ながら逃してしまった」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-24 05:39 更新。</footer>
+</div>
+</div>
+</body>
+</html>
