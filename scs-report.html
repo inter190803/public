@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>SCS評価制度レポート ― 国の方針・大企業の対応・M365実装</title>
+<style>
+:root{
+  --bg:#f4f6f9; --bg2:#eef2f7; --surface:#ffffff; --surface2:#f8fafc;
+  --ink:#0f1e33; --ink2:#3d4f66; --muted:#6b7d94; --line:#d7e0ec;
+  --blue:#0067b8; --blue-strong:#004578; --blue-soft:#e6f1fa;
+  --teal:#0e7a6b; --teal-soft:#e2f3f0;
+  --amber:#8a5a00; --amber-soft:#fdf0d3; --amber-line:#e8c87a;
+  --red:#a4262c; --red-soft:#fdecec;
+  --purple:#5c2e91; --purple-soft:#efe8f8;
+  --radius:14px;
+  --measure:42em;
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a111e; --bg2:#0e1728; --surface:#121e32; --surface2:#16243c;
+    --ink:#eaf1f9; --ink2:#b9c8dc; --muted:#8aa0bb; --line:#263650;
+    --blue:#4db2ff; --blue-strong:#8ecfff; --blue-soft:#132f4d;
+    --teal:#3ec9b2; --teal-soft:#12352f;
+    --amber:#f2c14e; --amber-soft:#3a2f0f; --amber-line:#6b5518;
+    --red:#ff8a8f; --red-soft:#3d1618;
+    --purple:#c4a6f0; --purple-soft:#2a1f45;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+h1,h2,h3,h4{line-height:1.4;letter-spacing:.01em}
+h2{font-size:1.85rem;font-weight:800;margin:0 0 .35em}
+h3{font-size:1.16rem;margin:1.7em 0 .55em}
+h4{font-size:1.02rem;margin:1.4em 0 .4em}
+p{margin:.95em 0}
+small{color:var(--muted)}
+code{font-family:Consolas,"Courier New",monospace;font-size:.86em;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:.05em .35em;word-break:break-all}
+ul,ol{margin:.6em 0;padding-left:1.35em}
+li{margin:.35em 0}
+p,li,.ans{max-width:var(--measure)}
+strong{color:var(--ink)}
+
+/* reading progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:60}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0b2a4a 0%,#0f3d68 55%,#0e5a52 130%);color:#fff;padding:52px 0 44px}
+@media (prefers-color-scheme: dark){.hero{background:linear-gradient(135deg,#081a30 0%,#0c2f55 55%,#0a3d36 130%)}}
+.hero .inner{max-width:1440px;margin:0 auto;padding:0 28px}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.6rem);margin:0;line-height:1.35;max-width:30em}
+.hero h1 .sub{display:block;font-size:.52em;font-weight:600;color:#bcd8f2;margin-top:.45em;line-height:1.5}
+.hero .lead{font-size:1.08rem;line-height:1.9;color:#d7e8f8;max-width:46em;margin:1em 0 0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);color:#fff;border-radius:999px;padding:6px 13px;font-size:.86rem;min-height:36px}
+.hero-note{margin-top:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:16px 18px;max-width:56em;font-size:.96rem;line-height:1.85;color:#eaf4ff}
+.hero-note strong{color:#fff}
+.hero-note p{margin:.4em 0;max-width:none}
+
+/* layout: sticky sidebar + main */
+.layout{max-width:1440px;margin:0 auto;padding:0 28px 8px;display:grid;grid-template-columns:268px minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:980px){.layout{grid-template-columns:1fr;gap:0;padding:0 18px 8px}.hero .inner{padding:0 18px}}
+aside.toc{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:26px 4px 26px 0}
+@media(max-width:980px){aside.toc{position:static;max-height:none;overflow:visible;padding:20px 0 4px}}
+aside.toc .toc-title{font-size:.8rem;font-weight:800;letter-spacing:.1em;color:var(--muted);margin:0 0 10px}
+aside.toc nav{display:flex;flex-direction:column;gap:2px}
+aside.toc a{text-decoration:none;color:var(--ink2);border-radius:9px;padding:8px 12px;font-size:.92rem;line-height:1.5;display:block;min-height:36px}
+aside.toc a:hover{background:var(--surface2);color:var(--blue-strong)}
+aside.toc a.active{background:var(--blue-soft);color:var(--blue-strong);font-weight:700}
+aside.toc a.grp{margin-top:12px;font-weight:700;color:var(--ink);font-size:.86rem;letter-spacing:.04em}
+aside.toc a.grp.active{color:var(--blue-strong)}
+
+/* sections */
+main{min-width:0}
+main{counter-reset:secc}
+section{padding:56px 0 10px}
+section[id]{scroll-margin-top:20px}
+.sec-head{max-width:var(--measure)}
+.sec-head p{color:var(--ink2)}
+.kicker{display:inline-block;font-size:.82rem;font-weight:700;color:var(--blue-strong);background:var(--blue-soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px;letter-spacing:.06em;margin-bottom:14px}
+.sec-head .kicker::before{content:counter(secc,decimal-leading-zero)" ・ ";color:var(--blue)}
+main>section{counter-increment:secc}
+.lead-box{font-size:1.04rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:16px 18px 16px 20px;margin:14px 0 6px;max-width:var(--measure)}
+.lead-box::before{content:"要点";display:block;font-size:.75rem;font-weight:800;letter-spacing:.12em;color:var(--blue);margin-bottom:6px}
+
+/* badges */
+.badge{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:1px 9px;vertical-align:middle;white-space:nowrap;line-height:1.7}
+.b-fact{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal)}
+.b-interp{background:var(--purple-soft);color:var(--purple);border:1px solid var(--purple)}
+.b-conf{background:var(--blue-soft);color:var(--blue-strong);border:1px solid var(--blue)}
+.b-unk{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+.b-second{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+.b-star3{background:var(--blue-soft);color:var(--blue-strong);border:1px solid var(--blue)}
+.b-star4{background:var(--purple-soft);color:var(--purple);border:1px solid var(--purple)}
+.grade{display:inline-block;font-weight:800;font-size:.95rem;min-width:1.6em;text-align:center}
+.g-best{color:var(--teal)} .g-mid{color:var(--blue-strong)} .g-low{color:var(--amber)}
+
+/* cards / grids */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.card h3,.card h4{margin-top:0}
+.card p,.card li{color:var(--ink2);font-size:.97rem}
+.card ul{margin:.5em 0}
+
+/* fact panels (definition lists) */
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 24px;margin:18px 0}
+.fact{display:grid;grid-template-columns:9.5em 1fr;gap:4px 14px;padding:11px 0;border-bottom:1px dashed var(--line);margin:0}
+.fact:last-child{border-bottom:none}
+.fact dt{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.04em;padding-top:3px}
+.fact dd{margin:0;font-size:.95rem;color:var(--ink);line-height:1.75;max-width:none}
+@media(max-width:560px){.fact{grid-template-columns:1fr}.fact dt{padding-top:0}}
+
+/* callouts */
+.warn,.danger,.info,.note{position:relative;border-radius:12px;padding:14px 16px 14px 54px;font-size:.95rem;line-height:1.8;margin:18px 0;max-width:var(--measure)}
+.warn::before,.danger::before,.info::before,.note::before{position:absolute;left:15px;top:15px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;color:#fff}
+.warn{background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--ink)}
+.warn::before{content:"!";background:#c78f12}
+.warn strong{color:var(--amber)}
+.danger{background:var(--red-soft);border:1px solid var(--red);color:var(--ink)}
+.danger::before{content:"!";background:var(--red)}
+.danger strong{color:var(--red)}
+.info{background:var(--blue-soft);border:1px solid var(--line);color:var(--ink)}
+.info::before{content:"i";background:var(--blue)}
+.note{background:var(--purple-soft);border:1px solid var(--purple);color:var(--ink)}
+.note::before{content:"✎";background:var(--purple)}
+.warn p,.danger p,.info p,.note p{margin:.3em 0;max-width:none}
+.warn ul,.danger ul,.info ul,.note ul{margin:.3em 0}
+.warn li,.danger li,.info li,.note li{max-width:none}
+
+/* tables */
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:auto;margin:16px 0}
+.table-wrap.tall{max-height:78vh}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.92rem}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--surface2);font-size:.85rem;position:sticky;top:0;z-index:3;box-shadow:inset 0 -1px 0 var(--line)}
+tbody td:first-child{position:sticky;left:0;z-index:2;background:var(--surface)}
+tbody tr:nth-child(even) td{background:var(--surface2)}
+tbody tr:nth-child(even) td:first-child{background:var(--surface2)}
+tbody tr:hover td{background:var(--blue-soft)}
+tbody tr:hover td:first-child{background:var(--blue-soft)}
+td{color:var(--ink2)} td strong,th{color:var(--ink)}
+tbody tr:last-child td{border-bottom:none}
+td p,td li{max-width:none}
+td ul{margin:.2em 0;padding-left:1.1em}
+td li{margin:.15em 0}
+.table-note{font-size:.88rem;color:var(--muted);margin:6px 2px 18px;max-width:var(--measure)}
+.hl-col{background:var(--blue-soft) !important}
+.mobile-cards{display:none}
+@media(max-width:820px){
+  .table-wrap table{display:none}
+  .mobile-cards{display:block}
+  .mcard{border-bottom:1px solid var(--line);padding:16px}
+  .mcard:last-child{border-bottom:none}
+  .mcard h4{margin:0 0 8px;font-size:1rem}
+  .mcard dl{margin:0;display:grid;grid-template-columns:104px 1fr;gap:4px 10px;font-size:.9rem}
+  .mcard dt{font-weight:700;color:var(--muted);font-size:.8rem;padding-top:2px}
+  .mcard dd{margin:0;color:var(--ink2)}
+}
+
+/* selector tool */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin:18px 0}
+.tool label{display:block;font-weight:700;font-size:.95rem;margin:18px 0 6px}
+.tool label:first-of-type{margin-top:4px}
+.tool select{width:100%;max-width:620px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:1rem;min-height:48px}
+.tool button{margin-top:22px;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:12px 24px;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.tool button:hover{background:var(--blue-strong)}
+#tool-result{margin-top:18px;display:none}
+#tool-result.show{display:block}
+#tool-result .info{max-width:none}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:12px 0;max-width:56em}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 16px 13px 46px;position:relative;margin-bottom:9px;color:var(--ink2);font-size:.96rem;max-width:none}
+.checklist li::before{content:"✓";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.checklist li strong{color:var(--ink)}
+
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;max-width:56em}
+summary{cursor:pointer;padding:15px 18px;font-weight:700;min-height:48px;display:flex;align-items:center}
+details .ans{padding:0 18px 16px;color:var(--ink2);font-size:.96rem}
+details .ans p{max-width:var(--measure)}
+
+/* svg figures */
+figure.diagram{margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 14px;overflow-x:auto}
+figure.diagram svg{display:block;min-width:640px;width:100%;height:auto}
+figure.diagram figcaption{font-size:.88rem;color:var(--muted);margin-top:10px;max-width:var(--measure)}
+svg text{font-family:inherit}
+
+footer{border-top:1px solid var(--line);margin-top:52px;padding:30px 0 60px;color:var(--muted);font-size:.92rem}
+footer .inner{max-width:1440px;margin:0 auto;padding:0 28px}
+footer a{word-break:break-all}
+footer p{max-width:56em}
+.src-list{padding-left:1.3em;max-width:60em}
+.src-list li{margin:.55em 0;max-width:none}
+.src-list a{word-break:break-all}
+.verdict{font-size:1.05rem;color:var(--ink)}
+
+/* back to top */
+#toTop{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--blue-strong);box-shadow:0 4px 16px rgba(15,30,51,.18);cursor:pointer;font-size:1.15rem;z-index:50}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}#toTop{transition:none}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="inner">
+    <h1>SCS評価制度レポート
+      <span class="sub">サプライチェーン強化に向けたセキュリティ対策評価制度 ― 国の方針・大企業に求められる対応・Microsoft 365 管理下での最適な実装</span>
+    </h1>
+    <p class="lead">経済産業省・国家サイバー統括室が主導し、IPA が運営する「SCS評価制度」の制度設計を一次資料で固定し、大企業が「取得側」「要求側」の両面で取るべき対応と、Microsoft 365 環境への具体的な落とし込み（全43要求事項マッピング）を整理した調査レポート。</p>
+    <div class="meta">
+      <span class="pill">調査基準日：2026-12-25</span>
+      <span class="pill">根拠：Web Gemini 調査結果（一次ソース確認済み）</span>
+      <span class="pill">前提環境：顧客環境（大企業）の Microsoft 365</span>
+    </div>
+    <div class="hero-note">
+      <p><strong>適用範囲メモ。</strong>本レポートは SCS評価制度（経産省・国家サイバー統括室・IPA）と、顧客環境である大企業の Microsoft 365（Entra ID、Intune、Defender XDR、Purview 等）への実装のみを扱う。自社環境（Google Workspace）の話は含まない。</p>
+      <p><strong>表記の約束。</strong><span class="badge b-fact">事実</span> は一次資料に明記された内容、<span class="badge b-interp">実務解釈・推奨</span> は本調査による当てはめ・推奨、<span class="badge b-unk">未確認</span> は一次資料で確認できなかった項目を示す。特に第4部の M365 マッピング全体は <span class="badge b-interp">実務解釈・推奨</span> であり、<strong>SCS 要求事項と Microsoft 365 機能の公式な対応表は存在しない</strong>。</p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc" aria-label="目次">
+  <p class="toc-title">目次</p>
+  <nav id="tocNav">
+    <a href="#overview">1分で分かる概要</a>
+    <a href="#compare">横断比較表（★段階）</a>
+    <a href="#selector">セレクタ：自社の立ち位置</a>
+    <a class="grp" href="#sec1">第1部 SCSの特定と関連制度</a>
+    <a class="grp" href="#sec2">第2部 国の方針</a>
+    <a href="#sec2-system">要求事項の体系</a>
+    <a href="#sec2-schedule">スケジュール</a>
+    <a class="grp" href="#sec3">第3部 大企業に求められる対応</a>
+    <a href="#sec3-request">要求側：取引先管理の全20基準</a>
+    <a class="grp" href="#sec4">第4部 Microsoft 365 での実装</a>
+    <a href="#sec4-map">全43要求事項マッピング</a>
+    <a href="#sec4-gaps">M365でカバーできない範囲</a>
+    <a href="#sec4-defaults">既定値では不十分な箇所</a>
+    <a href="#sec4-roadmap">段階的ロードマップ</a>
+    <a href="#choose">選び方</a>
+    <a href="#pitfalls">落とし穴</a>
+    <a href="#unconfirmed">未確認事項</a>
+    <a href="#faq">FAQ</a>
+    <a href="#sources">出典</a>
+  </nav>
+</aside>
+
+<main>
+<!-- ============ 概要 ============ -->
+<section id="overview">
+  <div class="sec-head">
+    <span class="kicker">概要</span>
+    <h2>1分で分かる概要</h2>
+  </div>
+  <div class="lead-box">SCS評価制度は、取引先ごとにバラバラだったセキュリティ要求を国が用意した「共通のものさし」に置き換える、任意・非格付けの評価制度である。★3・★4 の要求事項と評価基準は確定済みで、2027年3月に登録申請の受付が始まる予定。大企業は「自社が ★4 を取る側」と「取引先へ段階的に求める側」の両方に立つ。</div>
+  <ul class="checklist">
+    <li><strong>制度の正体</strong> <span class="badge b-conf">確認済み</span> <span class="badge b-fact">事実</span> ― 正式名称は「サプライチェーン強化に向けたセキュリティ対策評価制度」、公式略称は「SCS評価制度」（SCS = Supply Chain Security）。所管は経済産業省と内閣官房 国家サイバー統括室（NCO）、スキームオーナー（制度運営機関）は IPA。根拠法は情報処理の促進に関する法律 第47条第1項第5号。</li>
+    <li><strong>段階構成</strong> <span class="badge b-fact">事実</span> ― ★1・★2 は既存の SECURITY ACTION（準備段階）。制度本体は ★3（26要求事項・81評価基準、専門家確認付き自己評価）と ★4（43要求事項・153評価基準、第三者評価、★3 を完全包含）。★5 は検討中で未確定。いずれも全件適合原則。</li>
+    <li><strong>大企業の水準感</strong> <span class="badge b-fact">事実</span> ― 供給停止や機密漏えいでサプライチェーンに大きな影響を与える企業は ★4 が想定水準。★3 との組織的差分は、経営層参加の委員会、CISO 等への年1回以上の点検報告・承認、実地審査と境界機器の脆弱性診断（CVSS 7.0以上）。</li>
+    <li><strong>要求側の義務は「出し分け」</strong> <span class="badge b-fact">事実</span> ― 全取引先への一律の高水準要求は制度趣旨に反する。対価を協議せず据え置く、根拠不明確な負担を求める、自社指定サービスを強制する、といった出し方は独禁法・取適法（取引適正化法）違反のおそれがあると経産省・公取委が明記している。</li>
+    <li><strong>M365 実装の結論</strong> <span class="badge b-interp">実務解釈・推奨</span> ― 全43要求事項のうち端末・ID・データ領域は M365 機能で直接実装できるものが多い一方、ガバナンス・契約・物理・境界 NW は M365 では実装できず組織プロセスで担保する。既定値のままではゲスト招待権限・<code>Anyone</code> 共有・監査ログ保持（Audit Standard 180日）が要求水準に届かない。</li>
+    <li><strong>免責を忘れない</strong> <span class="badge b-fact">事実</span> ― ★取得は「取得時点で水準を満たしていた」ことの表示であり、完全なセキュリティの保証ではない（IPA 概要資料に明記）。</li>
+  </ul>
+</section>
+
+<!-- ============ 横断比較表 ============ -->
+<section id="compare">
+  <div class="sec-head">
+    <span class="kicker">横断比較</span>
+    <h2>★段階の横断比較表</h2>
+    <p>制度の全体像はこの1表で掴める。★3 と ★4 の差は「要求事項の数」だけでなく、評価の担い手（自己評価か第三者か）と有効期間・維持の仕組みにある。 <span class="badge b-conf">確認済み</span> <span class="badge b-fact">事実</span>（2026-12-25時点）</p>
+  </div>
+  <div class="table-wrap" data-cards>
+    <table>
+      <thead>
+        <tr><th scope="col">段階</th><th scope="col">位置づけ・想定脅威</th><th scope="col">要求事項 / 評価基準</th><th scope="col">評価スキーム</th><th scope="col">有効期間・維持</th><th scope="col">IPA 登録料（税込）</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>★1・★2</strong></td>
+          <td>SECURITY ACTION（準備段階）。SCS評価制度本体への接続段階</td>
+          <td>（既存制度）</td>
+          <td>自己宣言</td>
+          <td>―</td>
+          <td>無料</td>
+        </tr>
+        <tr>
+          <td><strong>★3</strong></td>
+          <td>全サプライチェーン企業が最低限実装すべき水準。一般的なサイバー攻撃を想定</td>
+          <td><strong>26件 / 81件</strong></td>
+          <td><strong>専門家確認付き自己評価</strong>（文書確認のみ1〜2日＋★3確認責任者署名＋経営層の自己適合宣言）</td>
+          <td><strong>1年</strong>（年次更新）</td>
+          <td><strong>20,000円/年</strong> ※2028-03-31申請まで 10,000円</td>
+        </tr>
+        <tr>
+          <td><strong>★4</strong></td>
+          <td>標準的に目指すべき水準。供給停止・機密漏えいで大きな影響を与える企業向け</td>
+          <td><strong>43件 / 153件</strong>（★3を完全包含）</td>
+          <td><strong>第三者評価</strong>（文書1〜2日＋実地1〜2日＋技術検証1〜2日［境界機器の CVSS 7.0以上脆弱性診断 <code>4-4-4-3</code>］＋経営層宣言）</td>
+          <td><strong>3年</strong>（年1回、自己評価を評価機関へ提出 ※前後3か月以内）</td>
+          <td><strong>60,000円/3年</strong></td>
+        </tr>
+        <tr>
+          <td><strong>★5</strong></td>
+          <td>未知の攻撃を含む高度な対策</td>
+          <td><strong>検討中（未確定）</strong> <span class="badge b-unk">未確認</span></td>
+          <td>第三者評価（検討中）</td>
+          <td>今後検討</td>
+          <td>未公表</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">共通事項：★3・★4 とも<strong>全件適合原則</strong>（対象外条件に該当しない全評価基準の充足が必須）。取得組織は IPA の登録組織台帳で公開され、アセスメントシート PDF は SHA-256 ハッシュ値で改ざん防止・保全される。外部の確認責任者・評価機関への評価費用は IPA 登録料とは別に当事者間契約で決まる。出典：IPA「SCS評価制度 概要説明資料 v1.1」pp.9, 13, 18, 29-38、IPA 登録申請手続きページ、SCS-410 v1.0.1。</p>
+</section>
+
+<!-- ============ セレクタ ============ -->
+<section id="selector">
+  <div class="sec-head">
+    <span class="kicker">セレクタ</span>
+    <h2>自社の立ち位置を確認する</h2>
+    <p>2つの質問に答えると、目指すべき ★ と、最初に読むべき詳細セクションへの案内が出る。判定は本レポートの比較表・詳細セクションの記載に基づく。</p>
+  </div>
+  <div class="tool">
+    <label for="q-role">Q1. 自社の立場はどちらか</label>
+    <select id="q-role">
+      <option value="acquire">自社が ★ を取得する側（取得側）</option>
+      <option value="request">取引先にセキュリティ対策を求める側（要求側）</option>
+      <option value="both">両方（取得もするし、取引先にも求める）</option>
+    </select>
+    <label for="q-impact">Q2. 自社の供給停止・機密漏えいがサプライチェーン全体に与える影響は</label>
+    <select id="q-impact">
+      <option value="large">大きい（主要取引先・重要インフラ・大規模な機密共有に関わる）</option>
+      <option value="normal">通常（一般的な取引先の一つという位置づけ）</option>
+      <option value="unknown">まだ整理できていない</option>
+    </select>
+    <button type="button" id="tool-run">判定する</button>
+    <div id="tool-result" role="status" aria-live="polite"></div>
+  </div>
+</section>
+<!-- ============ 第1部 ============ -->
+<section id="sec1">
+  <div class="sec-head">
+    <span class="kicker">第1部</span>
+    <h2>SCSの特定と関連制度の切り分け</h2>
+  </div>
+  <div class="lead-box">「SCS」は報道上の通称ではなく、経済産業省・IPA の公式略称である。正式名称は「サプライチェーン強化に向けたセキュリティ対策評価制度」、英略称 SCS は Supply Chain Security の略。所管は経済産業省と内閣官房 国家サイバー統括室、制度運営機関（スキームオーナー）は IPA。</div>
+  <p>国家サイバー統括室（NCO）は、2025年7月1日に「サイバー対処能力強化法」（令和7年法律第42号）及び整備法（令和7年法律第43号）の下、内閣官房組織令第1条に基づき、官民を通じたサイバーセキュリティ確保の司令塔として設置された（旧 NISC からの再編）。 <span class="badge b-conf">確認済み</span> <span class="badge b-fact">事実</span></p>
+  <h3>関連制度との関係表</h3>
+  <p>似た名前の制度・規格が複数あるため、一次資料で確認できた関係だけを切り分ける。相互認定や読み替えが確認できていないものは、その旨を明記する。</p>
+  <div class="table-wrap" data-cards>
+    <table>
+      <thead>
+        <tr><th scope="col">制度・規格</th><th scope="col">区分</th><th scope="col">SCS評価制度との関係・切り分け</th><th scope="col">判定</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SCS評価制度</strong>（経産省・NCO・IPA）</td>
+          <td>主対象</td>
+          <td>IT 基盤のセキュリティ対策水準を ★3〜★5 で可視化する共通のものさし</td>
+          <td><span class="badge b-conf">確認済み</span></td>
+        </tr>
+        <tr>
+          <td><strong>防衛省「防衛産業サイバーセキュリティ基準」</strong></td>
+          <td>関連制度（比較・上位/特別分野）</td>
+          <td>米国 NIST SP 800-171 同等水準の調達基準（2022年3月制定、特約条項で基本方針・実装計画書提出等）。2024年5月に防衛省・経産省・IPA の包括連携協定を締結。SCS ★4〜★5 との具体的な相互認定・自動読替は未確認</td>
+          <td><span class="badge b-conf">確認済み</span>（基準・連携）<br><span class="badge b-unk">未確認</span>（★4〜5読替）</td>
+        </tr>
+        <tr>
+          <td><strong>ISMAP／ISMAP-LIU</strong></td>
+          <td>関連制度（クラウド側担保）</td>
+          <td>クラウドサービス評価制度。M365 等のクラウド基盤側担保の文脈で接続。SCS-620（No.3-1-3）で ISMAP 管理基準 15.1.1.16B を参照。経産省パブコメ資料で ISMAP 登録事業者への ★4 みなし適合の論点が挙がったが、最終採否は未確認</td>
+          <td><span class="badge b-conf">確認済み</span>（参照）<br><span class="badge b-unk">未確認</span>（みなし適合）</td>
+        </tr>
+        <tr>
+          <td><strong>ISO/IEC 28000（SCSMS）</strong></td>
+          <td>対象外</td>
+          <td>物理・物流中心のサプライチェーンセキュリティマネジメント規格であり本制度とは別物。閲覧した経産省・IPA の一次資料に言及なし</td>
+          <td><span class="badge b-unk">未確認</span>（一次資料に記載なし）</td>
+        </tr>
+        <tr>
+          <td><strong>ソフトウェアサプライチェーン（SBOM、SLSA 等）</strong></td>
+          <td>対象外（一部交差）</td>
+          <td>発注元等へ提供する製品・ソフトウェアそのものは SCS評価制度の直接の対象外（開発環境を除外する構成例あり）。JISEC・JC-STAR 等の別制度で対応想定。SBOM/SLSA の個別言及はなし</td>
+          <td><span class="badge b-conf">確認済み</span>（製品除外）<br><span class="badge b-unk">未確認</span>（SBOM/SLSA言及）</td>
+        </tr>
+        <tr>
+          <td><strong>業界別ガイドライン（自工会・部工会、FISC 等）</strong></td>
+          <td>関連制度（整合対象）</td>
+          <td>「自工会・部工会サイバーセキュリティガイドライン」（Lv1〜Lv3）等との整合性確保・評価結果活用の連携方策を検討する旨を明記。FISC の個別記載は未確認</td>
+          <td><span class="badge b-conf">確認済み</span>（自工会・部工会）<br><span class="badge b-unk">未確認</span>（FISC個別）</td>
+        </tr>
+        <tr>
+          <td><strong>NIST CSF 2.0 / NIST SP 800-161</strong></td>
+          <td>補助参照</td>
+          <td>SCS の7大分類・16中分類は NIST CSF の6機能（GV/ID/PR/DE/RS/RC）に対応。サイバーレジリエンスの定義も NIST CSRC 用語集を引用</td>
+          <td><span class="badge b-conf">確認済み</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">出典：経産省ニュースリリース（2026-03-27）、IPA SCS-overview-v1.1（pp.7, 16, 18, 24-25, 53）、IPA SCS-620 ハンドブック v1.0、防衛装備庁・防衛省資料。</p>
+</section>
+
+<!-- ============ 第2部 ============ -->
+<section id="sec2">
+  <div class="sec-head">
+    <span class="kicker">第2部</span>
+    <h2>国の方針 ― 制度設計の全体像</h2>
+  </div>
+  <div class="lead-box">制度は「任意」かつ「非格付け」が公式の建付けである。委託元（対策の可視化やチェックシート適正性担保の困難）と委託先（複数取引先からの個別要求による過度な負担）の双方の課題を解く「共通のものさし」として設計され、運営根拠は情報処理の促進に関する法律 第47条第1項第5号に置かれる。</div>
+  <dl class="facts">
+    <div class="fact"><dt>制度の性質</dt><dd>任意制度かつ非格付け制度（法的義務化ではない）。IPA FAQ Q1-3：「★の取得は任意です。…本制度自体が★の取得を義務付けるものではありません。」経産省：「事業者のセキュリティ対策レベルを競わせることを目的としたもの（格付け制度等）ではない。」</dd></div>
+    <div class="fact"><dt>運営根拠法</dt><dd>情報処理の促進に関する法律（昭和45年法律第90号）第47条第1項第5号</dd></div>
+    <div class="fact"><dt>所管・運営</dt><dd>所管省庁：経済産業省・国家サイバー統括室（NCO）。制度運営機関（スキームオーナー）：IPA</dd></div>
+    <div class="fact"><dt>制度内委員会</dt><dd>IPA 内に運営審議委員会（2026年6〜9月に第1〜3回開催済）および指定委員会（2026年7〜12月に第1〜3回開催済、2027年3月上旬に第4回予定）を設置</dd></div>
+    <div class="fact"><dt>可視化の仕組み</dt><dd>取得組織は IPA の登録組織台帳で公開。アセスメントシート PDF の SHA-256 ハッシュ値により改ざん防止・保全</dd></div>
+  </dl>
+
+  <h3 id="sec2-system">要求事項の体系（7大分類・16中分類）と NIST CSF 対応</h3>
+  <p>要求事項は NIST CSF の6機能（GV/ID/PR/DE/RS/RC）に対応する7大分類・16中分類で構成され、<strong>「2 取引先管理」が独立した大分類</strong>として置かれている点がこの制度の特徴である。 <span class="badge b-conf">確認済み</span> <span class="badge b-fact">事実</span></p>
+  <div class="table-wrap" data-cards>
+    <table>
+      <thead>
+        <tr><th scope="col">大分類</th><th scope="col">中分類</th><th scope="col">★3（要求/基準）</th><th scope="col">★4（要求/基準）</th><th scope="col">NIST CSF</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1 ガバナンスの整備</strong></td><td>1-1 組織の状況 / 1-2 役割、責任、権限 / 1-3 ポリシー / 1-4 監督</td><td>3 / 8</td><td>6 / 19</td><td>GV</td></tr>
+        <tr><td><strong>2 取引先管理</strong>（独立）</td><td><strong>2-1 サイバーセキュリティサプライチェーンリスクマネジメント</strong></td><td><strong>3 / 4</strong></td><td><strong>5 / 7</strong></td><td>GV</td></tr>
+        <tr><td><strong>3 リスクの特定</strong></td><td>3-1 資産管理 / 3-2 リスクアセスメント</td><td>4 / 11</td><td>6 / 29</td><td>ID</td></tr>
+        <tr><td><strong>4 攻撃等の防御</strong></td><td>4-1 ID・認証・AC / 4-2 意識向上・訓練 / 4-3 データ / 4-4 プラットフォーム / 4-5 技術インフラ</td><td>13 / 48</td><td>21 / 82</td><td>PR</td></tr>
+        <tr><td><strong>5 攻撃等の検知</strong></td><td>5-1 継続的監視 / 5-2 有害事象の分析</td><td>1 / 3</td><td>3 / 8</td><td>DE</td></tr>
+        <tr><td><strong>6 インシデントへの対応</strong></td><td>6-1 インシデント管理</td><td>1 / 6</td><td>1 / 6</td><td>RS</td></tr>
+        <tr><td><strong>7 インシデントからの復旧</strong></td><td>7-1 インシデント復旧計画の実行</td><td>1 / 1</td><td>1 / 2</td><td>RC</td></tr>
+        <tr><td><strong>合計</strong></td><td><strong>16中分類</strong></td><td><strong>26 / 81</strong></td><td><strong>43 / 153</strong></td><td><strong>6機能</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">出典：IPA SCS-overview-v1.1（pp.7, 16, 18）。</p>
+
+  <h3>対象範囲（スコープ）と取得単位</h3>
+  <dl class="facts">
+    <div class="fact"><dt>対象</dt><dd>企業等の <strong>IT 基盤全体</strong>：サーバ、PC・スマートデバイス（BYOD 含む）、NW 機器、<strong>クラウドサービス</strong>、グループ共通基盤、外部 NW 境界、インターネット公開サーバのすべて</dd></div>
+    <div class="fact"><dt>対象外</dt><dd>製造環境等の<strong>制御（OT）システム</strong>、発注元等に提供する<strong>製品等</strong>（ただし IT/OT 境界の保護は対象）</dd></div>
+    <div class="fact"><dt>評価単位</dt><dd>原則「法人・個人事業主」。妥当性確認を前提に<strong>事業部・事業所・企業グループ</strong>（恒常的組織に限る。プロジェクト等の時限組織や、人事・営業システム単体の切り出しは不可）も可能。企業グループ単位は全法人での共通 IT 基盤・共通方針が要件。意向により<strong>海外拠点</strong>も含め得る</dd></div>
+  </dl>
+  <p class="table-note">出典：IPA SCS-410 v1.0.1 第2章、SCS-overview-v1.1 pp.23-25。</p>
+
+  <h3 id="sec2-schedule">スケジュール（制度構築方針の公表から登録申請受付まで）</h3>
+  <p>2026年3月27日の制度構築方針の正式公表以降、規程・要求事項・評価ガイドが確定し、2026年12月24日に評価機関等の第1回公表が行われた。<strong>★3・★4 の登録申請受付開始は 2027年3月（2026年度末）予定</strong>である。方針案の段階と正式版は厳密に区別する。 <span class="badge b-conf">確認済み</span> <span class="badge b-fact">事実</span></p>
+  <figure class="diagram" role="img" aria-label="SCS評価制度のスケジュール年表：2025年12月26日の方針案パブコメ開始から、2026年3月27日の正式公表、2026年12月24日の評価機関等第1回公表を経て、2027年3月の登録申請受付開始予定まで">
+    <svg viewBox="0 0 1080 300" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="150" x2="1040" y2="150" stroke="var(--line)" stroke-width="3"/>
+      <!-- 2025-12-26 -->
+      <circle cx="90" cy="150" r="8" fill="var(--muted)"/>
+      <text x="90" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">2025-12-26</text>
+      <text x="90" y="132" text-anchor="middle" font-size="12.5" fill="var(--muted)">方針案・旧段階</text>
+      <text x="90" y="182" text-anchor="middle" font-size="13" fill="var(--ink2)">制度構築方針（案）</text>
+      <text x="90" y="202" text-anchor="middle" font-size="13" fill="var(--ink2)">パブコメ開始</text>
+      <text x="90" y="222" text-anchor="middle" font-size="13" fill="var(--ink2)">経産省・公取委</text>
+      <text x="90" y="240" text-anchor="middle" font-size="13" fill="var(--ink2)">「想定事例及び解説」公表</text>
+      <!-- 2026-03-27 -->
+      <circle cx="330" cy="150" r="9" fill="var(--blue)"/>
+      <text x="330" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">2026-03-27</text>
+      <text x="330" y="132" text-anchor="middle" font-size="12.5" fill="var(--blue-strong)">正式公表</text>
+      <text x="330" y="182" text-anchor="middle" font-size="13" fill="var(--ink2)">制度構築方針を正式公表</text>
+      <text x="330" y="202" text-anchor="middle" font-size="13" fill="var(--ink2)">（パブコメ93者・569件反映）</text>
+      <text x="330" y="222" text-anchor="middle" font-size="13" fill="var(--ink2)">SCS-400 初版</text>
+      <text x="330" y="240" text-anchor="middle" font-size="13" fill="var(--ink2)">中小ガイドライン第4.0版</text>
+      <!-- 2026-12-24 -->
+      <circle cx="580" cy="150" r="9" fill="var(--blue)"/>
+      <text x="580" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">2026-12-24</text>
+      <text x="580" y="132" text-anchor="middle" font-size="12.5" fill="var(--blue-strong)">第1回公表</text>
+      <text x="580" y="182" text-anchor="middle" font-size="13" fill="var(--ink2)">評価機関・技術検証事業者</text>
+      <text x="580" y="202" text-anchor="middle" font-size="13" fill="var(--ink2)">研修事業者リスト公表</text>
+      <text x="580" y="222" text-anchor="middle" font-size="13" fill="var(--ink2)">SCS-710・SCS-610</text>
+      <text x="580" y="240" text-anchor="middle" font-size="13" fill="var(--ink2)">概要資料 v1.1 公開</text>
+      <!-- 2027-01 -->
+      <circle cx="800" cy="150" r="8" fill="var(--surface)" stroke="var(--amber-line)" stroke-width="3"/>
+      <text x="800" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">2027年1月頃</text>
+      <text x="800" y="132" text-anchor="middle" font-size="12.5" fill="var(--amber)">予定</text>
+      <text x="800" y="182" text-anchor="middle" font-size="13" fill="var(--ink2)">評価機関等 第2回公表</text>
+      <text x="800" y="202" text-anchor="middle" font-size="13" fill="var(--ink2)">SCSセキュリティ</text>
+      <text x="800" y="222" text-anchor="middle" font-size="13" fill="var(--ink2)">専門家台帳の公表開始</text>
+      <!-- 2027-03 -->
+      <circle cx="990" cy="150" r="9" fill="var(--surface)" stroke="var(--teal)" stroke-width="3"/>
+      <text x="990" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">2027年3月</text>
+      <text x="990" y="132" text-anchor="middle" font-size="12.5" fill="var(--teal)">予定</text>
+      <text x="990" y="182" text-anchor="middle" font-size="13" fill="var(--ink2)">★3・★4 登録申請</text>
+      <text x="990" y="202" text-anchor="middle" font-size="13" fill="var(--ink2)">受付開始</text>
+      <text x="990" y="222" text-anchor="middle" font-size="13" fill="var(--ink2)">「SCS評価制度システム」</text>
+      <text x="990" y="240" text-anchor="middle" font-size="13" fill="var(--ink2)">公開</text>
+    </svg>
+    <figcaption>主な中間マイルストーン：2026-04-21 IPA 公式サイト公開／2026-08-28・09-11 SCS-100（基本規程）と指定基準（SCS-310/320/330A/330B）公開、9月に「お助け隊サービス（新類型）」実証事業開始／2026-10-28 SCS-400 Ver.1.1、SCS-410・420・430・620 公開／2026-12-01・12-08 SCS-100・SCS-410 軽微改訂、制度ロゴマーク公表（利用規約は後日公開）。評価機関等の公表は応募多数のため2026年12月と2027年1月の2回に分割された。</figcaption>
+  </figure>
+
+  <h3>普及策と関連法制</h3>
+  <ul>
+    <li><strong>政府調達</strong> <span class="badge b-fact">事実</span> ― 入札要件化は「調達を行う機関の判断による」（FAQ Q1-6）。導入促進策として「政府調達での参照や重要インフラ事業者等での活用推奨等について検討」「主要製造業（自動車、半導体等）、流通、金融業等において優先的に利用を促進」とされている（SCS-overview-v1.1 pp.9, 53）。</li>
+    <li><strong>ISMS（ISO/IEC 27001）との関係</strong> <span class="badge b-fact">事実</span> ― SCS ★3・★4 はベースラインアプローチであり、リスクベースマネジメントの ISMS とは<strong>相互補完的</strong>（FAQ Q1-8、JNSA 対比表へのリンク掲載）。</li>
+    <li><strong>関連法制・補助金・税制</strong> ― サイバー対処能力強化法に基づく NCO 設置は確認済み。一方、SCS 固有の補助金・税制優遇、経済安全保障推進法・統一基準群・CMMC との具体的な相互承認規定は、今回閲覧した一次資料には記載がなかった <span class="badge b-unk">未確認</span>。</li>
+  </ul>
+</section>
+<!-- ============ 第3部 ============ -->
+<section id="sec3">
+  <div class="sec-head">
+    <span class="kicker">第3部</span>
+    <h2>大企業に求められる対応</h2>
+  </div>
+  <div class="lead-box">大企業は二つの顔を持つ。自社が ★ を取得する「取得側」と、取引先の対策水準を確認・要請する「要求側」である。取得側では ★4 が想定水準になる条件が示されており、要求側では「何を・どこまで求めてよいか」に制度と取引適正化の両面から線が引かれている。</div>
+
+  <h3>取得側としての対応</h3>
+  <p><span class="badge b-fact">事実</span> 企業規模を問わず申請可能であり、供給停止や機密情報漏えいでサプライチェーンに大きな影響を与える企業は <strong>★4 が想定水準</strong>となる。特定製品（EDR 等）の導入義務はなく、証跡は紙に限定されず、管理画面・ログ・ワークフローのスクリーンショットや CSV で代替可能である（SCS-410 1.2、FAQ Q2-5）。</p>
+  <p><span class="badge b-fact">事実</span> ★3 と ★4 の組織的対策の主な差分は次の4点である。</p>
+  <ol>
+    <li>経営層参加の情報セキュリティ委員会の設置（<code>1-2-1-4</code>）</li>
+    <li>CISO 等の統括役員への年1回以上の点検結果報告・承認・是正反映（<code>1-4-1-1</code>〜<code>2</code>）</li>
+    <li>派遣・出向元会社との業務開始前の守秘義務締結（<code>1-2-3-4</code>）</li>
+    <li>実地審査（1〜2日）および境界 NW 機器の CVSS 7.0 以上脆弱性診断（<code>4-4-4-3</code>、過去1か月以内の同等診断等で免除可）</li>
+  </ol>
+  <div class="note"><p><span class="badge b-interp">実務解釈・推奨</span> 既存の ISMS・CSIRT を持つ大企業でも、SCS ★4 は「具体的な技術ベースライン」（14日以内パッチ適用 <code>4-4-4-2</code>、境界機器 CVSS 7.0 以上なし <code>4-4-4-3</code>、6か月ログ保管・月1回認証ログ監視 <code>4-4-3-1</code>〜<code>3</code>）と「全件適合原則」が厳格であるため、ISMS 証跡との差分棚卸しが不可欠である。</p></div>
+
+  <h3 id="sec3-request">要求側としての対応 ― 取引先管理の全20基準</h3>
+  <p>大分類「2. 取引先管理」（5要求事項・7評価基準）に、他分類のサプライチェーン関連項目を加えた<strong>全20基準</strong>を、要求事項番号つきで抽出した。区分は <strong>A</strong>＝自社内部の統制、<strong>B</strong>＝取引先等に対する管理、<strong>A+B</strong>＝双方。 <span class="badge b-conf">確認済み</span> <span class="badge b-fact">事実</span>（要点は SCS-410 原文の要約）</p>
+  <div class="table-wrap tall" data-cards>
+    <table>
+      <thead>
+        <tr><th scope="col">基準番号</th><th scope="col">★</th><th scope="col">分類</th><th scope="col">区分</th><th scope="col">要求事項・評価基準の要点</th><th scope="col">出典（SCS-410）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>2-1-1-1</code></td><td>★3</td><td>2-1</td><td>A</td><td>自社以外の組織（顧客・子会社・関係会社・クラウド事業者含む取引先）が管理・提供し自社資産が接続するシステムを把握する仕組みの整備・把握</td><td>p.29</td></tr>
+        <tr><td><code>2-1-1-2</code></td><td>★3</td><td>2-1</td><td>A</td><td>年1回以上、<code>2-1-1-1</code> で把握した情報の内容を点検</td><td>p.29</td></tr>
+        <tr><td><code>2-1-1-3</code></td><td>★4</td><td>2-1</td><td>A</td><td>機密共有する子会社・取引先ごとの ①取り交わし手段、②授受・使用する情報資産と取扱い を把握する仕組みの整備・把握</td><td>p.30</td></tr>
+        <tr><td><code>2-1-2-1</code></td><td>★3</td><td>2-1</td><td>B</td><td>機密共有する子会社・取引先と<strong>業務開始前</strong>に ①機密の定義、②利用制限・保管・複製・第三者提供の可否、③返還/廃棄 を取り決め</td><td>p.31</td></tr>
+        <tr><td><code>2-1-3-1</code></td><td>★4</td><td>2-1</td><td>B</td><td>①重要機密を共有、②事業継続上重要、③取引先環境から自社内部システムへ接続、のいずれかに該当する取引先の対策状況を<strong>年1回以上</strong>把握（★取得状況の確認、訪問点検、チェックシート等）</td><td>p.32</td></tr>
+        <tr><td><code>2-1-4-1</code></td><td>★3</td><td>2-1</td><td>B</td><td>機密共有する子会社・取引先と、インシデント発生時の双方の役割・責任を契約書等で定める</td><td>p.33</td></tr>
+        <tr><td><code>2-1-5-1</code></td><td>★4</td><td>2-1</td><td>B</td><td><strong>契約終了時</strong>に、取引先等から機密情報およびアクセス権が回収・破棄されたことを確認する手順（チェックシート等）を整備</td><td>p.34</td></tr>
+        <tr><td><code>1-1-1-1</code></td><td>★4</td><td>1-1</td><td>A+B</td><td>社内ルール策定時に「取引先が提示する制限事項・要求事項」を把握・考慮</td><td>p.18</td></tr>
+        <tr><td><code>1-1-1-2</code></td><td>★4</td><td>1-1</td><td>A+B</td><td>取引先要求等の改定・変更を年1回以上確認し、社内ルールを点検</td><td>pp.18-19</td></tr>
+        <tr><td><code>1-2-3-4</code></td><td>★4</td><td>1-2</td><td>B</td><td>派遣社員・受入出向者について、派遣元・出向元会社と業務開始前に守秘義務を締結</td><td>p.24</td></tr>
+        <tr><td><code>3-1-2-2</code></td><td>★3</td><td>3-1</td><td>A</td><td>NW 機器の把握項目に「保守事業者」を含める</td><td>pp.38-39</td></tr>
+        <tr><td><code>3-1-3-1</code></td><td>★3</td><td>3-1</td><td>B</td><td>外部情報サービス利用時のセキュリティ要件を定め、利用時に充足を確認</td><td>p.40</td></tr>
+        <tr><td><code>3-1-3-2</code></td><td>★3</td><td>3-1</td><td>B</td><td>外部情報サービス提供事業者と機密情報の取扱いを合意（困難な場合は公開情報・説明書で確認）</td><td>p.40</td></tr>
+        <tr><td><code>3-1-4-3</code></td><td>★3</td><td>3-1</td><td>A</td><td>重要な機密情報の管理台帳に「開示先」を含める仕組みを整備</td><td>p.42</td></tr>
+        <tr><td><code>4-1-6-2</code></td><td>★3</td><td>4-1</td><td>A</td><td>パスワード漏えい疑いの契機例に「取引先からの連絡」を含め、変更手順を整備</td><td>p.63</td></tr>
+        <tr><td><code>4-3-3-1</code></td><td>★4</td><td>4-3</td><td>A</td><td>取引先との情報共有・送信ルールを策定・周知（信頼できる相手のみ共有、社外ファイル転送の送信履歴保存）</td><td>p.80</td></tr>
+        <tr><td><code>4-4-3-1</code></td><td>★4</td><td>4-4</td><td>A</td><td>6か月保管対象の FW ログに「取引先と接続する閉域網入口」を含む（クラウド利用含む）</td><td>pp.87-88</td></tr>
+        <tr><td><code>5-1-2-3</code></td><td>★4</td><td>5-1</td><td>A</td><td>外部から受領したファイルの安全性確認（リアルタイムスキャンまたは仮想環境）</td><td>pp.102-103</td></tr>
+        <tr><td><code>6-1-1-2</code></td><td>★3</td><td>6-1</td><td>A+B</td><td>インシデント発生時の社内外組織の連絡先・報告/共有ルートを定める</td><td>pp.106-107</td></tr>
+        <tr><td><code>7-1-1-1</code></td><td>★3</td><td>7-1</td><td>A</td><td>重要システム復旧対策の例に、影響のある取引先の連絡先・複数連絡手段の整備を含む</td><td>p.109</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note"><strong>再委託先（Tier 2 以降）の扱い</strong> <span class="badge b-fact">事実</span>：直接の管理対象ではなく、直接の委託先を通じて必要に応じて管理する想定である（SCS-overview-v1.1 p.5）。</p>
+
+  <h3>要求の出し分けと過剰要求の回避</h3>
+  <p><span class="badge b-conf">確認済み</span> <span class="badge b-fact">事実</span> 全取引先への一律の高水準要求は、制度趣旨（位置づけ・リスクに応じた可視化と重複負担の軽減）に反する。経済産業省・公正取引委員会（2025-12-26更新）は、対策要請自体は直ちに問題とならないものの、次の3類型は独禁法・取適法違反のおそれがあると明記している。</p>
+  <div class="danger">
+    <p><strong>問題になり得る3類型</strong></p>
+    <ul>
+      <li><strong>対価の一方的決定（買いたたき）</strong> ― コスト上昇分を協議せず価格を据え置く</li>
+      <li><strong>不当な経済上の利益の提供要請</strong> ― 根拠が不明確・過大な負担を求める</li>
+      <li><strong>購入・利用強制</strong> ― 同等以上の対策があるのに自社指定サービスの利用を強制する</li>
+    </ul>
+  </div>
+  <p>一方で、★4相当の要請を題材とした「問題とならない」事例として、説明会の開催・価格交渉の対象である旨の周知・書面による合意の保存が提示されている。パートナーシップ構築宣言では、発注側からの助言・支援が共存共栄の例示とされている。要求は「取引先の位置づけとリスクに応じた段階的な出し分け」が前提である。</p>
+
+  <h3>「任意」と「事実上の要請」の区別</h3>
+  <p><span class="badge b-fact">事実</span> 制度上の取得義務はなく、取引要件とするかどうか・未達成時の扱いは契約当事者間の決定である（FAQ Q1-3, Q1-4）。他方で、政府調達での参照や、自動車・半導体・流通・金融等での優先利用促進が検討されており、実務上の選定基準化する見通しがある。この二つを混同せず、「制度が義務付けている」かのような説明を取引先に行わないことが、要求側の説明責任になる。</p>
+
+  <h3>評価費用と免責</h3>
+  <dl class="facts">
+    <div class="fact"><dt>評価費用</dt><dd>外部の ★3 確認責任者・評価機関への評価費用は当事者間契約で決まる（SCS-100 6.5③）。IPA 登録料は ★3 が 20,000円/年（2028年3月までの申請は 10,000円）、★4 が 60,000円/3年</dd></div>
+    <div class="fact"><dt>免責</dt><dd>SCS-overview-v1.1 p.5 ※3：「取得又は更新の時点において★ごとに定められた水準を満たしていることを示すものであり、セキュリティインシデントに対して完全なセキュリティが確保されていることを保証するものではない」。SCS-100 6.6 でも IPA 側の免責が規定されており、継続運用が別途不可欠</dd></div>
+  </dl>
+  <div class="warn"><p><strong>★取得 ≠ 安全の保証。</strong>取引先の ★ 取得を確認したことで自社の確認責任が消えるわけではないし、自社が取得しても事故が起きない保証にはならない。★ は「時点の水準の表示」として扱い、継続的な運用・監視とセットで位置づけること。</p></div>
+</section>
+<!-- ============ 第4部 ============ -->
+<section id="sec4">
+  <div class="sec-head">
+    <span class="kicker">第4部</span>
+    <h2>Microsoft 365 管理下での最適な実装</h2>
+  </div>
+  <div class="danger">
+    <p><strong>この部全体の前提。</strong>以下のマッピングは、第2部で確定した<strong>全43要求事項のみ</strong>を入力とし、Microsoft Learn / Service Descriptions の一次情報に基づいて整理した <span class="badge b-interp">実務解釈・推奨</span> である。<strong>SCS 要求事項と Microsoft 365 機能の公式な対応表は存在しない。</strong>製品名は現行の公式名称（Entra ID、Defender XDR、Purview、Intune）のみを使用する。なお、ライセンスに関する技術的事実は Microsoft 公式資料で確認した <span class="badge b-fact">事実</span> である。</p>
+  </div>
+
+  <h3 id="sec4-map">全43要求事項 × Microsoft 365 機能マッピング表</h3>
+  <p><strong>適用度の凡例</strong>：<span class="grade g-best">◎</span>＝M365 機能で直接実装可能 ／ <span class="grade g-mid">○</span>＝設定・ログで一部支援または証跡化が可能 ／ <span class="grade g-low">△</span>＝M365 では実装できず、組織プロセス・契約・物理対策等で対応。</p>
+  <div class="table-wrap tall" data-cards>
+    <table>
+      <thead>
+        <tr><th scope="col">#</th><th scope="col">要求事項（番号・名称）</th><th scope="col">★</th><th scope="col">対応する M365 機能・設定</th><th scope="col">適用度</th><th scope="col">必要ライセンス（公式基準）</th><th scope="col">評価証跡（監査提示物）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><code>1-1-1</code> 社内ルール</td><td>★4</td><td>（組織規程の策定）補助：Purview Compliance Manager</td><td><span class="grade g-low">△</span></td><td>M365 E3/E5（Compliance Manager の評価範囲は契約依存）</td><td>規程・改定履歴、Compliance Manager 評価レポート</td></tr>
+        <tr><td>2</td><td><code>1-2-1</code> セキュリティ推進活動部門</td><td>★3/4</td><td>（体制・委員会の設置）補助：Entra ID 管理ロール割当</td><td><span class="grade g-low">△</span></td><td>M365 E3（PIM 運用は Entra ID P2 / E5）</td><td>体制図・議事録、Entra 管理ロール割当一覧</td></tr>
+        <tr><td>3</td><td><code>1-2-2</code> 監視・分析体制</td><td>★4</td><td>Defender XDR（アラート相関）、Microsoft Sentinel</td><td><span class="grade g-mid">○</span></td><td>M365 E5 / Defender Suite（Sentinel は Azure 従量課金）</td><td>Defender XDR インシデント一覧、Sentinel 接続状態</td></tr>
+        <tr><td>4</td><td><code>1-2-3</code> 守秘義務のルール</td><td>★3/4</td><td>（誓約書・派遣元契約）</td><td><span class="grade g-low">△</span></td><td>―</td><td>誓約書・契約書控え</td></tr>
+        <tr><td>5</td><td><code>1-3-1</code> セキュリティ対応方針</td><td>★3/4</td><td>（方針策定）補助：SharePoint イントラ掲示</td><td><span class="grade g-low">△</span></td><td>M365 E3</td><td>対応方針文書、改定・閲覧周知記録</td></tr>
+        <tr><td>6</td><td><code>1-4-1</code> セキュリティ対策推進計画</td><td>★4</td><td>補助：Microsoft Secure Score、Compliance Manager</td><td><span class="grade g-mid">○</span></td><td>M365 E3（Exposure Management 全機能は E5 / E5 Security）</td><td>Secure Score 推移レポート、経営報告・承認記録</td></tr>
+        <tr><td>7</td><td><code>2-1-1</code> 取引先との関係把握</td><td>★3/4</td><td>Entra ID Enterprise Apps、Cross-tenant access settings、Defender for Cloud Apps（接続 SaaS 把握）</td><td><span class="grade g-mid">○</span></td><td>Entra ID P1（E3）／接続 SaaS 検出は E5 / Defender Suite / Purview Suite</td><td>Entra 接続アプリ一覧、Cross-tenant 設定エクスポート、Cloud Discovery レポート</td></tr>
+        <tr><td>8</td><td><code>2-1-2</code> 機密情報の取扱い</td><td>★3</td><td>（業務開始前の契約取決め）</td><td><span class="grade g-low">△</span></td><td>―</td><td>NDA・業務委託契約書</td></tr>
+        <tr><td>9</td><td><code>2-1-3</code> 取引先の対策状況把握</td><td>★4</td><td>（年1回の確認プロセス）補助：Entra ID 外部組織一覧</td><td><span class="grade g-low">△</span></td><td>―</td><td>取引先 ★ 取得確認記録・チェックシート回答</td></tr>
+        <tr><td>10</td><td><code>2-1-4</code> インシデント時役割・責任</td><td>★3</td><td>（契約・連絡体制の合意）</td><td><span class="grade g-low">△</span></td><td>―</td><td>契約書・インシデント連絡体制図</td></tr>
+        <tr><td>11</td><td><code>2-1-5</code> 契約終了時の回収・破棄</td><td>★4</td><td>Entra External ID ゲスト削除、Entra ID Governance（アクセスレビュー・エンタイトルメント管理の有効期限）、Purview 秘密度ラベルの失効</td><td><span class="grade g-mid">○</span></td><td>基本のアクセスレビュー/エンタイトルメント管理は Entra ID P2（E5）。非アクティブ AR・ライフサイクルワークフロー・外部ガバナンス専用操作は Entra ID Governance＋ゲスト MAU 課金（2026年1月強制）</td><td>アクセスレビュー完了履歴、ゲスト削除監査ログ、回収チェックシート</td></tr>
+        <tr><td>12</td><td><code>3-1-1</code> 情報機器・OS・ソフト把握</td><td>★3/4</td><td>Microsoft Intune デバイスインベントリ、Defender 脆弱性管理のソフトインベントリ</td><td><span class="grade g-best">◎</span></td><td>Intune（M365 E3）／TVM コア機能は MDE P2（E5 / Win E5）</td><td>Intune「All devices」CSV、検出アプリ一覧、棚卸記録</td></tr>
+        <tr><td>13</td><td><code>3-1-2</code> NW 情報の把握</td><td>★3/4</td><td>（NW 図・保守事業者管理は M365 外）</td><td><span class="grade g-low">△</span></td><td>―</td><td>NW 構成図・機器管理台帳</td></tr>
+        <tr><td>14</td><td><code>3-1-3</code> 外部情報サービスの管理</td><td>★3</td><td>補助：Defender for Cloud Apps（シャドーIT・OAuth App Governance）、Entra ユーザー同意の制限</td><td><span class="grade g-mid">○</span></td><td>Entra P1（E3）／Cloud Apps は E5 / Defender Suite</td><td>外部サービス利用審査記録、Cloud Discovery・App Governance レポート</td></tr>
+        <tr><td>15</td><td><code>3-1-4</code> 機密区分に応じた情報管理</td><td>★3/4</td><td>Microsoft Purview 秘密度ラベル、DLP、保持・処分</td><td><span class="grade g-mid">○</span></td><td>手動ラベル・基本 DLP は E3。自動ラベリング・Endpoint/Teams DLP・処分レビューは E5 / Purview Suite</td><td>秘密度ラベル構成、重要機密台帳、廃棄記録</td></tr>
+        <tr><td>16</td><td><code>3-1-5</code> リモートワークのルール</td><td>★4</td><td>Entra 条件付きアクセス（準拠デバイス要求・BYOD ダウンロード制限）、Intune MAM</td><td><span class="grade g-mid">○</span></td><td>Entra ID P1 + Intune（M365 E3）</td><td>CA ポリシー JSON、Intune アプリ保護ポリシー、規程</td></tr>
+        <tr><td>17</td><td><code>3-2-1</code> 脆弱性の管理体制</td><td>★4</td><td>Defender 脅威・脆弱性管理（TVM）</td><td><span class="grade g-mid">○</span></td><td>Defender for Endpoint P2（M365 E5 / Win E5 / Defender Suite）</td><td>TVM スコア・CVE 一覧エクスポート、月次点検記録</td></tr>
+        <tr><td>18</td><td><code>4-1-1</code> ユーザ ID 管理手続</td><td>★3</td><td>Entra ID ライフサイクル、Entitlement Management、不要アカウントの無効化</td><td><span class="grade g-best">◎</span></td><td>基本は E3。EM 承認ワークフローは Entra ID P2（E5）、LCW 自動化は Entra ID Governance</td><td>Entra ユーザー一覧・監査ログ、申請承認記録</td></tr>
+        <tr><td>19</td><td><code>4-1-2</code> 管理者 ID 管理手続</td><td>★3</td><td>Entra RBAC（最小権限）、クラウド専用特権アカウントの分離、PIM（JIT）</td><td><span class="grade g-best">◎</span></td><td>RBAC は E3。PIM は Entra ID P2（E5）</td><td>管理ロール割当一覧、PIM 監査ログ</td></tr>
+        <tr><td>20</td><td><code>4-1-3</code> 認証の強度・実装方法</td><td>★3/4</td><td>Entra 条件付きアクセス（フィッシング耐性 MFA、レガシー認証ブロック、リスクベース CA）</td><td><span class="grade g-best">◎</span></td><td>基本 CA・フィッシング耐性 MFA は Entra ID P1（E3）。リスクベース CA は Entra ID P2（E5）</td><td>CA ポリシー一覧、Sign-in logs の CA 適用結果</td></tr>
+        <tr><td>21</td><td><code>4-1-4</code> アカウントロック制御</td><td>★3</td><td>Entra Smart Lockout、Intune デバイスロック・PIN/PW ポリシー</td><td><span class="grade g-best">◎</span></td><td>Entra ID P1 + Intune（M365 E3）</td><td>Entra 認証方法/ロックアウト設定、Intune 構成プロファイル</td></tr>
+        <tr><td>22</td><td><code>4-1-5</code> パスワード設定ルール</td><td>★3</td><td>Entra Password Protection（禁止パスワード）、Intune パスワードポリシー</td><td><span class="grade g-best">◎</span></td><td>Entra ID P1 + Intune（M365 E3）</td><td>Password Protection 設定画面、Intune ポリシー</td></tr>
+        <tr><td>23</td><td><code>4-1-6</code> パスワード管理ルール</td><td>★3</td><td>補助：Entra ID Protection（漏えい資格情報の検知）、強制 PW リセット</td><td><span class="grade g-mid">○</span></td><td>リセットは E3。漏えい検知は Entra ID P2（E5）</td><td>手順書、ID Protection リスク検出・修復ログ</td></tr>
+        <tr><td>24</td><td><code>4-1-7</code> アクセス権の管理ルール</td><td>★3/4</td><td>Entra ID グループ/RBAC、アクセスレビュー（年次棚卸）、PIM</td><td><span class="grade g-best">◎</span></td><td>基本は E3。アクセスレビュー・PIM は Entra ID P2（E5）</td><td>アクセスレビュー履歴、権限棚卸台帳</td></tr>
+        <tr><td>25</td><td><code>4-1-8</code> サーバ設置エリア入退室</td><td>★4</td><td>（物理セキュリティ：オンプレ設置時のみ。M365 クラウド側は Microsoft の責任範囲）</td><td><span class="grade g-low">△</span></td><td>―</td><td>入退室記録（6か月保管）、鍵管理台帳</td></tr>
+        <tr><td>26</td><td><code>4-1-9</code> 可搬媒体の制限</td><td>★4</td><td>Intune / Defender for Endpoint デバイス制御（USB 制限）、Endpoint DLP</td><td><span class="grade g-mid">○</span></td><td>デバイス制御は MDE P1（E3）。Endpoint DLP は E5 / Purview Suite</td><td>Intune/MDE デバイス制御ポリシー、持出申請記録</td></tr>
+        <tr><td>27</td><td><code>4-2-1</code> 意識向上の教育・研修</td><td>★4</td><td>補助：Defender for Office 365 攻撃シミュレーション トレーニング</td><td><span class="grade g-low">△</span></td><td>攻撃シミュレーションは MDO P2（M365 E5 / O365 E5 / Defender Suite）</td><td>研修実施・受講記録、攻撃シミュレーション結果</td></tr>
+        <tr><td>28</td><td><code>4-2-2</code> インシデント時教育・訓練</td><td>★3</td><td>（教育・訓練の実施）補助：SharePoint 資料掲示・Forms 確認</td><td><span class="grade g-low">△</span></td><td>M365 E3</td><td>訓練・受講記録、点検記録</td></tr>
+        <tr><td>29</td><td><code>4-3-1</code> データの暗号化</td><td>★4</td><td>Intune BitLocker 暗号化管理、Purview 秘密度ラベル暗号化（RMS）</td><td><span class="grade g-best">◎</span></td><td>Intune + 手動ラベル暗号化は M365 E3</td><td>Intune「Disk encryption」レポート、ラベル設定</td></tr>
+        <tr><td>30</td><td><code>4-3-2</code> データの保管ルール</td><td>★4</td><td>OneDrive KFM（既知のフォルダー移動）、SharePoint 保管統制</td><td><span class="grade g-best">◎</span></td><td>M365 E3</td><td>Intune OneDrive KFM ポリシー適用レポート</td></tr>
+        <tr><td>31</td><td><code>4-3-3</code> 取引先との情報共有ルール</td><td>★4</td><td>SharePoint/OneDrive 外部共有制限（<code>Anyone</code> 禁止・ドメイン制限・有効期限）、Entra B2B 統合、統合監査ログ（共有・転送履歴）</td><td><span class="grade g-best">◎</span></td><td>M365 E3（監査ログ1年保持は E5 / Audit Premium）</td><td><code>Get-SPOTenant</code> 出力、外部コラボレーション設定、共有監査ログ</td></tr>
+        <tr><td>32</td><td><code>4-3-4</code> 適切なバックアップ</td><td>★3</td><td><strong>Microsoft 365 Backup</strong>（Append-Only・遠隔/分離バックアップ）、Purview 保持</td><td><span class="grade g-best">◎</span></td><td>M365 Backup 従量課金（$0.15/GB/月、リストア無料）</td><td>M365 Backup ポリシー設定、リストア手順書</td></tr>
+        <tr><td>33</td><td><code>4-4-1</code> 機器・OS・ソフト安全構成</td><td>★3/4</td><td>Intune 構成プロファイル（AutoRun 無効化・標準構成）、Defender ASR・アプリ制御（WDAC）</td><td><span class="grade g-best">◎</span></td><td>Intune + MDE P1（M365 E3）</td><td>Intune 構成・準拠レポート、ASR 適用状況</td></tr>
+        <tr><td>34</td><td><code>4-4-2</code> サポート期限切れ対策</td><td>★4</td><td>Intune OS バージョン把握・準拠ポリシー、Defender TVM（EOL 検出）</td><td><span class="grade g-best">◎</span></td><td>Intune（E3）／TVM は MDE P2（E5）</td><td>Intune OS バージョン集計、更改計画書</td></tr>
+        <tr><td>35</td><td><code>4-4-3</code> ログの取得（6か月・月次監視）</td><td>★4</td><td>Purview 統合監査ログ（180日/1年）、Entra サインイン/監査ログ（SIEM 転送）、Sentinel</td><td><span class="grade g-mid">○</span></td><td>Audit Standard（180日）は E3。Audit Premium（1年、4ワークロード）は E5 / Purview Suite。FW/プロキシログは別途 SIEM（Sentinel 従量課金）</td><td><code>Get-UnifiedAuditLogRetentionPolicy</code>、月次監視記録</td></tr>
+        <tr><td>36</td><td><code>4-4-4</code> セキュリティパッチ（14日以内）</td><td>★3/4</td><td>Windows Autopatch / Windows Update for Business（Intune） ※境界 NW 機器の CVSS 7.0 診断は M365 外</td><td><span class="grade g-best">◎</span>（端末）<br><span class="grade g-low">△</span>（境界NW）</td><td>Windows Autopatch は M365 E3/E5（企業所有端末のみ、BYOD 不可）</td><td>Autopatch 展開レポート、脆弱性診断報告書</td></tr>
+        <tr><td>37</td><td><code>4-4-5</code> マルウェア感染からの保護</td><td>★3/4</td><td>Defender for Endpoint（NGAV・Web 保護）、Defender for Office 365（安全な添付ファイル・リンク）</td><td><span class="grade g-best">◎</span></td><td>MDE P1 は E3。MDO P1 は 2026-10 の公式 Service Description 上 E3 付与の記載あり（契約 SKU の個別確認要）。MDE P2/MDO P2 は E5</td><td>Defender オンボーディング率、MDO ポリシー設定</td></tr>
+        <tr><td>38</td><td><code>4-5-1</code> NW 境界防護</td><td>★3/4</td><td>OS の SW-FW（Intune 経由の Windows Firewall 管理） ※境界 FW・セグメント分離は M365 外</td><td><span class="grade g-mid">○</span>（端末FW）<br><span class="grade g-low">△</span>（境界FW）</td><td>Intune（M365 E3）</td><td>Intune FW ポリシー適用レポート、境界 FW 設定書</td></tr>
+        <tr><td>39</td><td><code>5-1-1</code> NW 接続・データの監視</td><td>★3</td><td>Defender for Endpoint（EDR/NGAV）、Defender XDR アラート・通知</td><td><span class="grade g-best">◎</span>（端末）<br><span class="grade g-low">△</span>（NW境界）</td><td>NGAV は MDE P1（E3）。EDR は MDE P2（E5 / Win E5）</td><td>Defender XDR アラート・インシデント対応記録</td></tr>
+        <tr><td>40</td><td><code>5-1-2</code> 機器・ソフトの挙動監視</td><td>★4</td><td>Intune 検出アプリ一覧・アプリ制御、Defender for Office 365 Safe Attachments（仮想環境検査）</td><td><span class="grade g-best">◎</span></td><td>Intune（E3）＋ MDO P1/P2（E3/E5 ※契約確認）</td><td>許可ソフト一覧、年次点検記録、MDO スキャンログ</td></tr>
+        <tr><td>41</td><td><code>5-2-1</code> インシデントレベル分析</td><td>★4</td><td>Defender XDR 重大度分類、Entra ID Protection 認証異常検知</td><td><span class="grade g-mid">○</span></td><td>Defender XDR + Entra ID P2（E5）</td><td>インシデントレベル定義書、検知・判定記録</td></tr>
+        <tr><td>42</td><td><code>6-1-1</code> インシデント対応手順</td><td>★3</td><td>補助：Defender XDR Action Center（MDO AIR ※MDE AIR は 2026-09-01 廃止・AV 統合）、Entra <code>Revoke sessions</code></td><td><span class="grade g-low">△</span>（手順・体制）<br><span class="grade g-mid">○</span>（初動封じ込め）</td><td><code>Revoke sessions</code> は E3。MDO AIR は MDO P2（E5）</td><td>インシデント対応手順書、Action Center History CSV、Entra 監査ログ</td></tr>
+        <tr><td>43</td><td><code>7-1-1</code> 事業継続・復旧準備</td><td>★3/4</td><td><strong>Microsoft 365 Backup</strong>（RPO 10分間隔・RTO 最大 2 TB/h 目安）、復元テスト記録</td><td><span class="grade g-best">◎</span>（M365領域）<br><span class="grade g-low">△</span>（業務継続計画）</td><td>M365 Backup（$0.15/GB/月）、Entra Backup Premium（$0.025/オブジェクト/月）</td><td>M365 Backup 設定、RTO 復元訓練記録、BCP</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">この表は <span class="badge b-interp">実務解釈・推奨</span>。ライセンス列の技術的事実は Microsoft 公式 Service Descriptions / Microsoft Learn で確認した <span class="badge b-fact">事実</span> だが、契約形態（EA/CSP）により付与条件が異なる場合があるため、最終確認は契約 SKU 単位で行うこと。</p>
+
+  <h3>「取引先管理」要求への実装解釈 ― できること vs △ の分離</h3>
+  <p><span class="badge b-interp">実務解釈・推奨</span> 取引先管理の大分類は、M365 で技術的に担保できる部分と、契約・プロセスでしか担保できない部分が混在する。無理に機能へ当てはめず、分離して管理するのが要点である。</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>自テナント側で実装・証跡化できる範囲（◎ / ○）</h4>
+      <ul>
+        <li><strong><code>2-1-1</code>（接続先把握）・<code>3-1-3</code>（外部サービス管理）</strong>：Entra ID Enterprise Applications、Cross-tenant access settings、Defender for Cloud Apps（シャドーIT・OAuth App Governance）で、接続 SaaS・外部テナントを可視化する。</li>
+        <li><strong><code>4-3-3</code>（情報共有ルール）</strong>：SharePoint/OneDrive の <code>Anyone</code> 禁止・ドメイン制限（最大 5,000 ドメイン）・ゲスト自動失効＋Entra B2B 統合＋統合監査ログで、「信頼先のみ共有＋送信履歴」を技術的に強制する。</li>
+        <li><strong><code>2-1-5</code>（契約終了時のアクセス権回収）</strong>：Entra ID Governance のアクセスレビュー・エンタイトルメント管理（有効期限）と Purview 秘密度ラベルのアクセス失効で技術的に担保する。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>M365 では実装できず契約・プロセスで担保する範囲（△）</h4>
+      <ul>
+        <li><code>2-1-2</code>（業務開始前の機密取扱い契約）</li>
+        <li><code>2-1-3</code>（年1回の取引先対策状況把握：★取得確認・訪問点検・チェックシート）</li>
+        <li><code>2-1-4</code>（インシデント時役割の契約合意）</li>
+        <li><code>1-2-3-4</code>（派遣元・出向元との守秘義務契約）</li>
+      </ul>
+      <p>これらは法務・調達プロセスで管理し、M365 の機能名で代替したことにしない。</p>
+    </div>
+  </div>
+
+  <h3 id="sec4-gaps">M365 でカバーできない範囲（△）の独立一覧</h3>
+  <p><span class="badge b-interp">実務解釈・推奨</span> マッピング表で △ となった項目を、対応の置き場ごとに束ね直した一覧。ここが「M365 を入れれば SCS 対応が終わる」という誤解を防ぐための核である。</p>
+  <dl class="facts">
+    <div class="fact"><dt>ガバナンス・規程・体制</dt><dd><code>1-1-1</code>（社内ルール）、<code>1-2-1</code>（委員会設置・体制）、<code>1-2-3</code>（守秘義務誓約・派遣元契約）、<code>1-3-1</code>（対応方針）、<code>1-4-1</code>（経営層報告・承認）</dd></div>
+    <div class="fact"><dt>取引先との契約・評価プロセス</dt><dd><code>2-1-2</code>（機密契約）、<code>2-1-3</code>（取引先対策状況の年次把握）、<code>2-1-4</code>（インシデント役割契約）</dd></div>
+    <div class="fact"><dt>物理・オンプレ NW・境界診断</dt><dd><code>3-1-2</code>（NW 図・保守事業者管理）、<code>4-1-8</code>（サーバ室入退室・施錠）、<code>4-4-4-3</code>（境界 NW 機器の CVSS 7.0 以上脆弱性診断）、<code>4-5-1</code>（境界 FW・セグメント分離）</dd></div>
+    <div class="fact"><dt>教育・訓練・BCP 手順</dt><dd><code>4-2-1</code>（経営層含む教育研修）、<code>4-2-2</code>（インシデント訓練）、<code>6-1-1</code>（5工程の対応手順・社外連絡ルート）、<code>7-1-1</code>（人手による業務継続計画）</dd></div>
+  </dl>
+
+  <h3 id="sec4-defaults">既定値のままでは不十分な典型箇所</h3>
+  <p><span class="badge b-conf">確認済み</span> <span class="badge b-fact">事実</span> M365 は「導入しただけ」では SCS の水準に届かない箇所がある。以下は既定値の是正が前提になる代表例である。なお CISA SCuBA のベースラインは<strong>補助参照</strong>であり、SCS の要求事項そのものではない。</p>
+  <ol>
+    <li><strong>ゲスト招待権限</strong> ― 既定では<strong>ゲスト自身を含む全ユーザー</strong>が外部ユーザーを招待できる。CISA SCuBA <code>MS.AAD.8.2v1</code>（補助参照）は <code>Guest Inviter</code> ロールへの限定を推奨。</li>
+    <li><strong>ゲストのディレクトリ閲覧権限・外部ドメイン制限</strong> ― 既定は中程度の制限で、ドメイン制限は未構成。CISA SCuBA <code>MS.AAD.8.1v1</code> / <code>8.3v1</code>（補助参照）は最小権限化と承認ドメイン限定を推奨。</li>
+    <li><strong>クロステナント アクセス設定</strong> ― 既定の <code>Default settings</code> が、個別設定のない全外部 Entra 組織に適用される。SharePoint/OneDrive と Entra B2B の統合が有効な場合、外部ドメインを<strong>外部コラボレーション設定側にも追加</strong>しないと招待が失敗する点に注意。</li>
+    <li><strong>SharePoint / OneDrive 外部共有</strong> ― <code>Anyone</code>（匿名リンク）の許可状態は <code>4-3-3-1</code>（信頼できる相手のみ）に抵触する。<code>New and existing guests</code> 以下＋ドメイン制限・有効期限への引き締めが必須。</li>
+    <li><strong>統合監査ログの保持期間</strong> ― <strong>Audit Standard（M365 E3、および非 E5 ユーザー・ゲスト）は 180 日保持</strong>。★4 <code>4-4-3-1</code> の「6か月保管」に対してギリギリであり、余裕・長期保全には <strong>Audit Premium（E5：4ワークロードで1年保持）</strong>または SIEM 転送（CISA SCuBA <code>MS.AAD.4.1v1</code>、補助参照）が必要。</li>
+    <li><strong>レガシー認証・弱い MFA・高特権アカウント</strong> ― 条件付きアクセス未構成時は SMS/音声 OTP や Device code flow が残存する。CISA SCuBA <code>MS.AAD.1.1v1</code> / <code>3.1v1</code> / <code>3.5v2</code> / <code>3.9v1</code> / <code>7.1v1</code>（補助参照）は、レガシー認証ブロック・フィッシング耐性 MFA・Global Admin 2〜8名（クラウド専用分離）を推奨。</li>
+  </ol>
+
+  <h3>責任共有モデルとテナント外の4つの盲点</h3>
+  <p><span class="badge b-conf">確認済み</span> <span class="badge b-fact">事実</span> Microsoft の責任共有モデルでは、SaaS（M365）であっても<strong>顧客データ・構成と設定・ID とユーザー</strong>は常に顧客の全責任であり、クライアントデバイスとアプリは共有責任である（"Shared responsibility in the cloud"、2026-08-24更新）。この前提の上で、テナント設定だけでは閉じない盲点が4つある。</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>1. ハイブリッド AD</h4>
+      <p>オンプレ AD の侵害からクラウドへ横展開されるリスク。特権アカウントのクラウド専用分離、Defender for Identity（要 E5/EMS E5）、緊急時の<strong>オンプレ AD 無効化＋パスワード2回リセット</strong>＋<code>Revoke sessions</code> が必須。なお CAE 非対応アプリは最大1時間セッションが継続し得る点に留意。</p>
+    </div>
+    <div class="card">
+      <h4>2. M365 外の SaaS</h4>
+      <p>Purview/SharePoint の統制が及ばない領域。Entra ID への SSO 統合＋Defender for Cloud Apps（要 E5）で補完する。</p>
+    </div>
+    <div class="card">
+      <h4>3. BYOD（非管理端末）</h4>
+      <p><strong>Windows Autopatch は企業所有端末限定で、BYOD はブロックされる</strong>。条件付きアクセス＋MAM＋ダウンロード制限で境界を分離する。</p>
+    </div>
+    <div class="card">
+      <h4>4. 独立バックアップの要否</h4>
+      <p>Purview の保持・ゴミ箱・バージョン履歴はコンプライアンス保全には有効だが、大規模ランサムウェア暗号化からの高速ロールバックは設計外。<strong>Microsoft 365 Backup</strong>（Append-Only・Purview から隔離・$0.15/GB/月）または外部の独立バックアップの併用が必要。</p>
+    </div>
+  </div>
+
+  <h3 id="sec4-roadmap">段階的ロードマップ</h3>
+  <p><span class="badge b-interp">実務解釈・推奨</span> 2027年3月の登録申請受付開始を起点に逆算した3フェーズの進め方。Phase 1 は現行ライセンス（E3）範囲で即時に効く是正、Phase 2 で ★4 向けの追加実装と取引先管理の整備、Phase 3 で申請と継続運用へ移る。</p>
+  <figure class="diagram" role="img" aria-label="実装ロードマップ：Phase 1（即時〜2027年1月、棚卸しとE3範囲の即時強化）、Phase 2（2027年1月〜3月、取引先管理と★3/★4対応・技術検証準備）、Phase 3（2027年3月以降、登録申請と継続運用）の3段階">
+    <svg viewBox="0 0 1080 340" xmlns="http://www.w3.org/2000/svg">
+      <!-- Phase 1 -->
+      <rect x="20" y="24" width="330" height="292" rx="14" fill="var(--blue-soft)" stroke="var(--line)"/>
+      <text x="44" y="62" font-size="17" font-weight="800" fill="var(--blue-strong)">Phase 1</text>
+      <text x="44" y="86" font-size="13.5" fill="var(--ink2)">即時 〜 2027年1月</text>
+      <text x="44" y="112" font-size="14.5" font-weight="700" fill="var(--ink)">現状棚卸しと E3 範囲の即時強化</text>
+      <text x="44" y="142" font-size="13" fill="var(--ink2)">・テナント既定値の是正</text>
+      <text x="58" y="164" font-size="13" fill="var(--ink2)">（ゲスト招待制限、Anyone 共有禁止、</text>
+      <text x="58" y="184" font-size="13" fill="var(--ink2)">レガシー認証ブロック、フィッシング</text>
+      <text x="58" y="204" font-size="13" fill="var(--ink2)">耐性 MFA、特権アカウント分離）</text>
+      <text x="44" y="232" font-size="13" fill="var(--ink2)">・Intune で端末棚卸し・BitLocker・</text>
+      <text x="58" y="252" font-size="13" fill="var(--ink2)">Autopatch・OneDrive KFM 整備</text>
+      <text x="44" y="280" font-size="13" fill="var(--ink2)">・★3/★4 のライセンスギャップ</text>
+      <text x="58" y="300" font-size="13" fill="var(--ink2)">（E5・Entra P2 等）の経営承認</text>
+      <!-- arrow -->
+      <path d="M356 170 L384 170" stroke="var(--blue)" stroke-width="3" marker-end="url(#arr)"/>
+      <!-- Phase 2 -->
+      <rect x="390" y="24" width="330" height="292" rx="14" fill="var(--purple-soft)" stroke="var(--line)"/>
+      <text x="414" y="62" font-size="17" font-weight="800" fill="var(--purple)">Phase 2</text>
+      <text x="414" y="86" font-size="13.5" fill="var(--ink2)">2027年1月 〜 3月</text>
+      <text x="414" y="112" font-size="14.5" font-weight="700" fill="var(--ink)">取引先管理と ★3/★4 対応</text>
+      <text x="414" y="142" font-size="13" fill="var(--ink2)">・取引先管理の二本立て整備</text>
+      <text x="428" y="164" font-size="13" fill="var(--ink2)">M365側：Cross-tenant 設定・</text>
+      <text x="428" y="184" font-size="13" fill="var(--ink2)">ドメイン制限・アクセスレビュー</text>
+      <text x="428" y="204" font-size="13" fill="var(--ink2)">法務/調達側：2-1-2〜2-1-5 の</text>
+      <text x="428" y="224" font-size="13" fill="var(--ink2)">契約条項・年次確認フロー</text>
+      <text x="414" y="252" font-size="13" fill="var(--ink2)">・★4 追加実装：EDR/TVM、</text>
+      <text x="428" y="272" font-size="13" fill="var(--ink2)">6か月以上ログ保管、M365 Backup</text>
+      <text x="428" y="292" font-size="13" fill="var(--ink2)">＋復元訓練、境界機器の脆弱性診断</text>
+      <!-- arrow -->
+      <path d="M726 170 L754 170" stroke="var(--blue)" stroke-width="3" marker-end="url(#arr)"/>
+      <!-- Phase 3 -->
+      <rect x="760" y="24" width="300" height="292" rx="14" fill="var(--teal-soft)" stroke="var(--line)"/>
+      <text x="784" y="62" font-size="17" font-weight="800" fill="var(--teal)">Phase 3</text>
+      <text x="784" y="86" font-size="13.5" fill="var(--ink2)">2027年3月以降</text>
+      <text x="784" y="112" font-size="14.5" font-weight="700" fill="var(--ink)">登録申請と継続運用</text>
+      <text x="784" y="142" font-size="13" fill="var(--ink2)">・受付開始に合わせ申請</text>
+      <text x="784" y="164" font-size="13" fill="var(--ink2)">・アセスメントシートの</text>
+      <text x="798" y="184" font-size="13" fill="var(--ink2)">SHA-256 ハッシュ保全</text>
+      <text x="784" y="212" font-size="13" fill="var(--ink2)">・年次自己評価（★4 は毎年提出）</text>
+      <text x="784" y="234" font-size="13" fill="var(--ink2)">・月次の脆弱性・認証ログ点検を</text>
+      <text x="798" y="254" font-size="13" fill="var(--ink2)">定常運用化</text>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/>
+        </marker>
+      </defs>
+    </svg>
+    <figcaption>フェーズの区切りは制度スケジュール（2027年1月頃の第2回公表・専門家台帳、2027年3月の受付開始予定）に合わせた <span class="badge b-interp">実務解釈・推奨</span> である。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 選び方 ============ -->
+<section id="choose">
+  <div class="sec-head">
+    <span class="kicker">判断</span>
+    <h2>選び方 ― ★3 と ★4 の判断軸</h2>
+  </div>
+  <div class="lead-box">判断軸は「自社が止まったとき・漏れたときに、サプライチェーン全体へどれだけ影響が及ぶか」の1点に集約される。影響が大きい企業は ★4 が制度上の想定水準であり、★3 は全企業共通の最低限の到達点として位置づけられている。</div>
+  <dl class="facts">
+    <div class="fact"><dt>★4 を目指す</dt><dd>供給停止・機密漏えいでサプライチェーンに大きな影響を与える企業。主要取引先・重要インフラに関わる、取引先環境から自社内部システムへの接続がある、といった場合はこちら。第三者評価＋技術検証まで含めた準備期間を見込む</dd></div>
+    <div class="fact"><dt>★3 から始める</dt><dd>影響が通常範囲の企業。ただし ★3 も全件適合原則であり、専門家確認付き自己評価＋経営層の自己適合宣言が必要。★4 の要求事項は ★3 を完全包含するため、★3 の証跡整備はそのまま ★4 への土台になる</dd></div>
+    <div class="fact"><dt>要求側の出し分け</dt><dd>取引先の位置づけ（重要機密の共有有無、事業継続上の重要性、自社システムへの接続有無）で要求水準を分ける。一律の最高水準要求は制度趣旨に反し、取引適正化の観点からも問題になり得る</dd></div>
+    <div class="fact"><dt>ライセンス判断</dt><dd>M365 E3 の範囲で ◎ になるのは端末・ID の基本領域まで。EDR/TVM、Audit Premium、アクセスレビュー/PIM、Entra ID Governance、M365 Backup は ★4 対応で追加判断が必要になる代表項目（第4部マッピング表のライセンス列を参照）</dd></div>
+  </dl>
+</section>
+
+<!-- ============ 落とし穴 ============ -->
+<section id="pitfalls">
+  <div class="sec-head">
+    <span class="kicker">注意</span>
+    <h2>落とし穴</h2>
+  </div>
+  <div class="warn">
+    <p><strong>1. 「M365 を入れれば SCS 対応完了」と思う。</strong>ガバナンス・契約・物理・境界 NW・教育訓練は M365 では実装できない（△）。第4部の「カバーできない範囲」を別トラックで進めないと、全件適合原則の前で止まる。</p>
+  </div>
+  <div class="warn">
+    <p><strong>2. 既定値のまま評価に臨む。</strong>ゲスト招待は既定で全ユーザー（ゲスト自身を含む）に開かれ、<code>Anyone</code> 共有は <code>4-3-3-1</code> に抵触し得る。監査ログは Audit Standard で 180 日しか残らず、★4 の6か月保管に対して余裕がない。設定変更ではなく「既定値の是正」が Phase 1 の本体である。</p>
+  </div>
+  <div class="warn">
+    <p><strong>3. 全取引先に一律 ★4 相当を求める。</strong>制度趣旨に反するうえ、対価据え置き・過大な負担要請・指定サービス強制は独禁法・取適法違反のおそれがある。位置づけとリスクで出し分け、価格交渉の対象である旨の周知と書面合意の保存までが要求側の作法である。</p>
+  </div>
+  <div class="warn">
+    <p><strong>4. 「任意制度だから関係ない」と読む。</strong>制度上の義務はないが、政府調達での参照や主要業界での優先利用促進が検討されている。取引要件化するかどうかは当事者間の決定であり、選定基準化の見通しを前提に準備するかどうかは経営判断である。</p>
+  </div>
+  <div class="warn">
+    <p><strong>5. ★取得を安全の保証として扱う。</strong>★ は取得時点で水準を満たしたことの表示にすぎない（IPA 明記）。★3 は有効1年・★4 は年1回の自己評価提出と、継続運用が制度側にも組み込まれている。</p>
+  </div>
+  <div class="warn">
+    <p><strong>6. テナント内だけで閉じる。</strong>ハイブリッド AD、M365 外 SaaS、BYOD、独立バックアップの4つの盲点はテナント設定の外側にある。特に Autopatch は BYOD に効かず、Purview の保持はランサムウェアからの高速復旧の代替にならない。</p>
+  </div>
+</section>
+
+<!-- ============ 未確認事項 ============ -->
+<section id="unconfirmed">
+  <div class="sec-head">
+    <span class="kicker">残課題</span>
+    <h2>未確認事項（一次情報に記載がなかった項目）</h2>
+    <p>以下は調査基準日（2026-12-25）時点で一次資料から確認できなかった項目である。推測で埋めず、未確認のまま明記する。 <span class="badge b-unk">未確認</span></p>
+  </div>
+  <h3>SCS 制度側</h3>
+  <ul>
+    <li>★5 の要求事項・評価基準・評価スキーム・開始時期（2026年度以降も継続検討中）</li>
+    <li>評価機関・技術検証事業者・研修事業者の第2回公表分、および SCS セキュリティ専門家台帳（2027年1月頃公表予定）、制度ロゴマーク利用規約（後日公開予定）</li>
+    <li>防衛省「防衛産業サイバーセキュリティ基準」・CMMC・ISMAP 登録事業者への ★4 みなし適合・政府統一基準群との具体的な相互認定／自動読替規定</li>
+    <li>SCS 固有の補助金・税制優遇措置、FISC ガイドライン・ISO/IEC 28000・SBOM/SLSA に関する個別記載</li>
+  </ul>
+  <h3>Microsoft 365 側</h3>
+  <ul>
+    <li>Cloud App Discovery 単体（旧 E3 付帯機能）の 2026年12月時点の提供範囲</li>
+    <li>M365 E3 における Defender for Office 365 Plan 1 の同梱条件（2026-10-29 の Service Description には記載があるが、EA/CSP の契約形態・時期差は Product Terms での個別確認が必要）</li>
+    <li>Microsoft Sentinel の 2026年12月時点の全無料取り込み対象テーブル一覧</li>
+  </ul>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="sec-head">
+    <span class="kicker">FAQ</span>
+    <h2>よくある疑問</h2>
+    <p>回答はいずれも本レポートの詳細セクションで確認した内容に基づく。</p>
+  </div>
+  <details>
+    <summary>Q. ★の取得は義務なのか</summary>
+    <div class="ans"><p>義務ではない。IPA FAQ Q1-3 が「★の取得は任意です。本制度自体が★の取得を義務付けるものではありません」と明記しており、制度は任意・非格付けが建付けである。ただし政府調達での参照や主要業界での優先利用促進が検討されており、取引上の選定基準になる見通しはある（第2部・第3部参照）。</p></div>
+  </details>
+  <details>
+    <summary>Q. ★3 と ★4 は何が一番違うのか</summary>
+    <div class="ans"><p>要求事項数（26件/81基準 → 43件/153基準、★4 は ★3 を完全包含）に加え、評価の担い手が違う。★3 は専門家確認付き自己評価（文書確認のみ）、★4 は第三者評価で実地審査と境界機器の脆弱性診断（CVSS 7.0以上）が入る。有効期間も ★3 は1年、★4 は3年（年1回の自己評価提出つき）と異なる（横断比較表参照）。</p></div>
+  </details>
+  <details>
+    <summary>Q. ISMS（ISO/IEC 27001）を持っていれば SCS は不要か</summary>
+    <div class="ans"><p>不要にはならない。SCS はベースラインアプローチ、ISMS はリスクベースのマネジメントであり、両者は相互補完的と位置づけられている（FAQ Q1-8）。★4 には14日以内パッチや境界機器の CVSS 基準のような具体的な技術ベースラインと全件適合原則があり、ISMS の証跡との差分棚卸しが必要になる（第3部参照）。</p></div>
+  </details>
+  <details>
+    <summary>Q. 取引先に ★4 相当を一律に求めてよいか</summary>
+    <div class="ans"><p>一律要求は制度趣旨に反する。対策要請自体は直ちに問題とならないが、コスト上昇分を協議せず価格を据え置く（買いたたき）、根拠不明確・過大な負担を求める、自社指定サービスを強制する、といった出し方は独禁法・取適法違反のおそれがあると経産省・公取委が明記している。取引先の位置づけとリスクで出し分けること（第3部参照）。</p></div>
+  </details>
+  <details>
+    <summary>Q. M365 E3 だけで ★4 に対応できるか</summary>
+    <div class="ans"><p>できない部分がある。本調査のマッピング（<span class="badge b-interp">実務解釈・推奨</span>）では、EDR/TVM は MDE P2（E5）、監査ログの1年保持は Audit Premium（E5）、アクセスレビュー/PIM は Entra ID P2、外部ガバナンスの一部は Entra ID Governance、バックアップは M365 Backup（従量課金）がそれぞれ必要になる。加えて、ガバナンス・契約・物理・境界 NW はライセンス以前に M365 では実装できない範囲である（第4部参照）。</p></div>
+  </details>
+  <details>
+    <summary>Q. 監査ログは E3 のままで ★4 の「6か月保管」を満たせるか</summary>
+    <div class="ans"><p>Audit Standard の保持は 180 日で、6か月に対してギリギリである。余裕を持たせるには Audit Premium（E5、4ワークロードで1年保持）か SIEM への転送が必要になる。また FW/プロキシ等のログは統合監査ログの対象外であり、別途 SIEM 側で保管する設計が要る（第4部「既定値では不十分な箇所」参照）。</p></div>
+  </details>
+  <details>
+    <summary>Q. ★ を取ればセキュリティは保証されるのか</summary>
+    <div class="ans"><p>保証されない。IPA の概要資料に「取得又は更新の時点において★ごとに定められた水準を満たしていることを示すものであり、セキュリティインシデントに対して完全なセキュリティが確保されていることを保証するものではない」と明記されている。継続運用が別途不可欠である。</p></div>
+  </details>
+  <details>
+    <summary>Q. いつから申請できるのか</summary>
+    <div class="ans"><p>★3・★4 の登録申請受付開始は 2027年3月（2026年度末）予定である。2026年12月24日に評価機関等の第1回公表が行われ、2027年1月頃に第2回公表と SCS セキュリティ専門家台帳の公表開始が予定されている（第2部スケジュール参照）。</p></div>
+  </details>
+</section>
+
+<!-- ============ 出典 ============ -->
+<section id="sources">
+  <div class="sec-head">
+    <span class="kicker">出典</span>
+    <h2>出典（一次ソース）</h2>
+    <p>事実確認日：<strong>2026-12-25</strong>。以下はいずれも公的機関・ベンダーの一次ソースである。CISA SCuBA のみ補助参照として位置づける。</p>
+  </div>
+  <h3>公的機関（経済産業省・IPA・国家サイバー統括室・防衛省）</h3>
+  <ol class="src-list">
+    <li>経済産業省「『サプライチェーン強化に向けたセキュリティ対策評価制度に関する制度構築方針』を公表しました」（2026-03-27）<br><a href="https://www.meti.go.jp/press/2025/03/20260327001/20260327001.html" target="_blank" rel="noopener">https://www.meti.go.jp/press/2025/03/20260327001/20260327001.html</a></li>
+    <li>経済産業省 SCS評価制度 特設ページ<br><a href="https://www.meti.go.jp/policy/netsecurity/scs.html" target="_blank" rel="noopener">https://www.meti.go.jp/policy/netsecurity/scs.html</a></li>
+    <li>経済産業省・公正取引委員会「サプライチェーンにおけるサイバーセキュリティ対策の要請」関連ページ（2025-12-26更新）<br><a href="https://www.meti.go.jp/policy/netsecurity/partnership2.html" target="_blank" rel="noopener">https://www.meti.go.jp/policy/netsecurity/partnership2.html</a></li>
+    <li>経済産業省 制度構築方針（案）パブリックコメント開始（2025-12-26）<br><a href="https://www.meti.go.jp/press/2025/12/20251226001/20251226001.html" target="_blank" rel="noopener">https://www.meti.go.jp/press/2025/12/20251226001/20251226001.html</a></li>
+    <li>IPA「SCS評価制度 概要説明資料 v1.1」（2026年12月）<br><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007ajp-att/SCS-overview-v1.1.pdf" target="_blank" rel="noopener">https://www.ipa.go.jp/security/scs/rcu1hd0000007ajp-att/SCS-overview-v1.1.pdf</a></li>
+    <li>IPA SCS-100 基本規程（2026-12-01）<br><a href="https://www.ipa.go.jp/security/scs/rqr7mi000000ggsi-att/SCS-100.pdf" target="_blank" rel="noopener">https://www.ipa.go.jp/security/scs/rqr7mi000000ggsi-att/SCS-100.pdf</a></li>
+    <li>IPA SCS-410 ★3・★4 自己評価等ガイド v1.0.1（2026-12-01）<br><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-410-self-assess-guide-v1.0.1.pdf" target="_blank" rel="noopener">https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-410-self-assess-guide-v1.0.1.pdf</a></li>
+    <li>IPA SCS-620 ハンドブック v1.0（2026-10-28）<br><a href="https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-620-handbook-v1.0.pdf" target="_blank" rel="noopener">https://www.ipa.go.jp/security/scs/rcu1hd0000007a2i-att/SCS-620-handbook-v1.0.pdf</a></li>
+    <li>IPA SCS評価制度 よくある質問（2026-12-24更新）<br><a href="https://www.ipa.go.jp/security/scs/faq.html" target="_blank" rel="noopener">https://www.ipa.go.jp/security/scs/faq.html</a></li>
+    <li>IPA 登録申請手続き（2026-12-24）<br><a href="https://www.ipa.go.jp/security/scs/entry.html" target="_blank" rel="noopener">https://www.ipa.go.jp/security/scs/entry.html</a></li>
+    <li>IPA 評価機関・技術検証事業者・研修事業者リスト（第1回公表、2026-12-24）<br><a href="https://www.ipa.go.jp/security/scs/security-experts-organization/index.html" target="_blank" rel="noopener">https://www.ipa.go.jp/security/scs/security-experts-organization/index.html</a></li>
+    <li>IPA プレスリリース（2026-10-28）<br><a href="https://www.ipa.go.jp/pressrelease/2026/press20261028.html" target="_blank" rel="noopener">https://www.ipa.go.jp/pressrelease/2026/press20261028.html</a></li>
+    <li>国家サイバー統括室 報道発表 NCO0701（2025-07-01）<br><a href="https://www.cyber.go.jp/pdf/press/NCO0701.pdf" target="_blank" rel="noopener">https://www.cyber.go.jp/pdf/press/NCO0701.pdf</a></li>
+    <li>国家サイバー統括室 法令ページ<br><a href="https://www.cyber.go.jp/law/lawlink.html" target="_blank" rel="noopener">https://www.cyber.go.jp/law/lawlink.html</a></li>
+    <li>防衛装備庁 防衛産業サイバーセキュリティ基準ページ<br><a href="https://www.mod.go.jp/atla/cybersecurity.html" target="_blank" rel="noopener">https://www.mod.go.jp/atla/cybersecurity.html</a></li>
+    <li>防衛省 報道資料（2024-05-17、包括連携協定）<br><a href="https://www.mod.go.jp/j/press/news/2024/05/17a_02.pdf" target="_blank" rel="noopener">https://www.mod.go.jp/j/press/news/2024/05/17a_02.pdf</a></li>
+  </ol>
+  <h3>Microsoft 公式（Microsoft Learn / Service Descriptions）</h3>
+  <ol class="src-list" start="17">
+    <li>Shared responsibility in the cloud（2026-08-24）<br><a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility</a></li>
+    <li>Microsoft Defender service description（2026-10-29）<br><a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description</a></li>
+    <li>Microsoft Purview service description（2026-11-18）<br><a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description</a></li>
+    <li>外部コラボレーションを構成する ― Microsoft Entra External ID（2026-04-24）<br><a href="https://learn.microsoft.com/ja-jp/entra/external-id/external-collaboration-settings-configure" target="_blank" rel="noopener">https://learn.microsoft.com/ja-jp/entra/external-id/external-collaboration-settings-configure</a></li>
+    <li>Manage cross-tenant access settings for B2B collaboration（2026-12-08）<br><a href="https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-settings-b2b-collaboration" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-settings-b2b-collaboration</a></li>
+    <li>Microsoft Entra ID Governance licensing fundamentals（2026-10-16）<br><a href="https://learn.microsoft.com/en-us/entra/id-governance/licensing-fundamentals" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/entra/id-governance/licensing-fundamentals</a></li>
+    <li>ゲスト ユーザーの Microsoft Entra ID ガバナンス ライセンス（2026-09-23）<br><a href="https://learn.microsoft.com/ja-jp/entra/id-governance/microsoft-entra-id-governance-licensing-for-guest-users" target="_blank" rel="noopener">https://learn.microsoft.com/ja-jp/entra/id-governance/microsoft-entra-id-governance-licensing-for-guest-users</a></li>
+    <li>Manage sharing settings for SharePoint and OneDrive（2026-06-30）<br><a href="https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off</a></li>
+    <li>Automatically apply a sensitivity label（2026-12-01）<br><a href="https://learn.microsoft.com/en-us/purview/apply-sensitivity-label-automatically" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/purview/apply-sensitivity-label-automatically</a></li>
+    <li>Manage audit log retention policies（2026-06-19）<br><a href="https://learn.microsoft.com/en-us/purview/audit-log-retention-policies" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/purview/audit-log-retention-policies</a></li>
+    <li>Risk policies ― Microsoft Entra ID Protection（2026-11-17）<br><a href="https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies</a></li>
+    <li>前提条件 ― Windows Autopatch（2026-02-26）<br><a href="https://learn.microsoft.com/ja-jp/windows/deployment/windows-autopatch/prepare/windows-autopatch-prerequisites" target="_blank" rel="noopener">https://learn.microsoft.com/ja-jp/windows/deployment/windows-autopatch/prepare/windows-autopatch-prerequisites</a></li>
+    <li>Configure automated investigation and remediation capabilities（2026-07-29）<br><a href="https://learn.microsoft.com/en-us/defender-endpoint/configure-automated-investigations-remediation" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/defender-endpoint/configure-automated-investigations-remediation</a></li>
+    <li>Revoke user access in an emergency in Microsoft Entra ID（2026-06-19）<br><a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access</a></li>
+    <li>Overview of Microsoft 365 Backup（2026-12-15）／ Pricing model（2026-11-20）<br><a href="https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview?view=o365-worldwide" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/microsoft-365/backup/backup-overview?view=o365-worldwide</a></li>
+  </ol>
+  <h3>補助参照</h3>
+  <ol class="src-list" start="32">
+    <li>CISA ScubaGear ― aad.md（Entra ID ベースライン。SCS の要求事項ではなく補助参照）<br><a href="https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md" target="_blank" rel="noopener">https://github.com/cisagov/ScubaGear/blob/main/PowerShell/ScubaGear/baselines/aad.md</a></li>
+  </ol>
+</section>
+
+<footer>
+  <div class="inner">
+    <p class="verdict"><strong>結論。</strong>SCS評価制度は、2027年3月の受付開始に向けて要求事項・評価体制が確定した「共通のものさし」である。大企業の実務は3点に集約される：①自社は影響度に応じて ★4（または ★3）を全件適合で取りに行く、②取引先へは位置づけとリスクで出し分け、取引適正化の線を越えない、③M365 では既定値の是正と E5 系ライセンスの要否判断を先に済ませ、M365 で埋まらない範囲（ガバナンス・契約・物理・境界）は別トラックで確実に閉じる。</p>
+    <p>本レポートは Web Gemini 調査結果（調査基準日 2026-12-25、根拠資料：<code>gemini-result-scs-supply-chain-2026-12-25.md</code>）に基づき作成した。記載のない事実は加えておらず、確認できなかった項目は「未確認事項」に明記した。第4部の M365 マッピングは本調査による実務解釈・推奨であり、公式対応表は存在しない。</p>
+  </div>
+</footer>
+</main>
+</div>
+
+<button id="toTop" type="button" aria-label="トップへ戻る">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  /* ---- reading progress + back-to-top ---- */
+  var progress = document.getElementById("progress");
+  var toTop = document.getElementById("toTop");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.scrollY || h.scrollTop;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+    if (y > 600) { toTop.classList.add("show"); } else { toTop.classList.remove("show"); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* ---- scrollspy ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#tocNav a"));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute("href").slice(1)] = a; });
+  var sections = links.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    var current = null;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          if (current) { current.classList.remove("active"); }
+          current = map[e.target.id] || null;
+          if (current) { current.classList.add("active"); }
+        }
+      });
+    }, { rootMargin: "-12% 0px -70% 0px", threshold: 0 });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* ---- selector ---- */
+  var runBtn = document.getElementById("tool-run");
+  var result = document.getElementById("tool-result");
+  runBtn.addEventListener("click", function(){
+    var role = document.getElementById("q-role").value;
+    var impact = document.getElementById("q-impact").value;
+    var html = "";
+    if (impact === "unknown") {
+      html = "<p><strong>まず影響度の棚卸しから。</strong>「供給停止・機密漏えいがサプライチェーンに与える影響」の整理が ★ の判断軸そのものです。取引先との関係把握（<code>2-1-1</code>）と資産・接続の棚卸しを先に行ってください。</p>"
+        + "<p>次に読む：<a href=\"#sec3\">第3部 大企業に求められる対応</a>／<a href=\"#sec4-map\">全43要求事項マッピング</a></p>";
+    } else if (role === "request") {
+      html = (impact === "large"
+        ? "<p><strong>要求側としての結論：</strong>自社の影響度が大きい立場では、取引先の位置づけ（重要機密の共有・事業継続上の重要性・自社システムへの接続）に応じて ★3／★4 相当を<strong>段階的に</strong>求める設計が前提になります。一律の最高水準要求は制度趣旨に反し、取引適正化の観点でも問題になり得ます。</p>"
+        : "<p><strong>要求側としての結論：</strong>取引先には位置づけに応じた段階的な要求（まず ★3 相当の確認から）が基本です。対価の協議・書面合意の保存まで含めて設計してください。</p>")
+        + "<p>次に読む：<a href=\"#sec3-request\">要求側：取引先管理の全20基準</a>／<a href=\"#pitfalls\">落とし穴</a></p>";
+    } else {
+      var star = impact === "large" ? "★4" : "★3";
+      html = "<p><strong>取得側の目安：</strong>" + (impact === "large"
+        ? "影響度が大きい企業は <strong>★4</strong> が制度上の想定水準です。第三者評価（実地審査＋境界機器の CVSS 7.0以上脆弱性診断）と、有効期間3年・年1回の自己評価提出まで含めて計画してください。"
+        : "まずは <strong>★3</strong>（専門家確認付き自己評価）が到達点です。★4 の要求事項は ★3 を完全包含するため、★3 の証跡整備はそのまま ★4 の土台になります。")
+        + "</p>"
+        + (role === "both" ? "<p>あわせて要求側でもあるため、取引先への出し分け（段階的要求・取引適正化への配慮）も同時に設計してください。</p>" : "")
+        + "<p>次に読む：<a href=\"#compare\">横断比較表（★段階）</a>／<a href=\"#sec4-roadmap\">段階的ロードマップ</a>／<a href=\"#choose\">選び方</a></p>";
+    }
+    result.innerHTML = "<div class=\"info\">" + html + "</div>";
+    result.classList.add("show");
+  });
+
+  /* ---- mobile cards: build card views from tables marked data-cards ---- */
+  document.querySelectorAll(".table-wrap[data-cards]").forEach(function(wrap){
+    var table = wrap.querySelector("table");
+    if (!table) { return; }
+    var heads = Array.prototype.map.call(table.querySelectorAll("thead th"), function(th){ return th.textContent.trim(); });
+    var cards = document.createElement("div");
+    cards.className = "mobile-cards";
+    table.querySelectorAll("tbody tr").forEach(function(tr){
+      var cells = tr.querySelectorAll("td");
+      if (!cells.length) { return; }
+      var card = document.createElement("div");
+      card.className = "mcard";
+      var h = document.createElement("h4");
+      h.innerHTML = cells[0].innerHTML;
+      card.appendChild(h);
+      var dl = document.createElement("dl");
+      for (var i = 1; i < cells.length; i++) {
+        var dt = document.createElement("dt"); dt.textContent = heads[i] || "";
+        var dd = document.createElement("dd"); dd.innerHTML = cells[i].innerHTML;
+        dl.appendChild(dt); dl.appendChild(dd);
+      }
+      card.appendChild(dl);
+      cards.appendChild(card);
+    });
+    wrap.appendChild(cards);
+  });
+})();
+</script>
+</body>
+</html>
