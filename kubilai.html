@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>『座右のクビライ』解説レポート — 出口治明が描く「統治する皇帝」と真のリーダーシップ</title>
+<style>
+  :root{
+    --bg:#faf8f4; --surface:#ffffff; --surface-muted:#f1ede4; --text:#26241f; --muted:#6b6659;
+    --border:#ddd5c4; --accent:#8a5a2b; --accent-soft:#f3e7d3; --on-accent:#ffffff;
+    --callout-bg:#f6efe0; --callout-border:#c9a86a; --warn-bg:#f9ecec; --warn-border:#c08585;
+    --table-head:#efe8d8; --zebra:#faf6ec; --highlight:#f7ecd2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171512; --surface:#211e1a; --surface-muted:#292520; --text:#ece7db; --muted:#a89f8d;
+      --border:#3d382e; --accent:#d9a45b; --accent-soft:#3a2f1d; --on-accent:#1d1a15;
+      --callout-bg:#2c2618; --callout-border:#8a6f3c; --warn-bg:#332020; --warn-border:#8a5a5a;
+      --table-head:#2c2822; --zebra:#1e1b17; --highlight:#38301e;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+    font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
+  .hero{max-width:1440px;margin:0 auto;padding:56px 40px 8px}
+  .hero .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;font-size:13px;margin:0 0 10px}
+  .hero h1{font-size:34px;line-height:1.4;margin:0 0 6px;font-weight:800}
+  .hero .subtitle{font-size:19px;color:var(--muted);margin:0 0 18px;line-height:1.6}
+  .scope{max-width:42em;background:var(--callout-bg);border:1px solid var(--callout-border);
+    border-radius:10px;padding:14px 20px;font-size:15.5px;line-height:1.75}
+  .scope strong{color:var(--accent)}
+  .layout{max-width:1440px;margin:0 auto;display:flex;gap:36px;padding:28px 40px 40px;align-items:flex-start}
+  aside.toc{position:sticky;top:24px;flex:0 0 250px;background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:18px 18px 12px;max-height:calc(100vh - 48px);overflow:auto}
+  aside.toc h2{font-size:13px;letter-spacing:.12em;color:var(--muted);margin:0 0 10px}
+  aside.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+  aside.toc li{margin:2px 0}
+  aside.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14.5px;line-height:1.5}
+  aside.toc a:hover{background:var(--surface-muted)}
+  aside.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+  main{flex:1 1 auto;min-width:0;max-width:980px}
+  section{margin:0 0 54px;scroll-margin-top:20px}
+  section>h2{font-size:25px;line-height:1.45;margin:0 0 6px;padding-bottom:10px;border-bottom:3px solid var(--accent);
+    display:flex;gap:14px;align-items:baseline}
+  section>h2 .no{color:var(--accent);font-size:19px;font-weight:800;white-space:nowrap}
+  section h3{font-size:19.5px;margin:30px 0 8px;line-height:1.5}
+  section h4{font-size:17px;margin:22px 0 6px}
+  p,li{max-width:42em}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:1.4em}
+  li{margin:5px 0}
+  .lead{font-size:18.5px;line-height:1.8}
+  .factpanel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:18px 0}
+  .factpanel dl{display:grid;grid-template-columns:150px 1fr;gap:8px 20px;margin:0}
+  .factpanel dt{font-weight:700;color:var(--accent)}
+  .factpanel dd{margin:0}
+  .callout{background:var(--callout-bg);border:1px solid var(--callout-border);border-radius:10px;padding:14px 20px;margin:16px 0;max-width:42em}
+  .callout p{margin:4px 0}
+  .warn{background:var(--warn-bg);border-color:var(--warn-border)}
+  blockquote{margin:16px 0;padding:12px 20px;border-left:4px solid var(--accent);background:var(--surface-muted);
+    border-radius:0 10px 10px 0;max-width:42em}
+  blockquote p{margin:4px 0;font-size:16.5px}
+  blockquote .src{display:block;margin-top:6px;font-size:13.5px;color:var(--muted)}
+  table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15.5px;line-height:1.65}
+  th,td{border:1px solid var(--border);padding:10px 12px;vertical-align:top;text-align:left}
+  thead th{background:var(--table-head);position:sticky;top:0}
+  tbody th{background:var(--surface-muted);white-space:nowrap}
+  tbody tr:nth-child(even) td{background:var(--zebra)}
+  td.hl{background:var(--highlight)!important;font-weight:600}
+  .fig{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin:18px 0}
+  .fig figcaption{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .fig svg{width:100%;height:auto;display:block}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+  .card h4{margin:0 0 6px;color:var(--accent);font-size:16.5px}
+  .card p{font-size:15px;line-height:1.7;margin:0}
+  details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 18px;margin:10px 0;max-width:42em}
+  details summary{cursor:pointer;font-weight:700;line-height:1.6}
+  details p{margin:8px 0 4px}
+  .sources{font-size:15px;line-height:1.8}
+  .sources li{margin:8px 0}
+  footer{max-width:1440px;margin:0 auto;padding:10px 40px 60px;color:var(--muted);font-size:15px}
+  footer .verdict{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 24px;color:var(--text)}
+  #toTop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--border);
+    background:var(--surface);color:var(--accent);font-size:19px;cursor:pointer;display:none;z-index:50}
+  @media (max-width:900px){
+    .layout{flex-direction:column;padding:20px 18px 32px}
+    .hero{padding:36px 18px 4px}
+    .hero h1{font-size:27px}
+    aside.toc{position:static;flex:none;width:100%;max-height:none}
+    footer{padding:10px 18px 50px}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <p class="kicker">BOOK REPORT — 書籍解説</p>
+  <h1>『座右のクビライ — 13世紀、グローバリゼーションの体現者』解説レポート</h1>
+  <p class="subtitle">出口治明が描く「統治する皇帝」と、真のリーダーシップの4条件</p>
+  <div class="scope">
+    <strong>このレポートの範囲:</strong>
+    出版社（KADOKAWA）の公式情報、著者自身の文章が再編集・掲載された『プレジデントオンライン』の本書抜粋、書評記事（ライフハッカー・ジャパン）をもとに、本書の内容・構成・主張を解説する。本書の全文を読んだ要約ではなく、公開情報から確認できる範囲の解説であること、本文の引用は各掲載記事経由の短い抜粋であることを明記しておく。
+  </div>
+  <div class="factpanel">
+    <dl>
+      <dt>書名</dt><dd>座右のクビライ — 13世紀、グローバリゼーションの体現者</dd>
+      <dt>著者</dt><dd>出口 治明（でぐち はるあき）</dd>
+      <dt>出版社</dt><dd>KADOKAWA</dd>
+      <dt>発売日</dt><dd>2026年11月20日</dd>
+      <dt>判型・頁数</dt><dd>四六判・248ページ</dd>
+      <dt>ISBN</dt><dd>9784041163726</dd>
+      <dt>位置づけ</dt><dd>著者にとって初めての「歴史人物評伝」。著者コメントは「僕がずっと書きたかった人物です」</dd>
+    </dl>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#overview">1分でわかる本書</a></li>
+    <li><a href="#author">著者・出口治明</a></li>
+    <li><a href="#structure">本書の構成</a></li>
+    <li><a href="#kubilai">クビライとは何者か</a></li>
+    <li><a href="#four">リーダーシップの4条件</a></li>
+    <li><a href="#system">統治の仕組み</a></li>
+    <li><a href="#delegate">任せ方の原則</a></li>
+    <li><a href="#review">読みどころと批評的視点</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#sources">出典</a></li>
+  </ol>
+</aside>
+
+<main>
+<section id="overview">
+  <h2><span class="no">01</span>1分でわかる本書</h2>
+  <p class="lead">本書の問いはひとつ。「いかにしてクビライは最高の皇帝になりえたのか」。モンゴル帝国の第5代皇帝クビライ・カアンを、著者は「数多のリーダーの中で、一段と際立つ存在」と位置づけ、その統治と組織運営を現代のリーダーシップ論として読み解く。</p>
+  <ul>
+    <li><strong>真のリーダーシップの条件は4つ</strong> — ①ビジョン、②共感力、③統率力、④決断力。クビライはこの4つを同時に、長期にわたって発揮した稀有な人物だとする。</li>
+    <li><strong>征服から統治へ</strong> — クビライの本質は領土拡大ではなく、征服した土地を持続的に「治める」仕組みを作った点にある。</li>
+    <li><strong>多様性を力に変える</strong> — 民族・宗教・文化の違いを前提に、出自ではなく能力で登用し、違いを分断ではなく統治の力に束ねた。</li>
+    <li><strong>「決める人」と「動く人」を分ける</strong> — 方針決定と実務執行を制度として分離し、決めたら任せきる。現代の CEO と COO の役割分担に通じる組織設計として描かれる。</li>
+  </ul>
+  <div class="callout">
+    <p><strong>なぜいまクビライか。</strong>「きのうと同じやり方で仕事をしていれば、きょうも問題なく回る」という前提が失われた時代には、身内の論理ではなく、異なる考え方を受け入れ、変化の中で判断できるリーダーが要る — というのが著者の出発点である（ライフハッカー書評より）。</p>
+  </div>
+</section>
+
+<section id="author">
+  <h2><span class="no">02</span>著者・出口治明</h2>
+  <p>出口治明は、経営者と歴史家的な教養人の二つの顔を持つ著者である。1948年、三重県生まれ。京都大学法学部を卒業後、日本生命に入社し、ロンドン現地法人社長、国際業務部長を歴任。2006年に退職し、2008年にライフネット生命保険を立ち上げて社長・会長を10年務めた。その後、2018年から6年間、立命館アジア太平洋大学（APU）の学長を務め、現在は立命館顧問、APU 名誉教授。</p>
+  <p>著書には『全世界史』（新潮文庫）、『哲学と宗教全史』（文春新書）のほか、古典『貞観政要』を読み解いた『座右の書『貞観政要』』、『決定版「任せ方」の教科書』などがある。「座右の書」シリーズに連なる本書は、タイトルどおり「座右に置くべき人物」としてのクビライ論であり、著者自身が経営と大学運営の現場で実践してきた「任せる」組織論が、歴史評伝の形をとって結実した一冊といえる。</p>
+  <div class="factpanel">
+    <dl>
+      <dt>生年</dt><dd>1948年、三重県生まれ</dd>
+      <dt>学歴</dt><dd>京都大学法学部卒業（1972年）</dd>
+      <dt>経歴</dt><dd>日本生命（ロンドン現地法人社長、国際業務部長）→ ライフネット生命保険を創業（2008年、社長・会長を10年）→ APU 学長（2018年〜6年間）</dd>
+      <dt>現職</dt><dd>学校法人立命館顧問、立命館アジア太平洋大学（APU）名誉教授</dd>
+      <dt>代表作</dt><dd>『全世界史』『哲学と宗教全史』『座右の書『貞観政要』』『決定版「任せ方」の教科書』『本の「使い方」』</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="structure">
+  <h2><span class="no">03</span>本書の構成</h2>
+  <p>序章と全5章、248ページ。序章で「歴史とは何か」という著者の歴史観を示し、第1章でチンギス・カンからクビライへの流れを押さえたうえで、第2章以降がリーダーシップの実践論に入る構成である。章題そのものが、各章の主張をほぼ表している。</p>
+  <table>
+    <thead><tr><th>章</th><th>章題</th><th>読み取れる主題</th></tr></thead>
+    <tbody>
+      <tr><td>序章</td><td>そもそも「歴史」とは何か？</td><td>歴史を学ぶ意味と、著者の歴史観の提示</td></tr>
+      <tr><td>第1章</td><td>草原の民が世界を変えた — チンギスからクビライへ</td><td>モンゴル帝国の成立と、征服の時代から統治の時代への転換点</td></tr>
+      <tr><td>第2章</td><td>多様性を力に変え、人を信じて任せる</td><td class="hl">共感力と「任せる」統治 — 多様な人材を束ねる土台</td></tr>
+      <tr><td>第3章</td><td>適材を見抜き、力を発揮できる環境を整える</td><td class="hl">適材適所 — 人の配置と環境設計こそリーダーの仕事</td></tr>
+      <tr><td>第4章</td><td>「考える力」がイノベーションと進化をもたらす</td><td>学び続け、考え続けることが組織の進化を生む</td></tr>
+      <tr><td>第5章</td><td>変化の流れを読み、柔軟に適応する</td><td>変化への適応 — 拡大を止める判断を含む柔軟さ</td></tr>
+    </tbody>
+  </table>
+  <p>「主題」欄は章題と公開された抜粋・書評から読み取れる範囲の整理であり、各章の詳細な内容は本書で確認されたい。</p>
+</section>
+
+<section id="kubilai">
+  <h2><span class="no">04</span>クビライとは何者か</h2>
+  <p>クビライ・カアン（1215年〜1294年）は、モンゴル帝国創始者チンギス・カンの孫で、第5代皇帝。若い頃から前線で武功を競う武将というより、征服した土地をどう治め、異なる文化や価値観をどう共存させるかに関心を寄せた人物だったと本書は描く。1260年、46歳で皇帝に即位すると、征服国家だったモンゴル帝国を「統治する帝国」へと大きく方向転換させた。</p>
+  <blockquote>
+    <p>クビライが築こうとした帝国は、民族、宗教、文化、経済の異なる世界を、ひとつの仕組みの中で循環させる帝国でした。</p>
+    <span class="src">— 本書より（ライフハッカー書評の引用、8〜9ページ）</span>
+  </blockquote>
+  <p>遊牧民の世界しか知らなければ、農耕民の世界を取り込まなければ巨大な帝国は維持できない — そう考えたクビライは都を大都に定め、行政機構を整えた。1271年には国号を「大元」と定め、1279年には南宋を滅ぼして中国の統一を完成させた。当時の世界人口の約26%を支配したともいわれる（プレジデントオンライン本書抜粋）。モンゴルの人口が100万〜数百万程度だった時代に、多民族・多宗教の広大な領域をひとつの仕組みで運営しようとした点が、本書の評価の核である。</p>
+  <div class="factpanel">
+    <dl>
+      <dt>生没年</dt><dd>1215年 〜 1294年</dd>
+      <dt>家系</dt><dd>チンギス・カンの孫、トルイの子</dd>
+      <dt>即位</dt><dd>1260年、第5代皇帝（カアン）に即位</dd>
+      <dt>国号</dt><dd>1271年、「大元」を定める（大元ウルス）</dd>
+      <dt>都</dt><dd>大都（現在の北京）</dd>
+      <dt>統一</dt><dd>1279年、南宋を滅ぼし中国を統一</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="four">
+  <h2><span class="no">05</span>リーダーシップの4条件</h2>
+  <p>著者は「真のリーダーシップ」の条件として、①ビジョン、②共感力、③統率力、④決断力の4つをあげる。始皇帝、カエサル、ナポレオンなど傑出したリーダーは歴史に多いが、この4つを同時に高い水準で、しかも長期にわたって発揮できた人物は限られる — クビライはその数少ないひとりだというのが本書の評価である。</p>
+  <table>
+    <thead><tr><th>条件</th><th>定義</th><th>クビライの実例</th><th>現代への読み替え</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>①ビジョン</strong></td>
+        <td>「自分はなにをやりたいのか」がはっきりしていること</td>
+        <td>領土を広げ続けることではなく、征服した土地を持続的に統治できる帝国の姿を描いた</td>
+        <td class="hl">拡大そのものではなく、「どんな状態を維持し続けるか」を描く</td>
+      </tr>
+      <tr>
+        <td><strong>②共感力</strong></td>
+        <td>「旅の仲間（共感してくれる人々）」を集めることができること</td>
+        <td>漢人、ウイグル人、イスラム系の官僚、儒学者、商人など、出自ではなく能力で多様な人材を集めた</td>
+        <td class="hl">身内ではなく、異なる背景の人が「ここなら力を発揮できる」と思える開放性</td>
+      </tr>
+      <tr>
+        <td><strong>③統率力</strong></td>
+        <td>集まった仲間を目的地まで導く力</td>
+        <td>制度を整え役割を明確にし、多様性を分断に変えず統治の力に束ねた</td>
+        <td class="hl">多様な人材を、理念ではなく仕組みで束ねる</td>
+      </tr>
+      <tr>
+        <td><strong>④決断力</strong></td>
+        <td>リーダーとしての意思決定能力</td>
+        <td>感情ではなく合理性で選び、必要であれば拡大を止める「やらない決断」も下した</td>
+        <td class="hl">やる決断だけでなく、コストに見合わない拡大を止める決断</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>① ビジョン — 征服ではなく統治を構想した</h3>
+  <p>クビライのビジョンは領土の拡大ではなかった。都を定め、行政機構を整え、「戦って勝つ」だけでなく「治め続ける」帝国像を描いた点に、その核心がある。長期的な視野そのものがビジョンだった、と書評は整理する。</p>
+  <h3>② 共感力 — 違いを前提に、能力で登用する</h3>
+  <blockquote>
+    <p>クビライは特定の文化を押しつけるのではなく、違いがあることを前提に国家を運営しました。言語や宗教においても寛容で、複数の価値観が共存する国際的な都市が形成されていきます。</p>
+    <span class="src">— 本書より（ライフハッカー書評の引用、9ページ）</span>
+  </blockquote>
+  <p>出自ではなく能力を見て登用する姿勢が、「この皇帝のもとでなら力を発揮できる」と人々に感じさせ、結果として多様な人材を引き寄せた。</p>
+  <h3>③ 統率力 — 多様性を分断に変えない仕組み</h3>
+  <p>個性の異なる人材が集まれば摩擦も生じる。クビライの優れていた点は、それを弱点とせず、中央と地方を結ぶ行政の仕組みによって情報や物資が滞りなく行き交う体制を築き、統治の力へ変換したことにある。理念だけでなく現実的な仕組みで帝国を統治した、という評価である。</p>
+  <h3>④ 決断力 — 「やらない決断」ができる</h3>
+  <blockquote>
+    <p>必要であれば、拡大を止める。意味がないと判断すれば、引く。こうした「やらない決断」を下せたことも、クビライの大きな特徴です。</p>
+    <span class="src">— 本書より（ライフハッカー書評の引用、10〜11ページ）</span>
+  </blockquote>
+  <p>全世界を力で征服することが本当に得策か、維持コストに見合うか — そうした問いから目をそらさず、考え抜いたうえで迷わず決める。決断は速く、しかし軽率ではない、というのが本書の描く姿である。</p>
+</section>
+
+<section id="system">
+  <h2><span class="no">06</span>統治の仕組み — 「決める人」と「動く人」を分ける</h2>
+  <p>本書の抜粋（プレジデントオンライン掲載）で詳しく描かれるのが、クビライの官僚機構である。支配領域が広大で多民族に及んだため、遊牧民的な簡素な統治では対応しきれなくなり、クビライは中国の伝統的な中央集権体制を採用した。その骨格は、政策の決定と実務の執行の明確な分離だった。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 880 430" role="img" aria-label="クビライの統治機構の図">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#8a5a2b"/>
+        </marker>
+      </defs>
+      <rect x="330" y="18" width="220" height="58" rx="10" fill="#8a5a2b"/>
+      <text x="440" y="44" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="700">皇帝 クビライ</text>
+      <text x="440" y="66" text-anchor="middle" fill="#ffffff" font-size="12.5">最終判断を下す人</text>
+
+      <rect x="60" y="130" width="220" height="76" rx="10" fill="#f3e7d3" stroke="#8a5a2b" stroke-width="1.5"/>
+      <text x="170" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#26241f">中書省</text>
+      <text x="170" y="180" text-anchor="middle" font-size="12.5" fill="#26241f">国家運営の頭脳</text>
+      <text x="170" y="197" text-anchor="middle" font-size="12.5" fill="#26241f">方針・政策の決定、立法、予算</text>
+
+      <rect x="330" y="130" width="220" height="76" rx="10" fill="#f3e7d3" stroke="#8a5a2b" stroke-width="1.5"/>
+      <text x="440" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#26241f">枢密院</text>
+      <text x="440" y="180" text-anchor="middle" font-size="12.5" fill="#26241f">軍事を統括（皇帝直属）</text>
+      <text x="440" y="197" text-anchor="middle" font-size="12.5" fill="#26241f">軍事戦略・兵力動員・作戦</text>
+
+      <rect x="600" y="130" width="220" height="76" rx="10" fill="#f3e7d3" stroke="#8a5a2b" stroke-width="1.5"/>
+      <text x="710" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#26241f">御史台</text>
+      <text x="710" y="180" text-anchor="middle" font-size="12.5" fill="#26241f">独立した監察機関</text>
+      <text x="710" y="197" text-anchor="middle" font-size="12.5" fill="#26241f">運用の監視、不正・不満の早期察知</text>
+
+      <rect x="60" y="268" width="220" height="76" rx="10" fill="#ffffff" stroke="#8a5a2b" stroke-width="1.5"/>
+      <text x="170" y="296" text-anchor="middle" font-size="16" font-weight="700" fill="#26241f">六部</text>
+      <text x="170" y="318" text-anchor="middle" font-size="12.5" fill="#26241f">実務の執行（動く人）</text>
+      <text x="170" y="335" text-anchor="middle" font-size="12.5" fill="#26241f">人事・財政・儀礼・司法など6分野</text>
+
+      <rect x="330" y="268" width="490" height="76" rx="10" fill="#ffffff" stroke="#8a5a2b" stroke-width="1.5"/>
+      <text x="575" y="296" text-anchor="middle" font-size="16" font-weight="700" fill="#26241f">地方の官僚・現地の人材</text>
+      <text x="575" y="318" text-anchor="middle" font-size="12.5" fill="#26241f">方針を現場で実行する</text>
+      <text x="575" y="335" text-anchor="middle" font-size="12.5" fill="#26241f">細かな運用は旧来の慣行と現場の判断を尊重</text>
+
+      <line x1="380" y1="76" x2="200" y2="124" stroke="#8a5a2b" stroke-width="1.8" marker-end="url(#arr)"/>
+      <line x1="440" y1="76" x2="440" y2="124" stroke="#8a5a2b" stroke-width="1.8" marker-end="url(#arr)"/>
+      <line x1="500" y1="76" x2="680" y2="124" stroke="#8a5a2b" stroke-width="1.8" marker-end="url(#arr)"/>
+      <line x1="170" y1="206" x2="170" y2="262" stroke="#8a5a2b" stroke-width="1.8" marker-end="url(#arr)"/>
+      <line x1="280" y1="300" x2="324" y2="300" stroke="#8a5a2b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+      <text x="440" y="392" text-anchor="middle" font-size="13.5" fill="#6b6659">重大事は中書省・枢密院・御史台の高官と側近が集まる御前会議で、皇帝臨席のもと最終決定された</text>
+      <text x="440" y="414" text-anchor="middle" font-size="13.5" fill="#6b6659">（本書抜粋＝プレジデントオンライン掲載分をもとに作成）</text>
+    </svg>
+    <figcaption>クビライの統治機構。中書省が「決める」、六部と地方が「動く」、枢密院（軍事）と御史台（監察）が独立して皇帝に直結する構造。</figcaption>
+  </figure>
+  <p>チンギス・カンやウゲデイなど以前のカアンは、最高指導者であると同時に遠征軍の総指揮官として自ら前線に立つのが常態だった。これに対しクビライは、皇帝と中書省を「決める人」、六部と地方官僚を「動く人」と明確に分けた。本書はこの分離がもたらした利点を4点に整理している。</p>
+  <div class="cards">
+    <div class="card"><h4>① 迅速な意思決定</h4><p>各地の情報が中書省に集約され、全体の方向性を素早く決められる</p></div>
+    <div class="card"><h4>② 課題への対応力</h4><p>多民族・広領域の利害を専門の官僚機構が整理し、現実に即した決定がしやすくなる</p></div>
+    <div class="card"><h4>③ スムーズな実行</h4><p>各地の状況に詳しい現地の人材が行政を担い、方針が現場で滞らない</p></div>
+    <div class="card"><h4>④ 秩序の維持</h4><p>御史台の監視で地方の不満や不正を早期に察知し、反乱の芽を摘む</p></div>
+  </div>
+  <div class="callout">
+    <p><strong>現代への読み替え。</strong>著者はこの構造を企業経営に重ねる。皇帝クビライが CEO として最終判断・方向性・資源配分を担い、中書省や六部の長官たちが COO や事業責任者として執行に責任を持つ。「強い組織は1人のカリスマに任せない」— 経営と現場業務をひとりのスーパーパーソンに背負わせないことが、部署やチーム単位でも同じ原則になる、というのが著者の主張である。</p>
+  </div>
+</section>
+
+<section id="delegate">
+  <h2><span class="no">07</span>任せ方の原則 — 決めたら任せきる</h2>
+  <p>統治の仕組みと並ぶ本書のもうひとつの柱が、「任せ方」である。クビライは側近やブレインと対論・協議を重ね、新しい情報や知見を取り入れながら綿密に分析し、自ら方針を決めた。特徴的なのはその後で、いったん「この仕事を誰に任せるか」を決めると、結果がはっきりするまで口を挟まない姿勢を貫いたという点である。途中で細かく指示を変えれば、任された側は判断の自由を奪われ、責任感も育たない — というのがその理由づけである。</p>
+  <h3>権限委譲の設計</h3>
+  <ul>
+    <li><strong>分割統治</strong> — モンゴル伝統の千戸制を維持しながら、嫡出の息子たちを華北とモンゴル高原の要地に配置し、それぞれに大規模な軍団を預けた。誰がどの地域を担い、どこまでの裁量を持つかを明確にした分散型の統治である。</li>
+    <li><strong>現地の自律を尊重</strong> — 税制や法制など大枠は統一するが、行政の細かな運用は旧政権の慣行を尊重し、現場の判断に委ねた。服従と納税さえ果たせば自律的に動ける、権限委譲型の仕組みだった。</li>
+    <li><strong>代表者を厳選し、大きく任せる</strong> — 各地の有力な実力者を見出して政権の公認を与え、組織の代表者として大きな権限を委ねた。「誰に責任を預けるか」を厳選し、選べば現場の判断をすべて任せる徹底ぶりだった。</li>
+  </ul>
+  <h3>千戸制と「見られる人数」の限界</h3>
+  <p>モンゴル軍の千戸制は、「ひとりが直接見られる人数は限られている」という現実を前提にした制度だった。10人を基本単位とし、その10人を束ねる者に責任と権限を与える。その上に百戸長、千戸長と積み上がることで、1人の上官が1000人を見るのではなく、「10人の長がそれぞれの10人を動かすことで1000人が動く」仕組みになっていた。</p>
+  <p>著者はこれを自らの経験に引きつける。日本生命時代、部下が1人だった頃は手取り足取り指導していたが、2人、3人、4人と増えるにつれて時間が足りなくなり、「細部への介入をやめる」という結論に行き着いた。そこでクビライのように「広く浅く、10人と均等に接する」管理に切り替えたという。優秀な上司でも細部まで見られるのは2、3人が限度 — この「人間の限界」を制度で前提にする発想が、現代の組織論として提示される。</p>
+  <div class="callout">
+    <p><strong>「名選手、名監督にあらず」の本質。</strong>プレイヤーとして優秀な人が、そのまま管理者として優秀とは限らない。クビライが意思決定に集中し実務を専門家に任せたように、「決める」と「動かす」を分けることが、組織本来の力を発揮させる — これが本書の実践的な結論のひとつである。</p>
+  </div>
+</section>
+
+<section id="review">
+  <h2><span class="no">08</span>読みどころと批評的視点</h2>
+  <h3>読みどころ</h3>
+  <ul>
+    <li><strong>歴史評伝と組織論の往復</strong> — 13世紀の統治機構の話が、そのまま現代の CEO／COO 論、権限委譲論に接続される構成で、歴史書としてもビジネス書としても読める。</li>
+    <li><strong>「適材適所」の具体性</strong> — 読者感想でも特に挙げられているのが第3章に通じる配置の話で、「組織の成果は人材の組み合わせで決まる。リーダーの役割は、人が力を出せる場所をつくることに尽きる」という受け止め方がされている（読書メーター掲載の読者感想より）。</li>
+    <li><strong>著者の実務経験との照合</strong> — 日本生命・ライフネット生命・APU 学長という著者自身の現場経験が随所で歴史の記述と照らし合わされ、抽象論に終わらない。</li>
+  </ul>
+  <h3>批評的視点 — 読む際に押さえておきたい点</h3>
+  <div class="callout warn">
+    <p><strong>評価が「光」の側に寄っている可能性。</strong>本書はクビライを「最高の皇帝」として描く評伝であり、公開された抜粋・書評の範囲では、その統治の影の部分 — たとえば南宋征服や二度にわたる日本遠征のような武力行使、晩年の財政問題など — が本書でどう扱われているかは確認できなかった。リーダーシップ論としての読み筋と、歴史としての全体像は分けて受け取るのが妥当である。</p>
+  </div>
+  <ul>
+    <li><strong>類書との関係</strong> — 同じ著者の『座右の書『貞観政要』』は、中国古典に学ぶリーダー論で、本書と対をなす「座右」シリーズとして読める。歴史上の為政者を鏡にする手法は一貫している。</li>
+    <li><strong>4条件は著者の枠組み</strong> — ビジョン・共感力・統率力・決断力という4条件は、歴史学の定説ではなく著者が提示するリーダーシップの定義である。その枠組みで歴史人物を測る本、として読むのが正確な受け取り方になる。</li>
+  </ul>
+</section>
+
+<section id="faq">
+  <h2><span class="no">09</span>FAQ</h2>
+  <details>
+    <summary>歴史の前提知識がなくても読めるか</summary>
+    <p>第1章でチンギス・カンからクビライへの流れが押さえられ、章構成もリーダーシップの主題ごとに整理されているため、モンゴル史の専門知識を前提にしなくても読み進められる作りとみられる。ビジネス書の棚（KADOKAWA のビジネス書）に置かれる一冊である。</p>
+  </details>
+  <details>
+    <summary>どんな人に向けた本か</summary>
+    <p>組織を率いる立場の人、特に「優秀なプレイヤーが管理者として苦戦する」「任せ方が分からない」という課題を持つ読者を強く意識した内容である。抜粋で展開される CEO／COO 論や権限委譲の話は、部署・チーム単位の管理にも引きつけられている。</p>
+  </details>
+  <details>
+    <summary>著者の他の本との違いは何か</summary>
+    <p>『全世界史』『哲学と宗教全史』のような通史・概説ではなく、ひとりの歴史人物に絞った評伝は著者にとって初めて（出版社紹介）。『決定版「任せ方」の教科書』で述べた組織論を、歴史上の実例で裏づける姉妹編のような位置づけでもある。</p>
+  </details>
+  <details>
+    <summary>電子版はあるか</summary>
+    <p>ある。電子版も紙版と同日の2026年11月20日に発売されている（ブックライブ、honto 等の電子書籍ストアで確認）。</p>
+  </details>
+</section>
+
+<section id="sources">
+  <h2><span class="no">10</span>出典</h2>
+  <ol class="sources">
+    <li>KADOKAWA 公式商品ページ「座右のクビライ 13世紀、グローバリゼーションの体現者」（書誌情報・目次・著者コメント・読者感想）— https://www.kadokawa.co.jp/product/322503000600/</li>
+    <li>ライフハッカー・ジャパン書評「モンゴル帝国の皇帝クビライが、『征服』よりも大切にしたこと。真のリーダーシップとは？」（印南敦史、本書「はじめに」および pp.8〜11 の引用を含む）— https://www.lifehacker.jp/article/2612-book_to_read-2101/</li>
+    <li>『プレジデントオンライン』本書抜粋 第1回「『細かすぎる上司』は会社も国もダメにする…モンゴル皇帝“絶妙すぎる”部下の使い方」（エキサイトニュース転載で確認）— http://www.excite.co.jp/news/article/President_123494/</li>
+    <li>『プレジデントオンライン』本書抜粋 第2回「なぜ優秀な人ほど『無能な上司』になるのか…モンゴル皇帝が『絶対にやらなかったこと』」（Yahoo!ファイナンス転載で確認）— https://finance.yahoo.co.jp/news/detail/31b09ff817393ef5a7cdae37370a92b41a844c5a</li>
+    <li>豊中市立図書館 蔵書検索システム 書誌詳細（著者紹介・目次の照合）— https://www.lib.toyonaka.osaka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1003001180259</li>
+  </ol>
+  <p>事実確認日: 2026年12月26日。定価は出版社公式ページで価格表示が取得できなかったため、本レポートには記載していない。</p>
+</section>
+</main>
+</div>
+
+<footer>
+  <div class="verdict">
+    <p style="margin:0"><strong>結び。</strong>『座右のクビライ』は、征服者ではなく統治者としてのクビライを鏡に、「決めることと動かすことを分け、決めたら任せきる」という組織運営の原則を描いた一冊である。4条件の枠組みは著者独自のものだが、中書省と六部の分離や千戸制といった具体的な制度の話に裏づけられているため、リーダーシップ論として読み応えがある。歴史の全体像というより「優れた統治の設計図」として読むのが合っている。</p>
+  </div>
+  <p>『座右のクビライ』解説レポート — 公開情報に基づく解説（2026-12-26 作成）</p>
+</footer>
+
+<button id="toTop" aria-label="トップへ戻る">↑</button>
+<script>
+  var links = Array.prototype.slice.call(document.querySelectorAll('aside.toc a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var y = window.scrollY;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('progress').style.width = (h > 0 ? (y / h * 100) : 0) + '%';
+    toTop.style.display = y > 600 ? 'block' : 'none';
+    var idx = 0;
+    secs.forEach(function(s, i){ if (s && s.getBoundingClientRect().top <= 120) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+</script>
+</body>
+</html>
