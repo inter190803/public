@@ -20,8 +20,8 @@
     }
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{margin:0;background:var(--bg);color:var(--text);overflow-x:clip;
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
     font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
   #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
@@ -93,7 +93,8 @@
   details summary{cursor:pointer;font-weight:700;line-height:1.6}
   details p{margin:8px 0 4px}
   .sources{font-size:15px;line-height:1.8}
-  .sources li{margin:8px 0}
+  .sources li{margin:8px 0;overflow-wrap:anywhere;word-break:break-all}
+  a{overflow-wrap:anywhere}
   footer{max-width:1440px;margin:0 auto;padding:10px 40px 60px;color:var(--muted);font-size:15px}
   footer .verdict{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 24px;color:var(--text)}
   #toTop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--border);
@@ -104,6 +105,17 @@
     .hero h1{font-size:27px}
     aside.toc{position:static;flex:none;width:100%;max-height:none}
     footer{padding:10px 18px 50px}
+    .tablewrap{margin:16px 0}
+    .tablewrap table{margin:0;min-width:0;width:100%;font-size:15px}
+    .tablewrap thead{display:none}
+    .tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td,.tablewrap tbody th{display:block;width:100%}
+    .tablewrap tr{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:var(--surface);overflow:hidden}
+    .tablewrap td,.tablewrap tbody th{border:none;border-bottom:1px solid var(--border);white-space:normal;background:transparent}
+    .tablewrap tbody th{background:var(--surface-muted);font-size:15.5px}
+    .tablewrap tr td:last-child{border-bottom:none}
+    .orgchart{padding:14px}
+    .org-row,.org-row.two{grid-template-columns:1fr}
+    .org-top{max-width:100%}
   }
   @media (max-width:640px){
     body{font-size:16px;line-height:1.8}
@@ -126,17 +138,6 @@
     .lead{font-size:16.5px}
     blockquote,.callout,details{max-width:100%}
     blockquote{padding:10px 14px}
-    .tablewrap{margin:16px 0}
-    .tablewrap table{margin:0;min-width:0;width:100%;font-size:15px}
-    .tablewrap thead{display:none}
-    .tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td,.tablewrap tbody th{display:block;width:100%}
-    .tablewrap tr{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:var(--surface);overflow:hidden}
-    .tablewrap td,.tablewrap tbody th{border:none;border-bottom:1px solid var(--border);white-space:normal;background:transparent}
-    .tablewrap tbody th{background:var(--surface-muted);font-size:15.5px}
-    .tablewrap tr td:last-child{border-bottom:none}
-    .orgchart{padding:14px}
-    .org-row,.org-row.two{grid-template-columns:1fr}
-    .org-top{max-width:100%}
     .cards{grid-template-columns:1fr}
     footer{padding:8px 12px 44px}
     #toTop{right:14px;bottom:14px}
