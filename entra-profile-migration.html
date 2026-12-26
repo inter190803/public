@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AD→Entra プロファイル移行ツール（EPM）設計仕様レポート — コーディング前の設計レビュー</title>
+<style>
+:root{
+  --bg:#f4f6f9; --bg2:#eef2f7; --surface:#ffffff; --surface2:#f8fafc;
+  --ink:#0f1e33; --ink2:#3d4f66; --muted:#6b7d94; --line:#d7e0ec;
+  --blue:#0067b8; --blue-strong:#004578; --blue-soft:#e6f1fa;
+  --teal:#0e7a6b; --teal-soft:#e2f3f0;
+  --amber:#8a5a00; --amber-soft:#fdf0d3; --amber-line:#e8c87a;
+  --red:#a4262c; --red-soft:#fdecec;
+  --purple:#5c2e91; --purple-soft:#efe8f8;
+  --radius:14px; --measure:42em;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a111e; --bg2:#0e1728; --surface:#121e32; --surface2:#16243c;
+    --ink:#eaf1f9; --ink2:#b9c8dc; --muted:#8aa0bb; --line:#263650;
+    --blue:#4db2ff; --blue-strong:#8ecfff; --blue-soft:#132f4d;
+    --teal:#3ec9b2; --teal-soft:#12352f;
+    --amber:#f2c14e; --amber-soft:#3a2f0f; --amber-line:#6b5518;
+    --red:#ff8a8f; --red-soft:#3d1618;
+    --purple:#c4a6f0; --purple-soft:#2a1f45;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI",Meiryo,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,h4{line-height:1.4;letter-spacing:.01em}
+h2{font-size:1.85rem;font-weight:800;margin:0 0 .35em}
+h3{font-size:1.22rem;margin:1.7em 0 .55em}
+h4{font-size:1.05rem;margin:1.4em 0 .45em}
+p{margin:.95em 0}
+small{color:var(--muted)}
+code{font-family:Consolas,"Courier New",monospace;font-size:.88em;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:.05em .35em;word-break:break-all}
+pre{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.85rem;line-height:1.65}
+pre code{background:none;border:none;padding:0}
+ul,ol{margin:.6em 0;padding-left:1.35em}
+li{margin:.35em 0}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:60}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0b2a4a 0%,#0f3d68 55%,#0e5a52 130%);color:#fff;padding:50px 0 40px}
+@media (prefers-color-scheme: dark){.hero{background:linear-gradient(135deg,#081a30 0%,#0c2f55 55%,#0a3d36 130%)}}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.5rem);margin:0;line-height:1.3}
+.hero .lead{font-size:1.08rem;line-height:1.9;color:#d7e8f8;max-width:52em;margin:.9em 0 0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);color:#fff;border-radius:999px;padding:6px 12px;font-size:.85rem}
+.hero-note{margin-top:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:16px 18px;max-width:56em;font-size:.96rem;line-height:1.85;color:#eaf4ff}
+.hero-note strong{color:#fff}
+.hero .wrap{max-width:1440px;margin:0 auto;padding:0 28px}
+
+/* layout */
+.layout{max-width:1440px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:272px minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:980px){.layout{grid-template-columns:1fr}}
+.toc{position:sticky;top:18px;padding:26px 0 30px}
+@media(max-width:980px){.toc{position:static}}
+.toc h2{font-size:.8rem;letter-spacing:.1em;color:var(--muted);margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc li{margin:2px 0}
+.toc a{display:block;text-decoration:none;color:var(--ink2);border:1px solid transparent;border-radius:10px;padding:7px 12px;font-size:.9rem;line-height:1.5}
+.toc a:hover{border-color:var(--line);background:var(--surface)}
+.toc a.active{border-color:var(--blue);color:var(--blue-strong);background:var(--blue-soft);font-weight:700}
+.toc .sub a{padding-left:26px;font-size:.85rem;color:var(--muted)}
+main{min-width:0;padding-bottom:30px}
+section{padding:52px 0 10px}
+section[id]{scroll-margin-top:20px}
+.sec-head{max-width:var(--measure)}
+.sec-head p{color:var(--ink2)}
+.kicker{display:inline-block;font-size:.82rem;font-weight:700;color:var(--blue-strong);background:var(--blue-soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px;letter-spacing:.06em;margin-bottom:14px}
+p,li,td,th{overflow-wrap:break-word}
+.body-text{max-width:var(--measure)}
+
+/* badges */
+.badge{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 10px;vertical-align:middle;white-space:nowrap}
+.b-ok{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal)}
+.b-info{background:var(--blue-soft);color:var(--blue-strong);border:1px solid var(--blue)}
+.b-warn{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line)}
+.b-risk{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
+.b-design{background:var(--purple-soft);color:var(--purple);border:1px solid var(--purple)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:4px;vertical-align:middle}
+.tag-official{background:var(--teal-soft);color:var(--teal)}
+.tag-design{background:var(--purple-soft);color:var(--purple)}
+.tag-poc{background:var(--amber-soft);color:var(--amber)}
+.tag-accept{background:var(--red-soft);color:var(--red)}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.card h3,.card h4{margin-top:0}
+.card p,.card li{color:var(--ink2);font-size:.96rem}
+.card ul{margin:.5em 0}
+.hl{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:var(--radius);padding:20px 24px;margin:18px 0}
+.hl p{max-width:var(--measure)}
+
+/* callouts */
+.warn,.danger,.info{position:relative;border-radius:12px;padding:14px 16px 14px 54px;font-size:.94rem;line-height:1.8;margin:18px 0;max-width:var(--measure)}
+.warn::before,.danger::before,.info::before{position:absolute;left:15px;top:15px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;color:#fff}
+.warn{background:var(--amber-soft);border:1px solid var(--amber-line)}
+.warn::before{content:"!";background:var(--amber)}
+.warn strong{color:var(--amber)}
+.danger{background:var(--red-soft);border:1px solid var(--red)}
+.danger::before{content:"!";background:var(--red)}
+.info{background:var(--blue-soft);border:1px solid var(--line)}
+.info::before{content:"i";background:var(--blue)}
+
+/* tables */
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:auto;margin:16px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.9rem;min-width:640px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.7}
+thead th{background:var(--surface2);font-size:.84rem}
+tbody td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);font-weight:600}
+tbody tr:nth-child(even) td{background:var(--surface2)}
+tbody tr:nth-child(even) td:first-child{background:var(--surface2)}
+tbody tr:hover td{background:var(--blue-soft)}
+tbody tr:hover td:first-child{background:var(--blue-soft)}
+tr.rec td{background:var(--teal-soft) !important}
+.table-note{font-size:.85rem;color:var(--muted);margin:6px 0 0;max-width:var(--measure)}
+
+/* fact panels */
+.fact{display:grid;grid-template-columns:8.5em 1fr;gap:4px 12px;padding:9px 0;border-bottom:1px dashed var(--line);margin:0}
+.fact:last-child{border-bottom:none}
+.fact dt{font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.05em;padding-top:3px}
+.fact dd{margin:0;font-size:.93rem;line-height:1.7}
+
+/* figures */
+figure{margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow-x:auto}
+figure svg{display:block;min-width:760px;width:100%;height:auto}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:12px;line-height:1.7}
+svg text{font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif}
+.svg-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.2}
+.svg-box-blue{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.4}
+.svg-box-teal{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.4}
+.svg-box-amber{fill:var(--amber-soft);stroke:var(--amber-line);stroke-width:1.4}
+.svg-box-red{fill:var(--red-soft);stroke:var(--red);stroke-width:1.4}
+.svg-box-purple{fill:var(--purple-soft);stroke:var(--purple);stroke-width:1.4}
+.svg-t{fill:var(--ink);font-size:13px;font-weight:700}
+.svg-s{fill:var(--ink2);font-size:11px}
+.svg-lbl{fill:var(--muted);font-size:10.5px}
+.svg-arrow{stroke:var(--blue);stroke-width:1.6;fill:none;marker-end:url(#arrowhead)}
+.svg-arrow-thin{stroke:var(--muted);stroke-width:1.2;fill:none;marker-end:url(#arrowhead-thin)}
+
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 20px;margin:10px 0;max-width:var(--measure)}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:2.75rem}
+details p{color:var(--ink2);font-size:.96rem}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:50px;padding:34px 0 60px;background:var(--surface)}
+footer .wrap{max-width:1440px;margin:0 auto;padding:0 28px}
+.verdict{max-width:var(--measure)}
+#toTop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--blue-strong);font-size:1.1rem;cursor:pointer;box-shadow:0 4px 14px rgba(15,30,51,.15);display:none;z-index:50}
+ol.steps{padding-left:1.4em}
+ol.steps li{margin:.55em 0;color:var(--ink2)}
+ol.steps li strong{color:var(--ink)}
+.src-list{font-size:.93rem}
+.src-list li{margin:.5em 0;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>AD → Entra プロファイル移行ツール（EPM）<br>設計仕様レポート</h1>
+    <p class="lead">オンプレミス AD 参加の Windows 端末を、ユーザープロファイルを壊さずインプレースで Microsoft Entra ID 参加へ切り替える自前ツールと、その展開基盤の設計仕様をまとめたレビュー文書です。コーディングに入る前に「今の設計で問題ないか」を確認することを目的とします。</p>
+    <div class="meta">
+      <span class="pill">対象設計書：詳細設計書 v1.2（文書番号 EPM-ARCH-2026-001）</span>
+      <span class="pill">対象規模：Windows 10 / 11 端末 50,000 台</span>
+      <span class="pill">レポート作成日：2026-12-26</span>
+      <span class="pill">状態：設計レビュー Round 2 是正済み・仮判定「可」</span>
+    </div>
+    <div class="hero-note">
+      <strong>このレポートの範囲：</strong>設計書 v1.2 本体、付属図表、PoC（実機検証）チェックリスト、設計レビュー Round 2 の是正内容、および言語選定に関する決定事項を対象とします。実装コードそのものと、実機 PoC の結果はまだ存在しないため含みません。各仕様には根拠区分（公式仕様／設計判断／PoC で実測確定／リスク受容）を付け、未確定の部分がどこか分かるようにしています。
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#overview-points">要点（1分で全体像）</a></li>
+      <li><a href="#s1">1. 概要・目的</a></li>
+      <li><a href="#s2">2. 簡易フロー</a></li>
+      <li><a href="#s3">3. 詳細技術仕様</a></li>
+      <li class="sub"><a href="#s3-1">3.1 アーキテクチャ原則</a></li>
+      <li class="sub"><a href="#s3-2">3.2 コンポーネント構成</a></li>
+      <li class="sub"><a href="#s3-3">3.3 通信・認証境界</a></li>
+      <li class="sub"><a href="#s3-4">3.4 状態機械と kill 耐性</a></li>
+      <li class="sub"><a href="#s3-5">3.5 ログオンブロック</a></li>
+      <li class="sub"><a href="#s3-6">3.6 付け替えエンジン</a></li>
+      <li class="sub"><a href="#s3-7">3.7 Preflight（事前ゲート）</a></li>
+      <li class="sub"><a href="#s3-8">3.8 セキュリティ設計</a></li>
+      <li class="sub"><a href="#s3-9">3.9 テレメトリ・台帳・展開運用</a></li>
+      <li><a href="#s4">4. 詳細フローチャート・図</a></li>
+      <li><a href="#s5">5. テスト計画（PoC）</a></li>
+      <li><a href="#s6">6. 懸念点・考慮点</a></li>
+      <li><a href="#s7">7. 言語比較（C# / PowerShell）</a></li>
+      <li><a href="#s8">8. 現在の状態と次のステップ</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sources">出典・一次情報</a></li>
+    </ol>
+  </nav>
+
+  <main>
+  <!-- ================= 要点 ================= -->
+  <section id="overview-points">
+    <div class="sec-head">
+      <span class="kicker">要点</span>
+      <h2>1分で分かる全体像</h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>何をするツールか</h3>
+        <p>AD 参加（Hybrid join 含む）の Windows 端末 50,000 台を、<strong>既存ユーザープロファイルのデータをコピー・再作成せず</strong>、プロファイルの紐付け先だけを旧 AD の SID から新しい Entra ID の SID へ付け替えて、Entra join へ移行するツールです。端末をワイプして再展開する方式を取りません。</p>
+      </div>
+      <div class="card">
+        <h3>なぜ自前で作るのか</h3>
+        <p>商用製品との総コスト比較では自前構築（約 $235,200）と商用製品（割引想定で約 $239,500〜）がほぼ均衡します。成否を分ける最大の変数はライセンス価格ではなく<strong>実フリートでの失敗率</strong>であり、中央管理コンソールを持たない環境での展開統制（事前ゲート・EDR 非干渉・テレメトリ・段階展開）を自前で握ることに価値があります。</p>
+      </div>
+      <div class="card">
+        <h3>安全設計の骨格</h3>
+        <ul>
+          <li>付け替えは「旧 SID の権限を消さず、新 SID を追加する」非破壊方式（cpytrst）で、再実行しても壊れない</li>
+          <li>全 24 状態の状態機械が進捗を永続化し、途中 kill・電源断から自動再開または安全に巻き戻る</li>
+          <li>配布物にシークレットを一切含めず、トークン類は実行直前に取得して全終端で完全消去する</li>
+          <li>段階展開（Ring 0〜4）と統計ゲートで、重大障害ゼロと成功率を数値で判定してから広げる</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>現在の到達点</h3>
+        <ul>
+          <li>設計レビュー Round 2 で高・中レベルの指摘を是正し、再検証で<strong>仮判定「可」</strong></li>
+          <li>実装スケルトン（雛形コード）と PoC 実施パッケージ（手順書 19 件ほか）は完成</li>
+          <li>未決の技術論点 8 件は、実機 PoC の実測で確定する設計になっており、まだ確定していない</li>
+          <li>実装言語の最終決定は未決（C# が設計の推奨、PowerShell でも実装可能）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="danger">
+      <strong>大前提の明示：</strong>AD 参加端末から Entra join へのインプレース変換とプロファイル SID 付け替えは、商用ツール使用時を含め <strong>Microsoft 公式サポート対象外</strong>の手順です。Microsoft の公式推奨はワイプを伴う Autopilot 再プロビジョニングです。本設計はこの前提を隠さず、原状復帰も前進復旧もできない端末の最終フォールバックを「Autopilot によるワイプ＆再展開」と定義しています。
+    </div>
+  </section>
+
+  <!-- ================= 1. 概要・目的 ================= -->
+  <section id="s1">
+    <div class="sec-head">
+      <span class="kicker">Section 01</span>
+      <h2>1. 概要・目的</h2>
+      <p>背景、目的、スコープ、対象外（非目標）を定義します。</p>
+    </div>
+
+    <h3>1.1 背景と課題</h3>
+    <div class="body-text">
+      <p>対象は、オンプレミス Active Directory に参加している Windows 10 / 11 端末 50,000 台です。これらを Microsoft Entra ID（Entra join）へ移行する際、素朴な方法は「端末をワイプして Autopilot で再プロビジョニングする」ですが、現場のアプリケーション、プロファイル内データ、業務継続性の観点から全台ワイプは現実的ではありません。</p>
+      <p>一方で、プロファイルの SID 付け替えによるインプレース移行は公式サポート外の手順であり、失敗時の切り分けが困難です。本設計は、この方式を採ること自体を前提として明示したうえで、<strong>事前ゲート（Preflight）、べき等な付け替え、状態機械による復旧、段階展開と統計ゲート</strong>によって、サポート外手順に伴う運用リスクを工学的に封じ込めることを目的とします。</p>
+    </div>
+
+    <h3>1.2 基本原則（設計の背骨）</h3>
+    <div class="grid3">
+      <div class="card">
+        <h4>原則 1：クリーンルーム再実装</h4>
+        <p>公開されている先行実装（JumpCloud の ADMU。MIT ライセンスのオープンソース）は、設計の参照と検証には使いますが、ソースコードは一切流用しません。アルゴリズムは独立に再実装し、公開資産との混入を防ぐゲート（CI チェック）を設けます。</p>
+      </div>
+      <div class="card">
+        <h4>原則 2：ビルドの凍結と改修境界</h4>
+        <p>対象 OS は 3 ビルド（Windows 10 22H2／Windows 11 23H2／24H2）に凍結します。ビルド外の端末は移行対象外として機械的に除外し、対象 OS の月次更新で生じる差異は移行プログラムの期間中はパッチで吸収し、プログラム終了後に別途追随します。</p>
+      </div>
+      <div class="card">
+        <h4>原則 3：移行不可領域を「非目標」と明示する</h4>
+        <p>原理的に付け替えできない 4 領域（後述）は、ツールの成功率に含めず、事前退避と事後再構成の手順で吸収します。「全部移せる」と主張しないことが、この設計の誠実さの核です。</p>
+      </div>
+    </div>
+
+    <h3>1.3 コスト比較（総所有コスト試算）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>方式</th><th>総額（試算）</th><th>1 台あたり</th><th>主な内訳・条件</th></tr></thead>
+        <tbody>
+          <tr><td>自前構築（本設計）</td><td>約 $235,200</td><td>約 $4.70</td><td>開発＋展開運用。最大の変数は失敗率（+1 ポイントで +$40,000〜75,000）</td></tr>
+          <tr><td>商用製品 A（台数課金・定価）</td><td>約 $295,000</td><td>—</td><td>ライセンス定価ベース。割引想定では約 $239,500 まで下がり自前とほぼ均衡</td></tr>
+          <tr><td>商用製品 B（台数課金）</td><td>約 $747,600</td><td>約 $14.95</td><td>50,000 台規模では割高</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">試算の前提：実質実効成功率 98.9%、移行成功時の手直し工数 0.5 時間、サポートチケット率 0.5%、人件費 $40/時間。商用製品の正式価格は見積もり取得後に確定します（マイルストーン M3 の商業ゲートで照合）。<span class="tag tag-design">設計判断</span> 数値は設計書の試算であり、確定値ではありません。</p>
+
+    <h3>1.4 非目標：原理的に移行できない 4 領域</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>領域</th><th>なぜ付け替えできないか</th><th>代替方式（本設計の扱い）</th></tr></thead>
+        <tbody>
+          <tr><td>DPAPI で保護された資格情報（保存済みパスワード等）</td><td>DPAPI のマスターキーは旧 SID と旧パスワードに暗号学的に結び付いており、付け替えでは復号できなくなる</td><td>対象ブラウザ・アプリの資格情報は移行前にエクスポートし、移行後に再入力。Chrome の DPAPI v20 等の検証は PoC の対象</td></tr>
+          <tr><td>EFS 暗号化ファイル</td><td>EFS の復号鍵はユーザー証明書の秘密鍵に依存し、秘密鍵は付け替え対象外</td><td>移行前に復号または鍵のエクスポートを必須化し、検出時は Preflight でブロック</td></tr>
+          <tr><td>ユーザー証明書の秘密鍵</td><td>秘密鍵ストアはプロファイル付け替えの対象外</td><td>証明書は移行後に再発行・再配布（SCEP / NDES 等）</td></tr>
+          <tr><td>Windows Hello for Business</td><td>生体・PIN の資格情報は TPM と旧 ID に結び付く</td><td>移行後に再登録。事前通知と手順案内を展開計画に含める</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="body-text">
+      <p>このほか、Entra 側のパスワード書き戻しやオンプレ AD への逆同期は行いません。オブジェクトの同一性は「旧 AD の SID → 新 Entra ID のオブジェクト ID」の<strong>一方向の対応付け（台帳）</strong>として管理し、同期基盤は構築しません。</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 簡易フロー ================= -->
+  <section id="s2">
+    <div class="sec-head">
+      <span class="kicker">Section 02</span>
+      <h2>2. 簡易フロー</h2>
+      <p>1 台の端末で移行が始まってから完了するまでの流れです。詳細な状態遷移は第 4 章の図を参照してください。</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 1180 430" role="img" aria-label="移行の簡易フロー図">
+        <defs>
+          <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--blue)"/></marker>
+          <marker id="arrowhead-thin" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--muted)"/></marker>
+        </defs>
+        <!-- row 1 -->
+        <g>
+          <rect class="svg-box-blue" x="10" y="30" width="200" height="86" rx="10"/>
+          <text class="svg-t" x="110" y="62" text-anchor="middle">事前段階（T-30〜T-1）</text>
+          <text class="svg-s" x="110" y="84" text-anchor="middle">Preflight ゲート・データ退避</text>
+          <text class="svg-s" x="110" y="102" text-anchor="middle">ユーザー通知・同意取得</text>
+        </g>
+        <g>
+          <rect class="svg-box" x="250" y="30" width="200" height="86" rx="10"/>
+          <text class="svg-t" x="350" y="62" text-anchor="middle">Phase 0：準備</text>
+          <text class="svg-s" x="350" y="84" text-anchor="middle">配布物の検証・状態の初期化</text>
+          <text class="svg-s" x="350" y="102" text-anchor="middle">サインインブロックの予約</text>
+        </g>
+        <g>
+          <rect class="svg-box-amber" x="490" y="30" width="130" height="86" rx="10"/>
+          <text class="svg-t" x="555" y="66" text-anchor="middle">再起動 1</text>
+          <text class="svg-s" x="555" y="88" text-anchor="middle">サインイン前に</text>
+          <text class="svg-s" x="555" y="104" text-anchor="middle">サービスが自動開始</text>
+        </g>
+        <g>
+          <rect class="svg-box" x="660" y="30" width="230" height="86" rx="10"/>
+          <text class="svg-t" x="775" y="62" text-anchor="middle">Phase 1：バックアップ＋付け替え</text>
+          <text class="svg-s" x="775" y="84" text-anchor="middle">プロファイル全体を複製保存し</text>
+          <text class="svg-s" x="775" y="102" text-anchor="middle">ACL とレジストリを付け替える</text>
+        </g>
+        <g>
+          <rect class="svg-box" x="930" y="30" width="240" height="86" rx="10"/>
+          <text class="svg-t" x="1050" y="62" text-anchor="middle">Phase 2：プロファイル切替</text>
+          <text class="svg-s" x="1050" y="84" text-anchor="middle">ProfileList の紐付けを新 SID へ</text>
+          <text class="svg-s" x="1050" y="102" text-anchor="middle">整合性チェックポイントで検証</text>
+        </g>
+        <path class="svg-arrow" d="M210,73 L246,73"/>
+        <path class="svg-arrow" d="M450,73 L486,73"/>
+        <path class="svg-arrow" d="M620,73 L656,73"/>
+        <path class="svg-arrow" d="M890,73 L926,73"/>
+        <!-- down -->
+        <path class="svg-arrow" d="M1050,116 L1050,168"/>
+        <!-- row 2 (right to left) -->
+        <g>
+          <rect class="svg-box" x="930" y="172" width="240" height="86" rx="10"/>
+          <text class="svg-t" x="1050" y="204" text-anchor="middle">Phase 3：離脱と参加</text>
+          <text class="svg-s" x="1050" y="226" text-anchor="middle">AD 離脱 → プロビジョニング適用</text>
+          <text class="svg-s" x="1050" y="244" text-anchor="middle">→ Entra join（実測で確認）</text>
+        </g>
+        <g>
+          <rect class="svg-box-amber" x="760" y="172" width="130" height="86" rx="10"/>
+          <text class="svg-t" x="825" y="208" text-anchor="middle">再起動 2</text>
+          <text class="svg-s" x="825" y="230" text-anchor="middle">参加状態を確定</text>
+        </g>
+        <g>
+          <rect class="svg-box" x="470" y="172" width="250" height="86" rx="10"/>
+          <text class="svg-t" x="595" y="204" text-anchor="middle">Phase 4：検証と初回サインイン</text>
+          <text class="svg-s" x="595" y="226" text-anchor="middle">ヘルスチェック後にブロック解除</text>
+          <text class="svg-s" x="595" y="244" text-anchor="middle">ユーザーが新 ID でサインイン</text>
+        </g>
+        <g>
+          <rect class="svg-box-teal" x="180" y="172" width="250" height="86" rx="10"/>
+          <text class="svg-t" x="305" y="204" text-anchor="middle">Phase 5：再保護と完了</text>
+          <text class="svg-s" x="305" y="226" text-anchor="middle">旧権限の除去・監査証跡の確定</text>
+          <text class="svg-s" x="305" y="244" text-anchor="middle">完了を台帳へ記録</text>
+        </g>
+        <path class="svg-arrow" d="M930,215 L894,215"/>
+        <path class="svg-arrow" d="M760,215 L724,215"/>
+        <path class="svg-arrow" d="M470,215 L434,215"/>
+        <!-- abnormal band -->
+        <g>
+          <rect class="svg-box-red" x="180" y="300" width="990" height="100" rx="10"/>
+          <text class="svg-t" x="200" y="330">異常時の分岐（全フェーズ共通）</text>
+          <text class="svg-s" x="200" y="356">・付け替え前／プロファイル未切替の失敗 → ローカル情報だけで自動ロールバック（旧状態へ復帰）</text>
+          <text class="svg-s" x="200" y="378">・付け替え後の失敗 → 前進復旧（その場で直す）を優先し、直らなければ安全待機して L2 対応、最終手段は Autopilot で再展開</text>
+        </g>
+        <path class="svg-arrow-thin" d="M305,258 L305,296"/>
+        <path class="svg-arrow-thin" d="M775,116 L775,150 L675,150 L675,296" stroke-dasharray="5 4"/>
+      </svg>
+      <figcaption>図 1：移行の全体フロー。実行はサインイン前の SYSTEM 文脈で進み、ユーザーのサインインは Phase 4 のヘルスチェック合格後に初めて許可されます。再起動は 2 回です。</figcaption>
+    </figure>
+
+    <h3>2.1 フェーズ一覧</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>段階</th><th>主な処理</th><th>失敗時の扱い</th></tr></thead>
+        <tbody>
+          <tr><td>事前段階（T-30〜T-1 日）</td><td>Preflight ゲート判定（16 項目）、移行不可データの退避（3 段階）、ユーザー通知と同意、移行ウィンドウの予約</td><td>ゲート不合格は移行を開始しない（ブロック待機）。データ退避が済むまで開始しない</td></tr>
+          <tr><td>Phase 0：準備</td><td>配布物の署名検証、状態ファイルの初期化、サインインブロック予約、Bulk Token の取得</td><td>開始前失敗として通常復帰</td></tr>
+          <tr><td>再起動 1</td><td>移行サービスがサインイン前に自動開始し、サインインブロックを有効化</td><td>—</td></tr>
+          <tr><td>Phase 1：バックアップ＋付け替え</td><td>プロファイル全体の複製（世代管理付き）、ファイル ACL とレジストリ ハイブの付け替え</td><td>ローカル自動ロールバック</td></tr>
+          <tr><td>Phase 2：プロファイル切替</td><td>ProfileList の SID 紐付け変更、整合性チェックポイントによる検証</td><td>切替確定前はロールバック可。確定後は前進復旧のみ</td></tr>
+          <tr><td>Phase 3：離脱と参加</td><td>AD 離脱、プロビジョニング パッケージ適用、Entra join、参加状態の実測確認</td><td>前進復旧。参加できない場合は安全待機（自動ワイプはしない）</td></tr>
+          <tr><td>再起動 2</td><td>参加状態の確定</td><td>—</td></tr>
+          <tr><td>Phase 4：検証と初回サインイン</td><td>ヘルスチェック（参加状態・ポリシー・アプリ到達性）、ブロック解除、初回サインイン補助</td><td>警告付き完了、または L2 対応へ</td></tr>
+          <tr><td>Phase 5：再保護と完了</td><td>旧 SID の権限除去（遅延実行）、ローカルシークレットの消去、監査証跡の確定</td><td>除去の遅延は許容し、追跡対象として残す</td></tr>
+          <tr><td>事後（Phase 6 相当）</td><td>7 日後のバックアップ世代の自動削除、完了率・手直し率の集計</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info">
+      <strong>所要時間の考え方：</strong>処理は端末ごとに完結するため、所要時間は「1 台あたり」で評価します（台数は 1 台あたりの時間に影響しません）。ボトルネックは ACL 付け替えで、1 プロファイルあたりの対象オブジェクト数が支配的です。設計では所要時間を事前に見積もって台帳へ送り（見積もりフェーズ）、実測との乖離を追跡します。遅い端末・大きなプロファイルの「裾」がどれだけあるかが、展開速度（1 日あたり処理台数）を決めます。
+    </div>
+  </section>
+
+  <!-- ================= 3. 詳細技術仕様 ================= -->
+  <section id="s3">
+    <div class="sec-head">
+      <span class="kicker">Section 03</span>
+      <h2>3. 詳細技術仕様</h2>
+      <p>設計思想と動作仕様をコンポーネント単位で網羅します。各仕様の根拠区分：<span class="tag tag-official">公式</span> Microsoft 公式仕様・一次情報に基づく　<span class="tag tag-design">設計判断</span> 本設計の判断と理由　<span class="tag tag-poc">PoC 実測</span> 実機検証で確定させる　<span class="tag tag-accept">受容</span> リスクを認識したうえで受容</p>
+    </div>
+
+    <h3 id="s3-1">3.1 アーキテクチャ原則</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>原則</th><th>内容</th><th>根拠</th></tr></thead>
+        <tbody>
+          <tr><td>単一障害点を作らない</td><td>クライアント側で完結できる処理（バックアップ、付け替え、ロールバック）は中央基盤に依存しない。中央基盤が落ちても移行中の端末は安全に完走または待機できる</td><td><span class="tag tag-design">設計判断</span></td></tr>
+          <tr><td>べき等性（再実行で壊れない）</td><td>全ステップは再実行可能に設計し、途中終了後の再開を前提とする。付け替えは「追加のみ」で、再実行しても権限が重複・欠落しない</td><td><span class="tag tag-design">設計判断</span> 先行実装の方式を独立に再検証</td></tr>
+          <tr><td>実測で確認してから確定する</td><td>「処理が成功を返した」ではなく「OS の実測状態（参加状態 API 等）で確認できた」場合にのみ次へ進む。特に原状復帰の確定には実測の裏付けを必須とする</td><td><span class="tag tag-design">設計判断</span> <span class="tag tag-official">公式</span> 参加状態 API の仕様</td></tr>
+          <tr><td>シークレットを置かない</td><td>配布パッケージにシークレットを含めない。必要なトークンは実行直前に取得し、メモリ上のみで扱い、全ての終端状態で完全消去する</td><td><span class="tag tag-design">設計判断</span></td></tr>
+          <tr><td>観測可能性</td><td>全端末の状態は台帳で一元管理し、所要時間はフェーズ別に分離計測する（見積もり／バックアップ／付け替え等）。失敗は分類コード付きで集計する</td><td><span class="tag tag-design">設計判断</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s3-2">3.2 コンポーネント構成</h3>
+    <div class="body-text">
+      <p>システムは 8 つの論理コンポーネントで構成します。クライアント側は署名済みの 3 バイナリ（移行サービス／Preflight CLI／初回サインイン補助）に共通コアを加えた構成で、移行の実行系はすべてサインイン前の SYSTEM 文脈で動作します。中央基盤（Control Plane）は Azure 上に置き、端末との通信は REST の 5 エンドポイントに限定します。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>コンポーネント</th><th>責務</th><th>配置</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Preflight Engine</td><td>移行可否の事前ゲート（16 項目）。不合格の端末は移行を開始しない</td><td>端末（CLI＋サービス内蔵）</td></tr>
+          <tr><td>2</td><td>Identity Resolver</td><td>旧 SID → 新 SID／オブジェクト ID の解決と対応付け</td><td>端末＋中央（台帳）</td></tr>
+          <tr><td>3</td><td>State Machine &amp; Lifecycle</td><td>全 24 状態の遷移管理、再開・巻き戻し・安全待機の制御</td><td>端末（サービス）</td></tr>
+          <tr><td>4</td><td>ReACL &amp; Hive Engine</td><td>ファイル ACL とレジストリ ハイブの付け替え、プロファイル複製</td><td>端末（サービス）</td></tr>
+          <tr><td>5</td><td>Join &amp; Post-Logon Agent</td><td>AD 離脱・Entra join の実行と実測確認、初回サインイン補助</td><td>端末（サービス＋ユーザー文脈の補助）</td></tr>
+          <tr><td>6</td><td>Rollback Engine</td><td>自動ロールバックと前進復旧の実行、整合性チェックポイントの検証</td><td>端末（サービス）</td></tr>
+          <tr><td>7</td><td>Delivery &amp; Security</td><td>配布物の署名検証、サニタイズ、シークレット管理、EDR 共存制御</td><td>端末＋配布基盤</td></tr>
+          <tr><td>8</td><td>Telemetry &amp; Control Plane</td><td>台帳、テレメトリ集計、展開統制（Ring 管理・停止指示）、監査</td><td>Azure</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s3-3">3.3 通信・認証境界</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>エンドポイント</th><th>用途</th><th>認証</th></tr></thead>
+        <tbody>
+          <tr><td>状態遷移の報告（POST）</td><td>端末の状態・進捗・所要時間の台帳への記録</td><td>mTLS（端末証明書）</td></tr>
+          <tr><td>プロビジョニング パッケージ取得（GET）</td><td>Entra join 用パッケージのダウンロード</td><td>mTLS＋短命 JWT</td></tr>
+          <tr><td>参加結果の報告（POST）</td><td>join の実測結果の報告</td><td>mTLS</td></tr>
+          <tr><td>証明書の失効確認（GET）</td><td>端末証明書の有効性確認</td><td>公開エンドポイント</td></tr>
+          <tr><td>Bulk Token 取得（POST）</td><td>Entra join 用一括登録トークンの取得（移行直前）</td><td>専用資格情報によるサーバー側取得</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="body-text">
+      <p>端末証明書は移行専用の認証局から発行し、失効確認を必須とします。Bulk Token は有効期間が短いため、取得は移行直前に限定し、有効期限切れが迫った端末は移行を自動で延期します（期限ガードと猶予期間の分岐を状態機械に組み込み済み）。<span class="tag tag-official">公式</span> Bulk Token の仕様（有効期間・発行手順）は Microsoft の公式ドキュメントに基づきます。</p>
+    </div>
+
+    <h3 id="s3-4">3.4 状態機械と kill 耐性</h3>
+    <div class="body-text">
+      <p>移行の進捗は <code>state.json</code> に永続化し、全 24 状態とその遷移を単一の定義（遷移テーブル）で管理します。更新は「一時ファイルへ書く → ディスクへフラッシュ → 原子的に置き換える」手順で行い、書き込み途中の電源断でも旧状態か新状態のどちらかが必ず残ります。</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h4>kill 耐性の 4 要素</h4>
+        <ol class="steps">
+          <li><strong>状態の原子的永続化</strong>：上記の置き換え手順で状態ファイルの破損を防ぐ</li>
+          <li><strong>各ステップのべき等性</strong>：再実行しても結果が変わらない処理だけを使う</li>
+          <li><strong>再起動後の再開機構</strong>：サービスが起動時に状態を読み、続きから再開する</li>
+          <li><strong>実測なしに危険な確定をしない</strong>：原状復帰の確定には OS の実測確認を必須とする絶対安全ガード</li>
+        </ol>
+        <p>この 4 要素は実装言語の性質ではなく<strong>設計の性質</strong>です。成立するかどうかは PoC の kill 注入マトリクス（第 5 章）で実測判定します。</p>
+      </div>
+      <div class="card">
+        <h4>運用上の要点</h4>
+        <ul>
+          <li>リトライ上限は全経路で単一の定義（最大 2 回）に統一し、経路ごとの食い違いをなくした</li>
+          <li>状態ファイルが失われた場合に備え、OS 側の痕跡（プロファイル一覧・参加状態等）から状態を推定する復旧プローブを用意する</li>
+          <li>監視プロセス（Watchdog）との競合を防ぐため、回復処理の開始には排他プロトコル（世代番号による引き継ぎ）を必須とする</li>
+          <li>手動介入が必要な端末は「安全待機」状態に固定し、勝手に進まない・勝手に消さない</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 id="s3-5">3.5 ログオンブロック（移行中のサインイン防止）</h3>
+    <div class="body-text">
+      <p>付け替えの途中でユーザーがサインインするとプロファイルが破損します。これを防ぐため、サインイン阻止は単一手段に頼らず 3 層で構成します。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>層</th><th>手段</th><th>役割</th></tr></thead>
+        <tbody>
+          <tr><td>第 1 層</td><td>自動サインイン設定（ARSO）の無効化</td><td>再起動後の自動サインインによる割り込みを防ぐ</td></tr>
+          <tr><td>第 2 層</td><td>LSA のログオン拒否権の付与</td><td>対象ユーザーの対話的ログオンを OS レベルで拒否する（付け替え中の中核防御）</td></tr>
+          <tr><td>第 3 層</td><td>GPO 側の上書き対策</td><td>ドメインのグループポリシーが拒否権を上書き・除去しないよう、事前検出（Preflight）と適用タイミングで担保する</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note"><span class="tag tag-official">公式</span> ログオン権の列挙・付与 API の仕様は Microsoft Learn に基づきます。第 2 層と第 3 層の相互作用（GPO 適用で拒否権が剥がれる条件）は <span class="tag tag-poc">PoC 実測</span> で確定します。</p>
+
+    <h3 id="s3-6">3.6 付け替えエンジン（ReACL &amp; Hive）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>仕様</th><th>内容</th><th>根拠</th></tr></thead>
+        <tbody>
+          <tr><td>付け替え方式</td><td>旧 SID の ACE（アクセス制御エントリ）は<strong>削除せず</strong>、新 SID の ACE を追加コピーする（cpytrst 方式）。旧権限の除去は移行完了後の Phase 5 で遅延実行する</td><td><span class="tag tag-design">設計判断</span> 失敗時に旧状態へ戻れること、再実行で壊れないことを優先</td></tr>
+          <tr><td>対象範囲</td><td>プロファイル配下のファイル・フォルダの ACL と、ユーザーレジストリ ハイブ（NTUSER.DAT 等）内の ACL</td><td><span class="tag tag-design">設計判断</span></td></tr>
+          <tr><td>特権の扱い</td><td>バックアップ／復元特権を用い、所有者でなくても走査・付け替えできる文脈で実行する。ハイブの読み込みにはバックアップ意図のオプションを使う</td><td><span class="tag tag-official">公式</span> レジストリ API の仕様</td></tr>
+          <tr><td>ジャンクションの扱い</td><td>ジャンクション／シンボリックリンクは追従しない（リンク先の二重処理とループを防ぐ）</td><td><span class="tag tag-design">設計判断</span></td></tr>
+          <tr><td>クラウドファイルの扱い</td><td>OneDrive 等のプレースホルダーはダウンロード（ハイドレート）を強制しない 2 段階方式で処理し、ネットワーク転送の爆発を防ぐ</td><td><span class="tag tag-design">設計判断</span> <span class="tag tag-poc">PoC 実測</span></td></tr>
+          <tr><td>プロファイル切替</td><td>ProfileList の SID キーを新 SID へ付け替え、参照カウントと整合性チェックポイントで検証してから確定する。確定後はロールバックせず前進復旧のみ</td><td><span class="tag tag-design">設計判断</span></td></tr>
+          <tr><td>SID 変換</td><td>旧 SID → 新 SID の変換は台帳の対応付けに基づく決定表方式とし、文字列置換のような推測変換はしない</td><td><span class="tag tag-design">設計判断</span></td></tr>
+          <tr><td>バックアップ</td><td>付け替え前にプロファイル全体を複製し、世代管理（複数世代を保持）する。完了後 7 日で自動削除</td><td><span class="tag tag-design">設計判断</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s3-7">3.7 Preflight（事前ゲート）</h3>
+    <div class="body-text">
+      <p>移行を開始する前に 16 項目を検査し、1 つでも不合格なら移行を開始しません（開始しないことが最大の安全策です）。主な項目は次のとおりです。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>区分</th><th>主な検査項目</th></tr></thead>
+        <tbody>
+          <tr><td>OS・参加状態</td><td>対象 3 ビルドのいずれかであること、現在の参加状態（AD／Hybrid）が移行前提と一致すること</td></tr>
+          <tr><td>ディスク・電源</td><td>バックアップ複製に必要な空き容量、AC 電源接続またはバッテリー残量の十分性</td></tr>
+          <tr><td>プロファイル健全性</td><td>対象プロファイルの存在、ハイブの読み込み可否、一時プロファイル化していないこと</td></tr>
+          <tr><td>移行不可データ</td><td>EFS 暗号化ファイルの検出（あれば退避完了までブロック）、証明書の有無</td></tr>
+          <tr><td>競合要因</td><td>EDR（Defender for Endpoint 等）の干渉条件、GPO の上書き条件、実行中プロセスによるハイブのロック</td></tr>
+          <tr><td>資格情報・同意</td><td>データ退避の完了確認、ユーザー同意の取得済みであること、移行ウィンドウ内であること</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">各項目の合否基準（閾値）のうち、環境依存のものは <span class="tag tag-poc">PoC 実測</span> で確定します。ゲートの判定結果は理由コード付きで台帳へ送られ、「なぜこの端末が移行できないのか」を後から説明できるようにします。</p>
+
+    <h3 id="s3-8">3.8 セキュリティ設計</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>領域</th><th>仕様</th><th>根拠</th></tr></thead>
+        <tbody>
+          <tr><td>配布物の完全性</td><td>全バイナリにコード署名を必須とし、実行前に署名とハッシュを検証する。検証に失敗した配布物は実行しない</td><td><span class="tag tag-design">設計判断</span></td></tr>
+          <tr><td>ログのサニタイズ</td><td>ログ出力前に、トークン・パスワード・個人識別情報のパターン（7 種の正規表現）を自動マスクする。マスク漏れはテストで検証する</td><td><span class="tag tag-design">設計判断</span></td></tr>
+          <tr><td>シークレットの消去</td><td>トークン・証明書・一時ファイルは全ての終端状態（正常完了・失敗・待機）で完全消去する。消去漏れが起きうる経路を洗い出した消去マトリクスで管理する</td><td><span class="tag tag-design">設計判断</span></td></tr>
+          <tr><td>EDR との共存</td><td>Defender for Endpoint とは 4 層（配布前の許可登録、証明書ベースの許可、実行時挙動の事前調整、テレメトリ連携）で共存させる。移行ツールを EDR が止める事態を設計で防ぐ</td><td><span class="tag tag-design">設計判断</span> <span class="tag tag-poc">PoC 実測</span></td></tr>
+          <tr><td>ディスク暗号化・資格情報保護</td><td>BitLocker の回復キー保全と LAPS の継続性を移行前後で担保し、移行によって管理不能な端末を作らない</td><td><span class="tag tag-official">公式</span> LAPS のイベントログ仕様等</td></tr>
+          <tr><td>端末証明書</td><td>移行専用 CA から発行し、有効期間は移行ウィンドウに合わせて短くする。失効した証明書の端末は中央基盤へ接続できない</td><td><span class="tag tag-design">設計判断</span></td></tr>
+          <tr><td>監査</td><td>全状態遷移と管理操作は改ざん検出可能な形で記録し、移行完了の証跡として保持する</td><td><span class="tag tag-design">設計判断</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn">
+      <strong>リスク受容の明示：</strong>短命 JWT の検証方式など、一部の通信保護は「移行ウィンドウ内の短時間だけ有効で、漏洩時の影響範囲が当該端末に限定される」ことを根拠に、厳格な方式より運用可能性を優先して受容しています。受容したリスクは設計書に列挙されており、隠れた前提ではありません。<span class="tag tag-accept">受容</span>
+    </div>
+
+    <h3 id="s3-9">3.9 テレメトリ・台帳・展開運用</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>台帳と計測</h4>
+        <ul>
+          <li>全端末の状態・進捗・結果を台帳（中央 DB）で一元管理し、旧 SID → 新オブジェクト ID の対応付けを保持する</li>
+          <li>所要時間はフェーズ別（見積もり／バックアップ／付け替え／参加／検証）に分離計測し、見積もりとの乖離を追跡する</li>
+          <li>失敗は分類コード（原因区分）付きで集計し、同じ原因の再発を検出できるようにする</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>展開統制</h4>
+        <ul>
+          <li>段階展開 Ring 0〜4（検証 → パイロット → 部門展開 → 全社 → 残存処理）。各 Ring の拡大は統計ゲート合格が条件</li>
+          <li>同時実行数はネットワーク・サポート体制から 1 日 500〜850 台にスロットリングする</li>
+          <li>重大障害が発生したら新規開始を即時停止できる停止指示（キルスイッチ）を中央から出せる</li>
+          <li>データ退避は 3 段階（自動退避 → 案内付き自己退避 → L2 支援）で、退避が済んだ端末から移行対象にする</li>
+        </ul>
+      </div>
+    </div>
+    <div class="body-text">
+      <p>統計ゲートの考え方：成功率は「成功／（成功＋失敗）」の単純集計ではなく、失敗の内訳を重大度で分類し、<strong>重大障害はゼロ件を絶対条件</strong>としたうえで、手直しが必要な割合（L2 手直し率）の信頼区間上限が基準以下であることを拡大条件とします。判定は主観ではなく、サンプル数と信頼区間に基づく機械的な基準です（詳細は第 5 章）。</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 詳細フローチャート・図 ================= -->
+  <section id="s4">
+    <div class="sec-head">
+      <span class="kicker">Section 04</span>
+      <h2>4. 詳細フローチャート・図</h2>
+      <p>コンポーネント構成図、移行シーケンス図、状態遷移図の 3 点です。状態遷移図は主要状態を抜粋したもので、全 24 状態の厳密な定義は設計書の遷移表が正です。</p>
+    </div>
+
+    <h3>4.1 コンポーネント構成図</h3>
+    <figure>
+      <svg viewBox="0 0 1180 560" role="img" aria-label="コンポーネント構成図">
+        <!-- client group -->
+        <rect x="10" y="26" width="560" height="508" rx="14" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <text class="svg-t" x="30" y="56">端末（Windows 10 / 11）— サインイン前の SYSTEM 文脈で実行</text>
+        <rect class="svg-box-blue" x="30" y="72" width="250" height="64" rx="9"/>
+        <text class="svg-t" x="155" y="100" text-anchor="middle">移行サービス（常駐）</text>
+        <text class="svg-s" x="155" y="120" text-anchor="middle">状態機械・付け替え・参加・復旧</text>
+        <rect class="svg-box" x="300" y="72" width="120" height="64" rx="9"/>
+        <text class="svg-t" x="360" y="100" text-anchor="middle">Preflight CLI</text>
+        <text class="svg-s" x="360" y="120" text-anchor="middle">事前ゲート</text>
+        <rect class="svg-box" x="440" y="72" width="110" height="64" rx="9"/>
+        <text class="svg-t" x="495" y="100" text-anchor="middle">初回サインイン</text>
+        <text class="svg-s" x="495" y="120" text-anchor="middle">補助エージェント</text>
+        <rect class="svg-box" x="30" y="156" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="155" y="181" text-anchor="middle">1. Preflight Engine</text>
+        <text class="svg-s" x="155" y="199" text-anchor="middle">16 項目の事前ゲート</text>
+        <rect class="svg-box" x="300" y="156" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="425" y="181" text-anchor="middle">2. Identity Resolver</text>
+        <text class="svg-s" x="425" y="199" text-anchor="middle">旧 SID → 新 ID の対応付け</text>
+        <rect class="svg-box" x="30" y="228" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="155" y="253" text-anchor="middle">3. State Machine &amp; Lifecycle</text>
+        <text class="svg-s" x="155" y="271" text-anchor="middle">全 24 状態・再開・巻き戻し</text>
+        <rect class="svg-box" x="300" y="228" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="425" y="253" text-anchor="middle">4. ReACL &amp; Hive Engine</text>
+        <text class="svg-s" x="425" y="271" text-anchor="middle">ACL・ハイブ付け替え／複製</text>
+        <rect class="svg-box" x="30" y="300" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="155" y="325" text-anchor="middle">5. Join &amp; Post-Logon Agent</text>
+        <text class="svg-s" x="155" y="343" text-anchor="middle">離脱・参加・実測確認</text>
+        <rect class="svg-box" x="300" y="300" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="425" y="325" text-anchor="middle">6. Rollback Engine</text>
+        <text class="svg-s" x="425" y="343" text-anchor="middle">自動復旧・前進復旧</text>
+        <rect class="svg-box-purple" x="30" y="372" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="155" y="397" text-anchor="middle">7. Delivery &amp; Security</text>
+        <text class="svg-s" x="155" y="415" text-anchor="middle">署名検証・サニタイズ・消去</text>
+        <rect class="svg-box-amber" x="300" y="372" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="425" y="397" text-anchor="middle">ローカル保護領域</text>
+        <text class="svg-s" x="425" y="415" text-anchor="middle">state.json／バックアップ世代／証明書</text>
+        <text class="svg-s" x="30" y="466">実行系はすべて端末内で完結できる構成とし、中央基盤の障害が</text>
+        <text class="svg-s" x="30" y="486">移行中の端末の安全に影響しないようにしています。</text>
+        <!-- microsoft group -->
+        <rect x="610" y="26" width="560" height="238" rx="14" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <text class="svg-t" x="630" y="56">Microsoft 基盤・オンプレミス</text>
+        <rect class="svg-box-teal" x="630" y="72" width="250" height="64" rx="9"/>
+        <text class="svg-t" x="755" y="100" text-anchor="middle">Microsoft Entra ID</text>
+        <text class="svg-s" x="755" y="120" text-anchor="middle">Entra join／Bulk Token</text>
+        <rect class="svg-box" x="900" y="72" width="250" height="64" rx="9"/>
+        <text class="svg-t" x="1025" y="100" text-anchor="middle">Microsoft Intune</text>
+        <text class="svg-s" x="1025" y="120" text-anchor="middle">配布・ポリシー適用</text>
+        <rect class="svg-box" x="630" y="152" width="250" height="64" rx="9"/>
+        <text class="svg-t" x="755" y="180" text-anchor="middle">Defender for Endpoint</text>
+        <text class="svg-s" x="755" y="200" text-anchor="middle">EDR 共存（許可連携）</text>
+        <rect class="svg-box" x="900" y="152" width="250" height="64" rx="9"/>
+        <text class="svg-t" x="1025" y="180" text-anchor="middle">オンプレミス AD DS</text>
+        <text class="svg-s" x="1025" y="200" text-anchor="middle">移行元（離脱対象）</text>
+        <text class="svg-s" x="630" y="240">GPO の上書き条件は Preflight で事前検出します。</text>
+        <!-- azure group -->
+        <rect x="610" y="292" width="560" height="242" rx="14" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <text class="svg-t" x="630" y="322">8. Telemetry &amp; Control Plane（Azure）</text>
+        <rect class="svg-box-blue" x="630" y="338" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="755" y="363" text-anchor="middle">API 基盤（APIM／Functions）</text>
+        <text class="svg-s" x="755" y="381" text-anchor="middle">REST 5 エンドポイント</text>
+        <rect class="svg-box" x="900" y="338" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="1025" y="363" text-anchor="middle">Key Vault</text>
+        <text class="svg-s" x="1025" y="381" text-anchor="middle">鍵・資格情報の保管</text>
+        <rect class="svg-box" x="630" y="410" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="755" y="435" text-anchor="middle">台帳 DB</text>
+        <text class="svg-s" x="755" y="453" text-anchor="middle">状態・対応付け・証跡</text>
+        <rect class="svg-box" x="900" y="410" width="250" height="56" rx="9"/>
+        <text class="svg-t" x="1025" y="435" text-anchor="middle">展開統制・監視</text>
+        <text class="svg-s" x="1025" y="453" text-anchor="middle">Ring 管理／停止指示／集計</text>
+        <text class="svg-s" x="630" y="500">端末との通信は mTLS＋短命 JWT。配布物自体にシークレットは含めません。</text>
+        <!-- arrows -->
+        <path class="svg-arrow" d="M570,104 L626,104"/>
+        <text class="svg-lbl" x="598" y="94" text-anchor="middle">join</text>
+        <path class="svg-arrow" d="M570,368 L626,368"/>
+        <text class="svg-lbl" x="598" y="356" text-anchor="middle">REST</text>
+        <path class="svg-arrow-thin" d="M900,136 L900,148" />
+        <path class="svg-arrow-thin" d="M1025,216 L1025,286" stroke-dasharray="5 4"/>
+      </svg>
+      <figcaption>図 2：コンポーネント構成図。端末側の実行系（コンポーネント 1〜7）と、Azure 上の統制基盤（コンポーネント 8）の責務分界を示します。</figcaption>
+    </figure>
+
+    <h3>4.2 移行シーケンス図（概要）</h3>
+    <figure>
+      <svg viewBox="0 0 1180 668" role="img" aria-label="移行シーケンス図">
+        <!-- lane headers -->
+        <g>
+          <rect class="svg-box" x="20" y="16" width="140" height="40" rx="8"/><text class="svg-t" x="90" y="42" text-anchor="middle">ユーザー</text>
+          <rect class="svg-box-blue" x="230" y="16" width="200" height="40" rx="8"/><text class="svg-t" x="330" y="42" text-anchor="middle">移行サービス（端末）</text>
+          <rect class="svg-box" x="500" y="16" width="160" height="40" rx="8"/><text class="svg-t" x="580" y="42" text-anchor="middle">OS・端末基盤</text>
+          <rect class="svg-box" x="730" y="16" width="180" height="40" rx="8"/><text class="svg-t" x="820" y="42" text-anchor="middle">Control Plane</text>
+          <rect class="svg-box-teal" x="980" y="16" width="160" height="40" rx="8"/><text class="svg-t" x="1060" y="42" text-anchor="middle">Entra ID</text>
+        </g>
+        <g stroke="var(--line)" stroke-width="1.2">
+          <line x1="90" y1="56" x2="90" y2="640"/><line x1="330" y1="56" x2="330" y2="640"/><line x1="580" y1="56" x2="580" y2="640"/><line x1="820" y1="56" x2="820" y2="640"/><line x1="1060" y1="56" x2="1060" y2="640"/>
+        </g>
+        <!-- messages -->
+        <path class="svg-arrow" d="M820,86 L338,86"/><text class="svg-s" x="580" y="78" text-anchor="middle">移行指示と配布物の配信</text>
+        <path class="svg-arrow-thin" d="M330,116 L572,116"/><text class="svg-s" x="451" y="108" text-anchor="middle">Preflight 16 項目の検査</text>
+        <path class="svg-arrow" d="M338,146 L812,146"/><text class="svg-s" x="580" y="138" text-anchor="middle">ゲート結果と状態を報告</text>
+        <path class="svg-arrow" d="M98,176 L322,176"/><text class="svg-s" x="210" y="168" text-anchor="middle">同意・データ退避の完了</text>
+        <path class="svg-arrow" d="M338,206 L572,206"/><text class="svg-s" x="451" y="198" text-anchor="middle">サインインブロックを有効化</text>
+        <path class="svg-arrow" d="M338,236 L572,236"/><text class="svg-s" x="451" y="228" text-anchor="middle">バックアップ複製＋ACL／ハイブ付け替え</text>
+        <path class="svg-arrow" d="M338,266 L572,266"/><text class="svg-s" x="451" y="258" text-anchor="middle">ProfileList 切替＋整合性検証（確定点）</text>
+        <path class="svg-arrow" d="M338,296 L812,296"/><text class="svg-s" x="580" y="288" text-anchor="middle">Bulk Token の取得要求</text>
+        <path class="svg-arrow" d="M828,326 L1052,326"/><text class="svg-s" x="940" y="318" text-anchor="middle">トークン発行</text>
+        <path class="svg-arrow" d="M338,356 L572,356"/><text class="svg-s" x="451" y="348" text-anchor="middle">AD 離脱</text>
+        <path class="svg-arrow" d="M338,386 L1052,386"/><text class="svg-s" x="700" y="378" text-anchor="middle">プロビジョニング適用・Entra join</text>
+        <path class="svg-arrow" d="M338,416 L572,416"/><text class="svg-s" x="451" y="408" text-anchor="middle">参加状態を実測確認（再起動 2 の後）</text>
+        <path class="svg-arrow" d="M338,446 L572,446"/><text class="svg-s" x="451" y="438" text-anchor="middle">ヘルスチェック合格後にブロック解除</text>
+        <path class="svg-arrow" d="M98,476 L572,476"/><text class="svg-s" x="330" y="468" text-anchor="middle">新しい ID で初回サインイン</text>
+        <path class="svg-arrow" d="M338,506 L572,506"/><text class="svg-s" x="451" y="498" text-anchor="middle">旧権限の除去（再保護）</text>
+        <path class="svg-arrow" d="M338,536 L812,536"/><text class="svg-s" x="580" y="528" text-anchor="middle">完了報告・監査証跡の確定</text>
+        <rect class="svg-box-red" x="230" y="566" width="910" height="62" rx="9"/>
+        <text class="svg-t" x="250" y="592">異常時</text>
+        <text class="svg-s" x="250" y="614">確定点より前は自動ロールバック、確定点より後は前進復旧。いずれも状態報告を続け、復旧不能なら安全待機して L2 が判断します（自動ワイプはしません）。</text>
+      </svg>
+      <figcaption>図 3：移行シーケンスの概要。実測確認（参加状態の照合）を通過しない限り、完了方向へは進みません。</figcaption>
+    </figure>
+
+    <h3>4.3 状態遷移図（主要状態の抜粋）</h3>
+    <figure>
+      <svg viewBox="0 0 1180 690" role="img" aria-label="状態遷移図">
+        <!-- Row A -->
+        <rect class="svg-box-blue" x="10" y="26" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="141" y="52" text-anchor="middle">PREFLIGHT_GATE</text><text class="svg-s" x="141" y="71" text-anchor="middle">事前ゲート判定</text>
+        <rect class="svg-box" x="312" y="26" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="443" y="52" text-anchor="middle">PHASE0_IN_PROGRESS</text><text class="svg-s" x="443" y="71" text-anchor="middle">準備（検証・初期化）</text>
+        <rect class="svg-box" x="614" y="26" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="745" y="52" text-anchor="middle">PHASE0_READY</text><text class="svg-s" x="745" y="71" text-anchor="middle">再起動 1 待ち</text>
+        <rect class="svg-box" x="916" y="26" width="254" height="58" rx="9"/>
+        <text class="svg-t" x="1043" y="52" text-anchor="middle">PHASE1_IN_PROGRESS</text><text class="svg-s" x="1043" y="71" text-anchor="middle">バックアップ＋付け替え</text>
+        <path class="svg-arrow" d="M272,55 L308,55"/><path class="svg-arrow" d="M574,55 L610,55"/><path class="svg-arrow" d="M876,55 L912,55"/>
+        <!-- Row B (snake, right to left) -->
+        <rect class="svg-box" x="916" y="140" width="254" height="58" rx="9"/>
+        <text class="svg-t" x="1043" y="166" text-anchor="middle">PHASE1_DONE</text><text class="svg-s" x="1043" y="185" text-anchor="middle">付け替え完了</text>
+        <rect class="svg-box" x="614" y="140" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="745" y="166" text-anchor="middle">PHASE2_IN_PROGRESS</text><text class="svg-s" x="745" y="185" text-anchor="middle">プロファイル切替</text>
+        <rect class="svg-box-amber" x="312" y="140" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="443" y="166" text-anchor="middle">PHASE2_COMMITTED ★</text><text class="svg-s" x="443" y="185" text-anchor="middle">切替確定点（以降は前進復旧のみ）</text>
+        <rect class="svg-box" x="10" y="140" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="141" y="166" text-anchor="middle">PHASE3_LEAVE</text><text class="svg-s" x="141" y="185" text-anchor="middle">AD 離脱</text>
+        <path class="svg-arrow" d="M1043,84 L1043,136"/>
+        <path class="svg-arrow" d="M916,169 L880,169"/><path class="svg-arrow" d="M614,169 L578,169"/><path class="svg-arrow" d="M312,169 L276,169"/>
+        <!-- Row C -->
+        <rect class="svg-box" x="10" y="254" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="141" y="280" text-anchor="middle">PHASE3_JOINING</text><text class="svg-s" x="141" y="299" text-anchor="middle">PPKG 適用・Entra join</text>
+        <rect class="svg-box" x="312" y="254" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="443" y="280" text-anchor="middle">PHASE3_VERIFIED</text><text class="svg-s" x="443" y="299" text-anchor="middle">参加状態の実測確認</text>
+        <rect class="svg-box" x="614" y="254" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="745" y="280" text-anchor="middle">PHASE4A_HEALTHCHECK</text><text class="svg-s" x="745" y="299" text-anchor="middle">検証後にブロック解除</text>
+        <rect class="svg-box" x="916" y="254" width="254" height="58" rx="9"/>
+        <text class="svg-t" x="1043" y="280" text-anchor="middle">AWAITING_FIRST_SIGNON</text><text class="svg-s" x="1043" y="299" text-anchor="middle">初回サインイン待ち</text>
+        <path class="svg-arrow" d="M141,198 L141,250"/>
+        <path class="svg-arrow" d="M272,283 L308,283"/><path class="svg-arrow" d="M574,283 L610,283"/><path class="svg-arrow" d="M876,283 L912,283"/>
+        <!-- Row D (snake) -->
+        <rect class="svg-box" x="916" y="368" width="254" height="58" rx="9"/>
+        <text class="svg-t" x="1043" y="394" text-anchor="middle">PHASE4B_CONFIRM</text><text class="svg-s" x="1043" y="413" text-anchor="middle">サインイン確認</text>
+        <rect class="svg-box" x="614" y="368" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="745" y="394" text-anchor="middle">PHASE5_REPROTECT</text><text class="svg-s" x="745" y="413" text-anchor="middle">旧権限の除去・証跡確定</text>
+        <rect class="svg-box-teal" x="312" y="368" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="443" y="394" text-anchor="middle">COMPLETED</text><text class="svg-s" x="443" y="413" text-anchor="middle">移行完了</text>
+        <rect class="svg-box-amber" x="10" y="368" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="141" y="394" text-anchor="middle">COMPLETED_WITH_WARN</text><text class="svg-s" x="141" y="413" text-anchor="middle">警告付き完了（追跡対象）</text>
+        <path class="svg-arrow" d="M1043,312 L1043,364"/>
+        <path class="svg-arrow" d="M916,397 L880,397"/><path class="svg-arrow" d="M614,397 L578,397"/><path class="svg-arrow-thin" d="M312,397 L276,397"/>
+        <!-- abnormal band -->
+        <rect x="10" y="470" width="1160" height="196" rx="12" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <text class="svg-t" x="30" y="500">異常系の状態（どの状態からも遷移しうる）</text>
+        <rect class="svg-box-red" x="30" y="518" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="161" y="544" text-anchor="middle">AUTO_ROLLBACK_LOCAL</text><text class="svg-s" x="161" y="563" text-anchor="middle">ローカル自動復旧</text>
+        <rect class="svg-box-teal" x="332" y="518" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="463" y="544" text-anchor="middle">ROLLED_BACK_CLEAN</text><text class="svg-s" x="463" y="563" text-anchor="middle">原状復帰（実測確認が必須）</text>
+        <rect class="svg-box-amber" x="634" y="518" width="262" height="58" rx="9"/>
+        <text class="svg-t" x="765" y="544" text-anchor="middle">HOLD（安全待機）</text><text class="svg-s" x="765" y="563" text-anchor="middle">L2 の判断を待つ</text>
+        <rect class="svg-box-red" x="936" y="518" width="234" height="58" rx="9"/>
+        <text class="svg-t" x="1053" y="544" text-anchor="middle">AUTOPILOT_WIPE</text><text class="svg-s" x="1053" y="563" text-anchor="middle">最終手段（明示操作のみ）</text>
+        <path class="svg-arrow" d="M292,547 L328,547"/>
+        <text class="svg-s" x="30" y="606">・BLOCKED_WAIT：ゲート不合格時の待機状態。条件が解消されれば PREFLIGHT_GATE へ戻ります。</text>
+        <text class="svg-s" x="30" y="630">・原状復帰（ROLLED_BACK_CLEAN）の確定には「実際に AD 参加へ戻っていること」の実測確認が必須です。実測なしに復帰済みとは記録しません。</text>
+        <text class="svg-s" x="30" y="654">・AUTOPILOT_WIPE への遷移は自動では行わず、L2 の明示的な判断でのみ実行します。</text>
+      </svg>
+      <figcaption>図 4：状態遷移図（主要状態の抜粋）。★の切替確定点を境に、復旧方針が「巻き戻し」から「前進復旧」へ切り替わります。</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= 5. テスト計画 ================= -->
+  <section id="s5">
+    <div class="sec-head">
+      <span class="kicker">Section 05</span>
+      <h2>5. テスト計画（PoC）</h2>
+      <p>設計の前提のうち、ドキュメントだけでは確定できないものを実機で測る計画です。未決論点 8 件（POC-01〜08）と、基盤前提 11 件（POC-BASE-01〜11）、kill 注入マトリクス、段階展開の統計ゲートで構成します。</p>
+    </div>
+
+    <h3>5.1 テスト戦略（3 層）</h3>
+    <div class="grid3">
+      <div class="card">
+        <h4>単体テスト</h4>
+        <p>状態遷移テーブル、ログサニタイザ、SID 変換などの純粋ロジックを自動テストで検証します。スケルトン段階で、サニタイザの正規表現と状態機械の整合（24 状態と遷移定義の 1 対 1 対応）は等価検証で確認済みです。</p>
+      </div>
+      <div class="card">
+        <h4>VM 結合テスト</h4>
+        <p>検証環境マトリクス（対象 3 ビルド × 参加形態 × プロファイル条件）上で、移行フロー全体を通しで実行し、所要時間と結果を記録します。</p>
+      </div>
+      <div class="card">
+        <h4>カオステスト（kill 注入）</h4>
+        <p>危険点 14 箇所でプロセス kill・電源断を意図的に注入し、全点で「自動復旧できる」か「安全に待機できる」ことを確認します（5.4 節）。</p>
+      </div>
+    </div>
+
+    <h3>5.2 未決論点の実測（POC-01〜08）</h3>
+    <div class="body-text">
+      <p>各論点には主案（設計の現行案）とフォールバックが対になっており、PoC の結果でどちらを採用するかが決まります。「測ってから決める」ことが設計に組み込まれている点が重要です。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>測ること</th><th>合格の目安</th><th>不合格時の扱い</th></tr></thead>
+        <tbody>
+          <tr><td>POC-01</td><td>EDR（Defender for Endpoint）との共存：移行ツールの実行がブロック・隔離されないか</td><td>許可連携の構成で全工程が完走する</td><td>許可方式を代替構成へ切り替えて再検証</td></tr>
+          <tr><td>POC-02</td><td>プロビジョニング パッケージ（PPKG）適用の挙動と、適用失敗時の切り分け可能性</td><td>適用と結果確認が決定的に行える</td><td>適用経路の代替案へ切替</td></tr>
+          <tr><td>POC-03</td><td>Chrome 等のアプリ資格情報（DPAPI）の移行後の扱い</td><td>再入力が必要な範囲を特定し、手順化できる</td><td>対象アプリの退避・再構成手順を強化</td></tr>
+          <tr><td>POC-04</td><td>GPO のタトゥーイング（移行後も残る旧ポリシーの残存）の範囲</td><td>残存項目を列挙し、影響を評価できる</td><td>残存を前提とした運用手順を追加</td></tr>
+          <tr><td>POC-05</td><td>ACL 付け替えの実測性能（1 台あたり所要時間と、プロファイル規模との関係）</td><td>展開計画の前提時間内に収まる分布である</td><td>処理方式の最適化、または展開速度の前提を見直す</td></tr>
+          <tr><td>POC-06</td><td>プロファイル複製（バックアップ）の所要時間とディスク消費</td><td>移行ウィンドウ内に収まり、空き容量の前提が妥当</td><td>世代数・保持方法の見直し</td></tr>
+          <tr><td>POC-07</td><td>kill 注入マトリクス（5.4 節）：危険点 14 箇所での復旧可否</td><td>全点で自動復旧または安全待機に入れる</td><td>該当ステップの設計を修正し、再注入する</td></tr>
+          <tr><td>POC-08</td><td>境界ケース（複数プロファイル、大容量、特殊な権限構成等）での挙動</td><td>想定パターンで破綻しない、または事前ゲートで検出できる</td><td>検出条件を Preflight へ追加する</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">各項目の厳密な合否基準・実施手順・記録様式は PoC 実施パッケージ（手順書 19 件、記録シート、総合判定シート）に定義済みです。本表は要約です。</p>
+
+    <h3>5.3 基盤前提の確認（POC-BASE-01〜11）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>確認する前提</th></tr></thead>
+        <tbody>
+          <tr><td>POC-BASE-01</td><td>SID 変換の正確性（権威ある変換ベクタとの一致）</td></tr>
+          <tr><td>POC-BASE-02</td><td>対象 3 ビルドでの API・挙動の同一性</td></tr>
+          <tr><td>POC-BASE-03</td><td>参加状態の実測 API が全ビルドで期待どおり返ること</td></tr>
+          <tr><td>POC-BASE-04</td><td>Bulk Token の発行・有効期限・ローテーションの実挙動</td></tr>
+          <tr><td>POC-BASE-05</td><td>端末証明書の発行・失効確認の実挙動</td></tr>
+          <tr><td>POC-BASE-06</td><td>Intune からの配布・適用タイミングの実挙動</td></tr>
+          <tr><td>POC-BASE-07</td><td>BitLocker 回復キーの保全と LAPS の継続性</td></tr>
+          <tr><td>POC-BASE-08</td><td>ログサニタイザが実ログで漏れなくマスクすること</td></tr>
+          <tr><td>POC-BASE-09</td><td>状態ファイル喪失時の復旧プローブの正確性</td></tr>
+          <tr><td>POC-BASE-10</td><td>サニタイザの正規表現が想定外パターンでも漏らさないこと（設計レビューで補強済み）</td></tr>
+          <tr><td>POC-BASE-11</td><td>テレメトリ送信の失敗が移行本体へ影響しないこと</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.4 kill 注入マトリクス（POC-07）</h3>
+    <div class="body-text">
+      <p>移行の危険点 14 箇所（K-01〜K-14）それぞれで、処理の最中にプロセスを強制終了し、場合によっては電源断も併用します。合格条件は「全点で、再起動後に自動で続きから再開できるか、安全な状態で待機に入れること」です。1 点でも「中途半端な状態で固まる」「プロファイルが壊れる」結果が出れば、その設計は不合格として修正対象になります。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>注入点の例</th><th>期待する結果</th></tr></thead>
+        <tbody>
+          <tr><td>バックアップ複製の途中</td><td>不完全な世代は破棄され、元プロファイルに影響なく再実行できる</td></tr>
+          <tr><td>ACL 付け替えの途中（ファイル走査中）</td><td>べき等な追加方式のため、再実行で不足分だけが補われる</td></tr>
+          <tr><td>ハイブ書き換えの途中</td><td>書き換え前イメージから復旧できる、または未確定として再実行できる</td></tr>
+          <tr><td>ProfileList 切替の直前・直後</td><td>整合性チェックポイントで状態を判定し、巻き戻しか前進かを決定的に選べる</td></tr>
+          <tr><td>AD 離脱の途中／join の途中</td><td>参加状態を実測し、実測結果に基づいてのみ次の手を打つ（推測で進まない）</td></tr>
+          <tr><td>状態ファイル書き込みの途中（電源断）</td><td>原子的置き換えにより、旧状態か新状態のどちらかが必ず読める</td></tr>
+          <tr><td>シークレット消去の直前</td><td>再開時に消去が必ず再実行され、残存しない</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.5 段階展開と統計ゲート</h3>
+    <figure>
+      <svg viewBox="0 0 1180 170" role="img" aria-label="段階展開 Ring の図">
+        <rect class="svg-box-blue" x="10" y="40" width="200" height="76" rx="10"/>
+        <text class="svg-t" x="110" y="72" text-anchor="middle">Ring 0</text><text class="svg-s" x="110" y="94" text-anchor="middle">検証環境・実機 PoC</text>
+        <rect class="svg-box" x="250" y="40" width="200" height="76" rx="10"/>
+        <text class="svg-t" x="350" y="72" text-anchor="middle">Ring 1</text><text class="svg-s" x="350" y="94" text-anchor="middle">パイロット（少数端末）</text>
+        <rect class="svg-box" x="490" y="40" width="200" height="76" rx="10"/>
+        <text class="svg-t" x="590" y="72" text-anchor="middle">Ring 2</text><text class="svg-s" x="590" y="94" text-anchor="middle">部門展開（n ≧ 500）</text>
+        <rect class="svg-box" x="730" y="40" width="200" height="76" rx="10"/>
+        <text class="svg-t" x="830" y="72" text-anchor="middle">Ring 3</text><text class="svg-s" x="830" y="94" text-anchor="middle">全社展開</text>
+        <rect class="svg-box" x="970" y="40" width="200" height="76" rx="10"/>
+        <text class="svg-t" x="1070" y="72" text-anchor="middle">Ring 4</text><text class="svg-s" x="1070" y="94" text-anchor="middle">残存・例外端末の処理</text>
+        <path class="svg-arrow" d="M210,78 L246,78"/><path class="svg-arrow" d="M450,78 L486,78"/><path class="svg-arrow" d="M690,78 L726,78"/><path class="svg-arrow" d="M930,78 L966,78"/>
+        <text class="svg-s" x="590" y="146" text-anchor="middle">各 Ring の拡大は統計ゲート合格が条件。重大障害が発生したら新規開始を即時停止します。</text>
+      </svg>
+      <figcaption>図 5：段階展開（Ring 0〜4）。Ring 0 の判定は絶対条件（全項目の合否）で、統計的な成功率判定はサンプルが確保できる Ring 2 で行います。</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ゲート</th><th>判定条件（要約）</th></tr></thead>
+        <tbody>
+          <tr><td>Ring 0 総合判定</td><td>PoC 全項目の合否、kill マトリクスの全点合格、所要時間が展開前提の範囲内、重大障害ゼロ ― の全てを満たすこと（点推定＋絶対条件）</td></tr>
+          <tr><td>Ring 2 統計ゲート</td><td>サンプル数 n ≧ 500 のもとで、L2 手直し率の信頼区間上限（Wilson 上限 U95）が 1.85% 以下、かつ重大障害 0 件</td></tr>
+          <tr><td>商業ゲート M3</td><td>PoC ゲート時点で商用製品の正式見積もりと自前コストを照合し、継続可否を判断する</td></tr>
+          <tr><td>投資判定 M4</td><td>Ring 2 の実測成功率をもとに、全社展開への投資継続を判断する</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 6. 懸念点・考慮点 ================= -->
+  <section id="s6">
+    <div class="sec-head">
+      <span class="kicker">Section 06</span>
+      <h2>6. 懸念点・考慮点</h2>
+      <p>コーディング前に把握しておくべき不確実性と、設計作業の中で見つかった不整合・前提の変化を、正直に列挙します。</p>
+    </div>
+
+    <h3>6.1 最大の構造的リスク：公式サポート外の手順であること</h3>
+    <div class="body-text">
+      <p>本方式は Microsoft 公式サポート対象外です。これは設計の工夫で消せるリスクではなく、「問題が起きたときにベンダーの支援を受けられない」という前提そのものが残ります。設計はこの前提のうえに、①事前ゲートで危ない端末を始めさせない、②復旧経路を多段に用意する、③最終手段（Autopilot 再展開）を明示する、という形でリスクを封じ込めています。採用判断は、この前提を受け入れるかどうかとセットです。</p>
+    </div>
+
+    <h3>6.2 未決の技術論点（8 件）は「実測で決める」設計であること</h3>
+    <div class="body-text">
+      <p>POC-01〜08 の 8 論点（EDR 共存、PPKG の挙動、DPAPI の範囲、GPO 残存、性能 2 件、kill 耐性、境界ケース）は、現時点では<strong>確定していません</strong>。設計は各論点に主案とフォールバックを用意し、PoC の実測結果で確定させる構造になっています。裏を返せば、PoC で主案・フォールバックの両方が成立しない論点が出た場合、その部分の設計は作り直しになります。コーディングを本格化させる前に、少なくとも影響の大きい論点（POC-01、POC-05、POC-07）の実測を先行させるのが安全です。</p>
+    </div>
+
+    <h3>6.3 設計レビュー Round 2 の残存注記（軽微）</h3>
+    <div class="body-text">
+      <p>Round 2 の再検証で、高・中レベルの指摘は是正が確認されました。一方で、低レベルの記述上の残存注記が残っています。いずれも設計の骨格を揺るがすものではありませんが、実装時に迷いを生む余地があるため、実装着手前に一括で潰しておくのが望ましいものです。</p>
+    </div>
+    <ul>
+      <li>リトライ回数のリセット条件について、本文の一部で列挙が漏れている箇所がある（定義自体は単一化済み）</li>
+      <li>所要時間の見積もり値（付け替え見込み時間）の算出式が未詳述で、実装時に解釈が分かれうる</li>
+      <li>ハイブ整合性ハッシュの採取タイミングの明記が不足している</li>
+      <li>通信仕様の一部で、項目の必須／任意の表記が省略されている箇所がある</li>
+      <li>配布マニフェストのスキーマ定義が設計書に未掲載（実装側で先行定義が必要）</li>
+      <li>一部の PoC 項目で試行回数の数え方に表記の揺れがある</li>
+    </ul>
+
+    <h3>6.4 PoC パッケージ作成時に見つけた不整合・前提不足</h3>
+    <div class="body-text">
+      <p>実施パッケージ（手順書・記録シート）を作る過程で、設計書とチェックリストの間の不整合と、実施に必要な前提の不足が見つかりました。設計の欠陥というより「実施の粒度まで落とすと初めて見える穴」で、実施前に洗い出せたこと自体は健全です。主なものは次のとおりです。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>区分</th><th>内容</th><th>扱い</th></tr></thead>
+        <tbody>
+          <tr><td>表記不整合</td><td>チェックリスト冒頭に旧版（v1.1）の表記が残存していた</td><td>是正済み（現行 v1.2 に統一）</td></tr>
+          <tr><td>数値の食い違い</td><td>ログサニタイザの正規表現の数え方（6 種／7 種）の表記差</td><td>是正済み（7 パターンを正として統一）</td></tr>
+          <tr><td>関係の未明示</td><td>EDR 証明書許可の待機時間（6 時間／3 時間）の関係が未明示</td><td>PoC 実施前に明示が必要</td></tr>
+          <tr><td>基準の曖昧さ</td><td>性能測定（POC-05）の所要時間基準に二重表記があり、測定対象範囲も未規定の部分がある</td><td>記録シート側で測定範囲を固定して実施</td></tr>
+          <tr><td>定義不足</td><td>kill 注入の一部注入点の試行回数の数え方、境界ケース 4 パターンの列挙、条件分岐の判定基準などが未定義</td><td>実施パッケージ側で補い、設計書へフィードバック予定</td></tr>
+          <tr><td>実施基盤の未規定</td><td>検証端末の初期化手順、検証用テナントの分離方針、実施者／判定者の役割分担、実施順序、中断条件が未規定だった</td><td>実施パッケージで新規に規定済み</td></tr>
+          <tr><td>前提データなし</td><td>商業ゲート（M3）の照合に必要な単価前提が設計書に存在しない</td><td>見積照合シートを下書きとして用意し、単価は全て「要見積」のまま（数値を作っていない）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.5 前提の変化：.NET 8 のサポート終了</h3>
+    <div class="warn">
+      <strong>設計前提の陳腐化：</strong>.NET 8（LTS）は <strong>2026 年 11 月 10 日でサポート終了</strong>しました（最終パッチ 8.0.34、Microsoft 公式サポートポリシーで確認）。現行の LTS は <strong>.NET 10（2025 年 11 月リリース、2028 年 11 月 14 日までサポート）</strong>です。実装スケルトンは .NET 8 をターゲットに作成されているため、C# を採用する場合はターゲットを .NET 10 LTS へ引き上げる是正が必要です。これは設計の欠陥ではなく外部前提の変化ですが、放置すると「作った時点で保守基盤が終了している」状態になります。
+    </div>
+
+    <h3>6.6 経済性は失敗率に強く依存すること</h3>
+    <div class="body-text">
+      <p>コスト試算では自前と商用がほぼ均衡ですが、この均衡は失敗率の前提に敏感です。手直し率が前提より 1 ポイント悪化すると、自前方式の総コストは約 $40,000〜75,000 増えます。逆に言えば、経済性の最終判断は机上ではできず、Ring 2 の実測成功率が出た時点（投資判定 M4）で初めて確定します。それまでの段階では、商業ゲート M3 で商用製品の正式見積もりを取り、比較可能な状態を保ちます。</p>
+    </div>
+  </section>
+
+  <!-- ================= 7. 言語比較 ================= -->
+  <section id="s7">
+    <div class="sec-head">
+      <span class="kicker">Section 07</span>
+      <h2>7. 言語比較：C# と PowerShell</h2>
+      <p>設計書の推奨は C#（.NET）です。一方、PowerShell でも本ツールは実装可能です。ここでは両者のメリット・デメリットを、検討の過程で確定した前提とあわせて整理します。<strong>言語の最終決定は未決</strong>です。</p>
+    </div>
+
+    <h3>7.1 先に確定している前提（決定済み）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>事項</th><th>内容</th><th>状態</th></tr></thead>
+        <tbody>
+          <tr><td>性能の評価軸</td><td>処理は端末ごとに完結するため、性能は<strong>1 台あたり</strong>で評価する。総台数（50,000 台）は 1 台あたりの処理時間に影響しない</td><td><span class="badge b-ok">決定済み</span></td></tr>
+          <tr><td>単一バイナリ化できない点</td><td>PowerShell は平文スクリプトであり、署名済み単一バイナリに固められない。使用場所が単一の限られた環境であることを前提に、この点は<strong>リスク受容する</strong>（ラッパーで固めても中身が取り出せる形態でも可）</td><td><span class="badge b-ok">決定済み（受容）</span></td></tr>
+          <tr><td>kill 耐性の判定方法</td><td>kill 耐性は言語の性質ではなく設計の性質（原子的永続化・べき等性・再開機構・実測ガード）。成立可否は POC-07 の kill 注入マトリクスで実測判定する</td><td><span class="badge b-ok">決定済み</span></td></tr>
+          <tr><td>.NET のターゲット</td><td>C# を選ぶ場合、ターゲットは <strong>.NET 10 LTS</strong>（2028 年 11 月までサポート）とする。.NET 8 はサポート終了済み</td><td><span class="badge b-ok">決定済み</span></td></tr>
+          <tr><td>実装言語そのもの</td><td>C#（推奨）か PowerShell か</td><td><span class="badge b-warn">未決</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.2 比較表</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>観点</th><th>C#（.NET 10）― 推奨</th><th>PowerShell</th></tr></thead>
+        <tbody>
+          <tr class="rec"><td>実行形態</td><td>単一の実行ファイルに固められ、コード署名が可能。配布物の改ざん検出が設計どおりに機能する</td><td>平文スクリプト。中身が見え、書き換えが可能（この点は受容済み）。署名付きバイナリにはならない</td></tr>
+          <tr class="rec"><td>ACL 処理の速度（1 台あたり）</td><td>Win32 API を直接使うため、典型的なプロファイルで 1 件あたり数分が目安</td><td>標準コマンドレット経由では数十分〜（大きなプロファイルでは数時間の裾）。Win32 API を直接呼べば C# とほぼ同等になるが、その場合は実質的にスクリプト内に C# を書く形になる</td></tr>
+          <tr class="rec"><td>低レベル制御</td><td>ハンドル・特権・構造体を型安全に扱え、リソース解放も厳密に管理できる</td><td>API 呼び出しには動的コンパイル等の併用が必要になり、その部分は署名できず、EDR にブロックされるリスクが増える</td></tr>
+          <tr><td>kill 耐性</td><td colspan="2">両者とも言語では決まらない。設計の 4 要素（3.4 節）で担保し、POC-07 で実測判定する。差が出るとすれば「プロセスが起動しきるまでの失敗表面積」（実行ポリシーやモジュール依存の有無）</td></tr>
+          <tr class="rec"><td>テストのしやすさ</td><td>単体テスト基盤が成熟しており、状態機械やサニタイザの自動検証を設計どおりに組める</td><td>テストは可能だが、型安全性がなく、大規模な状態機械の検証は相対的に手間がかかる</td></tr>
+          <tr><td>ランタイム前提</td><td>.NET 10 ランタイムの配布・保守が必要（自己完結型の発行で同梱は可能）</td><td>Windows PowerShell 5.1 は OS 同梱で追加配布が不要。ただし 5.1 は機能更新が止まっている</td></tr>
+          <tr><td>開発・保守の担い手</td><td>レビューには .NET の読み書きができる担当が必要</td><td>現場の管理者にとって読みやすく、運用中の小改修はしやすい</td></tr>
+          <tr class="rec"><td>設計との整合</td><td>設計書は署名済みバイナリ・型で定義された契約・自動テストを前提に書かれており、そのまま実装できる</td><td>署名前提の緩和など、設計側の一部前提を見直したうえで実装することになる（緩和自体は受容済み）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">緑色の行は、判断への影響が大きい観点です。所要時間の目安は実測ではなく一般的な相場感に基づく概算であり、確定値は POC-05 で測ります。</p>
+
+    <div class="hl">
+      <h3 style="margin-top:0">推奨：C#（設計書の推奨どおり）</h3>
+      <p>理由は 3 点です。第一に、性能のボトルネックである ACL 処理で、無理のない実装のまま最速の経路（Win32 API 直接）を取れること。第二に、本ツールの安全性の中核である状態機械とシークレット消去を、型と自動テストで固められること。第三に、設計書自体が署名済みバイナリ前提で書かれており、前提の読み替えが最小で済むことです。</p>
+      <p>一方で PowerShell が成立しないわけではありません。単一バイナリ化できない点は受容済みであり、kill 耐性も設計で担保する以上、言語が理由で安全性が決定的に劣ることはありません。PowerShell を選ぶ場合の実質的な代償は、速度のために API を直接呼ぶ部分が増えるほど「スクリプトの手軽さ」という利点が痩せていくことと、EDR ブロックのリスクが上がることです。最終決定は未決であり、本章はその判断材料です。</p>
+    </div>
+  </section>
+
+  <!-- ================= 8. 現在の状態と次のステップ ================= -->
+  <section id="s8">
+    <div class="sec-head">
+      <span class="kicker">Section 08</span>
+      <h2>8. 現在の状態と次のステップ</h2>
+    </div>
+
+    <h3>8.1 現在の状態</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>状態</th></tr></thead>
+        <tbody>
+          <tr><td>設計書</td><td>v1.2 に改訂済み。設計レビュー Round 1（条件付き可）→ 改訂 → Round 2 で高・中の指摘を是正し、再検証で<strong>仮判定「可」</strong>。正式な最終確認は 2027 年 1 月 1 日に任意で実施予定（実施できなくても仮判定を確定として扱う）</td></tr>
+          <tr><td>実装スケルトン</td><td>完成。8 プロジェクト構成の雛形、状態遷移のデータ駆動テーブル、ログサニタイザの実働実装とテストを含む。サニタイザと状態機械は等価検証で全件合格。<strong>C# 本体のビルド確認は保留中</strong>（着手は指示待ち）</td></tr>
+          <tr><td>PoC 実施パッケージ</td><td>完成。開始条件チェックリスト、手順書 19 件、記録シート 19 件＋総合判定シート、端末調達リスト、見積照合シート（下書き）</td></tr>
+          <tr><td>実装体制</td><td>AI が実装し、利用者がレビューする体制で合意済み。ただし言語の最終決定まで実装作業は開始しない</td></tr>
+          <tr><td>実機 PoC</td><td>未実施。検証用端末・テナント・EDR 側の準備が整ってから開始</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>8.2 次のステップ</h3>
+    <ol class="steps">
+      <li><strong>実装言語の最終決定</strong>（C# 推奨／PowerShell 可）― 本レポート第 7 章が判断材料</li>
+      <li><strong>設計の残存注記の解消と .NET 10 へのターゲット是正</strong>（C# の場合）</li>
+      <li><strong>スケルトンのビルド確認</strong>と、初回ビルドで見つかっている軽微な不具合 1 件の修正</li>
+      <li><strong>影響の大きい PoC 論点の先行実測</strong>（POC-01 EDR 共存、POC-05 性能、POC-07 kill 耐性）</li>
+      <li><strong>Ring 0（実機 PoC 全項目）</strong>を実施し、総合判定シートで合否を確定</li>
+      <li>商業ゲート M3（見積照合）→ Ring 1 パイロット → Ring 2 統計ゲート → 投資判定 M4 の順に進める</li>
+    </ol>
+
+    <h3>8.3 全体スケジュール（設計書のマイルストーン）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>マイルストーン</th><th>内容</th><th>目安</th></tr></thead>
+        <tbody>
+          <tr><td>M1</td><td>設計確定と PoC 開始</td><td>プログラム開始直後</td></tr>
+          <tr><td>M2</td><td>Ring 0（実機 PoC）完了・総合判定</td><td>開始から約 3 か月</td></tr>
+          <tr><td>M3</td><td>商業ゲート（商用製品の正式見積もりとの照合）</td><td>PoC ゲート時点</td></tr>
+          <tr><td>M4</td><td>Ring 2 統計ゲートと投資判定</td><td>パイロット完了後</td></tr>
+          <tr><td>M5</td><td>全社展開（Ring 3）</td><td>投資判定の承認後</td></tr>
+          <tr><td>M6</td><td>残存端末の処理とプログラム終了</td><td>開始から約 10 か月</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="sec-head">
+      <span class="kicker">FAQ</span>
+      <h2>よくある疑問</h2>
+    </div>
+    <details>
+      <summary>なぜワイプ＋Autopilot 再展開（公式推奨）ではだめなのか</summary>
+      <p>公式推奨であることは設計も認めています。問題は規模と業務継続性です。50,000 台のワイプは、アプリの再展開、プロファイル内データの移行、ユーザーの業務停止を全台に発生させます。本設計は、そのコストと引き換えにサポート外のリスクを取る判断であり、最終フォールバックとして Autopilot 再展開を残すことで「詰んだら公式手順に戻れる」構造にしています。</p>
+    </details>
+    <details>
+      <summary>「公式サポート外」とは具体的に何が困るのか</summary>
+      <p>移行手順そのものに起因する問題について、Microsoft のサポートを受けられません。切り分けと復旧は自前で完結させる必要があり、それが事前ゲート・状態機械・多段復旧という重厚な設計になっている理由です。</p>
+    </details>
+    <details>
+      <summary>移行中に電源を切られたり、処理が止まったりしたらどうなるのか</summary>
+      <p>状態は原子的に永続化され、各ステップは再実行しても壊れない設計です。再起動後にサービスが状態を読み、続きから再開するか、安全な状態へ巻き戻します。この性質が本当に成立するかは、危険点 14 箇所に kill を注入する POC-07 で実測判定します。</p>
+    </details>
+    <details>
+      <summary>移行できないデータ（保存済みパスワード等）はどうなるのか</summary>
+      <p>DPAPI 資格情報、EFS、ユーザー証明書の秘密鍵、Windows Hello の 4 領域は原理的に付け替えできません。設計ではこれらを「非目標」と明示し、事前退避（エクスポート）と事後再構成（再入力・再発行・再登録）の手順で吸収します。移行の成功率にも含めません。</p>
+    </details>
+    <details>
+      <summary>商用製品を買うのと比べて、自前は本当にお得なのか</summary>
+      <p>試算ではほぼ均衡であり、「お得だから自前」ではありません。判断軸は、中央管理コンソールを持たない環境での展開統制を自前で握れることと、失敗率を自前のゲート設計で下げられることにあります。最終的な経済判断は、商用製品の正式見積もり（M3）と Ring 2 の実測成功率（M4）が出てから行います。</p>
+    </details>
+    <details>
+      <summary>PowerShell で作ってはいけないのか</summary>
+      <p>作れます。単一バイナリ化できない点は使用場所を限定する前提で受容済みですし、kill 耐性は言語ではなく設計で決まります。C# を推奨する理由は、性能の主経路（Win32 API 直接）を無理なく取れることと、状態機械やシークレット消去を型と自動テストで固められることです。第 7 章の比較表が判断材料です（最終決定は未決）。</p>
+    </details>
+    <details>
+      <summary>設計レビューはどこまで終わっているのか</summary>
+      <p>Round 1 で条件付き可となり、指摘を是正して Round 2 の再検証で高・中レベルの解消が確認され、仮判定「可」となっています。低レベルの記述上の残存注記（6.3 節）が残っており、実装着手前に解消する想定です。正式な最終確認は 2027 年 1 月 1 日に任意で実施予定です。</p>
+    </details>
+  </section>
+
+  <!-- ================= 出典 ================= -->
+  <section id="sources">
+    <div class="sec-head">
+      <span class="kicker">出典</span>
+      <h2>出典・一次情報</h2>
+      <p>設計書が根拠として引いている一次情報の主なものです（確認日：2026-12-26）。</p>
+    </div>
+    <ul class="src-list">
+      <li>Microsoft Learn：Windows Autopilot による既存デバイスの登録（公式推奨手順の位置付け）</li>
+      <li>Microsoft Learn：USMT（User State Migration Tool）の要件と移行対象の範囲</li>
+      <li>Microsoft Learn：Windows LAPS のイベントログ仕様（移行前後の資格情報保護の継続性）</li>
+      <li>Microsoft Learn：ログオン権の列挙・付与 API（LsaEnumerateAccountRights 等）の仕様 ― サインインブロック第 2 層の根拠</li>
+      <li>Microsoft Learn：参加状態の取得 API（NetGetJoinInformation 等）の仕様 ― 実測確認ガードの根拠</li>
+      <li>Microsoft Learn：レジストリ ハイブの読み込み API（RegLoadKey 等、バックアップ意図オプション）の仕様</li>
+      <li>Microsoft Learn：Entra join の一括登録（Bulk Token）の発行手順と有効期間</li>
+      <li>Microsoft 公式サポートポリシー：.NET のライフサイクル（.NET 8 は 2026 年 11 月 10 日でサポート終了、現行 LTS は .NET 10 で 2028 年 11 月 14 日まで）</li>
+      <li>JumpCloud ADMU（GitHub 公開リポジトリ、MIT ライセンス）：先行実装としての参照。設計の検証にのみ使用し、コードは流用しない（クリーンルーム原則）</li>
+      <li>商用プロファイル移行製品の公開価格情報：コスト試算の参考値。正式価格は見積もり取得後に確定（M3）</li>
+    </ul>
+    <p><small>本レポートは設計書 v1.2（EPM-ARCH-2026-001）と付属資料（図表集、PoC チェックリスト、設計レビュー記録、PoC 実施パッケージ、実装スケルトン、言語選定の決定記録）をもとに作成した要約・再構成です。仕様の厳密な定義は設計書本体が正です。</small></p>
+  </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="verdict">
+      <h2 style="font-size:1.3rem">総括</h2>
+      <p>本設計は、公式サポート外という大きな前提を明示したうえで、事前ゲート・べき等な付け替え・状態機械による復旧・統計ゲートによる段階展開によって、そのリスクを工学的に封じ込める構成になっています。設計レビューの主要指摘は是正済みで、残る不確実性は「実機 PoC の実測で確定する」ことが設計に組み込まれた 8 論点と、実装言語の最終決定です。コーディング前の確認ポイントはこの 2 点に集約されます。</p>
+      <p><small>AD → Entra プロファイル移行ツール（EPM）設計仕様レポート ／ 対象設計書 v1.2（EPM-ARCH-2026-001）／ 2026-12-26 作成</small></p>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="トップへ戻る">↑</button>
+<script>
+(function(){
+  var bar=document.getElementById('progress'), toTop=document.getElementById('toTop');
+  var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    toTop.style.display=h.scrollTop>600?'block':'none';
+    var cur=null;
+    for(var i=0;i<secs.length;i++){ if(secs[i].getBoundingClientRect().top<=120) cur=secs[i].id; }
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
