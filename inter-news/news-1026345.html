@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マロッタ：「オークツリー、好評価。オーナー交代はもはや常態だ」 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026346.html">← 前の記事<span class="pn-title">マロッタ：「役に立てる限り、インテルに留まりたい。FIGCの件については……」</span></a></div><div class="pn right"><a href="news-1026344.html">次の記事 →<span class="pn-title">マロッタ、ラウタロを称賛：「彼の退団は好ましい。彼には役割がある」</span></a></div></nav>
+<h1>マロッタ：「オークツリー、好評価。オーナー交代はもはや常態だ」</h1>
+<div class="meta"><span class="cat">チーム</span><time>2026-12-26 21:00 JST</time></div>
+<div class="article-body">
+<p>ベッペ・マロッタがSky Sportの長時間インタビューの中で詳しく語ったもう一つのテーマは、オークツリーとの関係と、クラブオーナー側がヴィアーレ・デッラ・リベラツィオーネのクラブに対して抱いている意向についてである。</p>
+<p>セリエAでは、10から11のアメリカ資本によるオーナーシップという構図が描き出されつつある。インテルはある種の例外だ。アメリカ資本でありながら、彼のような会長と経験豊富なイタリア人経営陣を擁し、これら二つの要素を共存させている。これまでの結果は、オークツリーが舵を取り、彼が会長を務める体制でダブルを達成したことから、この方式が機能していることを示している。ファンドの利益とスポーツ面での野心を、いかにして両立させているのだろうか。</p>
+<p>「今はクリスマスのインタビューの最中で、舞台はミラノです。ミラノは数多くのポジティブな要素を体現し、国際的な都市となりました。かつてはパネトーネのように、モラッティやベルルスコーニといった典型的なミラノ流のオーナーが二人いましたが、今はこう言えます。この重い遺産を引き継いだ二つの海外ファンドがあって本当に良かった、と。我々の側に関しては、オークツリーが先見の明を持って賢明に運営し、クラブの歴史を守っています。成功していたマネジメントを根本から変えるべきではないと理解していた点において、彼らは賢明でした。また、常に、そして今もなお、静かに寄り添ってくれている人々がいることも言っておかなければなりません。彼らのインタビューを目にすることはありませんが、その存在は我々にとって刺激であり、あえて言うなら、一種の保護でもあります。我々は本当に良好な関係を築いています。求めたことは何でも、実現してくれました」</p>
+<p>「また、スタジアムという壮大なプロジェクトとは別に、オークツリーが若手選手の成長に不可欠な基盤、すなわちスポーツセンターの改善にリソースを投入したことも忘れてはなりません。アッピアーノとインテルエッロには、約1億ユーロの投資が計画されています。これは、インテルがイタリア国内のみならず、常にトップ、あるいはトップクラスに位置してきたという好傾向を、今後も維持したいという強い思いと愛着の証です。今シーズンの欧州ランキングを見れば、我々は極めて上位に位置しています」</p>
+<p>スタジアムとアッピアーノ・ジェンティーレでの工事について伺いたい。これら二つの要素は、クラブにどれほどの恩恵をもたらすだろうか。あらゆるエリアを統合し、モダンで機能的なインテルの拠点となるスポーツセンターは、皆様が望み、オーナー陣が即座に賛同した投資である。スタジアムとピネティーナは、どのような資産となり得るだろうか。</p>
+<p>「これらは間違いなく非常に重要な資産です。単に収支面という観点――クラブの価値が高まっているのは明白ですが――だけでなく、スポーツ面での成果を上げるためにも戦略的な資産となります。第一に、スポーツセンターはサッカー活動を生み出す実験場であり、欧州や世界のトップクラスのセンターに肩を並べることは、競争力の水準を高めることを意味します。そして、我々はそれを非常にうまく進めています。次にスタジアムです。強い帰属意識を与え、人々を迎え入れ、そして往々にして忘れられがちな安全基準を遵守できる場所が必要です。これは我々が着手したプロジェクトであり、数年以内に完遂できることを切に願っています」</p>
+<p>クラブ運営について最後にもう一点。オークツリーはセリエAに参入した投資ファンドであり、その最終的な行方が常に注目されている。オークツリーがこれまでどのようにスポーツ運営に関わってきたか、また現在どのように関わっているかについて伺ったが、ファンド運営に常に付きまとう、将来的な売却の可能性や少数株主の参入といった噂について、どう受け止めているだろうか。</p>
+<p>「これらはオーナー側の権限です。ですが、先ほど申し上げた通り、オーナー陣はあたかも未来がまだ自分たちのものであるかのように、重要な選択や経済的投資を行っています。より広い視点、つまりスポーツ界、とりわけイタリアに限らずサッカー界においては、パトロネージ的な色彩を持つ大オーナーはもはや存在しません。クラブが今日あるオーナー体制で、明日には別の体制になるというのは、今やサッカー界の常となっています。我々の場合、これまでオークツリーが行ってきた取り組みは極めて前向きなものだったと言えます。この2年間で、スポーツ面だけでなく経済面でも成果が上がったことを忘れてはなりません。インテルの歴史で初めて2期連続で黒字決算を達成しましたが、その功績の大部分はオークツリーにあります。これは、状況が順調に進んでいることを意味します。もちろん、サポーターが常に求めるのはスポーツ面での結果ですが、たとえそれが悲しい記憶を呼び起こす出来事であったとしても、我々がUEFAチャンピオンズリーグの決勝まで勝ち進んだことも忘れてはなりません」</p>
+<p>「これは決して小さなことではない。驚異的な成果であり、イタリアの競合クラブも含め、誰であってもこれに到達できるか挑戦してほしい」</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Marotta: &quot;Oaktree, bilancio positivo. Nuove proprietà ormai consuetudine&quot;</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/focus/marotta-oaktree-bilancio-positivo-nuove-proprieta-ormai-consuetudine-1026345" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026346.html">← 前の記事<span class="pn-title">マロッタ：「役に立てる限り、インテルに留まりたい。FIGCの件については……」</span></a></div><div class="pn right"><a href="news-1026344.html">次の記事 →<span class="pn-title">マロッタ、ラウタロを称賛：「彼の退団は好ましい。彼には役割がある」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-27 05:15 更新。</footer>
+</div>
+</div>
+</body>
+</html>
