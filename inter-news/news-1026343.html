@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マロッタ：「キヴ、ラウタロ、移籍市場、そして……トレーニング：これこそがこれからのインテルだ」 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026344.html">← 前の記事<span class="pn-title">マロッタ、ラウタロを称賛：「彼の退団は好ましい。彼には役割がある」</span></a></div><div class="pn right"><a href="news-1026342.html">次の記事 →<span class="pn-title">ストイカ：「インテルのサポーターだが、ボーダに敗退したのは本当に残念だ」</span></a></div></nav>
+<h1>マロッタ：「キヴ、ラウタロ、移籍市場、そして……トレーニング：これこそがこれからのインテルだ」</h1>
+<div class="meta"><span class="cat">移籍</span><time>2026-12-26 20:40 JST</time></div>
+<div class="article-body">
+<p>ベッペ・マロッタ、胸中を明かす。昨日の予告に続き、Sky Sportはインテル会長へのインタビューを全文掲載した。その中でマロッタは、ネラッズーリの現状を語り、移籍市場における今後の計画などに加え、ここ数週間のピッチ外での動向についても触れている。以下がその発言内容だ。</p>
+<p>2026年を振り返ってみよう。インテルが築き上げてきたものを手にすることなく、あらゆる面で最下位に終わったシーズンの後だったため、簡単な一年ではなかった。非常に重要な役割を担うクリスティアン・キヴに指揮を任せた。会長、総括していかがだろうか。</p>
+<p>「オークツリー・オーナー陣の就任から始まった直近のサイクル、そしてその前のサイクルを振り返ると、間違いなく成功のサイクルだったと言えます。競技面での結果が出ましたし、財務面でも明確な改善が見られました。これは、この3年間、新オーナー陣が与えてくれた非常に強力な後押しがあったからこそであり、同時に、若手監督に指揮を任せるという我々の大胆な選択も功を奏しました。唯一の懸念点となり得たのは、欠点というよりはむしろ特性とも言える経験不足でした。しかし、彼はそれをすぐに補いました。そして今、私の見解では、キヴは単なる我々の自慢の存在であるだけでなく、現在活動している監督の中でも最も有能で質の高い一人です」</p>
+<p>終わりなのか、あるいはまだ続くのかさえ分からなかったサイクルを経て、困難な状況の中、容易ではない決断を下してキヴを選んだ際、初年度からダブル達成を期待していたのだろうか。また、この一年で最も素晴らしかった瞬間はいつだったのだろうか。</p>
+<p>「キヴの起用は、オーナー陣とクラブ、つまり私やスタッフ、スポーツディレクターたちの協議から生まれたものです。彼がインテルのDNAを体現しており、強い帰属意識を持ち、選手時代にトレブルを達成し、ユース時代には監督として複数のリーグ優勝（直近ではプリマヴェーラ）を経験するなど、勝利の文化を熟知していると判断したため、彼に白羽の矢を立てました。彼の中に適切な資質を求めており、難なく見つけることができました。一部の人には大胆な策に見えたかもしれませんが、私たちにとってはそうではありません。しかし、勇気はスポーツディレクターの仕事の一部です。大衆迎合的な選択に逃げることなく、行動する勇気を持たなければなりません。メディアや、時にはサポーターの意向に逆らってでも、選択する力が必要なのです」</p>
+<p>向上することや現状を維持することは決して容易ではなく、監督にとっても、多くの勝利を挙げた後に陥りがちな「満腹感」という症候群は、シーズン序盤の課題の一つだった。インテルが圧倒的な強さを誇った前シーズンとは異なる特徴を持つ、いまだ序盤の今シーズンにおいて、彼がチームや監督陣に伝えた最も重要なことは何だろうか。</p>
+<p>我々は、先ほど強調した通り「勝ち越している」サイクルの中にある一年を分析している。したがって、推移が常に一定ではないのは当然のことだ。現時点ではわずかな後退が見られるが、データによれば、リーグ戦では昨年の平均水準にあり、得失点差は維持されており、今のところ我々は最も得点力の高い攻撃陣となっている。つまり、数字は正しい分析を裏付けている。しかし、インテルがこれほど容易に、これほど多くの失点を許すわけにはいかないことは明白であり、この点は必ず修正されなければならない。アチェルビ、ステファン・デ・フライ、ダルミアンという3人の選手が退団し、大きく様変わりした守備陣に技術的な介入があった。悪影響が出る可能性があることは明らかであり、実際にそれが起きた。だが、我々にはそれを修正し、軌道に戻るチャンスがある。そして現時点では、参戦している3つの大会――UEFAチャンピオンズリーグ、コッパ・イタリア、そしてリーグ戦――すべてにおいて競争力を備えている。</p>
+<p>これは移籍市場の展望にも関わる話だ。守備面の課題について多くの議論がなされているからだ。間もなく始まる移籍期間において、あなたが常におっしゃるように、改善の機会を見出せる可能性はあるだろうか。また、守備を強化することは価値があり、その可能性はあるとお考えか。</p>
+<p>「それは主に、市場がもたらす機会次第です。我々の経営陣とスポーツディレクターの第一の目標は、経済的・財務的な論理を常に尊重した上で、そうした機会を掴むことです。誰もが認めている通り、競争力のある選手層をさらに強化するための条件が整っているかを見極める必要があり、それは容易なことではありません。しかし、我々は細心の注意を払い、周囲で起きていることを評価しています。その前提にあるのは、オーナー陣が我々に寄り添い、資産面と技術面の両方からチームを強化できる機会を掴む際、共に歩んでくれているということです」</p>
+<p>移籍市場についてだが、インテルの歴史とプレースタイルを考えれば、ダンフリースの退団に伴い、補強が必要なのは右サイドだった。非常に若く、長期的に見てもそのサイドに厚みをもたらす補強候補として当初から目されていたパレストラとの交渉について、まだ明かされていない話があれば聞かせてほしい。</p>
+<p>「伝説的なトラップはこう言っていました。『袋の中に猫が入っていないなら、猫がいると言うな』と。パレストラに関しては、彼が我々のチームに来ることを承諾してくれると確信していたため、非常に信頼を置いていました。アタランタとインテルの間で衝突があったことは、全くありません。合意は成立しており、我々が定めた条件に基づいて常に確認されていました。残念ながら、パレストラは別の選択をし、チェルシーへ行くことを決めました。彼にとってそれは理にかなったことであり、我々は少し不意を突かれました。しかし、こうしたことはサッカーではよくあることです。矛盾については先ほども話しましたが、こうしたことは多々ありますし、今後も起こるでしょう。立ち直り、別の解決策を見出す能力が必要です。ご記憶の通り、代替案も見つけていましたが、それがメディカルチェックを通過せず、少々困難な状況に陥りました。ですが、それが後に守備陣で表面化した問題の原因となったわけではありません」</p>
+<p>ラウタロ・マルティネスと、昨夏にあなたとバルセロナのラポルタ会長との間で行われた接触に関する興味深い記述がある。ラポルタ会長は最近、彼女に電話を試みたものの、すぐに話が途切れたと語っていた。この件について、何か裏話を教えていただけるだろうか。どのようなやり取りをし、どう話し合ったのか。</p>
+<p>「まず強調しておきたいのは、ラウタロはキャプテンとして理想的な資質を備えているということです。彼は非常に重要なキャプテンであり、公に認めざるを得ないことですが、インテルでプレーする者にとって不可欠な、強い帰属意識を持っています。実際、夏の移籍市場の終盤には、彼も代理人を通じてバルセロナから接触を受けました。少なくとも会長はその事実を把握していましたが、その後何の進展もありませんでした。私はジョアン・ラポルタと話し、彼は手放せるような選手ではないと説明しました。彼とは長年の友人関係にあり、バルセロナ側は適切な対応を取り、我々のキャプテンは非常に毅然とした態度を示したと言えるでしょう」</p>
+<p>フォワードの話から転じて、今爆発的な活躍を見せているフランチェスコ・ピオ・エスポージトの台頭の速さについて分析したい。彼についても、スペツィアからインテルに復帰した直後に関心が寄せられていたが、あなた方は、彼がチームの未来の象徴、すなわちイタリア人としての帰属意識の象徴になり得ると確信し、一貫して姿勢を貫いた。彼は驚いただろうか。彼は本当に、このサイクルをさらに推し進める中心となる選手なのだろうか。非常に真面目で、集中力があり、注意深く、そして何よりも強靭な青年について、あなた方はどう捉えていたのだろうか。</p>
+<p>「この機会に、我々のユース部門と、そこに携わるすべての人々に正当な評価を送りたい。歴代のオーナーが誰であれ、ここは常に多くの選手を輩出し、数多くのタイトルを獲得してきた部門であり、何よりもイタリアのユースサッカーにおける大きな指針となってきた。その功績は、並外れた努力を重ね、まずは勝利を収め、そして現在は若手の育成にも力を注いでいる役員、監督、コーチ陣にある。次に、フランチェスコ・ピオ・エスポージトが間違いなく現在と未来を体現しているとすれば、その功績は彼自身にもある。彼は、将来のインテル、そして代表チームにおいても真に指針となる存在になり得る価値観と資質を兼ね備えているからだ」</p>
+<p>引き続きフォワードの話に移り、少し夢を膨らませてみたい。移籍市場はファンに、的中することもあれば単なる空想に終わることもある予想を提示してくれるからだ。ヴァレラの名は、インテルを含むビッグクラブと何度も結びつけられてきた。モンツァには多くのスカウトが張り付いており、あなた方も近くにいるからこそ、現場の実態を確認するのは容易だろう。ヴァレラは、将来的にインテルにとって魅力的な存在になり得る名前だろうか。</p>
+<p>「誰もがヴァレラを優れた選手、いや、突如として頭角を現した選手だと認めていると思う。シーズン序盤はそれほど評価されていなかったかもしれないが、結果とゴールによって、自身の役割と今シーズンのレベルに見合っていることを証明した。ただ、我々の場合、攻撃陣には十分な安心感がある。先ほど述べた通り、我々はリーグで最も得点力の高い攻撃陣であり、得点することに苦労はない。もっとも、フォワードがゴールを決めるのは、チーム全体が彼らにチャンスを作り出している時だが。本当に優れたフォワードが4人揃っているため、現時点でヴァレラは我々にとって関心事ではない」</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Marotta: &quot;Chivu, Lautaro, mercato e... Palestra: ecco l&#x27;Inter che verrà&quot;</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/marotta-chivu-lautaro-mercato-e-palestra-inter-verra-1026343" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026344.html">← 前の記事<span class="pn-title">マロッタ、ラウタロを称賛：「彼の退団は好ましい。彼には役割がある」</span></a></div><div class="pn right"><a href="news-1026342.html">次の記事 →<span class="pn-title">ストイカ：「インテルのサポーターだが、ボーダに敗退したのは本当に残念だ」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-27 05:15 更新。</footer>
+</div>
+</div>
+</body>
+</html>
