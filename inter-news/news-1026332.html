@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026年末のインテル――野心、継続、そしていくつかの心残り | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026339.html">← 前の記事<span class="pn-title">【公式】マッツァーリ、イラキリス・サロニカから解任：声明</span></a></div><div class="pn right"><a href="news-1026334.html">次の記事 →<span class="pn-title">レッチェ監督候補、ボヌッチの「ノー」を受けてソウザが再び浮上</span></a></div></nav>
+<h1>2026年末のインテル――野心、継続、そしていくつかの心残り</h1>
+<div class="meta"><span class="cat">チーム</span><time>2026-12-26 19:45 JST</time></div>
+<div class="article-body">
+<p>2026年、ネラッズーリのシーズンは、どのチームに注目するかによって評価が分かれる形で幕を閉じる。安定感を取り戻すべきチームもあれば、説得力のあるプロジェクトの成果を享受しているチーム、そしてシーズン後半に向けて大きな野心を掲げるチームもある。トップチームからユースチーム、さらには女子部門に至るまで、インテルは多様な歩みを歩みながらも、「成長を続け、最高レベルで競い合う」という共通の目標を掲げる、多面的な組織であることを改めて示した。</p>
+<p>トップチーム：野心は揺るがないが、守備に不安が残る</p>
+<p>クリスティアン・キヴ率いるチームは、いくつかの疑問を残したまま2026年を終える。ここまでのシーズンは浮き沈みが激しく、結果にムラがあり、パフォーマンスの安定感もまだ見いだせていない。それでも、リーグ戦における状況は決して危ういものではない。ネラッズーリは2位に位置し、首位ラツィオに勝ち点5差まで迫り、頂点を目指す野心を十分に維持している。1月6日には、オリンピコでの直接対決が控えている。</p>
+<p>欧州戦においても、状況は依然として不透明だ。インテルはUEFAチャンピオンズリーグのベスト8入りを争っているが、ベスト16への直接進出を確定させるには、事実上完璧な終盤戦――リヴァプールとスロヴァン・ブラチスラヴァとの直近2試合で2勝を挙げること――が必要となる。一方、コッパ・イタリアでは、アディショナルタイムにプロヴェデルがPKを止めて勝ち上がった後、ベスト16でジェノアに勝利し、勝ち上がりへの道を進んでいる。</p>
+<p>ただ、スーペルコッパでのラツィオ戦の敗戦という大きな汚点が残っている。この結果は必然的に後味の悪さを残し、ガットゥーゾ率いるチームへの信頼をより深める形となった。懸念されるのは守備の堅さだ。失点の多さはキヴにとって警鐘となっており、チームの攻撃的な志向を捨てることなく、新たなバランスを見出すことが求められている。ポテンシャルは十分にあるが、タイトルを狙うにはさらなる何かが必要だ。そして、移籍市場からの補強も不可欠だろう。</p>
+<p>インテルU23：説得力のあるプロジェクト、プレーオフを見据えて</p>
+<p>トップチームがまだ最終的な形を模索している一方で、インテルU23は今シーズン前半における最大の明るい話題の一つとなっている。ステファノ・ヴェッキ率いるチームは、セリエCグループCで極めて好調な戦いを見せており、2026年をプレーオフ圏内の5位で締めくくった。</p>
+<p>2位との差はわずか勝ち点4であり、さらなる向上を目指す正当な余地が残されている。コッパ・イタリア・セリエCでの敗退は、これまでの説得力ある歩みにおける唯一の不協和音となった。そこでは、洗練されたプレーやチームとしての成長、そして何よりも多くの若手選手の資質が際立っていた。</p>
+<p>戦術的なプロジェクトは、独自のアイデンティティを確立したようだ。インテルU23は単なるセカンドチームにとどまらず、ネラッズーリの才能ある若手たちがトップチームのサッカーと競い合える競争環境を提供し、彼らの成長を促す重要な育成の場となりつつある。道のりはまだ長いが、その前途は極めて有望である。</p>
+<p>インテル・プリマヴェーラ：ラストスパート後の失速</p>
+<p>ビギカ率いるインテル・プリマヴェーラにとって、歩みは波のあるものとなった。シーズン序盤は非常に輝かしいスタートを切ったものの、ネラッズーリのチームは次第に失速し、序盤の勢いを一部失って、2026年をリーグ3位で終えた。</p>
+<p>この順位によりチームは上位圏に留まったものの、開幕数週間に見せたパフォーマンスには多少の心残りがある。特に響いたのは、ユースリーグのグループステージでの敗退であり、この結果によって欧州戦への道のりが早々に途絶えたことは、より高い期待を持ってスタートしたグループにとって失望となった。</p>
+<p>今後は輝きと安定感を取り戻す必要がある。とはいえ、3位という結果は再出発のための重要な基盤となり、シーズン後半に再び主役として返り咲き、ネラッズーリのユース部門の質の高さを改めて証明することを目指す。</p>
+<p>インテル・ウィメン：スクデットは単なる夢ではない</p>
+<p>将来に向けて最も楽観的に展望できるチームの一つが、間違いなくサッサリニ率いるインテル・ウィメンだろう。ネラッズーリのチームはリーグ2位に位置しており、最終節までスクデットを争うための十分な実力を備えていることを証明しつつある。</p>
+<p>直接対決となったローマ戦での4-0という勝利は、おそらくここまでの歩みを最も象徴する一戦と言える。完勝であり、威信ある勝利であるとともに、何より、トップチームと渡り合えることを証明したグループの野心を示すものとなった。</p>
+<p>一方で、クラブにとって史上初の出場となった女子チャンピオンズリーグでの敗退は悔やまれる。それでも、ネラッズーリの女子部門の成長過程において重要な経験となった。一方イタリア国内では、野心は衰えていない。タイトル争いに加え、インテルはコッパ・イタリア・ウィメンの準々決勝進出も果たした。</p>
+<p>ネラッズーリの総括</p>
+<p>全体像を見ると、インテルは多面的な顔を持つチームであることがわかる。トップチームにはまだ勝ち取るべきものが多く残っているが、野心を具体的な結果に結びつけるには、いくつかの弱点を修正する必要がある。U23は重要な兆しを見せており、若手の育成に重点を置いたプロジェクトの正しさを裏付けている。プリマヴェーラは序盤の輝きを取り戻す必要があり、一方でウィメンは、シーズン終盤に主役となることを十分に夢見ることができる。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Le varie Inter a fine 2026 tra ambizioni, conferme e qualche rimpianto</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/copertina/inter-2026-ambizioni-conferme-rimpianto-1026332" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026339.html">← 前の記事<span class="pn-title">【公式】マッツァーリ、イラキリス・サロニカから解任：声明</span></a></div><div class="pn right"><a href="news-1026334.html">次の記事 →<span class="pn-title">レッチェ監督候補、ボヌッチの「ノー」を受けてソウザが再び浮上</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-27 05:15 更新。</footer>
+</div>
+</div>
+</body>
+</html>
