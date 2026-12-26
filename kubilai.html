@@ -73,6 +73,18 @@
   .fig{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin:18px 0}
   .fig figcaption{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.6}
   .fig svg{width:100%;height:auto;display:block}
+  .orgchart{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin:18px 0}
+  .org-top{background:var(--accent);color:var(--on-accent);border-radius:10px;padding:12px 16px;text-align:center;
+    max-width:340px;margin:0 auto;font-weight:700;font-size:17px;line-height:1.5}
+  .org-top span{display:block;font-weight:400;font-size:13px}
+  .org-arrow{text-align:center;color:var(--accent);font-weight:700;margin:8px 0;font-size:15px}
+  .org-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .org-row.two{grid-template-columns:1fr 1fr}
+  .org-box{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:10px;padding:12px 14px;text-align:center}
+  .org-box.light{background:var(--surface)}
+  .org-box h5{margin:0 0 4px;font-size:16px}
+  .org-box p{margin:0 auto;font-size:13.5px;line-height:1.65;max-width:26em}
+  .org-note{font-size:13.5px;color:var(--muted);text-align:center;margin:14px auto 0;max-width:44em}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
   .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
   .card h4{margin:0 0 6px;color:var(--accent);font-size:16.5px}
@@ -114,10 +126,17 @@
     .lead{font-size:16.5px}
     blockquote,.callout,details{max-width:100%}
     blockquote{padding:10px 14px}
-    .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0}
-    .tablewrap table{margin:0;min-width:680px;font-size:14.5px}
-    .fig{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px}
-    .fig svg{min-width:700px}
+    .tablewrap{margin:16px 0}
+    .tablewrap table{margin:0;min-width:0;width:100%;font-size:15px}
+    .tablewrap thead{display:none}
+    .tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td,.tablewrap tbody th{display:block;width:100%}
+    .tablewrap tr{border:1px solid var(--border);border-radius:10px;margin-bottom:12px;background:var(--surface);overflow:hidden}
+    .tablewrap td,.tablewrap tbody th{border:none;border-bottom:1px solid var(--border);white-space:normal;background:transparent}
+    .tablewrap tbody th{background:var(--surface-muted);font-size:15.5px}
+    .tablewrap tr td:last-child{border-bottom:none}
+    .orgchart{padding:14px}
+    .org-row,.org-row.two{grid-template-columns:1fr}
+    .org-top{max-width:100%}
     .cards{grid-template-columns:1fr}
     footer{padding:8px 12px 44px}
     #toTop{right:14px;bottom:14px}
@@ -290,53 +309,21 @@
 <section id="system">
   <h2><span class="no">06</span>統治の仕組み — 「決める人」と「動く人」を分ける</h2>
   <p>本書の抜粋（プレジデントオンライン掲載）で詳しく描かれるのが、クビライの官僚機構である。支配領域が広大で多民族に及んだため、遊牧民的な簡素な統治では対応しきれなくなり、クビライは中国の伝統的な中央集権体制を採用した。その骨格は、政策の決定と実務の執行の明確な分離だった。</p>
-  <figure class="fig">
-    <svg viewBox="0 0 880 430" role="img" aria-label="クビライの統治機構の図">
-      <defs>
-        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#8a5a2b"/>
-        </marker>
-      </defs>
-      <rect x="330" y="18" width="220" height="58" rx="10" fill="#8a5a2b"/>
-      <text x="440" y="44" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="700">皇帝 クビライ</text>
-      <text x="440" y="66" text-anchor="middle" fill="#ffffff" font-size="12.5">最終判断を下す人</text>
-
-      <rect x="60" y="130" width="220" height="76" rx="10" fill="#f3e7d3" stroke="#8a5a2b" stroke-width="1.5"/>
-      <text x="170" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#26241f">中書省</text>
-      <text x="170" y="180" text-anchor="middle" font-size="12.5" fill="#26241f">国家運営の頭脳</text>
-      <text x="170" y="197" text-anchor="middle" font-size="12.5" fill="#26241f">方針・政策の決定、立法、予算</text>
-
-      <rect x="330" y="130" width="220" height="76" rx="10" fill="#f3e7d3" stroke="#8a5a2b" stroke-width="1.5"/>
-      <text x="440" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#26241f">枢密院</text>
-      <text x="440" y="180" text-anchor="middle" font-size="12.5" fill="#26241f">軍事を統括（皇帝直属）</text>
-      <text x="440" y="197" text-anchor="middle" font-size="12.5" fill="#26241f">軍事戦略・兵力動員・作戦</text>
-
-      <rect x="600" y="130" width="220" height="76" rx="10" fill="#f3e7d3" stroke="#8a5a2b" stroke-width="1.5"/>
-      <text x="710" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#26241f">御史台</text>
-      <text x="710" y="180" text-anchor="middle" font-size="12.5" fill="#26241f">独立した監察機関</text>
-      <text x="710" y="197" text-anchor="middle" font-size="12.5" fill="#26241f">運用の監視、不正・不満の早期察知</text>
-
-      <rect x="60" y="268" width="220" height="76" rx="10" fill="#ffffff" stroke="#8a5a2b" stroke-width="1.5"/>
-      <text x="170" y="296" text-anchor="middle" font-size="16" font-weight="700" fill="#26241f">六部</text>
-      <text x="170" y="318" text-anchor="middle" font-size="12.5" fill="#26241f">実務の執行（動く人）</text>
-      <text x="170" y="335" text-anchor="middle" font-size="12.5" fill="#26241f">人事・財政・儀礼・司法など6分野</text>
-
-      <rect x="330" y="268" width="490" height="76" rx="10" fill="#ffffff" stroke="#8a5a2b" stroke-width="1.5"/>
-      <text x="575" y="296" text-anchor="middle" font-size="16" font-weight="700" fill="#26241f">地方の官僚・現地の人材</text>
-      <text x="575" y="318" text-anchor="middle" font-size="12.5" fill="#26241f">方針を現場で実行する</text>
-      <text x="575" y="335" text-anchor="middle" font-size="12.5" fill="#26241f">細かな運用は旧来の慣行と現場の判断を尊重</text>
-
-      <line x1="380" y1="76" x2="200" y2="124" stroke="#8a5a2b" stroke-width="1.8" marker-end="url(#arr)"/>
-      <line x1="440" y1="76" x2="440" y2="124" stroke="#8a5a2b" stroke-width="1.8" marker-end="url(#arr)"/>
-      <line x1="500" y1="76" x2="680" y2="124" stroke="#8a5a2b" stroke-width="1.8" marker-end="url(#arr)"/>
-      <line x1="170" y1="206" x2="170" y2="262" stroke="#8a5a2b" stroke-width="1.8" marker-end="url(#arr)"/>
-      <line x1="280" y1="300" x2="324" y2="300" stroke="#8a5a2b" stroke-width="1.8" marker-end="url(#arr)"/>
-
-      <text x="440" y="392" text-anchor="middle" font-size="13.5" fill="#6b6659">重大事は中書省・枢密院・御史台の高官と側近が集まる御前会議で、皇帝臨席のもと最終決定された</text>
-      <text x="440" y="414" text-anchor="middle" font-size="13.5" fill="#6b6659">（本書抜粋＝プレジデントオンライン掲載分をもとに作成）</text>
-    </svg>
-    <figcaption>クビライの統治機構。中書省が「決める」、六部と地方が「動く」、枢密院（軍事）と御史台（監察）が独立して皇帝に直結する構造。</figcaption>
-  </figure>
+  <div class="orgchart" role="img" aria-label="クビライの統治機構の図">
+    <div class="org-top">皇帝 クビライ<span>最終判断を下す人</span></div>
+    <div class="org-arrow">↓</div>
+    <div class="org-row">
+      <div class="org-box"><h5>中書省</h5><p>国家運営の頭脳。方針・政策の決定、立法、予算</p></div>
+      <div class="org-box"><h5>枢密院</h5><p>軍事を統括（皇帝直属）。軍事戦略・兵力動員・作戦</p></div>
+      <div class="org-box"><h5>御史台</h5><p>独立した監察機関。運用の監視、不正・不満の早期察知</p></div>
+    </div>
+    <div class="org-arrow">↓ 中書省の決定を受けて執行</div>
+    <div class="org-row two">
+      <div class="org-box light"><h5>六部</h5><p>実務の執行（動く人）。人事・財政・儀礼・司法など6分野</p></div>
+      <div class="org-box light"><h5>地方の官僚・現地の人材</h5><p>方針を現場で実行する。細かな運用は旧来の慣行と現場の判断を尊重</p></div>
+    </div>
+    <p class="org-note">重大事は中書省・枢密院・御史台の高官と側近が集まる御前会議で、皇帝臨席のもと最終決定された。（本書抜粋＝プレジデントオンライン掲載分をもとに作成）</p>
+  </div>
   <p>チンギス・カンやウゲデイなど以前のカアンは、最高指導者であると同時に遠征軍の総指揮官として自ら前線に立つのが常態だった。これに対しクビライは、皇帝と中書省を「決める人」、六部と地方官僚を「動く人」と明確に分けた。本書はこの分離がもたらした利点を4点に整理している。</p>
   <div class="cards">
     <div class="card"><h4>① 迅速な意思決定</h4><p>各地の情報が中書省に集約され、全体の方向性を素早く決められる</p></div>
