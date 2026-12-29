@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クリスティアン・キヴがインテルの注目の的 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026565.html">← 前の記事<span class="pn-title">ガビゴルはサントスに残留: クルゼイロとレンタル契約延長で合意</span></a></div><div class="pn right"><a href="news-1026568.html">次の記事 →<span class="pn-title">アトレティコ・マドリード、3選手の放出を検討。ル・ノルマンの要求額は</span></a></div></nav>
+<h1>クリスティアン・キヴがインテルの注目の的</h1>
+<div class="meta"><span class="cat">クラブ</span><time>2026-12-30 01:15 JST</time></div>
+<div class="article-body">
+<p>クリスティアン・キヴが「ネラッズーリ」の中心人物であることは、誰もが認めるところだ。しかし、ルイジ・ガルランドーノが「LA SVEGLIA」紙の日曜版コラム「クリントとリーノ」で、キヴの華麗なパフォーマンスを「クリント・イーストウッドの映画のワンシーン」と表現したことは、誰もが認めるとは限らないだろう。ガルランドーノは、キヴの「トリプル・トランスフォーメーション」を、セルジオ・レオーネ監督の映画「善玉、悪玉、卑怯者」の登場人物に例えている。キヴが「善玉」、ガットゥーゾが「悪玉」、そしてインテルが「卑怯者」というわけだ。ガルランドーノは、ガットゥーゾ自身の言葉を引用して、この解釈を裏付けている。ガットゥーゾは、キヴの「トリプル・トランスフォーメーション」について、疑いの余地なく認めている。</p>
+<p>いずれにせよ、ある（愚かな）インテルのファンが、故クリント・イーストウッドの赤い信仰についてどのような確信を抱いていたのかは分かりません。『グラン・トリノ』は、すぐに賞賛されたカルト映画になった彼の映画でした。代わりに、我々は - 言い方を変えれば - スパイク・リーの黒い情熱に満足しなければなりません。彼は、2005-2006シーズンに黒い会員証番号40,000番を所持していたこと、そして最近では、インテル・メディア・ハウスが制作した短編映画の共同制作者であることから、偶然にも黒い会員証を所持していました。</p>
+<p>しかし、アメリカの映画監督が亡くなったばかりの映画が、ネラッズーリのベンチの現状を何らかの形で再現するようなものになるとは、誰も予想していなかった。映画が公開されてから35年も経っているのだ。ローマの監督に対する批判は、まさにゼロ距離で向けられているが、誰もが明示的に映画のタイトルと比較しているわけではない。もしかしたら、「『照準の中心』」が最も適切なタイトルなのかもしれない。</p>
+<p>確かに、キヴの罪悪感は、あの映画の主人公の罪悪感とは全く比べ物にならないはずだ。彼は1963年のダラスでケネディ大統領暗殺を阻止できなかった諜報員のベテランである。キヴの後悔は、スーペルコッパ決勝でインテルが7回敗北した中で、自分があまりにも少ない貢献しかできなかったという事実に限定されるべきだ。</p>
+<p>そして、敗北の場所の地理的な分布を見ると、インテルの「多文化主義」と誤解されるような傾向が目に留まる。7回の敗北のうち、残念ながら、ミラノでの2回の勝利（2007年のローマ戦、そして2009年のラツィオ戦）が際立っている。さらに、北京（2009年のラツィオ戦、2011年のミラン戦）、リヤド（2024年のミラン戦、2025年のボローニャ戦）、そしてローマでの1回の敗北（2000年のラツィオ戦）がある。</p>
+<p>インテルのサポーター、そして元黄色と青の選手であるキヴ監督を含め、白と青のチームに3度もスーペルコッパ決勝で敗れたことに不満を感じていることは間違いないだろう。1997-98シーズンのUEFAカップ優勝（ラツィオに勝利）は、現在のスーペルコッパ決勝での負けを埋め合わせるには十分であるはずだ。</p>
+<p>クリスティアン・キヴの「視線の中心」に戻りましょう。クリント・イーストウッド - 60本以上の映画を監督し、カメラの前後両方で活躍してきた - は、人間の経験のさまざまな側面に取り組んできました。そのため、観察の視点を逆転させたとき - つまり、ソファに座っているすべての戦術家たちがいる中で、同じ軍事的な視点に留まっている場合 - 誰もが「アメリカン・スナイパー」を引用することを思い浮かばなかったのは、奇妙に思えます。もしかしたら、海軍特殊部隊のあの不敗の狙撃手と自分を重ね合わせようとしたのかもしれません…</p>
+<p>クリスティアン・キヴは、戦術的に「静的」とみなされるため、あまりにも簡単にマークできる選手であるため、理想的な標的となるだろう。実際、彼は（ほとんど）決して動かないと言われている。彼の戦術は、明らかにコンティナッザの系譜を継いでいる3-5-2システムである。残念ながら、その選択されたシューター - 彼の物語は真実から引き出された - は、非常に予測不可能で不吉な結末を迎える。なぜなら、それは「友だちの火」から生まれたものだからだ... 同じ運命が、メディア的に言えば、キヴの批判者にも降りかかることを願いたい。彼らはこれまで、非常に重く批判してきた。</p>
+<p>結論としては、ネラッズーリの後方の問題を解決するために、まだまだ多くのことを読み解き、聞き取ることができるかもしれません - 誰もがネラッズーリの監督に「明確に定義されていない防御的な武器」を採用するよう提案しないことを切に願っています。同様に、最近提案されたように - キエフ（の戦いに）への次の（潜在的な）軍備補給のために - AVS（緑と左翼同盟）の「幻想的な天才」たちがそうするように。単に、不快な区別を描き、俗に「Campo Largo」と呼ばれる協定の初期の膠着状態を乗り越えるためだけです。</p>
+<p>幸いなことに、キヴはそのような集まりに参加することを避けており、特に、政治の「超大物」に巻き込まれないようにする賢明さを持っています。すでに彼はスーペルコッパを喉に引っかけています！</p>
+</div>
+<p class="title-it">Cristian Chivu &#x27;Nel centro del mirino&#x27;</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/calci-parole/cristian-chivu-centro-mirino-1026564" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026565.html">← 前の記事<span class="pn-title">ガビゴルはサントスに残留: クルゼイロとレンタル契約延長で合意</span></a></div><div class="pn right"><a href="news-1026568.html">次の記事 →<span class="pn-title">アトレティコ・マドリード、3選手の放出を検討。ル・ノルマンの要求額は</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-30 08:07 更新。</footer>
+</div>
+</div>
+</body>
+</html>
