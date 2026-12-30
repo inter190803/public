@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026年Google Workspace実務定着13選――ChatからシートAIまで | ITニュース</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; max-width: 1440px; margin: 0 auto; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chips button.chip { width: auto; border: 1px solid #b9c8dc; background: #eef2f7; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; text-align: center; }
+  .chips button.chip.active { background: #17375e; color: #fff; }
+  .chips button.chip.active .count { background: #fff; color: #17375e; }
+  nav details.allcats { border-top: 1px solid #ddd; padding-top: 8px; }
+  nav details.allcats > summary { cursor: pointer; font-weight: bold; color: #17375e; padding: 4px 0; }
+
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 960px; }
+  .body p { margin: 0 0 12px; }
+  .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: #8a6414; color: #fff; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 14.5px; font-weight: 700; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 14px 0 8px; }
+  .body .tblwrap { overflow-x: auto; margin: 12px 0 18px; }
+  .body table.tbl { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.6; }
+  .body table.tbl th { background: #17375e; color: #fff; font-weight: 700; text-align: left; padding: 8px 10px; }
+  .body table.tbl td { border: 1px solid #d5dde6; padding: 8px 10px; vertical-align: top; }
+  .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-stage.fit { overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  #figzoom-stage.fit svg { margin: auto; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 960px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
+  .related { margin-top: 18px; }
+  .related h4 { color: #17375e; font-size: 14px; margin: 0 0 6px; }
+  .related ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
+  .related a { color: #2f6fb2; text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+  .related .rdate { color: #777; font-size: 12px; margin-left: 6px; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; border-top: 1px solid #e1e7ee; padding-top: 14px; }
+  .pn a { color: #17375e; font-size: 13.5px; text-decoration: none; max-width: 48%; line-height: 1.5; }
+  .pn a:hover { text-decoration: underline; }
+  .pn a.next { margin-left: auto; text-align: right; }
+  @media print { header, .controls, nav, .back, .toc, .pn, .totop { display: none !important; } .wrap, main { max-width: none; } article { border: none; } body { background: #fff; } }
+  .totop { position: fixed; right: 18px; bottom: 18px; background: #17375e; color: #fff; border-radius: 999px; width: 42px; height: 42px; line-height: 42px; text-align: center; text-decoration: none; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 50; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind news">ニュース</span>2026年Google Workspace実務定着13選――ChatからシートAIまで<span id="newBadge"></span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年12月31日（木）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#しごでき</span></dd>
+    </dl>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">今回のハイライト</a></li><li><a href="#sec2">ノウハウ部分</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">今回のハイライト</h3>
+<p class="li">・2026年1年間で取り上げられた <strong>全 89件</strong> の Google Workspace アップデートのうち、業務現場で実際に毎日・継続的に使い続けられている <strong>厳選 13機能</strong>（2名の共通定着 7件＋個別定着 6件）が実践手順つきで振り返られた</p>
+<p class="li">・派手な大型機能だけでなく、<strong>Google Chat の送信予約・下書き自動保存・インデント改行</strong> や <strong>Gmail→Chat 共有</strong> など、日々の社内連絡コストを確実に削る堅実な改善が最頻出として定着している</p>
+<p class="li">・生成 AI 分野では、<strong>Google スライド×Google Vids のワンクリック録画解説</strong>、<strong>Google フォームの資料参照テスト自動生成</strong>、<strong>スプレッドシートのシートキャンバス（BI・ToDo 可視化）</strong>、<strong>Gemini サイドパネルによる条件付き書式設定</strong> が即戦力として高く評価された</p>
+<h3 class="sec" id="sec2">ノウハウ部分</h3>
+<p class="itemhead">・<strong>1. Google Chat ＆ Gmail の社内連絡効率化（4機能）</strong></p>
+<p class="desc">- <strong>① Google Chat の送信予約（2026年1月）</strong>：夜間や休日に思いついた連絡を翌営業日朝へ送る定番機能。送信ボタン左側の予約メニューから「今日」「明日」「次の月曜日」またはカスタム時刻（例：翌朝 8時3分）を指定する。予約済みメッセージは Gmail と同様に <strong>「下書き」欄から後から編集可能</strong></p>
+<p class="desc">- <strong>② Google Chat の下書き自動保存（2026年10月紹介）</strong>：長文作成中にブラウザタブを閉じたり別スペースへ移動したりしても、入力途中メッセージが下書きとして自動保持されるため、チャット欄を簡易メモ帳代わりに使う運用でも消失を防げる</p>
+<p class="desc">- <strong>③ Google Chat の文章インデント＆改行（2026年12月紹介）</strong>：長文を「依頼事項」「共有事項」などで構造化する際、入力欄の書式設定オプション（<strong>`A` アイコン</strong>）から <strong>インデントボタン</strong> を押す。インデント有効中は <strong>Enter キーを押しても即送信されず改行扱い</strong> になり、インデント増減ボタンや <strong>`Tab` キー</strong> で階層を自在に整えられる</p>
+<p class="desc">- <strong>④ Gmail から Google Chat へのメール共有・転送（2026年1月）</strong>：社外は Gmail・社内は Google Chat に統一している組織で、取引先メールを該当スペースへ集約する手順。メール画面の <strong>「チャットで共有」</strong>（表示されない場合は <strong>右上の三点メニュー</strong> から選択）を押し、スペース名検索→宛先メンバーへメンション＋一言添えて送信する。受信側がクリックすると Gmail が開く仕組みで、テキストコピペの手間と長文化を解消できる（※環境によりボタン表示が不安定な場合がある点に留意）</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>領域</th><th>定着した機能（全13選）</th><th>現場で効く実践ポイント</th></tr></thead><tbody><tr><td><strong>Chat / Gmail（4件）</strong></td><td>送信予約／下書き自動保存／インデント＆Enter改行／メールのチャット共有</td><td>営業時間外連絡の平準化、長文消失防止、社外メールのスペース集約</td></tr><tr><td><strong>カレンダー / Meet / ドライブ（3件）</strong></td><td>予定の 24色分け／Meet 録画・メモの専用フォルダ自動集約／Meet プレゼンの自分専用スピーカーノート</td><td>業務カテゴリ別リソース可視化、録画データ迷子防止、オンライン発表の負荷軽減</td></tr><tr><td><strong>Chrome（2件）</strong></td><td>タブの縦方向表示／タブの分割ビュー</td><td>多タブ時のタイトル視認性向上、ノートPC 1画面での比較・転記作業効率化</td></tr><tr><td><strong>生成 AI・資料・集計（4件）</strong></td><td>スライド×Google Vids 録画／フォームの Gemini 作成／シートキャンバス／Gemini サイドパネルで条件付き書式</td><td>社内共有動画の即席化、研修テスト30問一括生成、脱BIツール可視化、関数不要の書式設定</td></tr></tbody></table></div>
+<p class="itemhead">・<strong>2. Google カレンダー・Google Meet・ドライブの整理術（3機能）</strong></p>
+<p class="desc">- <strong>⑤ Google カレンダーの予定カラー 24色拡張（2026年7月）</strong>：従来の約 10色から <strong>24色</strong> へ拡大。予定を右クリックして色選択し、鉛筆アイコンで <strong>「評価関連」「研修」「講演」などの業務ラベル</strong> を登録しておくと、自身の週間リソース配分や出番が一目で把握できる</p>
+<p class="desc">- <strong>⑥ Meet 録画・会議メモの「Google Meet」フォルダ自動集約</strong>：会議録画や会議メモがドライブ上で散逸する課題を解消。ドライブ内の <strong>`Google Meet`</strong> 専用フォルダへ全録画・メモが一元保存され、日付順ソートやショートカット配置で即参照できる</p>
+<p class="desc">- <strong>⑦ Google Meet 上の自分専用スピーカーノート表示</strong>：Google スライドのスピーカーノート欄へ台本を書いておき、Meet でスライド共有→スライドショー開始→ <strong>三点メニューから「スピーカーノート」</strong> を開くと、<strong>発表者本人の画面だけにノートが表示</strong> され、そのまま Meet 上でページ送りしながら発表できる</p>
+<p class="itemhead">・<strong>3. Chrome の画面・タブ効率化（2機能）</strong></p>
+<p class="desc">- <strong>⑧ Chrome タブの縦方向表示</strong>：Chrome 右上の三点メニュー ＞ <strong>「その他のツール」＞「タブを縦方向」</strong> を選択。サイドバーを固定したうえで <strong>タイトル文字が読める最小幅</strong> までドラッグ調整すると、大量のタブを開いても視認性を維持できる（新規追加は `+` または `Ctrl+T`／`Cmd+T`）</p>
+<p class="desc">- <strong>⑨ Chrome タブの分割ビュー</strong>：ノート PC 1画面でスプレッドシートとスライド、またはメールとチャットを並べる際に活用。タブを右クリックして <strong>「新しい分割ビューにタブを追加」</strong> を選び、並べるもう一方のタブを指定する。中央境界で幅調整ができ、作業後はメニューから <strong>「ビューを分離」</strong> や片側のみのクローズも可能</p>
+<p class="itemhead">・<strong>4. 生成 AI × Google Workspace 実務活用（4機能）</strong></p>
+<p class="desc">- <strong>⑩ Google スライド × Google Vids の録画＆リンク共有</strong>：社内向けの挨拶・操作説明動画を書き出し不要で配布する手順。スライド作成後、右上の <strong>「録音（録画）」＞「動画を撮影」</strong> からカメラ付きで収録すると自動レイアウトされる。収録後は <strong>画面角丸→四角調整・自動字幕生成</strong> までブラウザ内で完結し、<strong>共有リンクをコピーして社内メンバーへ送るだけ</strong> で視聴可能</p>
+<p class="desc">- <strong>⑪ Google フォームの Gemini 自動作成（`@ファイル` 参照）</strong>：空白フォーム起動時に表示される AI 作成欄で、半角 <strong>`@`</strong> を入力して Google ドライブ上の研修用 Google スライド等を指定する。例：<strong>「この研修資料をもとに 30問の 4択テストを作って。最初に回答者の名前を従業員一覧（佐藤・田中・加藤等）から選択できるようにして」</strong> と日本語指示するだけで、設問と選択肢が一括生成される（従業員マスター参照で数十名分の選択項目入力も自動化可能）</p>
+<p class="desc">- <strong>⑫ Google スプレッドシート「シートキャンバス」</strong>：売上実績ダッシュボードや Trello 風の ToDo ボードをスプレッドシート上で対話生成できる機能。「キャンバスを作成」モードで <strong>「実績を累計表示にして」「カテゴリーを全選択できるようにして」</strong> と指示し、さらに <strong>Google ドライブ上の会社ブランドカラー資料を添付</strong> すると、指定配色（白背景・青基調等）まで忠実に反映される。簡易的な実績可視化ツールや ToDo 管理ツールの代替として極めて強力</p>
+<p class="desc">- <strong>⑬ スプレッドシートの Gemini サイドパネルによる条件付き書式・プルダウン設定</strong>：カスタム数式が苦手な担当者でも即実行できる手法。スプレッドシート右上の <strong>Gemini サイドパネル（通常モード）</strong> を開き、例：<strong>「E列がマイルストーンになっている該当行を黄色にして」</strong> と自然言語で投げるだけで条件付き書式が適用される。複数条件の追加やプルダウンリスト作成も対話で連続実行できる</p>
+<p class="desc"><strong>図解の要点：</strong> 2026年に定着した Google Workspace 13機能は「Chat・Gmail の連絡集約」「カレンダー・Meet・Chrome の視認性向上」「Vids・フォーム・スプレッドシートの生成 AI 実践」の 3軸に集約され、特別な開発なしで日常業務へすぐ組み込める。</p>
+<div class="impact">
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
+<p class="li">・① <strong>「小さく毎日効く機能」からの定着展開</strong>：全 89件の新機能すべてを社内周知しても定着しにくいため、まずは <strong>Chat 送信予約・下書き保存・インデント改行・Gmail チャット共有・Meet フォルダ集約</strong> など全社員の業務摩擦を減らす機能から展開する方が費用対効果が高い</p>
+<p class="li">・② <strong>生成 AI 機能の標準ワークフロー組み込み</strong>：フォームの `@ファイル` 参照テスト生成、シートキャンバスでの売上・進捗可視化、Gemini サイドパネルの条件付き書式設定は、専門の BI ツール構築や関数習得のハードルを大きく下げる。まずは社内の定型シート・社内研修テスト作成で試用し、活用テンプレートを共有すると展開が速い</p>
+<p class="li">・③ <strong>動画共有・アクセス権限の管理確認</strong>：Google Vids 録画リンク共有や `@ファイル` 参照によるフォーム生成を組織全体で推進する際は、共有範囲の既定値（組織内限定）と機密資料の参照権限設定を管理コンソール側であわせて確認しておく</p>
+</div></div>
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 600" role="img" aria-label="2026年Google Workspace実務定着13機能の4カテゴリマップ" style="width:100%;max-width:420px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="420" height="600" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <rect x="16" y="16" width="388" height="48" rx="8" fill="#1e3a5f" />
+  <text x="210" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">2026年 GWS 実務定着13機能マップ</text>
+
+  <rect x="20" y="78" width="380" height="118" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4" />
+  <text x="34" y="104" font-size="14" font-weight="bold" fill="#1d4ed8">1. Chat / Gmail 連絡効率化（4機能）</text>
+  <text x="34" y="128" font-size="13" fill="#1e3a8a">・Chat送信予約（下書き欄から編集可）</text>
+  <text x="34" y="150" font-size="13" fill="#1e3a8a">・Chat下書き自動保存 / インデント＋Enter改行</text>
+  <text x="34" y="172" font-size="13" fill="#1e3a8a">・Gmailの「チャットで共有」でスペース集約</text>
+
+  <rect x="20" y="208" width="380" height="114" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.4" />
+  <text x="34" y="234" font-size="14" font-weight="bold" fill="#166534">2. カレンダー / Meet / ドライブ（3機能）</text>
+  <text x="34" y="258" font-size="13" fill="#14532d">・カレンダー予定24色＋業務ラベル可視化</text>
+  <text x="34" y="280" font-size="13" fill="#14532d">・Meet録画/会議メモの専用フォルダ自動集約</text>
+  <text x="34" y="302" font-size="13" fill="#14532d">・Meet発表時の自分専用スピーカーノート表示</text>
+
+  <rect x="20" y="334" width="380" height="92" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4" />
+  <text x="34" y="360" font-size="14" font-weight="bold" fill="#92400e">3. Chrome 1画面作業効率化（2機能）</text>
+  <text x="34" y="384" font-size="13" fill="#78350f">・タブ縦方向表示（固定＋文字視認の最小幅調整）</text>
+  <text x="34" y="406" font-size="13" fill="#78350f">・タブ分割ビュー（2画面比較・幅調整・分離）</text>
+
+  <rect x="20" y="438" width="380" height="144" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.4" />
+  <text x="34" y="464" font-size="14" font-weight="bold" fill="#6b21a8">4. 生成AI × 資料・フォーム・集計（4機能）</text>
+  <text x="34" y="488" font-size="13" fill="#581c87">・スライド×Google Vids録画（字幕＋リンク共有）</text>
+  <text x="34" y="510" font-size="13" fill="#581c87">・フォームの@ファイル参照テスト自動生成</text>
+  <text x="34" y="532" font-size="13" font-weight="bold" fill="#581c87">・シートキャンバス（売上BI・ToDo・配色適用）</text>
+  <text x="34" y="554" font-size="13" fill="#581c87">・Geminiサイドパネルで条件付き書式を自然言語設定</text>
+  <text x="34" y="574" font-size="12" fill="#6b21a8">※全89件のアプデから現場継続利用の13件を厳選</text>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.youtube.com/watch?v=MRFXPo6shVM" target="_blank" rel="noopener">【2026年総集編】本当に使える！2026年のGoogle Workspaceアップデート機能を紹介！アプデが多すぎて追いきれない人は必ず見て！</a></li></ul></div>
+    <div id="relatedBox"></div>
+    <div id="pnBox"></div>
+  </article>
+  </div>
+</div>
+<script src="site-data.js"></script>
+<script>
+const PAGE_ARTICLE = {"id": 887, "date": "2026-12-31", "subcategory": "shigodeki"};
+const TAG_LABELS = SITE_DATA.labels;
+const SLIM = SITE_DATA.articles.filter(a => a.date.slice(0,7) === PAGE_ARTICLE.date.slice(0,7));
+const GROUPS = [
+  ["仕事に直結", ["microsoft","windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
+];
+const CH_LINKS = {};
+const ARCHIVES = SITE_DATA.archives;
+const PAGE_MONTH = PAGE_ARTICLE.date.slice(0,7);
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory].filter(Boolean);
+const params = new URLSearchParams(location.search);
+const newOnlyMode = params.get("new") === "1";
+const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
+const c = {}, nt = new Set();
+base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
+SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+function buildChips(c, nt, total) {
+  let h = '<div class="chips"><button data-tag="" class="chip">すべて<span class="count">' + total + '</span></button>';
+  GROUPS.forEach(([g, tags]) => { tags.filter(tg => c[tg]).forEach(tg => { h += '<button data-tag="' + tg + '" class="chip">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg)?'<span class="newbadge">NEW</span>':"") + '</button>'; }); });
+  return h + '</div>';
+}
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  const groupsH = h;
+  h = buildChips(c, nt, base.length) + '<details class="allcats"><summary>カテゴリ一覧（グループ別）</summary>' + groupsH + '</details>' + archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+  nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
+document.getElementById("newOnly").checked = newOnlyMode;
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+(function () {
+  const esc = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  if (PAGE_ARTICLE.date === todayJST) document.getElementById("newBadge").innerHTML = '<span class="newbadge">NEW</span>';
+  const all = SITE_DATA.articles;
+  const rel = all.filter(x => x.subcategory === PAGE_ARTICLE.subcategory && x.id !== PAGE_ARTICLE.id).slice(0, 3);
+  if (rel.length) {
+    document.getElementById("relatedBox").innerHTML = '<div class="related"><h4>関連記事</h4><ul>' +
+      rel.map(x => '<li><a href="article-' + x.id + '.html">' + esc(x.title) + '</a><span class="rdate">' + x.date + '</span></li>').join("") + "</ul></div>";
+  }
+  const idx = all.findIndex(x => x.id === PAGE_ARTICLE.id);
+  const pn = [];
+  if (idx >= 0 && idx < all.length - 1) { const o = all[idx+1]; pn.push('<a href="article-' + o.id + '.html">← 前の記事：' + esc(o.title) + "</a>"); }
+  if (idx > 0) { const n = all[idx-1]; pn.push('<a class="next" href="article-' + n.id + '.html">次の記事：' + esc(n.title) + " →</a>"); }
+  if (pn.length) document.getElementById("pnBox").innerHTML = '<div class="pn">' + pn.join("") + "</div>";
+})();
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    if (vb.length === 4 && vb[2] > 0 && vb[3] > vb[2]) {
+      // 縦長図（2026-12-23 仕様）: ビューポート内に全体が収まる contain 表示にする（パンなしで全部読める）
+      stage.classList.add("fit");
+      var availW = stage.clientWidth - 24;
+      var availH = stage.clientHeight - 24;
+      var scale = Math.min(availW / vb[2], availH / vb[3]);
+      clone.style.width = Math.floor(vb[2] * scale) + "px";
+      clone.style.height = Math.floor(vb[3] * scale) + "px";
+      clone.style.maxWidth = "none";
+      clone.style.maxHeight = "none";
+    } else {
+      // 従来の横長図: viewBox の自然幅で表示し、はみ出しはパンで読む（従来動作を維持）
+      stage.classList.remove("fit");
+      if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    }
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
+</script>
+<a class="totop" href="#" title="トップへ戻る">↑</a>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASUS旧型PC239機種にパッチなし脆弱性――使用停止勧告 | ITニュース</title>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  header { background: #17375e; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 20px; margin: 0; }
+  header .mslink { color: #fff; font-size: 13.5px; text-decoration: none; border: 1px solid rgba(255,255,255,.65); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+  header a { color: #fff; text-decoration: none; }
+  .controls { display: flex; gap: 16px; align-items: center; padding: 10px 24px; background: #fff; border-bottom: 1px solid #ddd; font-size: 13px; flex-wrap: wrap; }
+  .controls label { cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 0; align-items: start; max-width: 1440px; margin: 0 auto; }
+  nav { background: #fff; border-right: 1px solid #ddd; padding: 14px 16px; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; }
+  nav h2 { font-size: 13px; color: #17375e; border-bottom: 2px solid #17375e; padding-bottom: 4px; margin: 16px 0 8px; }
+  nav h2:first-child { margin-top: 0; }
+  nav ul { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  nav li { padding: 1px 0; }
+  nav button { background: none; border: none; font: inherit; color: inherit; cursor: pointer; padding: 3px 6px; border-radius: 6px; text-align: left; width: 100%; }
+  nav button:hover { background: #eef2f7; }
+  nav .count { background: #17375e; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chips button.chip { width: auto; border: 1px solid #b9c8dc; background: #eef2f7; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; text-align: center; }
+  .chips button.chip.active { background: #17375e; color: #fff; }
+  .chips button.chip.active .count { background: #fff; color: #17375e; }
+  nav details.allcats { border-top: 1px solid #ddd; padding-top: 8px; }
+  nav details.allcats > summary { cursor: pointer; font-weight: bold; color: #17375e; padding: 4px 0; }
+
+  nav details { margin: 2px 0; }
+  nav details summary { cursor: pointer; padding: 3px 6px; font-weight: bold; color: #17375e; }
+  nav li a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: inherit; }
+  nav li a:hover { background: #eef2f7; }
+  nav li a.active { background: #17375e; color: #fff; }
+  nav li a.active .count { background: #fff; color: #17375e; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .wrap { max-width: 1080px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 14px 18px 40px; }
+  @media (max-width: 699px) {
+    .layout { grid-template-columns: minmax(0,1fr); }
+    nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid #ddd; }
+  }
+  .back { display: inline-block; margin-bottom: 14px; color: #17375e; font-size: 14px; text-decoration: none; }
+  article { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 22px 26px; }
+  h2 { font-size: 21px; margin: 0 0 8px; line-height: 1.5; }
+  .kind { font-size: 11px; border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kind.official { background: #17375e; color: #fff; }
+  .kind.news { background: #e8e8e8; color: #333; }
+  .newbadge { background: #c00; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px; font-weight: bold; margin-left: 4px; vertical-align: 1px; }
+  .orig { font-size: 12px; color: #777; margin-bottom: 12px; }
+  dl { font-size: 13px; margin: 0 0 14px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 8px 0; }
+  dt { color: #17375e; font-weight: bold; display: inline; }
+  dd { display: inline; margin: 0 14px 0 4px; }
+  h2 { color: #17375e; border-bottom: 3px solid #2f6fb2; padding-bottom: 8px; }
+  .tag { background: #e3ecf5; color: #17375e; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 4px; white-space: nowrap; }
+  .body { font-size: 16px; line-height: 1.9; max-width: 960px; }
+  .body p { margin: 0 0 12px; }
+  .body h3.sec { font-size: 18px; font-weight: 800; color: #fff; background: #17375e; border-radius: 6px; padding: 9px 14px; margin: 30px 0 14px; letter-spacing: .02em; line-height: 1.45; }
+  .body h3.sec:first-child { margin-top: 2px; }
+  .body .impact { background: #fff8ec; border: 1px solid #ecd9ac; border-radius: 8px; padding: 4px 16px 6px; margin: 0 0 14px; }
+  .body .impact h3.sec { background: #8a6414; color: #fff; margin-top: 10px; }
+  .body h4.sub { display: inline-block; font-size: 14.5px; font-weight: 700; color: #17375e; background: #e3ecf5; border-radius: 999px; padding: 2px 12px; margin: 14px 0 8px; }
+  .body .tblwrap { overflow-x: auto; margin: 12px 0 18px; }
+  .body table.tbl { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.6; }
+  .body table.tbl th { background: #17375e; color: #fff; font-weight: 700; text-align: left; padding: 8px 10px; }
+  .body table.tbl td { border: 1px solid #d5dde6; padding: 8px 10px; vertical-align: top; }
+  .body table.tbl tr:nth-child(even) td { background: #f4f7fb; }
+  .body .impact h4.sub { background: #f3e2b3; color: #7a5410; }
+  .body p.li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 7px; }
+  .body p.itemhead { font-size: 17px; font-weight: 800; color: #17375e; padding-left: 1.1em; text-indent: -1.1em; margin: 20px 0 6px; line-height: 1.55; }
+  .body h3.sec + p.itemhead { margin-top: 6px; }
+  .body .impact p.itemhead { color: #7a5410; }
+  .body p.desc { padding-left: 1.1em; margin-bottom: 10px; }
+  .body p.note { font-size: 12.5px; color: #666; }
+  .mitate { background: #f3e2b3; color: #7a5410; border-radius: 4px; padding: 0 6px; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+  .figures svg { max-width: 100%; height: auto; display: block; margin: 16px auto; }
+  .figures figure.figzoom { margin: 0; cursor: zoom-in; }
+  .figures figure.figzoom:focus-visible { outline: 2px solid #2f6fb2; outline-offset: 2px; }
+  .fighint { font-size: 12.5px; color: #666; text-align: center; margin: 4px 0 0; }
+  #figzoom-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(10,16,24,.94); display: none; flex-direction: column; }
+  #figzoom-overlay.open { display: flex; }
+  #figzoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
+  #figzoom-stage svg { display: block; margin: 0 auto; background: #fff; }
+  #figzoom-stage.fit { overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  #figzoom-stage.fit svg { margin: auto; }
+  #figzoom-close { position: absolute; top: 10px; right: 10px; z-index: 201; background: #fff; color: #17375e; border: none; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .sources { margin-top: 22px; font-size: 13px; background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 16px; }
+  .sources h4 { color: #17375e; margin: 0 0 6px; font-size: 13px; }
+  .sources li { margin-bottom: 4px; }
+  .sources a { color: #2f6fb2; }
+  .toc { background: #f6f8fa; border: 1px solid #e1e7ee; border-radius: 8px; padding: 12px 18px; margin: 0 0 18px; max-width: 960px; }
+  .toc h4 { margin: 0 0 6px; font-size: 14px; color: #17375e; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+  .toc a { color: #2f6fb2; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .body h3.sec { scroll-margin-top: 10px; }
+  .body details { border: 1px solid #d5dde6; border-radius: 8px; padding: 10px 14px; margin: 12px 0 16px; background: #fbfcfe; }
+  .body details summary { cursor: pointer; font-weight: 700; color: #17375e; }
+  .related { margin-top: 18px; }
+  .related h4 { color: #17375e; font-size: 14px; margin: 0 0 6px; }
+  .related ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
+  .related a { color: #2f6fb2; text-decoration: none; }
+  .related a:hover { text-decoration: underline; }
+  .related .rdate { color: #777; font-size: 12px; margin-left: 6px; }
+  .pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; border-top: 1px solid #e1e7ee; padding-top: 14px; }
+  .pn a { color: #17375e; font-size: 13.5px; text-decoration: none; max-width: 48%; line-height: 1.5; }
+  .pn a:hover { text-decoration: underline; }
+  .pn a.next { margin-left: auto; text-align: right; }
+  @media print { header, .controls, nav, .back, .toc, .pn, .totop { display: none !important; } .wrap, main { max-width: none; } article { border: none; } body { background: #fff; } }
+  .totop { position: fixed; right: 18px; bottom: 18px; background: #17375e; color: #fff; border-radius: 999px; width: 42px; height: 42px; line-height: 42px; text-align: center; text-decoration: none; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.25); z-index: 50; }
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">ITニュース</a></h1></header>
+<div class="controls">
+  <label><input type="checkbox" id="newOnly"> NEWだけ表示 <span id="newCount"></span></label>
+  <label><input type="checkbox" id="showZero"> ゼロ件のカテゴリも表示</label>
+  <span style="color:#555">カテゴリを選ぶと一覧へ戻ります</span>
+</div>
+<div class="layout">
+  <nav id="nav"></nav>
+  <div class="wrap">
+  <a class="back" href="index.html">← 一覧に戻る</a>
+  <article>
+    <h2><span class="kind news">ニュース</span>ASUS旧型PC239機種にパッチなし脆弱性――使用停止勧告<span id="newBadge"></span></h2>
+    
+    <dl>
+      <dt>作成日</dt><dd>2026年12月31日（木）</dd>
+      <dt>カテゴリ</dt><dd><span class="tag">#Windows</span></dd>
+    </dl>
+    <div class="toc"><h4>この記事の内容</h4><ol><li><a href="#sec1">要点：ASUS旧型ノートPC 239機種にSYSTEM権限昇格脆弱性（CVE-2026-137719）――EOL機のため恒久パッチはなく、暫定緩和ツール適用または端末リプレース判断が必須</a></li><li><a href="#sec2">ASGCoInstaller の検索パス不備とパッチ非提供の背景</a></li><li><a href="#sec3">実務への影響と確認ポイント</a></li></ol></div>
+    <div class="body"><h3 class="sec" id="sec1">要点：ASUS旧型ノートPC 239機種にSYSTEM権限昇格脆弱性（CVE-2026-137719）――EOL機のため恒久パッチはなく、暫定緩和ツール適用または端末リプレース判断が必須</h3>
+<p>海外ITメディア <strong>Neowin</strong> は2026年12月31日（JST）、<strong>ASUS</strong> が旧型ノートPC <strong>239機種</strong>（ZenBook、Transformer Book、ROG、Xシリーズ等のレガシーモデルを含む）について、タッチパッドドライバに存在する高深刻度の権限昇格脆弱性への対応として、恒久パッチを提供せず端末の使用停止・移行を勧告したと報じた。</p>
+<h3 class="sec" id="sec2">ASGCoInstaller の検索パス不備とパッチ非提供の背景</h3>
+<p>本脆弱性（<strong>`CVE-2026-137719`</strong>、<strong>CVSS 7.3</strong>）は、タッチパッドドライバ構成要素である <strong>`ASGCoInstaller`</strong> の検索パス制御不備に起因するローカル権限昇格（LPE）欠陥である。一般ユーザー権限で動作するマルウェアや攻撃者が、ユーザー書き込み可能なステージング領域へ細工したライブラリを配置することで、Windows 最高権限である <strong>`SYSTEM` 権限</strong> でのコード実行に至る恐れがある。</p>
+<div class="tblwrap"><table class="tbl"><thead><tr><th>項目</th><th>判明している技術詳細・ベンダー対応</th></tr></thead><tbody><tr><td><strong>CVE 番号・深刻度</strong></td><td><strong>`CVE-2026-137719`</strong> ／ <strong>CVSS 7.3（High）</strong>（現時点で広範な実悪用報告はなし）</td></tr><tr><td><strong>対象ハードウェア</strong></td><td>ZenBook・ROG・Xシリーズ等を含む <strong>ASUS 旧型ノートPC 239機種</strong></td></tr><tr><td><strong>脆弱性コンポーネント</strong></td><td>タッチパッドドライバ <strong>`ASGCoInstaller`</strong>（検索パス不備による `SYSTEM` 権限昇格）</td></tr><tr><td><strong>恒久パッチ有無</strong></td><td>対象ドライバが <strong>EOL（サポート終了）済み</strong> のため <strong>修正ドライバの提供なし</strong></td></tr><tr><td><strong>暫定緩和策</strong></td><td>公式クリーンアップツール <strong>`ASGCoInstallerRemediation.zip`</strong> を実行し脆弱ファイルを削除</td></tr></tbody></table></div>
+<p>ASUS は <strong>`ASGCoInstallerRemediation.zip`</strong> による脆弱なインストーラーファイルの削除手段を用意したものの、あくまで即時買い替えができない環境向けの暫定措置と位置づけており、長期的にはレガシー端末の退役を推奨している。</p>
+<p><strong>図解の要点：</strong> 影響を受ける ASUS 旧型ノートPC 239機種では恒久パッチが提供されないため、インベントリで型番を突合したうえで暫定緩和ツール `ASGCoInstallerRemediation.zip` を展開し、早期の端末リプレース計画へ組み込む必要がある。</p>
+<div class="impact">
+<h3 class="sec" id="sec3">実務への影響と確認ポイント</h3>
+<p>標準ユーザー権限で運用している業務端末でも、フィッシングや不正マクロ等で初期侵入された際に <strong>`SYSTEM` 権限へ昇格する踏み台</strong> として悪用され得るため、予備機・検証機・オフライン端末を含めた棚卸しが欠かせない。</p>
+<p>① <strong>Intune</strong> や資産管理台帳（または端末上の `msinfo32` のシステムモデル欄）から、稼働中および保管中の <strong>ASUS 製ノートPC の型番</strong> を抽出し、ASUS 公式の対象 239機種リストと突合する。</p>
+<p>② 該当端末のうち直ちに廃棄・交換できない機体には、公式サポートから入手した <strong>`ASGCoInstallerRemediation.zip`</strong> を管理者権限で展開・実行し、脆弱な `ASGCoInstaller` ファイルを除去する。</p>
+<p>③ ドライバおよびファームウェアのサポートが終了した EOL 端末は今後も無修正脆弱性が積み上がるため、該当機の <strong>退役・更新スケジュールを前倒しで確定</strong> する。</p>
+<p class="note">※出典注記: 主要報道は Neowin 単一記事を起点とし、ASUS 公式セキュリティ情報および脆弱性詳細を補足参照しています。</p>
+</div></div>
+    <div class="figures"><figure class="figzoom" tabindex="0" role="button" aria-label="図を拡大表示"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 570" role="img" aria-label="ASUS旧型ノートPC 239機種のCVE-2026-137719権限昇格構造と暫定緩和・退役フロー" style="width:100%;max-width:420px;height:auto;display:block;font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;">
+  <rect x="0" y="0" width="420" height="570" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <rect x="16" y="16" width="388" height="48" rx="8" fill="#991b1b" />
+  <text x="210" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">ASUS 239機種 脆弱性（CVE-2026-137719）</text>
+
+  <rect x="20" y="78" width="380" height="118" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4" />
+  <text x="34" y="104" font-size="14" font-weight="bold" fill="#991b1b">1. 脆弱性の仕組み（CVSS 7.3 / 権限昇格）</text>
+  <text x="34" y="128" font-size="13" fill="#7f1d1d">・対象：タッチパッドドライバ ASGCoInstaller</text>
+  <text x="34" y="150" font-size="13" fill="#7f1d1d">・一般権限で書き込み可能な領域へ細工DLLを配置</text>
+  <text x="34" y="174" font-size="13" font-weight="bold" fill="#991b1b">→ Windows最高権限（SYSTEM）で任意コード実行</text>
+
+  <line x1="210" y1="196" x2="210" y2="218" stroke="#ea580c" stroke-width="2" />
+  <polygon points="204,214 216,214 210,224" fill="#ea580c" />
+
+  <rect x="20" y="226" width="380" height="112" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4" />
+  <text x="34" y="252" font-size="14" font-weight="bold" fill="#9a3412">2. 恒久パッチなし（EOL機 239機種）</text>
+  <text x="34" y="276" font-size="13" font-weight="bold" fill="#7c2d12">・ドライバ保守終了のため修正版は提供されない</text>
+  <text x="34" y="298" font-size="13" fill="#7c2d12">・ASUS公式は対象機種の使用停止・更新を勧告</text>
+  <text x="34" y="322" font-size="12" fill="#9a3412">※ZenBook / ROG / Transformer Book / X系などが対象</text>
+
+  <line x1="210" y1="338" x2="210" y2="360" stroke="#16a34a" stroke-width="2" />
+  <polygon points="204,356 216,356 210,366" fill="#16a34a" />
+
+  <rect x="20" y="368" width="380" height="182" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.4" />
+  <text x="34" y="394" font-size="14" font-weight="bold" fill="#166534">3. 管理者が取るべき段階的対処</text>
+  <text x="34" y="420" font-size="13" fill="#14532d">① Intune/台帳・msinfo32でASUS機型番を棚卸し</text>
+  <text x="34" y="446" font-size="13" font-weight="bold" fill="#14532d">② ASGCoInstallerRemediation.zip で脆弱ファイル削除</text>
+  <text x="34" y="472" font-size="13" fill="#14532d">③ 予備機・検証機を含めリプレース計画を前倒し</text>
+  <text x="34" y="506" font-size="12" fill="#475569">※緩和ツールはあくまで一時措置。EOL機の継続利用は</text>
+  <text x="34" y="526" font-size="12" fill="#475569">　今後の未修正脆弱性リスクが残る点に注意</text>
+</svg></figure><p class="fighint">図はタップ／クリックで拡大できます</p></div>
+    <div class="sources"><h4>出典</h4><ul><li><a href="https://www.neowin.net/news/asus-asks-customers-to-stop-using-over-200-laptop-models-due-to-touchpad-driver-exploit/?utm_source=rss" target="_blank" rel="noopener">Neowin — Asus asks customers to stop using over 200 laptop models due to touchpad driver exploit</a></li></ul></div>
+    <div id="relatedBox"></div>
+    <div id="pnBox"></div>
+  </article>
+  </div>
+</div>
+<script src="site-data.js"></script>
+<script>
+const PAGE_ARTICLE = {"id": 876, "date": "2026-12-31", "subcategory": "windows"};
+const TAG_LABELS = SITE_DATA.labels;
+const SLIM = SITE_DATA.articles.filter(a => a.date.slice(0,7) === PAGE_ARTICLE.date.slice(0,7));
+const GROUPS = [
+  ["仕事に直結", ["microsoft","windows","wsus","intune","defender","entra","m365-copilot","graph","m365-other","power-platform","apple","chatgpt-enterprise","gemini-enterprise","workspace"]],
+  ["AI・その他", ["gemini","antigravity","android","google-other","claude","claude-code","chatgpt","codex","meta","ai-industry"]],
+  ["動画ニュース", ["ai-related", "antigravity-video", "muse", "shigodeki", "jitsumu-related"]]
+];
+const CH_LINKS = {};
+const ARCHIVES = SITE_DATA.archives;
+const PAGE_MONTH = PAGE_ARTICLE.date.slice(0,7);
+function archiveHtml(cur) {
+  if (!ARCHIVES.length) return "";
+  const years = {};
+  ARCHIVES.forEach(m => { (years[m.ym.slice(0,4)] = years[m.ym.slice(0,4)] || []).push(m); });
+  let h = "<h2>アーカイブ</h2>";
+  Object.keys(years).sort().reverse().forEach(y => {
+    const open = cur && cur.slice(0,4) === y ? " open" : "";
+    h += "<details" + open + "><summary>" + y + "年</summary><ul>";
+    years[y].forEach(m => {
+      const label = m.ym.slice(0,4) + "年" + Number(m.ym.slice(5,7)) + "月";
+      const href = m.current ? "index.html" : "archive-" + m.ym + ".html";
+      h += '<li><a href="' + href + '"' + (cur === m.ym ? ' class="active"' : "") + ">" + label + '<span class="count">' + m.count + "</span></a></li>";
+    });
+    h += "</ul></details>";
+  });
+  return h;
+}
+const todayJST = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+const tagsOf = a => [a.subcategory].filter(Boolean);
+const params = new URLSearchParams(location.search);
+const newOnlyMode = params.get("new") === "1";
+const base = newOnlyMode ? SLIM.filter(a => a.date === todayJST) : SLIM;
+const c = {}, nt = new Set();
+base.forEach(a => { tagsOf(a).forEach(tg => c[tg] = (c[tg]||0)+1); });
+SLIM.forEach(a => { if (a.date === todayJST) tagsOf(a).forEach(tg => nt.add(tg)); });
+function buildChips(c, nt, total) {
+  let h = '<div class="chips"><button data-tag="" class="chip">すべて<span class="count">' + total + '</span></button>';
+  GROUPS.forEach(([g, tags]) => { tags.filter(tg => c[tg]).forEach(tg => { h += '<button data-tag="' + tg + '" class="chip">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + c[tg] + '</span>' + (nt.has(tg)?'<span class="newbadge">NEW</span>':"") + '</button>'; }); });
+  return h + '</div>';
+}
+function buildNav() {
+  const showZero = document.getElementById("showZero").checked;
+  let h = '<h2>すべて</h2><ul><li><button data-tag="">すべての記事<span class="count">' + base.length + '</span>' + (base.some(a => a.date === todayJST) ? '<span class="newbadge">NEW</span>' : "") + '</button></li></ul>';
+  GROUPS.forEach(([g, tags]) => {
+    const present = showZero ? tags : tags.filter(tg => c[tg]);
+    if (!present.length && !CH_LINKS[g]) return;
+    h += "<h2>" + g + "</h2><ul>";
+    present.forEach(tg => { h += '<li><button data-tag="' + tg + '">' + (TAG_LABELS[tg]||tg) + '<span class="count">' + (c[tg]||0) + '</span>' + (nt.has(tg) ? '<span class="newbadge">NEW</span>' : "") + '</button></li>'; });
+    if (CH_LINKS[g]) h += '<li><button data-ext="' + CH_LINKS[g][0] + '">' + CH_LINKS[g][1] + '</button></li>';
+    h += "</ul>";
+  });
+  const groupsH = h;
+  h = buildChips(c, nt, base.length) + '<details class="allcats"><summary>カテゴリ一覧（グループ別）</summary>' + groupsH + '</details>' + archiveHtml(PAGE_MONTH);
+  const nav = document.getElementById("nav");
+  nav.innerHTML = h;
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { const q = []; if (b.dataset.tag) q.push("tag=" + encodeURIComponent(b.dataset.tag)); if (newOnlyMode) q.push("new=1"); location.href = "index.html" + (q.length ? "?" + q.join("&") : ""); });
+  nav.querySelectorAll("button[data-ext]").forEach(b => b.onclick = () => { location.href = b.dataset.ext; });
+}
+buildNav();
+document.getElementById("showZero").onchange = () => buildNav();
+document.getElementById("newOnly").checked = newOnlyMode;
+document.getElementById("newCount").textContent = "（" + SLIM.filter(a => a.date === todayJST).length + "件）";
+document.getElementById("newOnly").onchange = e => { location.href = e.target.checked ? "index.html?new=1" : "index.html"; };
+(function () {
+  const esc = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  if (PAGE_ARTICLE.date === todayJST) document.getElementById("newBadge").innerHTML = '<span class="newbadge">NEW</span>';
+  const all = SITE_DATA.articles;
+  const rel = all.filter(x => x.subcategory === PAGE_ARTICLE.subcategory && x.id !== PAGE_ARTICLE.id).slice(0, 3);
+  if (rel.length) {
+    document.getElementById("relatedBox").innerHTML = '<div class="related"><h4>関連記事</h4><ul>' +
+      rel.map(x => '<li><a href="article-' + x.id + '.html">' + esc(x.title) + '</a><span class="rdate">' + x.date + '</span></li>').join("") + "</ul></div>";
+  }
+  const idx = all.findIndex(x => x.id === PAGE_ARTICLE.id);
+  const pn = [];
+  if (idx >= 0 && idx < all.length - 1) { const o = all[idx+1]; pn.push('<a href="article-' + o.id + '.html">← 前の記事：' + esc(o.title) + "</a>"); }
+  if (idx > 0) { const n = all[idx-1]; pn.push('<a class="next" href="article-' + n.id + '.html">次の記事：' + esc(n.title) + " →</a>"); }
+  if (pn.length) document.getElementById("pnBox").innerHTML = '<div class="pn">' + pn.join("") + "</div>";
+})();
+</script>
+<div id="figzoom-overlay" role="dialog" aria-modal="true" aria-label="図の拡大表示"><button id="figzoom-close" type="button">閉じる ✕</button><div id="figzoom-stage"></div></div>
+<script>
+(function () {
+  var ov = document.getElementById("figzoom-overlay");
+  var stage = document.getElementById("figzoom-stage");
+  function openFig(fig) {
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var clone = svg.cloneNode(true);
+    var vb = (svg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+    stage.innerHTML = "";
+    stage.appendChild(clone);
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+    if (vb.length === 4 && vb[2] > 0 && vb[3] > vb[2]) {
+      // 縦長図（2026-12-23 仕様）: ビューポート内に全体が収まる contain 表示にする（パンなしで全部読める）
+      stage.classList.add("fit");
+      var availW = stage.clientWidth - 24;
+      var availH = stage.clientHeight - 24;
+      var scale = Math.min(availW / vb[2], availH / vb[3]);
+      clone.style.width = Math.floor(vb[2] * scale) + "px";
+      clone.style.height = Math.floor(vb[3] * scale) + "px";
+      clone.style.maxWidth = "none";
+      clone.style.maxHeight = "none";
+    } else {
+      // 従来の横長図: viewBox の自然幅で表示し、はみ出しはパンで読む（従来動作を維持）
+      stage.classList.remove("fit");
+      if (vb.length === 4 && vb[2] > 0) { clone.style.width = vb[2] + "px"; clone.style.maxWidth = "none"; clone.style.height = "auto"; }
+    }
+    document.getElementById("figzoom-close").focus();
+  }
+  function closeFig() { ov.classList.remove("open"); stage.innerHTML = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll("figure.figzoom").forEach(function (fig) {
+    fig.addEventListener("click", function () { openFig(fig); });
+    fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFig(fig); } });
+  });
+  document.getElementById("figzoom-close").addEventListener("click", closeFig);
+  ov.addEventListener("click", function (e) { if (e.target === ov || e.target === stage) closeFig(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeFig(); });
+})();
+</script>
+<a class="totop" href="#" title="トップへ戻る">↑</a>
+</body>
+</html>
