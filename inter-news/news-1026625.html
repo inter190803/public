@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>栄光、失望、そして変化：インテルの忘れられない2026年 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026665.html">← 前の記事<span class="pn-title">インテル、守備の抜本的な改革が必要だ：キヴの焦点</span></a></div><div class="pn right"><a href="news-1026724.html">次の記事 →<span class="pn-title">コンド：「マルティネス？見事なセーブもあったが、明らかなミスもあった。そしてシーズン終了時には……」</span></a></div></nav>
+<h1>栄光、失望、そして変化：インテルの忘れられない2026年</h1>
+<div class="meta"><span class="cat">移籍</span><time>2027-01-01 05:15 JST</time></div>
+<div class="article-body">
+<p>少なくとも前半に関しては記憶に残る一年となったが、同時に多くの変化や予期せぬ困難、そしていくつかの失望にも見舞われた。インテルの2026年はスクデットへの快進撃で幕を開け、21回目のイタリア王座とコッパ・イタリア制覇によって歴史的なシーズンへと変貌を遂げた。「暫定監督」と評されたクリスティアン・キヴ率いるチームは、イタリア国内のあらゆる局面で圧倒的な強さを見せたが、その後、非常にアングロサクソン色の強い移籍市場、均衡状態の再構築、そして国際大会でのいくつかのつまずきに直面する新シーズンを迎えることとなった。ここに、ネラッズーリの12ヶ月を月ごとに振り返る記録を記す。</p>
+<p>1月 ― タイトルへの追撃とチャンピオンズリーグの判定</p>
+<p>新年は、スクデット争いの主役となったインテルとともに幕を開けた。キヴ率いるチームは好結果を積み重ね、首位の座を盤石なものにしている。中でも特筆すべきはピサ戦の6-2で、0-2からの逆転勝利を収め、ネラッズーリの攻撃力の高さを改めて証明した。一方、UEFAチャンピオンズリーグでは、ホームでのアーセナル戦に敗れ、ドルトムント戦でも残念ながら意味のない勝利（0-2）に終わり、プレーオフ進出を回避するには至らなかった。移籍市場では新戦力の加入はなかったものの、クリスティアン・アスラニとトマス・パラシオスがそれぞれベシクタシュとエストゥディアンテスへ移籍した。</p>
+<p>2月 ― ボードー/グリムトに凍りつく</p>
+<p>2月は、今シーズン最大の失望の一つをもたらした月となった。インテルはプレーオフでまさかのボードー/グリムトに敗れ、チャンピオンズリーグから脱落した。ノルウェーでの試合では、疑問の残る人工芝のピッチで3-1で敗北し（これがラウタロの筋肉負傷を招くこととなった）、さらにサン・シーロでも2-1で敗れ、欧州制覇の夢は潰えた。一方、コッパ・イタリアでは準々決勝でトリノに2-1で勝利し、キヴ率いるチームは大会を勝ち進むこととなった。リーグ戦では、ユヴェントスやサッスオーロを相手に重要な勝利を挙げるなど、チームは高いペースで戦い続けた。まさにこのビアンコネーリ戦で、バストーニとカルルの一件が発生し、ネラッズーリのディフェンダーであるバストーニは批判の的にさらされることとなった。</p>
+<p>3月 ― ダービーでの敗北と失速</p>
+<p>シーズン前半が非常に好調だったものの、3月に入るといくつかの不調の兆しが見え始めた。最も深刻な局面となったのは、ミランとのダービーでの敗戦である。1-0で敗れたことで、キャプテンを欠いたネラッズーリの連勝は止まり、自信を喪失することとなった。当然ながら、その後のアタランタ戦（審判を巡る論争を伴う）とフィオレンティーナ戦での1-1の引き分けが続き、リーグ戦の勢いは鈍り、追撃するチームに希望を与えることとなった。一方、コッパ・イタリアでは、準決勝の第1戦でコモと0-0で引き分け、両チームとも第2戦に決着を委ねたいと考える展開となったため、突破の行方は依然として不透明なままとなった。</p>
+<p>4月 ― コモ戦での巻き返し</p>
+<p>4月、代表活動による中断期間（ワールドカップ出場権争いでイタリアがボスニアに敗退）を経て、インテルはほぼ突如として輝きを取り戻し、国内2大会における自らの野心を改めて示した。リーグ戦では、ラウタロの復帰（その後再び離脱することになるが）と時を同じくして、ローマに5-2で快勝。続いて、今シーズン屈指の劇的な試合となったコモ戦で、4-3の逆転勝利を収めた。この結果は、誰にとってもトリコローレ獲得をほぼ確実なものにした。コッパ・イタリアの決勝進出をかけた一戦もまさにこのコモ戦であり、ここでも圧巻の展開となった。メアッザにて、ネラッズーリは0-2から終盤に巻き返し、ハカン・チャルハノールの2ゴールとペタル・スチッチの得点で3-2と勝利し、決勝への切符を手にした。</p>
+<p>5月 ― ダブル達成の時</p>
+<p>2026年のネラッズーリの歴史に刻まれる月となった。5月3日、サン・シーロでのパルマ戦を2-0で制し、インテルは3節を残して数学的にクラブ史上21回目のスクデットを確定させた。キヴにとって、ネラッズーリの監督として初のイタリアタイトル獲得となった。ジェノアに2-0で勝利した2025年12月以来、チームがライバルを退け首位を維持し続けた道のりの集大成である。しかし、仕事はまだ終わっていない。5月13日、オリンピコで行われたコッパ・イタリア決勝で、インテルはアダム・マルシッチのオウンゴールとラウタロ・マルティネスの得点により、ラツィオを2-0で下し、一方的な展開で快勝した。こうしてネラッズーリは、同一年にスクデットとコッパ・イタリアの両方を制するという、クラブ史上3度目となる驚異的な国内二冠を達成した。2026年の頂点である。</p>
+<p>6月 ― 未来が形を成す</p>
+<p>祝祭の喧騒が落ち着き、フロント陣の関心は次シーズンに向けたチーム作りへと移る。夏の移籍市場では、クラブ・ブルッヘからのアレクサンダル・スタンコヴィッチの復帰など、いくつかの重要な補強が行われ、形を成していく。しかし、最大の出来事は別れである。ヤン・ゾマー、フランチェスコ・アチェルビ、ステファン・デ・フライ、マッテオ・ダルミアンらが、それぞれ契約満了に伴いインテルを去る。一つのサイクルが終わり、特に守備陣とゴールキーパー陣を中心に、選手層の刷新という新たな局面が始まる予感が漂っている。</p>
+<p>7月 ― プロヴェデルとストーンズ、新生インテルが形を成す</p>
+<p>移籍市場が本格化し、ネラッズーリのフロント陣はキヴの意向を汲みつつ、選手層の構築に取り組んでいる。中でも特筆すべき補強は、ラツィオからイヴァン・プロヴェデルが加入し、昇格したペポ・マルティネスの控えを務めることだ。月末には、マンチェスター・シティでの経験を経てフリーで加入したジョン・ストーンズの加入も正式に発表された。一方、放出面ではデンゼル・ダンフリースが契約解除金の支払いを経てレアル・マドリードへ移籍し、チームを去った唯一のレギュラー選手となった。</p>
+<p>8月 ― ブリティッシュ・スタイルで再出発</p>
+<p>新シーズンの開幕とともに、全く異なる理由で加入が見送られていたマルコ・パレストラとアナン・ハリライに続き、さらなる補強が行われた。インテルは、イングランド代表として素晴らしいワールドカップを終えたジェド・スペンスに右サイドを任せ、キヴの要望によりリヴァプールからカーティス・ジョーンズを獲得した。こうして、ブリティッシュ・スタイルを軸に戦力構成を大幅に変更する補強キャンペーンが完結した。退団者の中ではダヴィデ・フラッテージのラツィオへの期限付き移籍が際立っている。リーグ戦は8月22日、モンツァに4-1で快勝して幕を開けた。その1週間後にはカリアリのアウェイ戦でも1-0で勝利し、ネラッズーリは新シーズンを2戦2勝でスタートさせた。</p>
+<p>9月 ― 最も待ち望まれた契約</p>
+<p>9月には、将来を見据えた監督・クラブ運営上の重要な動きがあった。ピオ・エスポージトとの契約を2032年まで更新したのである。今やイタリア代表の不動の主力となったこのフォワードを、インテルはその能力を強く信頼し、今後のプロジェクトの柱の一人と見なして手放さない構えだ。リーグ戦では、白熱した後半を経て3-2で逆転勝利を収めたナポリ戦という劇的な白星を挙げた。一方、UEFAチャンピオンズリーグのレアル・マドリード戦は2-1で敗れたものの、多くのポジティブな兆しが見られた。勝利の一方で、守備面には少なからず綻びも見受けられた。</p>
+<p>10月 ― またしても呪われたダービー</p>
+<p>シーズンは、いくつもの懸念を抱えながら進んでいく。インテルはリーグ戦で重要な勝利を挙げる一方で、精彩を欠くパフォーマンスも見られた。特に、UEFAチャンピオンズリーグのクラブ・ブルッヘ戦でのホームでの4-3の敗戦は際立っており、ネラッズーリの欧州戦の行方に大きな影を落とした。数的不利な状況で迎えたシャフタール・ドネツク戦の1-0の勝利は安心感をもたらしたが、より重くのしかかったのは10月31日のダービーだった。ミランがインフルエンザの流行も追い風に3-1で勝利。このつまずきにより、ネラッズーリのチームが抱えるいくつかの脆さが改めて浮き彫りとなった。</p>
+<p>11月 ― 欧州戦では好反応を見せるも、守備に不安が残る</p>
+<p>11月、インテルは好パフォーマンスといくつかの期待外れの結果を繰り返しながら、安定感を取り戻そうと試みた。リーグ戦ではコモとジェノアに勝利し、UEFAチャンピオンズリーグではキヴ率いるチームがフェイエノールトとシュトゥットガルトから重要な勝ち点を獲得し、強い個性と守備の堅実さを見せた。しかし、11月22日のアタランタ戦（ベルガモで4-4の引き分け）では再びそれが欠け、後方陣の問題が改めて浮き彫りとなった。ゴールとミスが相次いだこの試合は、2点のリード（エスポージトによるネラッズーリ初のハットトリックに後押しされたもの）を維持できなかったことが3度もあったことから、チームの守備力をめぐる議論に拍車をかけた。</p>
+<p>12月 ― スーペルコッパでの失望</p>
+<p>年の最後の月は、アディショナルタイムにプロヴェデルがメシアスのPKを止めたことに後押しされ、ジェノアに1-0で勝利してコッパ・イタリアで次ラウンドへ進出したことで幕を開けた。リーグ戦では好不調の波が続き、フロジノーネ戦での波乱の4-4（後半に4-1から逆転）や、レッチェのアウェイでの快勝5-1などが挙げられる。UEFAチャンピオンズリーグではさらに状況が悪化し、好パフォーマンスを見せ前半をリードしていたにもかかわらず、ドルトムントでボルシアに1-2で敗れた。プレーオフ進出はほぼ確実となった。しかし、最も苦い瞬間は12月22日に訪れた。サン・シーロで行われたスーペルコッパ・イタリアーナ決勝で、首位ラツィオに1-2で敗れ、年内3つ目の国内タイトルを逃した。この敗北により、2026年はそれでも多くの満足感に満ちた一年となったが、2027年に向けてキヴ率いるチームが歩む道のりに、多くの疑問を投げかけることとなった。</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Trionfi, delusioni e cambiamenti: il 2026 indimenticabile dell&#x27;Inter</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/trionfi-delusioni-cambiamenti-2026-indimenticabile-inter-1026625" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026665.html">← 前の記事<span class="pn-title">インテル、守備の抜本的な改革が必要だ：キヴの焦点</span></a></div><div class="pn right"><a href="news-1026724.html">次の記事 →<span class="pn-title">コンド：「マルティネス？見事なセーブもあったが、明らかなミスもあった。そしてシーズン終了時には……」</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2027-01-01 08:10 更新。</footer>
+</div>
+</div>
+</body>
+</html>
