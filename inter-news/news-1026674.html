@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エスポージト：「代表とインテルのFWでありたい。キヴとドンナルンマについて…」 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026675.html">← 前の記事<span class="pn-title">エスポージトは今、定位置の先発の座を望む：その将来はテュラムの将来と絡み合う</span></a></div><div class="pn right"><a href="news-1026635.html">次の記事 →<span class="pn-title">アウジリオからバッチンへ：機能しない選手がいるチームをどう修復するか？</span></a></div></nav>
+<h1>エスポージト：「代表とインテルのFWでありたい。キヴとドンナルンマについて…」</h1>
+<div class="meta"><span class="cat">クラブ</span><time>2026-12-31 16:00 JST</time></div>
+<div class="article-body">
+<p>インテルの苦境からクリスティアン・キヴとの関係、家族との絆、個人的な野心、そして代表まで。フランチェスコ・ピオ・エスポージトは、ガゼッタ・デロ・スポルトの長いインタビューで360度にわたって語った。</p>
+<p>数日たって、スーペルコッパでの敗戦をどう説明しますか？</p>
+<p>「私たちは自信に満ち、よく走り、質の高いチームと対戦しました。ラツィオについてはデュエルの強度に感銘を受けました。しかし、それは私たちの失望を消すものではありません。インテルとして、決勝戦に臨む以上、勝利を目指すべきです。3つのトロフィーが懸かっており、1つの敗戦は私たちの強さを消すものではありません。1月6日に再び対戦します。最高のアプローチが必要になるでしょう。」</p>
+<p>外からの批判が、こんな時期にあなたをどのように左右するのですか？</p>
+<p>子供の頃はもっと読んでいました。たとえば両親と一緒に、学校の前にいつもガゼッタをめくっていました。今は、やるべきことに集中しようと努めています。現実感を失わないように注意しながらです。なぜなら、それが私が守りたいものだからです。</p>
+<p>あなたは「変わっていないといい」と言いました。しかし、わずか21歳でこれほど大きな成功を前に、どうすればよいのでしょうか？</p>
+<p>「私はとてもシンプルな少年だと思います。いつもと同じことをしています。いつもと同じ友達と出かけ、家族と多くの時間を過ごしています。金銭は助けになりますが、私たちは偽善者ではありません。それらは私を変えません。そして、私にとって、ルーツはとても重要です。兄弟たちと、カステッラマーレの私たちの地区の小さなグラウンドを整備したいと思いました。子供の頃に多くを与えてくれ、多くの若者を問題から遠ざけてくれました。」</p>
+<p>ユニフォームの番号と同じチチェローネ94地区で育つとはどういうことですか？</p>
+<p>チチェローネはとても質素な地区ですが、人々は互いに思いやりがあり、全員が知り合いです。そこでは、どこでもそうですが、間違った道を選んでしまう可能性がありますが、私たちは幸運にも、サッカーと家族のおかげで正しい道を選ぶことができました。今日、帰るときは大変です。道を歩くことができません。私たちが再生の象徴となり、そこから出発しても、努力と情熱で、決して諦めずに成功できることを証明できていればと思います。</p>
+<p>深いところでは、ブレシア寄りですか、それともスタビア（カステッラマーレ）寄りですか？</p>
+<p>「私は、両方の都市の正しい混合を選んだと思います。小さなグラウンドとカステッラマーレの「カッツィンマ」を保ってきたと思いますが、ブレシアのより思慮深い面と労働の文化も取り入れたと思います。今日、スタビア訛りはもうありませんが、エスポージト家ではまだ方言を話しています。」</p>
+<p>どのようにしてこの性格を形成しましたか？</p>
+<p>すべては父から始まります。父は私たち3人の息子に賭け、サッカーのために家族全員を移住させました。それはリスクでしたが、父親は信じて正しかったのです。ブレシアに着いたときは、祖父母や友達と離れたことへの怒りでいっぱいでした。はるかに血気盛んで、短気でした。やがて他の子供たちの落ち着きを見て、考えるようになりました。以前の行動を恥じていました。今では考えすぎることもあります。選択をする前に、常に他人の立場に立って考えています。それは素晴らしいことですが、時には脳が少し「爆発する」こともあります。</p>
+<p>ドンナルンマとエスポージト、ともにインテルで？</p>
+<p>スタビア出身者つながりで、同郷のジジョ・ドンナルンマとはどんな関係ですか。いつかインテルでチームメイトになるかもしれませんが。</p>
+<p>私たちの両親はいつもとても仲が良かった。子供の頃は、海に家を持っていたパエストゥムにも一緒に行った。次に私たちはカステッラマーレで会い、彼らの家で食事をした。私は一番小さかったので、少し記憶が曖昧だが、いつも彼をよく知っているような気がする。ジジョはここ数年で最も強いイタリア人選手、最も知られた選手であり、誰よりも高い地位と国際的な名声に到達した選手です。</p>
+<p>キヴもほぼ父親のような存在です。彼は他の誰より先に、あなたの何を見抜いたのですか？</p>
+<p>「私たちはU14から知り合いです。彼は指導者1年目で、すでに今日の落ち着きがありました。私たちはいつもこの数年間、つながりを感じてきた。スペツィアにいた時もそうだった。クラブワールドカップでは、リーベル・プレート戦ですぐに先発させてくれました。別の監督なら、私が何かを示すまで待ったでしょう。彼は私の経歴を知っていたので、私がまだ何もしていないにもかかわらず、信頼してくれた。」</p>
+<p>代表では不動の先発、クラブでは座がそれほど確かではない。周囲に類例のないこの状況をどう生きていますか？</p>
+<p>「インテルに所属してから、私に対する評価が過剰になっていると感じています。賞賛も批判もです。私は自分自身のバランスを見つけることができていると思います。私はラミン・ヤマルみたいな天才ではないことを知っていますが、セリエBから来た若者です。努力と多くの練習、そして肉体的な鍛錬を積んできました。毎日、このレベルを維持し、夢を追いかけています。代表のFWなのかインテルのFWなのか、先発なのか控えなのか、そんなことは考えていません。そんなことを考えても意味がありません。</p>
+<p>スペイン、フランス、ドイツでは、若手選手が育ったクラブでデビューするのが容易です。私たちのもとではセリエBやセリエCを経由しなければならないことが多く、多くの選手がそこで迷ってしまいます。若手選手を起用することへの恐怖よりも、彼らを失敗させてしまうことへの恐怖があります。セリエBでの2年間で見ましたが、若者が間違えると信頼を失い、34歳の選手を入れて、彼は間違えないだろうと考えます。それは違います。私たちは皆、ミスをするのです。</p>
+<p>ネラッズーリのチームメイトについて</p>
+<p>テュラムとラウタロから、向上するために何を盗みますか？</p>
+<p>「ラウタロはエリア内で非常に強いですが、トレクアルティスタやセカンドトップとしても非常に強いです。マルクスは幅を与え、背後への飛び出しでは最高クラスの一人です。ボニーも多くのことができます：私は彼らから、完全なストライカーである能力を奪いたいと思います。私は少し昔ながらの、背負って受けるタイプのセンターフォワードで、改善しなければなりません。最初の数メートルでスピードを上げ、タイミングの選択で深さを加え、技術的にプレーを磨く必要があります。」</p>
+<p>リーヴァの代表35ゴールの記録を超え、1シーズンに30ゴールを決める姿が見えますか？</p>
+<p>「イタリアで30ゴールを決めるのは大変です。ペナルティエリア内での私たちへの密着マークは他の国にはありません。今年の試合はよりオープンになっています。私はクラブと国に貢献し、最高の自分になるために努力しています。ゴール数や記録に固執するのではなく、前進し続け、止まらず、満足しないことです。」</p>
+<p>ラツィオを追いかけ、チャンピオンズリーグでベスト8を逃す危険もありながら、インテルは失点が多すぎます。今季はどれほど難しいですか？</p>
+<p>「失点は多いですが、理由は一つではありません。エピソード、個々のミス、セットプレーです。すべての詳細を分析しており、成長できると確信しています。昨年は勝ち点1少ない状態で首位だったのに、今は5点差で後ろにいるのです。ラツィオは好調ですが、まだ長い道のりです。そして、チャンピオンズリーグでは、トップ8に入るチャンスがある限り、なぜ信じないのですか？」</p>
+<p>サッスオーロ戦でセバスティアーノと再会するのは、どんな気持ちですか？</p>
+<p>兄弟とピッチを分かち合うのは最高です。私とセバが先発したフランス戦は決して忘れません。たぶん家ではササが私たちより興奮していたでしょう。私の母は、次に、私たちの試合をあまりにも心配して、まだ慣れていません。私たちの間には嫉妬はありません。お互いの犠牲を知っていて、本当に特別な絆があります。私の兄弟のチームに加えて、スペツィアとユーヴェ・スタビアも熱心に追っています。私の心の一部はそこに残っています。</p>
+<p>イタリアのスポーツにとって特別な時期です。多くの若い人がさまざまな分野で勝利しています。キミ・アントネッリからシネルへ、そして陸上や水泳の若者たちまで、素晴らしい時期です。イタリアの若者が勝利すると、私は興奮します。今、私のチームメイトと一緒に、私たちの国に同じ喜びを与えることができることを願っています。</p>
+</div>
+<p class="title-it">Esposito: &quot;Sogno di essere l&#x27;attaccante della Nazionale e dell&#x27;Inter. Su Chivu e Donnarumma...&quot;</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/esposito-sogno-attaccante-nazionale-inter-chivu-donnarumma-1026674" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026675.html">← 前の記事<span class="pn-title">エスポージトは今、定位置の先発の座を望む：その将来はテュラムの将来と絡み合う</span></a></div><div class="pn right"><a href="news-1026635.html">次の記事 →<span class="pn-title">アウジリオからバッチンへ：機能しない選手がいるチームをどう修復するか？</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2026-12-31 19:20 更新。</footer>
+</div>
+</div>
+</body>
+</html>
