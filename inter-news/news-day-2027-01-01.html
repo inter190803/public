@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027年1月1日（金）のニュース | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-day-2026-12-31.html">← 前日<span class="pn-title">2026年12月31日（木）</span></a></div><div class="pn right"><a href="index.html">翌日 →<span class="pn-title">2027年1月2日（土）（今日）</span></a></div></nav>
+<h1>2027年1月1日（金）のニュース</h1>
+<p class="lead">日本時間で 2027-01-01 に公開された記事、全34件、新しい順。</p>
+<article class="news">
+  <div class="meta"><span class="cat">チーム</span><time>2027-01-01 23:54 JST</time></div>
+  <h2><a href="news-1026736.html">マレスカ：「ドンナルンマとルッリ、どちらをトッテナム戦に起用するか？ その時に決める」</a></h2>
+  <p class="summary">マンチェスター・シティ対トッテナム戦の記者会見で、シティのエンツォ・マレスカ監督は、スパーズ戦でカンパーノとルッリのどちらがゴールを守るかについて明言を避けつつも、必然的にドンナルンマの話題に触れた。「午後にトレーニングがあり、明日もあります。</p>
+  <p class="readmore"><a href="news-1026736.html">全文を読む →</a></p>
+  <p class="title-it">Maresca: &quot;Chi tra Donnarumma e Rulli col Tottenham? Ecco quando deciderò&quot;</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/news/maresca-chi-donnarumma-rulli-tottenham-decidero-1026736" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 23:30 JST</time></div>
+  <h2><a href="news-1026740.html">ガットゥーゾ：「全員に残ってほしい。何もする必要はない」</a></h2>
+  <p class="summary">元日、ジェンナーロ・ガットゥーゾ監督は、セリエA第17節のフィオレンティーナ対ラツィオ戦を翌日に控えた記者会見に臨んだ。話題の一つに移籍市場が挙がり、監督は現在の選手層への満足感と、チームのバランスを崩したくないという意向を改めて強調した。</p>
+  <p class="readmore"><a href="news-1026740.html">全文を読む →</a></p>
+  <p class="title-it">Gattuso: &quot;Voglio che rimangano tutti. Non dobbiamo fare nulla&quot;</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/news/gattuso-voglio-rimangano-tutti-dobbiamo-nulla-1026740" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">チーム</span><time>2027-01-01 23:00 JST</time></div>
+  <h2><a href="news-1026733.html">インテル、キヴはほぼあらゆる面でインザーギやコンテを上回るが、あるデータが懸念材料となっている。</a></h2>
+  <p class="summary">クリスティアン・キヴはこれまでインテルを率いて54試合を指揮し、38勝10分、わずか6敗という成績を収めている。もちろん、異なる時代のチームを比較することで完全な全体像を描き出すことはできないが、それでも興味深い視点が得られる。数多くの指標で見れば、このルーマニア人監督は、名高い前任者であるアントニオ・コンテとシモーネ・インザーギを上回る成績を残している。</p>
+  <p class="readmore"><a href="news-1026733.html">全文を読む →</a></p>
+  <p class="title-it">Inter, Chivu meglio di Inzaghi e Conte in quasi tutto, ma un dato preoccupa</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/copertina/inter-chivu-inzaghi-conte-tutto-dato-preoccupa-1026733" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">チーム</span><time>2027-01-01 22:30 JST</time></div>
+  <h2><a href="news-1026735.html">インザーギが指揮官に復帰：早速クリスティアーノ・ロナウドとの対決へ</a></h2>
+  <p class="summary">トゥットスポルト紙の報道によると、インテルの元監督シモーネ・インザーギが、イタリア時間17時30分から行われるアル・ヒラル対アル・ナスル戦で、再び指揮を執る。同監督は12月26日、虫垂炎により緊急手術を余儀なくされ、戦線を離脱していた。経過は良好で、元インテル指揮官は、サウジアラビアリーグにおいて極めて重要な一戦となるこの試合で、チームを率いる準備を整えている。</p>
+  <p class="readmore"><a href="news-1026735.html">全文を読む →</a></p>
+  <p class="title-it">Inzaghi torna in panchina: subito sfida a Cristiano Ronaldo</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/ex-nerazzurri/inzaghi-torna-panchina-sfida-cristiano-ronaldo-1026735" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 21:30 JST</time></div>
+  <h2><a href="news-1026734.html">インテル、バストーニの契約延長：合意に至らなければ移籍市場に注目</a></h2>
+  <p class="summary">アレッサンドロ・バストーニの契約延長を巡る話題が、今もなお大きな注目を集めている。現行の契約では、このディフェンダーは2028年6月までネラッズーリに在籍することになっている。期限まで残り時間は少なく、双方ともこれ以上時間を稼ぐことはできない。</p>
+  <p class="readmore"><a href="news-1026734.html">全文を読む →</a></p>
+  <p class="title-it">Inter, il rinnovo di Bastoni: senza un accordo occhio al mercato</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/inter-rinnovo-bastoni-accordo-occhio-mercato-1026734" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">チーム</span><time>2027-01-01 21:00 JST</time></div>
+  <h2><a href="news-1026547.html">U23、ガロネッティの復活と5試合連続先発</a></h2>
+  <p class="summary">前シーズン、すなわちインテルU23プロジェクトがセリエCに初参戦した年、ガブリエレ・ガロネッティの名前が表舞台に出る機会は一度もなかった。実際、相次ぐ身体的な問題により、2006年生まれの彼は2025/2026シーズンをプリマヴェーラチームでの通算わずか6試合出場で終えることとなった。</p>
+  <p class="readmore"><a href="news-1026547.html">全文を読む →</a></p>
+  <p class="title-it">U23, la rinascita di Garonetti e le cinque di fila da titolare</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/inter-u23/u23-rinascita-garonetti-fila-titolare-1026547" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 20:45 JST</time></div>
+  <h2><a href="news-1026732.html">CorSera - ドンナルンマからル・ノルマンまで：インテルの移籍市場におけるあらゆる動向</a></h2>
+  <p class="summary">新年を迎えるにあたり、インテルの計画を左右する移籍市場の案件は数多くなるだろう。こうした中、『コリエーレ・デッラ・セラ』紙は、クラブ幹部の協議対象となるであろうあらゆる候補についてまとめた。</p>
+  <p class="readmore"><a href="news-1026732.html">全文を読む →</a></p>
+  <p class="title-it">CorSera - Da Donnarumma a Le Normand: tutti i filoni di mercato interisti</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/focus/i-corsera-i-donnarumma-normand-filoni-mercato-interisti-1026732" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">クラブ</span><time>2027-01-01 20:15 JST</time></div>
+  <h2><a href="news-1026731.html">元インテルのベッサ、アル・バタイでの経験を経てイタリア復帰へ</a></h2>
+  <p class="summary">4年前にエラス・ヴェローナでプレーしていたダニエル・ベッサは、その後イタリアを離れ、新たな舞台へと踏み出した。しかし、ニコロ・スキーラ氏の報道によれば、彼は今、再びイタリアサッカーでプレーする準備が整っているという。元インテルの同選手にはいくつかのセリエBクラブが関心を寄せており、当然ながらセリエCのクラブからも、アル・バタイエでの経験を経てフリーとなった同選手への関心がすでに示されている。</p>
+  <p class="readmore"><a href="news-1026731.html">全文を読む →</a></p>
+  <p class="title-it">L&#x27;ex Inter Bessa pronto a tornare in Italia dopo l&#x27;esperienza all’Al-Bataeh</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/ex-nerazzurri/inter-bessa-pronto-tornare-italia-esperienza-al-bataeh-1026731" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">クラブ</span><time>2027-01-01 20:00 JST</time></div>
+  <h2><a href="news-1026729.html">ベティス育成部門責任者：「トルコサッカーは情熱的だ。チャルハノールについては……」</a></h2>
+  <p class="summary">ベティスのユース部門責任者であるミゲル・カルサドは、FourFourTVのインタビューの中で、アトレティコ・マドリードで共に働いたアルダ・テュラムに触れ、ハカン・チャルハノールやケナン・ユルディズの名を挙げた。「欧州サッカーの舞台で頭角を現した、世代の異なるトルコ人選手が何人もいます。</p>
+  <p class="readmore"><a href="news-1026729.html">全文を読む →</a></p>
+  <p class="title-it">Responsabile settore giovanile Betis: &quot;Calcio turco passionale. Su Calhanoglu...&quot;</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/news/responsabile-settore-giovanile-betis-1026729" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">クラブ</span><time>2027-01-01 19:45 JST</time></div>
+  <h2><a href="news-1026730.html">ベッラノーヴァがインテルを振り返る：インザーギへの感謝とチャンピオンズリーグへの後悔</a></h2>
+  <p class="summary">アタランタのDFラウル・ベッラノーヴァが、Sportmediasetのロングインタビューでさまざまな話題について語った。このサイドバックは、5年前のインテルでの経験についても振り返った。「まあ、当時はまだとても若かったというか……21歳でした。</p>
+  <p class="readmore"><a href="news-1026730.html">全文を読む →</a></p>
+  <p class="title-it">Bellanova ripensa all&#x27;Inter: il ringraziamento a Inzaghi e il rimpianto Champions</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/ex-nerazzurri/bellanova-ripensa-inter-ringraziamento-inzaghi-rimpianto-champions-1026730" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 19:30 JST</time></div>
+  <h2><a href="news-1026727.html">SI - ドンナルンマとインテル、夏移籍の噂。ル・ノルマンが提案され、ストーンズは注視すべき存在だ。</a></h2>
+  <p class="summary">当然ながら、ここ数日もジジオ・ドンナルンマとインテルを巡る話題が絶えない。Sportitalia.itは、交渉の可能性は今シーズン中のことではなく、夏に向けて注視しておくべき案件であると指摘している。マンチェスター・シティに起こり得る事態を考慮すれば、同クラブへの処分が下された場合、GKの放出という観点から非常に大きな意味を持つためだ。</p>
+  <p class="readmore"><a href="news-1026727.html">全文を読む →</a></p>
+  <p class="title-it">SI - Donnarumma-Inter, pista estiva. Le Normand proposto, Stones da monitorare</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/copertina/i-si-i-donnarumma-inter-pista-estiva-normand-proposto-stones-monitorare-1026727" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 19:15 JST</time></div>
+  <h2><a href="news-1026728.html">ダルミアン：「モナコ戦での敗北は心に刻まれた。インテルは依然として最強だ」</a></h2>
+  <p class="summary">ボローニャのDFマッテオ・ダルミアンがDiretta.itのインタビューに応じた。さまざまな話題の中で、キヴ率いるインテルとインザーギ率いるインテルの違いについても焦点が当てられた。「キヴが就任したのは間違いなく困難な時期でした。というのも、2度目のUEFAチャンピオンズリーグ決勝での敗退は、1度目とは全く異なるものだからです。</p>
+  <p class="readmore"><a href="news-1026728.html">全文を読む →</a></p>
+  <p class="title-it">Darmian: &quot;La disfatta di Monaco ci lasciò il segno. L&#x27;Inter è ancora la più forte&quot;</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/darmian-la-disfatta-monaco-lascio-segno-inter-forte-1026728" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">クラブ</span><time>2027-01-01 19:00 JST</time></div>
+  <h2><a href="news-1026603.html">スクデット争いの順位表、数字がすべてを物語っている。ラツィオ、猛烈な勢いだ。だがインテルも諦めていない。</a></h2>
+  <p class="summary">順位表について語るにはまだ早いが、今後の見通しを立てることは十分に可能だろう。そこで、いくつかの数字を挙げてみよう。セリエAの16試合で、40得点15失点。まだ折り返し地点には至っていないが、ラツィオはインテルを5ポイント上回り、セリエAの首位に立っている。</p>
+  <p class="readmore"><a href="news-1026603.html">全文を読む →</a></p>
+  <p class="title-it">Tabella Scudetto, i numeri parlano chiaro. Lazio, ritmo folle. Ma l&#x27;Inter non molla</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/copertina/tabella-scudetto-numeri-parlano-chiaro-lazio-ritmo-folle-inter-molla-1026603" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 18:30 JST</time></div>
+  <h2><a href="news-1026726.html">GdS - カステッラマーレからイタリアへ：ドンナルンマとピオ、長きにわたる友情</a></h2>
+  <p class="summary">次回の移籍市場におけるジャンルイジ・ドンナルンマのインテル加入の可能性について、引き続き大きな話題となっている。確かに複雑な交渉となるだろうが、ネラッズーリは挑戦するだろう。そんな中、Gazzetta.itは、フランチェスコ・ピオ・エスポージトとドンナルンマの間に20年にわたって続く長い友情にスポットを当てた。</p>
+  <p class="readmore"><a href="news-1026726.html">全文を読む →</a></p>
+  <p class="title-it">GdS - Da Castellammare all&#x27;Italia: Donnarumma-Pio, una lunga amicizia</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/focus/i-gds-i-castellammare-italia-donnarumma-pio-lunga-amicizia-1026726" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">チーム</span><time>2027-01-01 18:00 JST</time></div>
+  <h2><a href="news-1026601.html">圧巻の攻撃陣と不安定な守備：払拭すべき二面性</a></h2>
+  <p class="summary">二つの顔を持つインテルがある。しかも、ネラッズーリには絶え間なく得点を量産する3人のアタッカーが揃っている。セリエAの得点王はローマのマレンだが、トゥラはラウタロの負傷にもかかわらず、この前半戦で素晴らしい数字を残している。テュラム・テュラムが10得点、続いてフランチェスコ・ピオ・エスポージトが9得点、そして7ゴール5アシストを記録したラウタロ・マルティネスだ。</p>
+  <p class="readmore"><a href="news-1026601.html">全文を読む →</a></p>
+  <p class="title-it">Un attacco mozzafiato e una difesa squilibrata: la doppia identità da cancellare</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/focus/attacco-mozzafiato-difesa-squilibrata-doppia-identita-cancellare-1026601" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">クラブ</span><time>2027-01-01 17:00 JST</time></div>
+  <h2><a href="news-1026600.html">ネラッズーリの2027年は「炎の1月」で幕開け：早くも決定的な大一番が迫る</a></h2>
+  <p class="summary">1か月で8試合。重要な試金石となり得る手がかりがそろっている。2027年の最初の1か月は、キヴ率いるチームの野心を占ううえで非常に示唆に富むものになるだろう。12月にスーペルコッパで敗北し、直近5試合で1勝しか挙げていないビスチョーネは、すべての大会ですぐに方向転換したいと考えている。1月は、インテルの今後の道筋を知るための良い試金石となる。まずは決して侮れない一戦からだ。日曜日、インテルはサン・</p>
+  <p class="readmore"><a href="news-1026600.html">全文を読む →</a></p>
+  <p class="title-it">Il 2027 nerazzurro inizia con un gennaio di fuoco: subito sfide decisive alle porte</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/2027-nerazzurro-inizia-gennaio-fuoco-sfide-decisive-porte-1026600" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 08:30 JST</time></div>
+  <h2><a href="news-1026708.html">私たちから、幸せな2027年を――自分たちのカラーへの信頼に満ちた1年に</a></h2>
+  <p class="summary">数分前、私たちは2026年にきっぱりと別れを告げ、乾杯と抱擁、そして伝統的な爆竹とともに2027年を迎えた。インテリスタの頭の中では、この年は楽な散歩道にはなりそうもない。ここ数か月チームが抱えてきた軋みと、最後の痛撃となったラツィオ戦でのスーペルコッパ敗戦を思えばなおさらだ。クリスティアン・キヴのチームが不安なシーズンスタートから十分に立て直した1年前と比べ、確信は明らかに薄れている。だからこそ</p>
+  <p class="readmore"><a href="news-1026708.html">全文を読む →</a></p>
+  <p class="title-it">Auguri da parte nostra per un felice 2027, pieno di fiducia nei nostri colori</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/focus/auguri-felice-2027-fiducia-colori-1026708" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">チーム</span><time>2027-01-01 08:00 JST</time></div>
+  <h2><a href="news-1026575.html">インテリスタの皆さん、2027年おめでとう！真価を証明する年になるか？</a></h2>
+  <p class="summary">ネラッズーリのファンにとって、決して望ましいクリスマスではなかった。スーペルコッパの痛烈な失望は一部のファンの中でまだ生きているが、前を向かなければならない。未来はすぐそこにある。いや、現在こそがそれだ。2027年は、リーグで真価を証明し、チャンピオンズリーグでは期待を超えたいという大きな希望とともに始まる。シーズン前半の何がうまくいかなかったのか。確かにインテルはそれほど悪くはなかった。歩みの表</p>
+  <p class="readmore"><a href="news-1026575.html">全文を読む →</a></p>
+  <p class="title-it">Buon 2027 a tutti i tifosi interisti! Sarà l&#x27;anno delle conferme?</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/editoriale/buon-2027-tifosi-interisti-conferme-1026575" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">チーム</span><time>2027-01-01 07:30 JST</time></div>
+  <h2><a href="news-1026657.html">2026年、ネラッズーリがセリエAで102ゴールを記録：イタリアのクラブとしては過去75年で3度目となる。</a></h2>
+  <p class="summary">インテルは2026年のセリエAを102得点で締めくくった。同大会で暦年のうちに100ゴール以上を記録したチームは、2021年のインテル（104得点）と同年のアタランタ（100得点）に続き、過去75年間で3チーム目となる。OptaPaoloが報じたところによると、ネラッズーリはリーグ史上初めて、6試合連続で3得点以上を挙げる可能性があるという。</p>
+  <p class="readmore"><a href="news-1026657.html">全文を読む →</a></p>
+  <p class="title-it">102 gol nel 2026 nerazzurro in A: è la terza volta per un&#x27;italiana negli ultimi 75 anni</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/stats/102-gol-2026-nerazzurro-a-terza-italiana-ultimi-75-1026657" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">クラブ</span><time>2027-01-01 06:30 JST</time></div>
+  <h2><a href="news-1026665.html">インテル、守備の抜本的な改革が必要だ：キヴの焦点</a></h2>
+  <p class="summary">インテルは本当に失点が多い。より正確に数字を分析すると、ネラッズーリは直近5試合で実に12失点を喫しており、一方で20得点を挙げている。現在の調子に関する統計は、近い将来の展望を把握する上でも重要であり、この点から見て、キヴ率いるチームは直近5試合のリーグ戦でワースト3位の守備力となっている。</p>
+  <p class="readmore"><a href="news-1026665.html">全文を読む →</a></p>
+  <p class="title-it">Inter, serve una netta sterzata in difesa: il focus di Chivu</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/focus/inter-serve-netta-sterzata-difesa-focus-chivu-1026665" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 05:15 JST</time></div>
+  <h2><a href="news-1026625.html">栄光、失望、そして変化：インテルの忘れられない2026年</a></h2>
+  <p class="summary">少なくとも前半に関しては記憶に残る一年となったが、同時に多くの変化や予期せぬ困難、そしていくつかの失望にも見舞われた。インテルの2026年はスクデットへの快進撃で幕を開け、21回目のイタリア王座とコッパ・イタリア制覇によって歴史的なシーズンへと変貌を遂げた。「暫定監督」と評されたクリスティアン・キヴ率いるチームは、イタリア国内のあらゆる局面で圧倒的な強さを見せたが、その後、非常にアングロサクソン色</p>
+  <p class="readmore"><a href="news-1026625.html">全文を読む →</a></p>
+  <p class="title-it">Trionfi, delusioni e cambiamenti: il 2026 indimenticabile dell&#x27;Inter</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/trionfi-delusioni-cambiamenti-2026-indimenticabile-inter-1026625" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">チーム</span><time>2027-01-01 04:30 JST</time></div>
+  <h2><a href="news-1026724.html">コンド：「マルティネス？見事なセーブもあったが、明らかなミスもあった。そしてシーズン終了時には……」</a></h2>
+  <p class="summary">Sky Sportに出演したパオロ・コンドは、インテルのGK事情について次のように語った。まずマルティネスのプレーを分析し、「素晴らしいセーブを見せる一方で、明らかなミスも見受けられた。シーズン終了までには、プロヴェデルの出場機会が大幅に増える可能性が高い」と述べた。さらに、「シーズン終了時には、間違いなく正GKとなる選手がインテルに加入すると確信している」と付け加えた。</p>
+  <p class="readmore"><a href="news-1026724.html">全文を読む →</a></p>
+  <p class="title-it">Condò: &quot;Martinez? Parate stupende ma anche errori evidenti. E a fine stagione...&quot;</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/news/condo-martinez-parate-stupende-errori-evidenti-stagione-1026724" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">チーム</span><time>2027-01-01 04:10 JST</time></div>
+  <h2><a href="news-1026666.html">ラウタロから明確なメッセージが届いた。2026年は過去のものとなり、今こそインテルは再起しなければならない。</a></h2>
+  <p class="summary">ラウタロ・マルティネスは常に自らの責任を果たしており、数日前の『コリエーレ・デッラ・セラ』紙のインタビューでも、立派なキャプテンとして次のように語った。「誰もが自らの責任を負わなければならない。試合に勝つために、常に4〜5ゴールを決められるわけではない。</p>
+  <p class="readmore"><a href="news-1026666.html">全文を読む →</a></p>
+  <p class="title-it">Da Lautaro un messaggio chiaro: archiviato il 2026, ora l&#x27;Inter deve rialzarsi</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/focus/lautaro-messaggio-chiaro-archiviato-2026-inter-rialzarsi-1026666" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">クラブ</span><time>2027-01-01 03:56 JST</time></div>
+  <h2><a href="news-1026725.html">インテルにとって、サッスオーロはまさに天敵だ。最も負け越しているのはユヴェントス戦だけである。</a></h2>
+  <p class="summary">インテルにとって、サッスオーロは決して簡単な相手ではなく、それを裏付ける統計データもいくつか存在する。まずセリエAに目を向けると、ネロヴェルディはネラッズーリに対し10勝を挙げている。エミリア地方のチームにこれほど多く敗れたのは、11敗を喫したエラス・ヴェローナのみである。</p>
+  <p class="readmore"><a href="news-1026725.html">全文を読む →</a></p>
+  <p class="title-it">Inter, Sassuolo vera bestia nera: solo con la Juventus si perde più spesso</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/stats/inter-sassuolo-vera-bestia-nera-juventus-perde-1026725" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">クラブ</span><time>2027-01-01 03:42 JST</time></div>
+  <h2><a href="news-1026722.html">インテル、セリエAのホーム戦で20試合無敗：欧州5大リーグでトップの記録</a></h2>
+  <p class="summary">得点こそ挙げるが失点も多いインテル。一方で、ホームのリーグ戦において2026年を無敗で終えたインテルも存在する。これは実に特筆すべき記録であり、Opta-Eurosportによれば、欧州5大リーグでこれを達成したのは同チームのみだという。総じて、ネラッズーリはセリエAのホーム戦で20試合無敗（16勝4分）を記録しており、ホームでの無敗記録がこれより長かったのは、2020年10月から2022年1月にかけての期間（28試合）まで遡る。</p>
+  <p class="readmore"><a href="news-1026722.html">全文を読む →</a></p>
+  <p class="title-it">Inter imbattuta in casa da 20 gare in Serie A: il dato top nei 5 maggiori campionati</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/stats/inter-imbattuta-casa-20-gare-serie-a-dato-top-5-maggiori-campionati-1026722" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">クラブ</span><time>2027-01-01 03:28 JST</time></div>
+  <h2><a href="news-1026721.html">リヴァプール、バルコラに負傷なし。インテル戦には出場する。</a></h2>
+  <p class="summary">ブラッドリー・バルコラは、リヴァプール対アストン・ヴィラ戦で足を引きずりながらピッチを後にした。しかし、このフランス人選手にとって深刻な問題ではないとみられる。ベンチやその後のロッカールームへ向かう際に明らかに痛がっていたものの、TMWが報じたところによれば、医師の診察の結果、ふくらはぎの負傷は否定された。</p>
+  <p class="readmore"><a href="news-1026721.html">全文を読む →</a></p>
+  <p class="title-it">Liverpool, nessuna lesione per Barcola. Con l&#x27;Inter ci sarà</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/eurorivali/liverpool-lesione-barcola-inter-1026721" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">チーム</span><time>2027-01-01 03:00 JST</time></div>
+  <h2><a href="news-1026720.html">インテル対サッスオーロは、最強の攻撃陣と最悪の守備陣の対決でもある。</a></h2>
+  <p class="summary">守備面では精彩を欠くものの、攻撃面では実に多くの得点を挙げているインテル。Opta-Eurosportは、日曜昼の試合の構図における興味深いデータに注目している。今シーズン最高の攻撃力を誇るチーム（インテル、48得点）と、同率最下位の守備力（サッスオーロ、34失点、フィオレンティーナと同数）が激突するのだ。</p>
+  <p class="readmore"><a href="news-1026720.html">全文を読む →</a></p>
+  <p class="title-it">Inter-Sassuolo è anche la sfida tra il miglior attacco e la peggior difesa</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/focus/inter-sassuolo-sfida-miglior-attacco-peggior-difesa-1026720" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 02:46 JST</time></div>
+  <h2><a href="news-1026718.html">ランプッラ：「インテルのドンナルンマより、ユルディズがパリ・サンジェルマンへ行く可能性の方が高い。だが……」</a></h2>
+  <p class="summary">TMW Radioの取材に応じたミケランジェロ・ランプッラは、ビッグクラブを巡る最新の移籍報道について次のように語った。「インテルのドンナルンマよりも、パリ・サンジェルマンのユルディズの方が有力だと思う。ジジオが戻ってくれば嬉しいが、プレミアリーグを離れるのはより難しい。とはいえ、セリエAは彼にとって完璧なリーグだ」。リーグについては、「ラツィオは引き続き勝ち点を積み上げていけると思う。ユヴェントスも巻き返せると思うが、あえて誰かに評価をつけるなら、ラツィオに付ける」と述べた。</p>
+  <p class="readmore"><a href="news-1026718.html">全文を読む →</a></p>
+  <p class="title-it">Rampulla: &quot;Vedo più Yildiz al PSG che Donnarumma all&#x27;Inter. Ma...&quot;</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/news/rampulla-vedo-yildiz-psg-donnarumma-inter-ma-1026718" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">チーム</span><time>2027-01-01 02:32 JST</time></div>
+  <h2><a href="news-1026719.html">インテル、サッスオーロ戦に自信：2020年以降、新年初戦は常に勝利</a></h2>
+  <p class="summary">あまり注目されない統計だが、常に何らかのヒントを与えてくれる。2020年以降、インテルはセリエAの年明け初戦で常に勝利を収めている。これで7年連続となり、同大会におけるこの種の最長記録となっている。Optaが指摘するように、イタリアサッカー1部リーグの1月初戦において、サッスオーロは12試合中7試合で無敗を維持している。</p>
+  <p class="readmore"><a href="news-1026719.html">全文を読む →</a></p>
+  <p class="title-it">Inter con fiducia verso il Sassuolo: dal 2020 sempre ok la prima del nuovo anno</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/in-primo-piano/inter-fiducia-sassuolo-2020-ok-1026719" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">クラブ</span><time>2027-01-01 02:18 JST</time></div>
+  <h2><a href="news-1026723.html">インテル対サッスオーロ、トルストヴェットに注目：ノルウェー人選手が特別な3試合連続ゴールを狙う</a></h2>
+  <p class="summary">インテルは2027年の幕開けとして、1月3日12時30分にサン・シーロでサッスオーロと対戦する。この一戦にはさまざまな落とし穴が潜んでいる。ネロヴェルディは現在15位で、降格圏に勝ち点3の差をつけており、決して油断はできない。さらに、ダヴェルサ監督は絶好調のクリスティアン・トルストヴェットを擁している。このノルウェー人選手は2試合連続で得点を挙げており、サッスオーロで3試合連続ゴールを狙っているが、これまで達成したのはヴァシリイェ・アジッチのみである。トルストヴェットは12月12日のレッチェ戦、そしてその1週間後のパルマ戦で得点を記録している。前者のゴールはプーリア勢に対する僅差の勝利を決定づけるものとなり、後者の試合では2-1とする暫定的なリードをもたらす得点を挙げた。なお、このノルウェー人選手は、昨シーズンの総得点まであと1ゴールに迫っている。インテルは彼の得点力にも警戒しなければならない。キヴ率いるチームにとって、これはベファーナの日に行われるラツィオとの大一番に意識を向けなくて済む、さらなる理由となるだろう。</p>
+  <p class="readmore"><a href="news-1026723.html">全文を読む →</a></p>
+  <p class="title-it">Inter-Sassuolo, occhio a Thorstvedt: il norvegese punta a un tris speciale</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/l-avversario/inter-sassuolo-occhio-thorstvedt-norvegese-punta-tris-speciale-1026723" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 01:21 JST</time></div>
+  <h2><a href="news-1026717.html">サンチェスが移籍市場に復帰：モントリオールでの挑戦に幕</a></h2>
+  <p class="summary">アレクシス・サンチェスが移籍市場に復帰する。元インテルのチリ人フォワードはモントリオールからフリーとなり、今後はフリーエージェントとして新たなチームを探すことになる。1988年生まれの同選手にとって、シーズン後半に向けてオファーを検討できる新たな機会となる。</p>
+  <p class="readmore"><a href="news-1026717.html">全文を読む →</a></p>
+  <p class="title-it">Sanchez torna sul mercato: avventura finita con il Montreal</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/ex-nerazzurri/sanchez-torna-mercato-avventura-finita-montreal-1026717" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 00:51 JST</time></div>
+  <h2><a href="news-1026714.html">インテルの守備陣、オザン・カバク案：ドイツ国籍保有。移籍市場のシナリオ</a></h2>
+  <p class="summary">セリエA移籍市場を巡り、オザン・カバクの名前が再び浮上しており、インテルもホッフェンハイム所属のこのトルコ人ディフェンダーに注目しているという。26歳のカバクは代表チームの主力であり、今シーズン前半のドイツのチームにおいても最も信頼される選手の一人として、17試合に出場し、約1,500分をピッチで過ごした。</p>
+  <p class="readmore"><a href="news-1026714.html">全文を読む →</a></p>
+  <p class="title-it">Difesa Inter, idea Ozan Kabak: ha il passaporto tedesco. Lo scenario di mercato</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/news/difesa-inter-idea-ozan-kabak-passaporto-1026714" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">移籍</span><time>2027-01-01 00:37 JST</time></div>
+  <h2><a href="news-1026715.html">インテル守備陣、レオーニへの関心が再燃？リヴァプールは放出不可と判断</a></h2>
+  <p class="summary">フェデリコ・キエーザとジョヴァンニ・レオーニは、今冬の移籍市場で最も話題となっているイタリア人選手の二人だ。現在リヴァプールに所属するこの二人の去就について、ファブリツィオ・ロマーノが自身のYouTubeチャンネルで移籍市場における二人の状況を整理して解説した。</p>
+  <p class="readmore"><a href="news-1026715.html">全文を読む →</a></p>
+  <p class="title-it">Difesa Inter, ritorno di fiamma su Leoni? Il Liverpool lo considera incedibile</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/focus/difesa-calciomercato-inter-ritorno-fiamma-leoni-liverpool-1026715" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<article class="news">
+  <div class="meta"><span class="cat">クラブ</span><time>2027-01-01 00:23 JST</time></div>
+  <h2><a href="news-1026710.html">GdS - フェデリコ・ディマルコがトレーディングカードの世界に出会う</a></h2>
+  <p class="summary">コレクションの世界に、フェデリコ・ディマルコも足を踏み入れた。『ガゼッタ・デロ・スポルト』紙が報じたところによると、2025-2026シーズンのセリエA MVPおよびAIC 2026年度最優秀選手に選出されたインテルのサイドバックは、Toppsが展開するトレーディングカードの企画に参加した。</p>
+  <p class="readmore"><a href="news-1026710.html">全文を読む →</a></p>
+  <p class="title-it">GdS - Federico Dimarco scopre il mondo delle trading card</p>
+  <p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/news/i-gds-i-federico-dimarco-scopre-trading-card-1026710" target="_blank" rel="noopener">元記事</a>）</p>
+</article>
+<nav class="prevnext"><div class="pn left"><a href="news-day-2026-12-31.html">← 前日<span class="pn-title">2026年12月31日（木）</span></a></div><div class="pn right"><a href="index.html">翌日 →<span class="pn-title">2027年1月2日（土）（今日）</span></a></div></nav>
+<p class="readmore"><a href="index.html">← 今日のニュースへ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2027-01-02 05:12 更新。</footer>
+</div>
+</div>
+</body>
+</html>
