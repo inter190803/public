@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ガットゥーゾ：「全員に残ってほしい。何もする必要はない」 | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026736.html">← 前の記事<span class="pn-title">マレスカ：「ドンナルンマとルッリ、どちらをトッテナム戦に起用するか？ その時に決める」</span></a></div><div class="pn right"><a href="news-1026733.html">次の記事 →<span class="pn-title">インテル、キヴはほぼあらゆる面でインザーギやコンテを上回るが、あるデータが懸念材料となっている。</span></a></div></nav>
+<h1>ガットゥーゾ：「全員に残ってほしい。何もする必要はない」</h1>
+<div class="meta"><span class="cat">移籍</span><time>2027-01-01 23:30 JST</time></div>
+<div class="article-body">
+<p>元日、ジェンナーロ・ガットゥーゾ監督は、セリエA第17節のフィオレンティーナ対ラツィオ戦を翌日に控えた記者会見に臨んだ。話題の一つに移籍市場が挙がり、監督は現在の選手層への満足感と、チームのバランスを崩したくないという意向を改めて強調した。「私にとって非常に単純な話です。ここ数ヶ月、今の選手層に満足していると伝えてきました。全員に残ってほしいと思っています。クラブからも全員残留すると言われています。もし誰かが目を覚まして何か企むなら、それを検討しなければなりません。私としては、何もする必要はありません。もし誰かが去ることになればその時に考えますが、将来的には何らかの手を打つでしょう。あらゆるポジションで層は厚くなっています。わざわざ騒ぎ立てる必要はありません。チームの強みはロッカールームにあります。リスクは冒したくありません」</p>
+<p>フィオレンティーナでの23日間を振り返って</p>
+<p>フィレンツェへの復帰は、2021年夏にガットゥーゾがヴィオラの指揮を執った短い期間を振り返る機会にもなった。その経験はわずか23日間で、シーズン開幕前に幕を閉じた。監督は退任の理由に触れ、自身にとって重要な指針であったジョー・バローネとロッコ・コミッソの逝去についても言及した。「この話はしたくない。私にとって指針であったジョー・バローネとコミッソという二人がもういないからだ。目が覚めると、何も説明がないままニコ・ゴンザレスの獲得が決まっていた。合意内容も異なっていた。私は続投しないことを決めた」</p>
+<p>負傷者リスト、出場不可選手の状況</p>
+<p>現在戦線離脱中の選手たちの状況についても最新情報が伝えられた。ガットゥーゾ監督はスタロの回復に楽観的な見方を示した一方、ドエキについては今後の検査を待つ必要があるとした。また、次戦に出場できないロヴェッラの状況についても注視が必要だ。「スタロは大幅なスピードアップを見せ始めており、ここ数日、軽い痛みや違和感を訴えることはない。来週には少しでもチームに合流できることを願っている。ドエキは数日後にMRI検査を受ける。結果が良好であれば、ピッチでのトレーニングを再開することになる。ロヴェッラは試合に出られないが、長期離脱にならないことを願っている。それ以外の選手は全員、フィレンツェでの戦いに間に合う」</p>
+<p>サポーターの抗議：「非常に怒っている」</p>
+<p>最後に、監督は1月6日のインテル戦でも続くと見られるサポーターの抗議について言及した。ガットゥーゾ監督は不満を隠さず、チームにとって観客の応援がいかに重要であるかを強調し、特に重要な試合でサポーターが果たした貢献を振り返った。「言いたいことは山ほどあるが、今は冷静になった。我々のサポーターが大きな戦力であることは事実だ。アタランタ戦、サポーターがいなければ引き分けにすら至らず、むしろ0-3か0-4で敗れていただろう。ダービーでは想像もつかないような展開となり、サン・シーロでさえまるでホームにいるかのように感じられた」</p>
+</div>
+<p class="credit">この記事の翻訳には Preferred Networks の PLaMo 3 Translate を利用しています</p>
+<p class="title-it">Gattuso: &quot;Voglio che rimangano tutti. Non dobbiamo fare nulla&quot;</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/news/gattuso-voglio-rimangano-tutti-dobbiamo-nulla-1026740" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026736.html">← 前の記事<span class="pn-title">マレスカ：「ドンナルンマとルッリ、どちらをトッテナム戦に起用するか？ その時に決める」</span></a></div><div class="pn right"><a href="news-1026733.html">次の記事 →<span class="pn-title">インテル、キヴはほぼあらゆる面でインザーギやコンテを上回るが、あるデータが懸念材料となっている。</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2027-01-02 05:12 更新。</footer>
+</div>
+</div>
+</body>
+</html>
