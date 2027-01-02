@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インテルとインテリスタに良い2027年を | インテル・ニュース</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", "Yu Gothic", sans-serif; background: #f4f6f9; color: #1a1d24;
+  line-height: 1.7; }
+.layout { display: flex; min-height: 100vh; }
+nav.side { width: 208px; flex: 0 0 208px; background: #0a0a0f; color: #fff;
+  padding: 22px 0; position: sticky; top: 0; height: 100vh; }
+nav.side .brand { padding: 0 18px 14px; font-weight: 700; font-size: 1.02rem;
+  border-bottom: 1px solid #26314a; margin-bottom: 12px; }
+nav.side .brand small { display: block; font-weight: 400; font-size: .72rem;
+  color: #9fb4d8; margin-top: 4px; }
+nav.side a { display: block; color: #cfd9ea; text-decoration: none;
+  padding: 9px 18px; font-size: .92rem; }
+nav.side a:hover { background: #16233c; color: #fff; }
+nav.side a.active { background: #00509e; color: #fff; font-weight: 700; }
+.main { flex: 1; min-width: 0; }
+.main .inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 4px 0 6px; }
+h2.sec { font-size: 1.08rem; border-left: 5px solid #00509e; padding-left: 10px;
+  margin: 26px 0 12px; }
+h3.pos { font-size: .98rem; margin: 20px 0 8px; color: #33405c; }
+h3.grp { font-size: .95rem; margin: 18px 0 6px; color: #33405c; }
+table.stats td:first-child { color: #3c4356; width: 55%; }
+.lead { color: #5a6272; font-size: .9rem; margin: 0 0 14px; }
+article.news { background: #fff; border: 1px solid #e2e6ee; border-left: 5px solid #00509e;
+  border-radius: 8px; padding: 16px 18px 14px; margin-bottom: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-size: .78rem; color: #5a6272; margin-bottom: 6px; }
+.cat { background: #00509e; color: #fff; border-radius: 999px; padding: 1px 10px;
+  font-weight: 700; }
+.cat.sub { background: #5a6272; }
+article.news h2 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.5; }
+article.news h2 a { color: inherit; text-decoration: none; }
+article.news h2 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 10px; font-size: .94rem; }
+.article-body p { margin: 0 0 1em; font-size: .96rem; }
+.readmore { font-size: .88rem; margin: 0 0 8px; }
+.readmore a { color: #00509e; font-weight: 700; }
+.prevnext { display: flex; justify-content: space-between; gap: 12px;
+  margin: 14px 0; }
+.prevnext .pn { max-width: 48%; min-width: 0; }
+.prevnext .pn.right { text-align: right; margin-left: auto; }
+.prevnext a { color: #00509e; font-weight: 700; text-decoration: none;
+  font-size: .9rem; }
+.prevnext a:hover { text-decoration: underline; }
+.prevnext .pn-title { display: block; font-weight: 400; font-size: .8rem;
+  color: #3c4356; line-height: 1.45; }
+.title-it { margin: 0 0 6px; font-size: .8rem; color: #7a8194; font-style: italic; }
+.source { font-size: .8rem; color: #5a6272; }
+.source a { color: #00509e; }
+.credit { font-size: .8rem; color: #5a6272; }
+table { border-collapse: collapse; width: 100%; background: #fff;
+  border: 1px solid #e2e6ee; border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; font-size: .9rem; text-align: left;
+  border-bottom: 1px solid #edf0f5; }
+th { background: #eef3fa; font-size: .8rem; color: #33405c; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; background: #16233c; color: #fff; border-radius: 4px;
+  padding: 0 8px; font-size: .74rem; font-weight: 700; }
+.badge.ucl { background: #1a2f6e; } .badge.coppa { background: #7a1f2b; }
+.badge.super { background: #8a6d1a; } .badge.friendly { background: #5a6272; }
+.next-card { background: linear-gradient(135deg, #0a0a0f 55%, #00509e); color: #fff;
+  border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.next-card .when { font-size: .85rem; opacity: .85; }
+.next-card .teams { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.score-big { font-size: 2rem; font-weight: 800; text-align: center; margin: 6px 0; }
+.stat-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px;
+  align-items: center; padding: 5px 0; border-bottom: 1px solid #edf0f5; }
+.stat-row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-row .v.r { text-align: right; }
+.stat-row .lbl { text-align: center; font-size: .82rem; color: #5a6272; }
+.bar { height: 6px; background: #e6ebf2; border-radius: 3px; position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: #00509e; }
+.bar.opp i { background: #b9c4d4; right: 0; }
+.bar.home i { left: 0; }
+.player-block { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px; }
+.player-block .phead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.player-block .pname { font-weight: 700; font-size: 1rem; }
+.avg { background: #00509e; color: #fff; border-radius: 6px; padding: 0 8px;
+  font-weight: 700; }
+.rates { font-size: .8rem; color: #5a6272; }
+.merged { margin: 6px 0 4px; font-size: .92rem; }
+details.srcs { font-size: .84rem; color: #3c4356; }
+details.srcs summary { cursor: pointer; color: #00509e; font-size: .8rem; }
+details.srcs .one { margin: 6px 0 6px 10px; border-left: 3px solid #dbe4f0; padding-left: 10px; }
+.note { font-size: .8rem; color: #8a6d1a; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 16px 36px;
+  font-size: .78rem; color: #7a8194; }
+.kpi { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.kpi .box { background: #fff; border: 1px solid #e2e6ee; border-radius: 8px;
+  padding: 10px 14px; min-width: 104px; }
+.kpi .box .k { font-size: .74rem; color: #5a6272; }
+.kpi .box .v { font-size: 1.25rem; font-weight: 800; }
+@media (max-width: 720px) {
+  .layout { flex-direction: column; }
+  nav.side { width: 100%; flex: none; height: auto; position: static;
+    display: flex; flex-wrap: wrap; align-items: center; padding: 10px 8px; }
+  nav.side .brand { border: none; margin: 0; padding: 4px 10px; }
+  nav.side a { padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side"><div class="brand">インテル・ニュース<small>FCインテルナツィオナーレ・ミラノ</small></div>
+<a href="index.html" class="active">ニュース</a>
+<a href="schedule.html">日程</a>
+<a href="results.html">試合結果</a>
+<a href="transfers.html">移籍情報</a>
+<a href="squad.html">メンバー</a>
+</nav>
+<div class="main"><div class="inner">
+<nav class="prevnext"><div class="pn left"><a href="news-1026765.html">← 前の記事<span class="pn-title">GdS ― スクデット争い再燃へ9ポイント：キヴはもう間違えられない</span></a></div><div class="pn right"><a href="news-1026764.html">次の記事 →<span class="pn-title">キヴ、若手への信頼：コンテやインザーギよりもU20に多くの出場機会を</span></a></div></nav>
+<h1>インテルとインテリスタに良い2027年を</h1>
+<div class="meta"><span class="cat">クラブ</span><time>2027-01-02 08:00 JST</time></div>
+<div class="article-body">
+<p>新しい年が始まった。喜びか不安か、それともサッカーチームを愛する人々の希望と期待が入り混じる。心にインテルを抱く人々、スタンドで歌われるように、優勝を目指して最後まで戦うチームを期待している。7年間、トレブルの後、実りのないシーズンが長く続いた。実際、ルチアーノ・スパレッティの下で、インテルはチャンピオンズリーグ復帰を果たし、6年間の不在を終わらせた。マロッタがアントニオ・コンテを選んだことで、チームはさらに飛躍した。その後、シモーネ・インザーギとクリスティアン・キヴが続き、現在、イタリア王者チームの舵取りをしている。チャンピオンズリーグ決勝2回、ヨーロッパリーグ決勝1回が、すでに多くの素晴らしい成果を上げている。</p>
+<p>インテルが復活し、その伝統的な歴史が示すように、黒と青のサポーターはサン・シーロを満員にし、かつてないほどの熱狂を示した。モウリーニョの戦艦ですら、テンピオに毎試合7万人超を集めることはなかった。逆に、ソーシャルメディアの攻撃により、試合で負けることを認められない人々からの批判と不満が激化している。残念ながら、スポーツのルールでは、勝利を目指す対戦相手が存在することを認めなければならない。そうは言っても、2027年は、ガットゥーゾ監督率いるラツィオが首位に立ち、インテルは5ポイントの差で2位につけている。ラツィオは、インテルを破り、スーペルコッパ・イタリアーナを制覇し、サン・シーロでインテルを上回る、2万人のラツィオサポーターの熱狂に圧倒された。</p>
+<p>明日、メアッツァでのサッスオーロ戦で新年が再開する。 これは、厳しいが魅力的な旅の始まりとなるだろう。ベファーナには首位チームの本拠オリンピコへ行き、1月10日日曜にはサン・シーロでユヴェントスとのイタリア・ダービーが行われる。 昨シーズンより1ポイント多いこのインテルは、多くのゴールを決めているが、まるで地方のチームのように失点を重ねている。チームのバランスが欠如していることはもはや明らかだ。攻撃力は、ボールを保持している相手に立ち向かう能力と対峙している。スーペルコッパでラツィオと対戦した際には、チームは70分間、フィジカル的に苦戦を強いられた。しかし、試合終盤には、監督の選手交代とフォーメーション変更によって、インテルは再び相手チームを追い詰めることができた。すべてを止めるマンダスに救われた。</p>
+<p>そして、再び議論が活発になるのは、審判が試合開始のホイッスルを吹いたときに、競技的な激しさの欠如が顕著になるからである。再び議論が活発になるのは、最強のチームであるというステータスだけで勝利できると信じられていることである。あるいは、このインテルは、特に中盤と守備で多くの負傷者を抱えているため、現時点では、すぐに試合をコントロールできるような理想的な要素を持っていないという事実が再び議論の的になるかもしれない。ハカン・チャルハノールが復帰したことは、建設と高いレベルの阻止を組み合わせることができる唯一の選手であるため、祝福すべきことである。残りは冬の移籍市場、いわゆる修復市場が担い得る。リーグ16節、チャンピオンズリーグ6試合、コッパ・イタリア1試合、スーペルコッパ決勝を終えた今、修復すべき点があることは分かった。しかし、クラブの財政状況は、スポーツ的な結果から切り離すことはできないことを、所有者、経営陣、そして監督は覚えておく必要がある。</p>
+<p>勝利は資金をもたらす、3年間でチャンピオンズリーグ決勝に到達し、その結果、難しい状況にあったバランスシートに純粋な酸素が供給されたことは、主張の証明である。しかし、今は明日への頭と心を向ける時だ。昼食の時間に、ベネアマータにとってしばしば消化不良の対戦相手であるサッスオーロが到着する。クリスティアン・キヴの選手たちは、ラツィオのフィレンツェ遠征、ローマ対フロジノーネのオリンピコ戦、ミランのモンツァ戦の翌日にピッチに立つ。しかし、順位表をあまり見ないで、サッスオーロ戦では、最初から試合に入り、新しい年を意欲と決意で始めることが重要である。手加減なしだ。</p>
+<p>良い年を、インテル。良い年を、インテリスタ。</p>
+</div>
+<p class="title-it">Buon 2027 all&#x27;Inter e agli interisti</p>
+<p class="source">出典: FCInterNews（<a href="https://www.fcinternews.it/editoriale/buon-2027-inter-interisti-1026763" target="_blank" rel="noopener">元記事</a>）</p>
+<nav class="prevnext"><div class="pn left"><a href="news-1026765.html">← 前の記事<span class="pn-title">GdS ― スクデット争い再燃へ9ポイント：キヴはもう間違えられない</span></a></div><div class="pn right"><a href="news-1026764.html">次の記事 →<span class="pn-title">キヴ、若手への信頼：コンテやインザーギよりもU20に多くの出場機会を</span></a></div></nav>
+<p class="readmore"><a href="index.html">← ニュース一覧へ戻る</a></p>
+</div>
+<footer>データ出典: FotMob、ESPN、イタリア各媒体（採点）。2027-01-02 19:02 更新。</footer>
+</div>
+</div>
+</body>
+</html>
